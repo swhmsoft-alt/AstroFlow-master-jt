@@ -257,6 +257,16 @@ export const PARTS_LANDING: PartsLandingData = {
       reviewFactors: ['CNC + fabrication', '±0.05 mm critical', 'Low-volume to series', '1.4–2.6× cost index'],
     },
     {
+      // 2026-11-27 — dedicated hydrofoil vertical. Grid card links to the real
+      // route /parts/titanium-hydrofoil-fuselage-and-hardware/ (5-inbound #3).
+      name: 'Titanium Hydrofoil Parts',
+      slug: 'titanium-hydrofoil-fuselage-and-hardware',
+      blurb: 'Grade 5 titanium hydrofoil fuselages and marine hardware: quick-lock T-nuts, barrel nuts and T30 Torx bolt kits.',
+      image: '/images/products/hydrofoil/hydrofoil-fuselage-hero.webp',
+      imageAlt: 'Grade 5 titanium hydrofoil fuselage with contoured hydrodynamic profile and machined interfaces',
+      reviewFactors: ['5-axis contouring', '±0.005 mm interface', '1 pc prototype MOQ', 'EN 10204 3.1 MTC'],
+    },
+    {
       name: 'Titanium UAV Components',
       slug: 'titanium-uav-components',
       blurb: 'Lightweight, high-strength titanium precision parts for UAV and drone airframes.',
@@ -468,6 +478,8 @@ export const PARTS_LANDING: PartsLandingData = {
       { name: 'Titanium Grades (Materials Library)', href: '/materials/', relation: 'Material' },
       { name: 'Aerospace Titanium Components', href: '/industries/aerospace/', relation: 'Industry' },
       { name: 'Medical Titanium Components', href: '/industries/medical/', relation: 'Industry' },
+      // 2026-11-27 — dedicated hydrofoil vertical (5-inbound #3 hub cross-link)
+      { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'Industry' },
       { name: 'Technical Capabilities', href: '/capabilities/', relation: 'Capability' },
       { name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },
       { name: 'Request a Quote (RFQ)', href: '/rfq/', relation: 'Commercial' },
@@ -764,6 +776,8 @@ export const PART_PAGES: PartsCategory[] = [
         { name: 'Aerospace Parts', href: '/parts/titanium-uav-components/', relation: 'industry-vertical' },
         { name: 'Medical Components', href: '/parts/titanium-medical-components/', relation: 'industry-vertical' },
         { name: 'Marine Parts', href: '/parts/titanium-marine-parts/', relation: 'industry-vertical' },
+        // 2026-11-27 — dedicated hydrofoil vertical (5-inbound #3 parent hub cross-link)
+        { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'industry-vertical' },
       ],
     },
   },
@@ -1085,6 +1099,18 @@ export const PART_PAGES: PartsCategory[] = [
           'Yes. Marine components ship with EN 10204 3.1 mill test certificates and, where specified, NDT documentation for traceability and compliance.',
       },
     ],
+    relatedEntities: {
+      title: 'Related Entities',
+      items: [
+        // 2026-11-27 — dedicated hydrofoil vertical (5-inbound #3 parent hub cross-link).
+        { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'industry-vertical' },
+        { name: 'Grade 5 Titanium (Ti-6Al-4V)', href: '/materials/grade-5/', relation: 'material' },
+        { name: 'Titanium CNC Parts', href: '/parts/titanium-cnc-parts/', relation: 'process' },
+        { name: '5-Axis CNC Machining', href: '/titanium-cnc-machining-services/3-5-axis-cnc-machining/', relation: 'process' },
+        { name: 'Titanium Surface Treatment', href: '/titanium-surface-treatment/', relation: 'finishing' },
+        { name: 'Request a Quote', href: '/rfq/', relation: 'conversion' },
+      ],
+    },
   },
 
   {

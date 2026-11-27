@@ -1,0 +1,14 @@
+{
+  "note": "Human approval ledger for billable AI media generation. The generator refuses to run unless a grant here has unconsumed allowance. THIS FILE IS TRACKED BY GIT on purpose: any spend shows up as a visible diff, so an unauthorised run cannot hide behind a gitignored edit. The human edits this file; the generator only decrements `consumed`.",
+  "grants": [
+    {
+      "id": "hydrofoil-2026-11-27",
+      "images": 10,
+      "consumed": 10,
+      "grantedBy": "user (chat approval A/B2/C)",
+      "grantedAt": "2026-11-27",
+      "scope": "5 hydrofoil images (hero, hotspot base, T-nut, barrel nut, T30 bolt) + poster frame",
+      "note": "Approved 6 deliverables; 6 API calls were actually needed (5 images + poster extracted from the video's first frame, zero extra API cost). 5 of the 10 units were lost to the foreground-execution kill incident — see media-budget.json wastedImages."
+    }
+  ]
+}

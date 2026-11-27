@@ -1213,6 +1213,10 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   '/parts/titanium-motorsport-parts': 'Titanium Motorsport Parts',
   '/parts/titanium-medical-components': 'Titanium Medical Components',
   '/parts/titanium-anode': 'Titanium Anodes',
+  // 2026-11-27 — dedicated hydrofoil vertical (breadcrumb label for the
+  // auto-derived BreadcrumbList; the page also passes explicit
+  // breadcrumbItems so the JSON-LD matches the visible breadcrumb).
+  '/parts/titanium-hydrofoil-fuselage-and-hardware': 'Titanium Hydrofoil Fuselage & Hardware',
 };
 
 const humanizeSeg = (seg: string) =>

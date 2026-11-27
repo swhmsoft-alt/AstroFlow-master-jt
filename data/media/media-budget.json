@@ -1,0 +1,10 @@
+{
+  "task": "hydrofoil-media-2026-11-27",
+  "note": "Hard budget gate for AI media generation. The script decrements these counters on every billable API call and refuses to exceed them. Do NOT hand-edit to raise a limit without explicit human approval.",
+  "maxImages": 10,
+  "maxVideos": 0,
+  "usedImages": 10,
+  "usedVideos": 0,
+  "wastedImages": 5,
+  "wasteReason": "First --execute run was launched in the foreground; the shell integration closed the terminal and killed node mid-flight. 5 billable calls were made, 0 images were written. Budget raised by exactly 5 to allow one re-run of the same 5 jobs. No further allowance."
+}

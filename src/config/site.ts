@@ -294,6 +294,11 @@ export function getNavigation(lang: string): NavItem[] {
         heading: 'Solutions',
         items: [
           { name: 'Custom Titanium Parts', href: '/parts/' },
+          // 2026-11-27 — dedicated hydrofoil vertical under /parts/. The whole
+          // /parts/ tree is English-only (see route-availability.mjs), and the
+          // Solutions dropdown is English-only as well, so this entry never
+          // appears in a non-English locale.
+          { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/' },
           { name: 'Titanium Solutions', href: '/products/' },
           { name: 'Titanium Standard Parts', href: '/standard-parts/' },
           { name: 'Titanium Mill Products', href: '/mill-products/' },

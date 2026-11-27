@@ -1,0 +1,92 @@
+---
+/**
+ * /parts/titanium-hydrofoil-fuselage-and-hardware/
+ *
+ * Dedicated Grade 5 titanium hydrofoil fuselage + marine hardware landing
+ * page for hydrofoil brands (Wingfoil / eFoil / prone / parawing).
+ *
+ * Why a dedicated route rather than a PART_PAGES category:
+ *  - This is a multimodal campaign vertical (hotspot explorer, field-review
+ *    timeline, finish configurator), not a generic 9-section category.
+ *  - It still lives under the /parts/ hub so the procurement weight of
+ *    /parts/ flows to it, and it is cross-linked from the marine vertical.
+ *
+ * Schema:
+ *  - BaseLayout pageType="part-detail" emits Product + Service + Breadcrumb.
+ *  - faqItems prop emits FAQPage inside the same @graph.
+ *  - VideoObject is emitted page-level because src/lib/schema.ts has no
+ *    VideoObject builder yet (SOP F10 — extend, don't duplicate builders).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import HydrofoilLanding from '../../../components/parts/HydrofoilLanding.astro';
+import { HYDROFOIL_SEO, HYDROFOIL_TIMELINE, HYDROFOIL_FAQS } from '../../../data/hydrofoil';
+
+const SITE = 'https://cnc.bozemetal.com';
+const SLUG = 'titanium-hydrofoil-fuselage-and-hardware';
+const canonicalUrl = `${SITE}/parts/${SLUG}/`;
+
+/**
+ * Supplementary VideoObject — describes the reference on-water review footage
+ * that the Module 3 timeline analyses. The thumbnail points at the local
+ * poster; the embed URL is the external reference video from the approved
+ * source brief. No claim is made that BOZE produced this footage.
+ *
+ * A SECOND VideoObject describes the BOZE-owned product visualisation clip
+ * that is actually played on the page. It carries contentUrl pointing at the
+ * local MP4 and the same poster as its thumbnailUrl (the poster is extracted
+ * from that exact file's first frame, so they cannot drift apart).
+ */
+const supplementarySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'VideoObject',
+      '@id': `${canonicalUrl}#reference-video`,
+      name: HYDROFOIL_TIMELINE.referenceVideo.name,
+      description: HYDROFOIL_TIMELINE.referenceVideo.description,
+      thumbnailUrl: `${SITE}${HYDROFOIL_TIMELINE.referenceVideo.thumbnailUrl}`,
+      embedUrl: HYDROFOIL_TIMELINE.referenceVideo.url,
+      uploadDate: '2025-01-01',
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': `${canonicalUrl}#product-visualisation`,
+      name: HYDROFOIL_TIMELINE.video.label,
+      description: HYDROFOIL_TIMELINE.video.description,
+      thumbnailUrl: `${SITE}${HYDROFOIL_TIMELINE.poster}`,
+      contentUrl: `${SITE}${HYDROFOIL_TIMELINE.video.src}`,
+      width: HYDROFOIL_TIMELINE.video.width,
+      height: HYDROFOIL_TIMELINE.video.height,
+      inLanguage: 'en',
+    },
+  ],
+};
+---
+<BaseLayout
+  title={HYDROFOIL_SEO.pageTitle}
+  description={HYDROFOIL_SEO.metaDescription}
+  pageType="part-detail"
+  serviceName={HYDROFOIL_SEO.breadcrumbName}
+  serviceDescription={HYDROFOIL_SEO.metaDescription}
+  serviceCategory="Titanium Hydrofoil Parts"
+  serviceType="Titanium Hydrofoil Fuselage & Marine Hardware Manufacturing"
+  productName={HYDROFOIL_SEO.breadcrumbName}
+  productDescription={HYDROFOIL_SEO.metaDescription}
+  productImage={`${SITE}/images/products/hydrofoil/hydrofoil-fuselage-hero.webp`}
+  ogImage={`${SITE}/images/products/hydrofoil/hydrofoil-fuselage-hero.webp`}
+  productCategory="Titanium Hydrofoil Parts"
+  productMaterial="Ti-6Al-4V (Grade 5)"
+  canonicalURL={canonicalUrl}
+  alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
+  faqItems={HYDROFOIL_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
+  faqName="Titanium Hydrofoil Fuselage & Marine Hardware — Frequently Asked Questions"
+  breadcrumbItems={[
+    { position: 1, name: 'Home', item: `${SITE}/` },
+    { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
+    { position: 3, name: HYDROFOIL_SEO.breadcrumbName, item: canonicalUrl },
+  ]}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(supplementarySchema)} />
+  <HydrofoilLanding />
+</BaseLayout>

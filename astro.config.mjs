@@ -1156,6 +1156,31 @@ export default defineConfig({
           "titanium industrial equipment components": {
             "href": "/industries/industrial-equipment/"
           },
+          // 2026-11-27 — dedicated hydrofoil vertical (5-inbound #5 keywordMap).
+          "titanium hydrofoil fuselage": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "titanium hydrofoil fuselage and hardware": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "custom titanium hydrofoil fuselage manufacturer": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "Grade 5 titanium hydrofoil hardware OEM": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "Ti-6Al-4V hydrofoil fuselage milling service": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "titanium quick-lock T-nut hydrofoil": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "titanium barrel nut hydrofoil": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "T30 Torx titanium bolt hydrofoil": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
           "titanium marine parts": {
             "href": "/parts/titanium-marine-parts/"
           },

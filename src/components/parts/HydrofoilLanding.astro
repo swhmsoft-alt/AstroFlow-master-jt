@@ -1,0 +1,632 @@
+---
+/**
+ * src/components/parts/HydrofoilLanding.astro
+ *
+ * Dedicated landing body for
+ *   /parts/titanium-hydrofoil-fuselage-and-hardware/
+ *
+ * Why a dedicated component instead of the shared 9-section PartsDetail
+ * template: this page is a campaign-style, multimodal vertical (hotspot
+ * explorer + field-review timeline + finish configurator) rather than a
+ * generic part category. PartsDetail stays untouched for the 7 standard
+ * categories.
+ *
+ * Module map:
+ *   1 Hero + trust badges + stats
+ *   2 Engineering hotspot explorer  (React island · client:visible)
+ *   3 Field-review timeline + poster
+ *   4 Product matrix + finish configurator (React island · client:visible)
+ *   5 5-axis manufacturing, QC bento grid, material comparison, FAQ
+ *   6 Inquiry terminal — site-standard RFQ form + CAD attachment upload
+ */
+import SubpageHero from '../ui/SubpageHero.astro';
+import FoilHotspotExplorer from '../react/FoilHotspotExplorer';
+import FinishVisualizer from '../react/FinishVisualizer';
+import {
+  HYDROFOIL_SEO,
+  HYDROFOIL_HERO,
+  HYDROFOIL_HOTSPOTS,
+  HYDROFOIL_TIMELINE,
+  HYDROFOIL_PRODUCTS,
+  HYDROFOIL_FINISHES,
+  HYDROFOIL_MANUFACTURING,
+  HYDROFOIL_FAQS,
+  HYDROFOIL_RELATED,
+} from '../../data/hydrofoil';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+---
+
+<!-- Breadcrumb -->
+<nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 py-4 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/" itemprop="item" class="transition-colors" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">
+          <span itemprop="name">{t('nav.home')}</span>
+        </a>
+        <meta itemprop="position" content="1" />
+        <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: color-mix(in srgb, var(--theme-text) 35%, transparent);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/parts/" itemprop="item" class="transition-colors" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">
+          <span itemprop="name">{t('nav.parts')}</span>
+        </a>
+        <meta itemprop="position" content="2" />
+        <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: color-mix(in srgb, var(--theme-text) 35%, transparent);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span itemprop="name" class="font-semibold" style="color: var(--theme-text);">
+          {HYDROFOIL_SEO.breadcrumbName}
+        </span>
+        <meta itemprop="position" content="3" />
+      </li>
+    </ol>
+  </div>
+</nav>
+
+<article>
+  <!-- ══ MODULE 1 — Immersive split hero ══════════════════════════════ -->
+  <section class="relative overflow-hidden" style="background: linear-gradient(135deg, #0A0F16 0%, #0F1A28 55%, #F4F6F9 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div>
+          <p class="inline-flex items-center px-4 py-2 mb-6 text-xs font-bold uppercase tracking-widest rounded-full" style="background-color: rgba(0,168,232,0.14); color: #00A8E8;">
+            {HYDROFOIL_HERO.badge}
+          </p>
+          <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight" style="color: #F4F6F9;">
+            {HYDROFOIL_HERO.h1}
+          </h1>
+          <p class="mt-6 text-base md:text-lg leading-relaxed" style="color: #9AA7B8;">
+            {HYDROFOIL_HERO.subtitle}
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-4">
+            <a href={HYDROFOIL_HERO.primaryCta.href} target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg transition-all"
+              style="background: #FF6B35; color: #0A0F16;">
+              {HYDROFOIL_HERO.primaryCta.label}
+            </a>
+            <a href={HYDROFOIL_HERO.secondaryCta.href} target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg border transition-all"
+              style="color: #F4F6F9; border-color: rgba(244,246,249,0.35);">
+              {HYDROFOIL_HERO.secondaryCta.label}
+            </a>
+          </div>
+
+          <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {HYDROFOIL_HERO.stats.map((s) => (
+              <div class="p-4 rounded-xl border" style="background: rgba(244,246,249,0.04); border-color: rgba(244,246,249,0.12);">
+                <p class="font-mono text-xl font-bold" style="color: #00A8E8;">{s.value}</p>
+                <p class="mt-1 text-xs leading-snug" style="color: #9AA7B8;">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <figure class="m-0">
+          <img
+            src={HYDROFOIL_HERO.image}
+            alt={HYDROFOIL_HERO.imageAlt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            width="1600"
+            height="900"
+            class="w-full h-auto rounded-2xl border object-cover"
+            style="border-color: rgba(0,168,232,0.25);"
+          />
+          <figcaption class="mt-3 text-xs" style="color: #9AA7B8;">
+            Grade 5 Ti-6Al-4V fuselage — one-piece 5-axis contoured body with machined mast socket and front-wing saddle.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {HYDROFOIL_HERO.trustBadges.map((b) => (
+          <div class="flex items-start gap-3 p-4 rounded-xl" style="background: rgba(244,246,249,0.05); border: 1px solid rgba(244,246,249,0.12);">
+            <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="#00A8E8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <div>
+              <p class="text-sm font-bold" style="color: #F4F6F9;">{b.value}</p>
+              <p class="mt-0.5 text-xs" style="color: #9AA7B8;">{b.label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- AIO direct answer -->
+  <section class="py-10 lg:py-12" style="background: var(--theme-bg); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-base lg:text-lg leading-relaxed font-medium" style="color: var(--theme-text);">{HYDROFOIL_HERO.directAnswer}</p>
+    </div>
+  </section>
+
+
+  <!-- ══ MODULE 2 — Engineering hotspot explorer (React island) ═══════ -->
+  <section class="py-14 lg:py-20" style="background: var(--theme-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-14">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: var(--theme-primary);">
+          Module 02 · Engineering pain points
+        </p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+          {HYDROFOIL_HOTSPOTS.title}
+        </h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          {HYDROFOIL_HOTSPOTS.intro}
+        </p>
+      </div>
+
+      <FoilHotspotExplorer
+        client:visible
+        hotspots={HYDROFOIL_HOTSPOTS.items}
+        baseImage={HYDROFOIL_HOTSPOTS.baseImage}
+        baseImageAlt={HYDROFOIL_HOTSPOTS.baseImageAlt}
+      />
+    </div>
+  </section>
+
+  <!-- ══ MODULE 3 — Field review timeline ═════════════════════════════ -->
+  <section class="py-14 lg:py-20" style="background: #0A0F16;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 items-start">
+        <div class="lg:col-span-2">
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: #00A8E8;">
+            Module 03 · On-water field review
+          </p>
+          <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: #F4F6F9;">
+            {HYDROFOIL_TIMELINE.title}
+          </h2>
+          <p class="mt-4 text-base leading-relaxed" style="color: #9AA7B8;">
+            {HYDROFOIL_TIMELINE.intro}
+          </p>
+
+          <figure class="mt-8 m-0">
+            <video
+              class="w-full h-auto rounded-2xl border object-cover"
+              style="border-color: rgba(0,168,232,0.22);"
+              src={HYDROFOIL_TIMELINE.video.src}
+              poster={HYDROFOIL_TIMELINE.poster}
+              width={HYDROFOIL_TIMELINE.video.width}
+              height={HYDROFOIL_TIMELINE.video.height}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label={HYDROFOIL_TIMELINE.video.label}
+            ></video>
+            <figcaption class="mt-3 text-xs" style="color: #7D8B9C;">
+              {HYDROFOIL_TIMELINE.video.description}
+              <br />
+              Timeline timecodes refer to{' '}
+              <a
+                href={HYDROFOIL_TIMELINE.referenceVideo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline"
+                style="color: #00A8E8;"
+              >
+                {HYDROFOIL_TIMELINE.referenceVideo.name}
+              </a>{' '}
+              — third-party on-water review used as the engineering reference for this module.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="lg:col-span-3">
+          <ol class="relative space-y-6 border-l pl-6" style="border-color: rgba(0,168,232,0.28);">
+            {HYDROFOIL_TIMELINE.entries.map((e) => (
+              <li class="relative">
+                <span
+                  class="absolute -left-7.75 top-1 flex items-center justify-center w-6 h-6 rounded-full font-mono text-[10px] font-bold"
+                  style="background: #00A8E8; color: #0A0F16;"
+                >
+                  ●
+                </span>
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="font-mono text-xs font-bold px-2 py-1 rounded" style="background: rgba(255,107,53,0.16); color: #FF6B35;">
+                    {e.timecode}
+                  </span>
+                  <h3 class="text-lg font-bold" style="color: #F4F6F9;">{e.title}</h3>
+                </div>
+                <p class="mt-2 text-sm leading-relaxed" style="color: #9AA7B8;">{e.finding}</p>
+                <div class="mt-3 p-4 rounded-lg" style="background: rgba(244,246,249,0.05); border-left: 3px solid #00A8E8;">
+                  <p class="text-xs font-bold uppercase tracking-wide mb-1" style="color: #00A8E8;">Manufacturing control</p>
+                  <p class="text-sm leading-relaxed" style="color: #C8D2DE;">{e.control}</p>
+                </div>
+                <p class="mt-2 font-mono text-xs" style="color: #7D8B9C;">{e.spec}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ MODULE 4 — Product matrix ═══════════════════════════════════ -->
+  <section class="py-14 lg:py-20" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-14">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: var(--theme-primary);">
+          Module 04 · Product matrix
+        </p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+          {HYDROFOIL_PRODUCTS.title}
+        </h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          {HYDROFOIL_PRODUCTS.intro}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {HYDROFOIL_PRODUCTS.families.map((f, i) => (
+          <article
+            class="rounded-2xl border overflow-hidden flex flex-col"
+            style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);"
+          >
+            <div class="aspect-video overflow-hidden" style="background: color-mix(in srgb, var(--theme-primary) 4%, var(--theme-surface));">
+              <img
+                src={f.image}
+                alt={f.imageAlt}
+                loading="lazy"
+                decoding="async"
+                width="1600"
+                height="900"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="text-xl font-bold leading-snug" style="color: var(--theme-text);">
+                <span class="font-mono mr-2 text-sm" style="color: var(--theme-primary);">
+                  {String(i + 1).padStart(2, '0')} —
+                </span>
+                {f.name}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                {f.subtitle}
+              </p>
+
+              <dl class="mt-5 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                  <dt class="text-xs font-bold uppercase tracking-wide sm:w-32 shrink-0" style="color: var(--theme-primary);">Grade</dt>
+                  <dd class="font-mono text-sm" style="color: var(--theme-text);">{f.grade}</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                  <dt class="text-xs font-bold uppercase tracking-wide sm:w-32 shrink-0" style="color: var(--theme-primary);">Standard</dt>
+                  <dd class="font-mono text-sm" style="color: var(--theme-text);">{f.standard}</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                  <dt class="text-xs font-bold uppercase tracking-wide sm:w-32 shrink-0" style="color: var(--theme-primary);">Process</dt>
+                  <dd class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{f.processes}</dd>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                  <dt class="text-xs font-bold uppercase tracking-wide sm:w-32 shrink-0" style="color: var(--theme-primary);">OEM options</dt>
+                  <dd class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{f.customization}</dd>
+                </div>
+              </dl>
+
+              <div class="mt-5 pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <p class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">
+                  <span class="font-bold" style="color: var(--theme-text);">MOQ:</span>
+                  <span class="font-mono">{f.moq}</span>
+                </p>
+                <a
+                  href={`/rfq/?family=${f.slug}`}
+                  class="inline-flex items-center px-4 py-2.5 text-sm font-semibold rounded-lg border transition-all hover:opacity-90"
+                  style="color: var(--theme-primary); border-color: color-mix(in srgb, var(--theme-primary) 45%, transparent);"
+                  aria-label={`Request a quote for ${f.name}`}
+                >
+                  Get a Custom Quote
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ MODULE 4b — Finish configurator (React island) ════════════════ -->
+  <section class="border-t py-14 lg:py-20" style="background: var(--theme-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-14">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: var(--theme-primary);">
+          Module 04b · Configuration
+        </p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+          {HYDROFOIL_FINISHES.title}
+        </h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          {HYDROFOIL_FINISHES.intro}
+        </p>
+      </div>
+
+      <FinishVisualizer
+        client:visible
+        parts={HYDROFOIL_PRODUCTS.hardwareParts}
+        options={HYDROFOIL_FINISHES.options}
+        defaultPartId={HYDROFOIL_FINISHES.defaultPart}
+        footerNote={HYDROFOIL_FINISHES.footerNote}
+      />
+    </div>
+  </section>
+
+  <!-- ══ MODULE 5 — Manufacturing & QC ════════════════════════════════ -->
+  <section class="py-14 lg:py-20" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-14">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: var(--theme-primary);">
+          Module 05 · Manufacturing &amp; quality
+        </p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+          {HYDROFOIL_MANUFACTURING.title}
+        </h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          {HYDROFOIL_MANUFACTURING.intro}
+        </p>
+      </div>
+
+      <!-- 4-step process -->
+      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {HYDROFOIL_MANUFACTURING.steps.map((s) => (
+          <li class="p-6 rounded-2xl border h-full" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-2xl font-bold" style="color: color-mix(in srgb, var(--theme-primary) 35%, transparent);">{s.step}</span>
+              <span class="font-mono text-[11px] px-2 py-1 rounded" style="background: color-mix(in srgb, var(--theme-primary) 10%, transparent); color: var(--theme-primary);">{s.duration}</span>
+            </div>
+            <h3 class="text-lg font-bold" style="color: var(--theme-text);">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{s.desc}</p>
+            <p class="mt-4 pt-3 border-t text-xs" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); color: color-mix(in srgb, var(--theme-text) 58%, transparent);">
+              <span class="font-bold uppercase tracking-wider" style="color: var(--theme-primary);">Deliverable</span><br />
+              {s.deliverable}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <!-- QC bento grid -->
+      <div class="mt-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        {HYDROFOIL_MANUFACTURING.bento.map((c) => (
+          <div class="p-5 rounded-xl border h-full" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <p class="text-xs font-bold uppercase tracking-wide" style="color: var(--theme-primary);">{c.title}</p>
+            <p class="mt-2 font-mono text-lg font-bold" style="color: var(--theme-text);">{c.value}</p>
+            <p class="mt-2 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Material comparison matrix -->
+  <section class="border-t py-14 lg:py-16" style="background: var(--theme-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold" style="color: var(--theme-text);">{HYDROFOIL_MANUFACTURING.comparison.title}</h2>
+      <p class="mt-3 mb-8 max-w-3xl" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">
+        {HYDROFOIL_MANUFACTURING.comparison.intro}
+      </p>
+      <div class="overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+        <table class="w-full text-left text-sm">
+          <thead>
+            <tr style="background: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+              {HYDROFOIL_MANUFACTURING.comparison.columns.map((col, i) => (
+                <th class="px-5 py-3 font-semibold" style={i === 1 ? 'color: var(--theme-primary);' : 'color: color-mix(in srgb, var(--theme-primary) 70%, transparent);'}>{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {HYDROFOIL_MANUFACTURING.comparison.rows.map((row) => (
+              <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+                <td class="px-5 py-4 font-medium whitespace-nowrap" style="color: var(--theme-text);">{row.property}</td>
+                <td class="px-5 py-4 font-mono text-xs" style="color: var(--theme-primary);">{row.ti}</td>
+                <td class="px-5 py-4 text-sm" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{row.alu}</td>
+                <td class="px-5 py-4 text-sm" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{row.carbon}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs italic" style="color: color-mix(in srgb, var(--theme-text) 52%, transparent);">
+        {HYDROFOIL_MANUFACTURING.comparison.footnote}
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="border-t py-14 lg:py-16" style="background: var(--theme-bg);">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold mb-8" style="color: var(--theme-text);">Hydrofoil Titanium FAQ</h2>
+      <div class="space-y-4">
+        {HYDROFOIL_FAQS.map((f) => (
+          <details class="rounded-xl border p-5" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <summary class="font-semibold cursor-pointer" style="color: var(--theme-text);">{f.question}</summary>
+            <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MODULE 6 — Inquiry terminal (site-standard RFQ + CAD attachment) ══ -->
+  <section class="border-t py-14 lg:py-20" style="background: #0A0F16;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: #00A8E8;">
+          Module 06 · Engineering inquiry
+        </p>
+        <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: #F4F6F9;">
+          Ready to Prototype or Scale Your Titanium Foil Components?
+        </h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: #9AA7B8;">
+          Send your requirements and drawings — our engineers return a manufacturability review and a
+          quotation within 24–48 hours. Your files are handled under a mutual NDA and are never reused.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-8 items-start">
+        <!-- Intake notes -->
+        <div class="rounded-2xl p-6 lg:p-8" style="background: #F4F6F9; color: #0A0F16;">
+          <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color: #005E90;">
+            What to send
+          </p>
+          <ul class="space-y-3 text-sm leading-relaxed" style="color: #2A3543;">
+            <li class="flex gap-2.5">
+              <span class="font-mono text-xs font-bold" style="color: #00A8E8;">01</span>
+              <span>3D solid or surface model (STEP / STP / IGES / IGS) or a dimensioned 2D drawing (PDF / ZIP).</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-mono text-xs font-bold" style="color: #00A8E8;">02</span>
+              <span>Interface control notes: mast socket, front-wing saddle and hardware thread callouts with tolerances.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-mono text-xs font-bold" style="color: #00A8E8;">03</span>
+              <span>Target batch size, salt-water exposure profile and required surface finish.</span>
+            </li>
+          </ul>
+          <p class="mt-6 pt-5 border-t text-xs leading-relaxed" style="border-color: rgba(10,15,22,0.12); color: #5B6875;">
+            Drawings are handled under a mutual NDA and are never reused or shared. Prefer email
+            <a href="mailto:info@bozemetal.com" class="font-semibold underline underline-offset-2" style="color: #005E90;">info@bozemetal.com</a>
+            for archives above 25&nbsp;MB.
+          </p>
+        </div>
+        <!-- Inquiry form — site-standard RFQ contract (POST /submit-rfq.php) + CAD attachment -->
+        <div class="rounded-2xl p-6 lg:p-8" style="background: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 22%, transparent);">
+          <form id="tm-rfq-form" method="POST" action="/submit-rfq.php" enctype="multipart/form-data">
+            <p id="tm-form-error" role="status" aria-live="polite" class="mb-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
+            <input type="hidden" name="bot-field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="rfq-name" class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                  Name <span style="color: var(--theme-primary);">*</span>
+                </label>
+                <input id="rfq-name" name="name" type="text" required autocomplete="name" placeholder="John Carter"
+                  class="w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
+                  style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: var(--theme-text);" />
+              </div>
+              <div>
+                <label for="rfq-email" class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                  Corporate Email <span style="color: var(--theme-primary);">*</span>
+                </label>
+                <input id="rfq-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com"
+                  class="w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
+                  style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: var(--theme-text);" />
+              </div>
+              <div>
+                <label for="rfq-phone" class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                  Phone <span style="color: var(--theme-primary);">*</span>
+                </label>
+                <input id="rfq-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 555 000 1234"
+                  class="w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
+                  style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: var(--theme-text);" />
+              </div>
+              <div>
+                <label for="rfq-company" class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                  Company
+                </label>
+                <input id="rfq-company" name="company" type="text" autocomplete="organization" placeholder="Hydrofoil Brand Ltd."
+                  class="w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
+                  style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: var(--theme-text);" />
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <label for="rfq-details" class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                Project Details <span style="color: var(--theme-primary);">*</span>
+              </label>
+              <textarea id="rfq-details" name="details" rows="4" required
+                placeholder="Fuselage or hardware part, material grade, batch size, interface tolerances, target delivery date…"
+                class="w-full resize-none rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
+                style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: var(--theme-text);"></textarea>
+            </div>
+            <!-- CAD / drawing attachment -->
+            <div class="mt-4">
+              <label for="rfq-attachment" class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                Drawing Attachment
+              </label>
+              <input id="rfq-attachment" name="drawing_attachment" type="file"
+                accept=".step,.stp,.igs,.iges,.pdf,.zip"
+                class="w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2 file:mr-3 file:rounded-md file:border-0 file:bg-transparent file:px-3 file:py-1.5 file:text-xs file:font-semibold file:cursor-pointer"
+                style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: color-mix(in srgb, var(--theme-text) 70%, transparent);" />
+              <p class="mt-2 text-xs" style="color: color-mix(in srgb, var(--theme-text) 58%, transparent);">
+                Accepted: STEP, STP, IGES, IGS, PDF, ZIP · max 25&nbsp;MB · one file per inquiry.
+              </p>
+            </div>
+
+            <button type="submit"
+              class="mt-6 w-full rounded-xl px-8 py-4 text-base font-bold text-white shadow-lg transition-all duration-200 hover:shadow-xl hover:opacity-90 focus:outline-none active:scale-[0.99]"
+              style="background: linear-gradient(135deg, #ff8a3d 0%, #ff5a00 100%);">
+              Send Inquiry — Quotation Within 24–48 Hours
+            </button>
+            <p class="mt-4 flex items-center justify-center gap-1.5 text-center text-xs" style="color: color-mix(in srgb, var(--theme-text) 58%, transparent);">
+              100% confidential · Your designs stay yours — NDA available on request
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // RFQ form client-side enhancement (vanilla JS, no React island).
+    // The form natively POSTs to /submit-rfq.php; JS only:
+    //   1. "Sending…" state to prevent double submission
+    //   2. Error banner when the PHP handler redirects back with ?rfq=error
+    (() => {
+      const form = document.getElementById('tm-rfq-form');
+      const errBox = document.getElementById('tm-form-error');
+      const submitBtn = form ? form.querySelector<HTMLButtonElement>('button[type="submit"]') : null;
+      let toastTimer = 0;
+
+      function showToast(msg: string) {
+        if (!errBox) return;
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => errBox.classList.add('hidden'), 8000);
+      }
+
+      if (new URLSearchParams(window.location.search).get('rfq') === 'error') {
+        showToast('Sorry, your inquiry could not be sent. Please try again or email us directly at info@bozemetal.com.');
+      }
+
+      if (form && submitBtn) {
+        form.addEventListener('submit', () => {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending…';
+        });
+      }
+    })();
+  </script>
+
+  <!-- Related entities -->
+  <section class="py-14 lg:py-16" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold" style="color: var(--theme-text);">Related Titanium Capabilities</h2>
+      <p class="mt-3 mb-6 text-sm" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+        Click through to the related materials, processes and procurement paths.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        {HYDROFOIL_RELATED.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors"
+            style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 30%, transparent); color: var(--theme-text);"
+          >
+            <span>{item.name}</span>
+            <span class="text-xs uppercase tracking-wide" style="color: var(--theme-primary);">{item.relation}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</article>
+

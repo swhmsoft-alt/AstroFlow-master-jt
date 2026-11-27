@@ -61,8 +61,12 @@ const supplementarySchema = {
   pageType="parts-hub"
   collectionName="Titanium Parts Manufacturing"
   collectionDescription={PARTS_LANDING.heroSubtitle}
-  itemCount={PART_PAGES.length}
-  items={PART_PAGES.map((p) => ({ name: p.navName, url: `${SITE}/parts/${p.slug}/` }))}
+  itemCount={PART_PAGES.length + 1}
+  items={[
+    ...PART_PAGES.map((p) => ({ name: p.navName, url: `${SITE}/parts/${p.slug}/` })),
+    // 2026-11-27 — dedicated hydrofoil vertical (dedicated template, not PartsDetail).
+    { name: 'Titanium Hydrofoil Parts', url: `${SITE}/parts/titanium-hydrofoil-fuselage-and-hardware/` },
+  ]}
   alternateLinks={[{ lang: 'en', href: '/parts/' }]}
   mentions={hubMentionsForCategory('service')}
 >
