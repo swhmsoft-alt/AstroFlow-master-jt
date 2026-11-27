@@ -261,9 +261,11 @@ export const PARTS_LANDING: PartsLandingData = {
       // route /parts/titanium-hydrofoil-fuselage-and-hardware/ (5-inbound #3).
       name: 'Titanium Hydrofoil Parts',
       slug: 'titanium-hydrofoil-fuselage-and-hardware',
-      blurb: 'Grade 5 titanium hydrofoil fuselages and marine hardware: quick-lock T-nuts, barrel nuts and T30 Torx bolt kits.',
+      blurb:
+        'Grade 5 titanium hydrofoil fuselages and foil hardware: quick-lock and standard track T-nuts, barrel nuts and DIN 7991 countersunk screws.',
       image: '/images/products/hydrofoil/hydrofoil-fuselage-hero.webp',
-      imageAlt: 'Grade 5 titanium hydrofoil fuselage with contoured hydrodynamic profile and machined interfaces',
+      imageAlt:
+        'Grade 5 titanium hydrofoil fuselage with contoured hydrodynamic profile and machined interfaces',
       reviewFactors: ['5-axis contouring', '±0.005 mm interface', '1 pc prototype MOQ', 'EN 10204 3.1 MTC'],
     },
     {

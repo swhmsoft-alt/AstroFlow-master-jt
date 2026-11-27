@@ -33,7 +33,7 @@ export const HYDROFOIL_MANUFACTURING = {
       title: 'Branding & Finishing',
       duration: '3–8 working days',
       desc:
-        'Once the test article is validated, we apply glass bead blasting, mirror polish, multi-colour anodizing or PVD, and laser-engrave your brand mark. Parts can be packed as a complete per-bike kit.',
+        'Once the test article is validated, we apply sandblasting or polishing and laser-engrave your brand mark. Parts can be packed as a complete per-foil kit.',
       deliverable: 'Branded, finished parts packed per kit configuration',
     },
     {
@@ -59,12 +59,12 @@ export const HYDROFOIL_MANUFACTURING = {
     {
       title: 'Quality system',
       value: 'AS9100D / ISO 9001',
-      desc: 'Aerospace-grade quality management extended to foil hardware production.',
+      desc: 'Certified quality management applied to foil hardware production.',
     },
     {
       title: 'Surface finish',
-      value: 'Ra 0.2 – 3.2 µm',
-      desc: 'Anodizing, PVD, bead blast and polish verified against your finish callout.',
+      value: 'Sandblasting / Polishing',
+      desc: 'Sandblasted or polished finish verified against your finish callout.',
     },
     {
       title: 'Traceability',

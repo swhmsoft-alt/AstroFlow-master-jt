@@ -2,14 +2,14 @@
 /**
  * /parts/titanium-hydrofoil-fuselage-and-hardware/
  *
- * Dedicated Grade 5 titanium hydrofoil fuselage + marine hardware landing
- * page for hydrofoil brands (Wingfoil / eFoil / prone / parawing).
+ * Dedicated Grade 5 titanium hydrofoil fuselage + foil hardware landing
+ * page for water-sports foil brands (Wingfoil / eFoil / prone / kite / SUP).
  *
  * Why a dedicated route rather than a PART_PAGES category:
  *  - This is a multimodal campaign vertical (hotspot explorer, field-review
  *    timeline, finish configurator), not a generic 9-section category.
  *  - It still lives under the /parts/ hub so the procurement weight of
- *    /parts/ flows to it, and it is cross-linked from the marine vertical.
+ *    /parts/ flows to it, and it is cross-linked from the /parts/ hub.
  *
  * Schema:
  *  - BaseLayout pageType="part-detail" emits Product + Service + Breadcrumb.
@@ -70,7 +70,7 @@ const supplementarySchema = {
   serviceName={HYDROFOIL_SEO.breadcrumbName}
   serviceDescription={HYDROFOIL_SEO.metaDescription}
   serviceCategory="Titanium Hydrofoil Parts"
-  serviceType="Titanium Hydrofoil Fuselage & Marine Hardware Manufacturing"
+  serviceType="Titanium Hydrofoil Fuselage & Foil Hardware Manufacturing"
   productName={HYDROFOIL_SEO.breadcrumbName}
   productDescription={HYDROFOIL_SEO.metaDescription}
   productImage={`${SITE}/images/products/hydrofoil/hydrofoil-fuselage-hero.webp`}
@@ -80,7 +80,7 @@ const supplementarySchema = {
   canonicalURL={canonicalUrl}
   alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
   faqItems={HYDROFOIL_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
-  faqName="Titanium Hydrofoil Fuselage & Marine Hardware — Frequently Asked Questions"
+  faqName="Titanium Hydrofoil Fuselage & Foil Hardware — Frequently Asked Questions"
   breadcrumbItems={[
     { position: 1, name: 'Home', item: `${SITE}/` },
     { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },

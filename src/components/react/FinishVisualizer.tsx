@@ -41,12 +41,11 @@ interface Props {
 
 /** Visual swatch per finish id — matches the colour the customer will receive. */
 const SWATCH: Record<string, string> = {
-  'bead-blast': 'linear-gradient(135deg, #b8bec7 0%, #8d949e 50%, #c3c9d1 100%)',
-  'mirror-polish': 'linear-gradient(135deg, #f2f5f8 0%, #a8b2be 45%, #eef2f6 100%)',
+  'natural-polished': 'linear-gradient(135deg, #f2f5f8 0%, #a8b2be 45%, #eef2f6 100%)',
   'anodized-black': 'linear-gradient(135deg, #2a2d33 0%, #0d0f12 60%, #34383f 100%)',
   'anodized-gold': 'linear-gradient(135deg, #e8c37a 0%, #b8892f 55%, #f2dca6 100%)',
   'anodized-blue': 'linear-gradient(135deg, #4aa8e0 0%, #1a5f96 60%, #7cc8f2 100%)',
-  iridescent:
+  'anodized-rainbow':
     'linear-gradient(135deg, #7f5af0 0%, #2cb67d 30%, #f2b705 60%, #e056fd 100%)',
   pvd: 'linear-gradient(135deg, #9fb4c7 0%, #3d5a73 40%, #c2d4e3 70%, #5b7d99 100%)',
 };

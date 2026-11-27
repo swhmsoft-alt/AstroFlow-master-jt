@@ -1175,10 +1175,19 @@ export default defineConfig({
           "titanium quick-lock T-nut hydrofoil": {
             "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
           },
+          "titanium T-nut 90mm hydrofoil track box": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "M6 M8 titanium track T-nut eFoil": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
+          "titanium standard track T-nut hydrofoil": {
+            "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
+          },
           "titanium barrel nut hydrofoil": {
             "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
           },
-          "T30 Torx titanium bolt hydrofoil": {
+          "DIN 7991 titanium countersunk screw hydrofoil": {
             "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
           },
           "titanium marine parts": {

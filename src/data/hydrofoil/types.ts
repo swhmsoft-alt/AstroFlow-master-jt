@@ -5,9 +5,9 @@
  *   /parts/titanium-hydrofoil-fuselage-and-hardware/
  *
  * Scope: OEM / ODM "made-to-drawing" Grade 5 titanium hydrofoil fuselages and
- * marine-grade titanium hardware (quick-lock & standard T-nuts, barrel nuts,
- * T30 Torx bolts) for hydrofoil brands (Wingfoil, eFoil, prone surf foil,
- * downwind SUP foil, parawing).
+ * foil-system titanium hardware (quick-lock & standard track T-nuts, slotted-top
+ * barrel nuts, DIN 7991 hex socket countersunk screws) for water-sports foil
+ * brands (Wingfoil, eFoil, prone surf foil, downwind SUP foil, kite foil).
  *
  * Architecture notes:
  *  - English-only page (the whole /parts/ tree is English-only — see

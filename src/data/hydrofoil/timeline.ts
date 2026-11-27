@@ -69,8 +69,8 @@ export const HYDROFOIL_TIMELINE = {
       finding:
         'Multiple drive sizes complicate assembly at the beach, and mixed hardware is easily lost between two builds.',
       control:
-        'Unified T30 Torx drive across the whole kit, with T-nuts, barrel nuts and bolts packed per brand configuration.',
-      spec: 'Unified T30 Torx',
+        'Countersunk screws seat flush in the machined recess, and T-nuts, barrel nuts and screws are packed per brand configuration.',
+      spec: 'Countersunk head · per brand pack',
     },
   ] as HydrofoilTimelineEntry[],
 };
