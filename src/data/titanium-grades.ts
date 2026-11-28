@@ -240,7 +240,7 @@ export const GRADE_DATA: GradeMap = {
     },
     faqs: [
       { question: "What is Grade 1 titanium and what are its key advantages?", answer: "Grade 1 is the lowest-strength, softest, and most ductile grade in the commercially pure titanium family. It offers the highest formability and corrosion resistance among CP grades, making it ideal for applications requiring severe forming operations and exposure to corrosive environments." },
-      { question: "Can you machine and form Grade 1 titanium into complex components?", answer: "Yes. Grade 1 offers excellent cold formability and can be deeply drawn without intermediate annealing. We machine Grade 1 on our CNC centers with tolerances up to ±0.005 mm, and our fabrication team performs TIG welding, laser cutting, and forming per AWS D1.6 standards." },
+      { question: "Can you machine and form Grade 1 titanium into complex components?", answer: "Yes. Grade 1 offers excellent cold formability and can be deeply drawn without intermediate annealing. We machine Grade 1 on our CNC centers with tolerances up to ±0.005 mm to ±0.05 mm, and our fabrication team performs TIG welding, laser cutting, and forming per AWS D1.6 standards." },
       { question: "What industries commonly use Grade 1 titanium?", answer: "Grade 1 is widely used in chemical processing equipment, desalination plants, heat exchangers, marine components, architectural cladding, and medical devices per ISO 5832-2." }
     ],
     whyChooseUs: "BOZE CNC Ti is a precision manufacturer of Grade 1 commercially pure titanium components for the chemical processing, desalination, marine, and architectural industries. Our facility processes certified CP-Ti Grade 1 stock with full material traceability, EN 10204 Type 3.1 MTRs, and CMM dimensional inspection."
@@ -364,10 +364,10 @@ export const GRADE_DATA: GradeMap = {
     },
     faqs: [
       { question: "What is Grade 2 titanium and why is it the most widely used commercially pure grade?", answer: "Grade 2 is the most commonly specified commercially pure titanium grade, offering an optimal balance of strength, ductility, corrosion resistance, and weldability. It is the default choice for industrial applications requiring excellent seawater corrosion resistance, good formability, and moderate strength." },
-      { question: "Can you machine Grade 2 titanium into custom industrial components?", answer: "Yes. We machine Grade 2 CP-Titanium on our 5-axis CNC centers and precision turning machines. Grade 2 offers good machinability for a titanium alloy. We achieve tolerances up to ±0.005 mm with excellent surface finishes for chemical processing, marine, and industrial components." },
+      { question: "Can you machine Grade 2 titanium into custom industrial components?", answer: "Yes. We machine Grade 2 CP-Titanium on our 3/4/5-axis CNC centers and precision turning machines. Grade 2 offers good machinability for a titanium alloy. We achieve tolerances up to ±0.005 mm to ±0.05 mm with excellent surface finishes for chemical processing, marine, and industrial components." },
       { question: "What documentation do you provide with Grade 2 titanium parts?", answer: "Every order includes EN 10204 Type 3.1 Material Test Reports (MTRs) documenting chemical composition and mechanical properties per ASTM B265. CMM dimensional inspection reports and NDT (ultrasonic/penetrant) testing are available upon request." }
     ],
-    whyChooseUs: "BOZE CNC Ti is a trusted manufacturer of Grade 2 commercially pure titanium components for the chemical processing, marine, oil & gas, and architectural industries. Our facility processes certified CP-Ti stock through 5-axis CNC milling, precision turning, and custom fabrication. Every component is backed by full material traceability, MTR documentation, and CMM inspection. Our engineering team provides 24-hour DFM review and competitive quoting for industrial and marine applications."
+    whyChooseUs: "BOZE CNC Ti is a trusted manufacturer of Grade 2 commercially pure titanium components for the chemical processing, marine, oil & gas, and architectural industries. Our facility processes certified CP-Ti stock through 3/4/5-axis CNC milling, precision turning, and custom fabrication. Every component is backed by full material traceability, MTR documentation, and CMM inspection. Our engineering team provides 24-hour DFM review and competitive quoting for industrial and marine applications."
   },
 
   "grade-3": {
@@ -480,7 +480,7 @@ export const GRADE_DATA: GradeMap = {
     },
     faqs: [
       { question: "What is Grade 3 titanium and how does it compare to Grade 2?", answer: "Grade 3 is a medium-strength CP titanium grade between Grade 2 and Grade 4. It offers significantly higher tensile strength than Grade 2 while maintaining good ductility and the excellent corrosion resistance of unalloyed titanium." },
-      { question: "What tolerances can you achieve on Grade 3 titanium parts?", answer: "We achieve machining tolerances up to ±0.005 mm on Grade 3 CP-Titanium components using our multi-axis CNC machining centers." },
+      { question: "What tolerances can you achieve on Grade 3 titanium parts?", answer: "We achieve machining tolerances up to ±0.005 mm to ±0.05 mm on Grade 3 CP-Titanium components using our multi-axis CNC machining centers." },
       { question: "Which industries typically specify Grade 3 titanium?", answer: "Grade 3 is used in chemical processing vessels requiring higher strength than Grade 2, marine components for offshore platforms, oil & gas production water handling, and desalination pump housings." }
     ],
     whyChooseUs: "BOZE CNC Ti manufactures precision Grade 3 CP-Titanium components for industrial applications. Our facility processes certified stock through multi-axis CNC machining and fabrication, backed by full material traceability with EN 10204 Type 3.1 MTRs."
@@ -595,7 +595,7 @@ export const GRADE_DATA: GradeMap = {
     },
     faqs: [
       { question: "What is Grade 4 titanium and what makes it the strongest CP grade?", answer: "Grade 4 is the highest-strength grade in the CP titanium family, with increased oxygen content providing higher tensile and yield strengths while retaining excellent corrosion resistance." },
-      { question: "What machining capabilities do you offer for Grade 4 titanium?", answer: "We machine Grade 4 on 5-axis CNC centers with tolerances up to ±0.005 mm. Grade 4 work-hardens rapidly, so we use sharp carbide tooling with high-pressure coolant." },
+      { question: "What machining capabilities do you offer for Grade 4 titanium?", answer: "We machine Grade 4 on 3/4/5-axis CNC centers with tolerances up to ±0.005 mm to ±0.05 mm. Grade 4 work-hardens rapidly, so we use sharp carbide tooling with high-pressure coolant." },
       { question: "What are primary applications for Grade 4 titanium?", answer: "Grade 4 is used in medical implants per ASTM F67, surgical instruments, heat exchanger tubing, chemical processing equipment, marine fasteners, and automotive components." }
     ],
     whyChooseUs: "BOZE CNC Ti delivers precision-machined Grade 4 CP-Titanium components for medical, marine, and industrial applications with full material traceability and CMM verification."
@@ -800,7 +800,7 @@ export const GRADE_DATA: GradeMap = {
       description: "Grade 5 Ti-6Al-4V can be processed using the following manufacturing techniques:",
       items: [
         "CNC machining — Fair to good with sharp carbide tools, rigid setups, and heavy coolant flow",
-        "5-axis CNC machining — Ideal for complex aerospace structural components and impellers",
+        "3/4/5-axis CNC machining — Ideal for complex aerospace structural components and impellers",
         "Wire EDM — Suitable for intricate cutouts and hard-to-machine geometries",
         "TIG welding — Requires matching filler metal (ERTi-5) and strict inert gas shielding",
         "Laser beam welding — Good weld quality with proper joint design and shielding",
@@ -858,13 +858,13 @@ export const GRADE_DATA: GradeMap = {
     },
     faqs: [
       { question: "What is Grade 5 titanium (Ti-6Al-4V) and what makes it the most widely used titanium alloy?", answer: "Grade 5 (Ti-6Al-4V) is an alpha-beta titanium alloy containing 6% aluminum and 4% vanadium. It accounts for approximately 50% of global titanium consumption due to its exceptional strength-to-weight ratio, corrosion resistance, and heat treatability up to 400°C. It is the default choice for aerospace structures, medical implants, and high-performance industrial components." },
-      { question: "What machining tolerances can you hold on Grade 5 titanium components?", answer: "We consistently achieve machining tolerances up to ±0.005 mm (±0.0002 in) on Grade 5 Ti-6Al-4V using our 5-axis DMG Mori and Mazak machining centers with high-pressure coolant systems. All critical dimensions are verified by CMM inspection per AS9102 first article requirements." },
+      { question: "What machining tolerances can you hold on Grade 5 titanium components?", answer: "We consistently achieve machining tolerances up to ±0.005 mm to ±0.05 mm (±0.0002 in) on Grade 5 Ti-6Al-4V using our 3/4/5-axis DMG Mori and Mazak machining centers with high-pressure coolant systems. All critical dimensions are verified by CMM inspection per AS9102 first article requirements." },
       { question: "What certifications do you provide with machined Grade 5 titanium parts?", answer: "Every order includes EN 10204 Type 3.1 Material Test Reports (MTRs) documenting chemical composition and mechanical properties. CMM dimensional inspection reports, surface finish measurements, and material traceability documentation are provided. Aerospace orders include AS9102 first article inspection NDT reports upon request." },
       // G5 — comparison FAQs (added in 2026-08 semantic cluster pass)
       { question: "Grade 5 vs Grade 23 titanium — what is the difference?", answer: "Grade 5 (Ti-6Al-4V) and Grade 23 (Ti-6Al-4V ELI) share the same alpha-beta chemistry, but Grade 23 uses tighter interstitial limits (oxygen ≤0.13% vs 0.20%, plus stricter N/C/H caps). The ELI chemistry of Grade 23 delivers measurably better ductility, fracture toughness, and fatigue life, which is why Grade 23 is the default for medical implants and cryogenic service. Grade 5 remains the higher-strength, lower-cost workhorse for aerospace structures, automotive, and industrial applications where ELI limits are not required." },
       { question: "Can Grade 5 titanium be used for medical implants?", answer: "Grade 5 Ti-6Al-4V is approved for some non-implant surgical instruments and external fracture-fixation hardware under ASTM F136 (when certified to ELI limits). For permanent implantable devices that experience long-term cyclic loading — orthopedic stems, spinal cages, dental implants — Grade 23 (ELI) is strongly preferred because the lower interstitials improve fatigue performance and biocompatibility margin. BOZE supplies both grades with full ASTM F136 / ISO 5832-3 traceability." }
     ],
-    whyChooseUs: "BOZE CNC Ti is a leading precision manufacturer of Grade 5 Ti-6Al-4V components, trusted by aerospace OEMs, medical device companies, and industrial equipment manufacturers worldwide. Our fully integrated facility sources 100% certified Ti-6Al-4V stock — bars, forgings, plate, and sheet — and transforms them into complex, high-tolerance components using state-of-the-art 5-axis CNC machining centers, precision turning, and wire EDM. Every component is produced under AS9100D and ISO 9001:2015 quality systems, with full material traceability from mill to finished part. Our engineering team provides 24-hour DFM review and competitive quoting, backed by decades of metallurgical expertise in titanium processing."
+    whyChooseUs: "BOZE CNC Ti is a leading precision manufacturer of Grade 5 Ti-6Al-4V components, trusted by aerospace OEMs, medical device companies, and industrial equipment manufacturers worldwide. Our fully integrated facility sources 100% certified Ti-6Al-4V stock — bars, forgings, plate, and sheet — and transforms them into complex, high-tolerance components using state-of-the-art 3/4/5-axis CNC machining centers, precision turning, and wire EDM. Every component is produced under AS9100D and ISO 9001:2015 quality systems, with full material traceability from mill to finished part. Our engineering team provides 24-hour DFM review and competitive quoting, backed by decades of metallurgical expertise in titanium processing."
   },
 
   "grade-23": {
@@ -981,7 +981,7 @@ export const GRADE_DATA: GradeMap = {
     },
     faqs: [
       { question: "What is Grade 23 titanium (Ti-6Al-4V ELI) and how is it different from standard Grade 5?", answer: "Grade 23 (Ti-6Al-4V ELI) is an Extra Low Interstitial variant of Grade 5 with tightly controlled oxygen (≤0.13%), nitrogen, and carbon limits. This ELI chemistry delivers superior fracture toughness, ductility, and fatigue resistance, making it the preferred material for implantable medical devices and cryogenic applications where reliability is critical." },
-      { question: "Can you machine Grade 23 ELI titanium for medical implant applications?", answer: "Yes. We machine Grade 23 Ti-6Al-4V ELI in our -compliant facility using Swiss-type CNC turning and 5-axis milling. We achieve tolerances up to ±0.003 mm (±0.00012 in) with surface finishes down to Ra 0.1 µm. All medical components are processed under strict process controls with full batch traceability." },
+      { question: "Can you machine Grade 23 ELI titanium for medical implant applications?", answer: "Yes. We machine Grade 23 Ti-6Al-4V ELI in our -compliant facility using Swiss-type CNC turning and 3/4/5-axis milling. We achieve tolerances up to ±0.003 mm (±0.00012 in) with surface finishes down to Ra 0.1 µm. All medical components are processed under strict process controls with full batch traceability." },
       { question: "What certifications do you provide with Grade 23 titanium medical components?", answer: "Every medical order includes EN 10204 Type 3.1 MTRs documenting chemical composition per ASTM F136, CMM dimensional inspection reports, surface finish verification, and passivation certification. UDI-compliant laser marking and FDA/ DHR traceability are available." },
       // G5 — comparison FAQs (added in 2026-08 semantic cluster pass)
       { question: "Grade 23 vs Grade 5 titanium — which is better for medical implants?", answer: "For permanent, load-bearing implantable devices (orthopedic stems, spinal cages, dental implants, fracture-fixation plates that remain in the body), Grade 23 (Ti-6Al-4V ELI) is the preferred material because its lower interstitial content yields measurably higher fatigue life and fracture toughness. Grade 5 can be used for non-implant surgical instruments, external fixators, and short-term devices, but the ELI variant is required where long-term biocompatibility and cyclic loading intersect." },
@@ -1323,7 +1323,7 @@ export const GRADE_DATA: GradeMap = {
     faqs: [
       { question: "What is Grade 19 beta titanium (Ti-10V-2Fe-3Al)?", answer: "Grade 19 is a beta-rich titanium alloy designed for high-strength forgings with deep hardenability for thick-section aerospace components." },
       { question: "What strengths can Grade 19 achieve?", answer: "Grade 19 achieves tensile strengths up to 1,240 MPa with good fracture toughness through solution treatment and aging." },
-      { question: "What processing for Grade 19?", answer: "We offer precision forging, 5-axis CNC machining, and vacuum heat treatment per AMS 2750F Class 2." }
+      { question: "What processing for Grade 19?", answer: "We offer precision forging, 3/4/5-axis CNC machining, and vacuum heat treatment per AMS 2750F Class 2." }
     ],
     whyChooseUs: "BOZE CNC Ti manufactures Grade 19 beta titanium components for aerospace and defense with AS9100D certification NDT."
   },
@@ -1551,7 +1551,7 @@ export const GRADE_DATA: GradeMap = {
     faqs: [
       { question: "What is Grade 6242 titanium (Ti-6Al-2Sn-4Zr-2Mo)?", answer: "Grade 6242 is a near-alpha titanium alloy designed for service up to 540°C with exceptional creep resistance for gas turbine engines." },
       { question: "What engine components use Grade 6242?", answer: "Grade 6242 is used for compressor disks, blades, stators, and casings in gas turbine engines." },
-      { question: "What processing for Grade 6242?", answer: "We offer precision forging, 5-axis CNC machining, and vacuum heat treatment per AMS 2750F Class 2." }
+      { question: "What processing for Grade 6242?", answer: "We offer precision forging, 3/4/5-axis CNC machining, and vacuum heat treatment per AMS 2750F Class 2." }
     ],
     whyChooseUs: "BOZE CNC Ti delivers Grade 6242 components for gas turbine engines with AS9100D quality systems NDT inspection."
   },
@@ -1662,9 +1662,9 @@ export const GRADE_DATA: GradeMap = {
     faqs: [
       { question: "What is Ti-5Al-5V-5Mo-3Cr (Ti-5553) high-strength titanium?", answer: "Ti-5Al-5V-5Mo-3Cr, commonly known as Ti-5553, is a metastable beta titanium alloy developed as a successor to Ti-10V-2Fe-3Al (Grade 19). It offers excellent through-hardenability in thick sections up to 150 mm, combined with strengths up to 1,310 MPa (190 ksi) and superior fracture toughness." },
       { question: "What aerospace applications use Ti-5553?", answer: "Ti-5553 is increasingly specified for large landing gear forgings, airframe structural components, helicopter rotor components, and high-strength fasteners in next-generation aircraft programs. Its deep hardenability makes it ideal for heavy-section structural forgings." },
-      { question: "What processing capabilities do you have for Ti-5553?", answer: "We offer precision forging, 5-axis CNC machining, and vacuum heat treatment (solution treat and age) for Ti-5553 components. Our AS9100D-compliant facility provides full material traceability, CMM dimensional verification, NDT inspection." }
+      { question: "What processing capabilities do you have for Ti-5553?", answer: "We offer precision forging, 3/4/5-axis CNC machining, and vacuum heat treatment (solution treat and age) for Ti-5553 components. Our AS9100D-compliant facility provides full material traceability, CMM dimensional verification, NDT inspection." }
     ],
-    whyChooseUs: "BOZE CNC Ti is a precision manufacturer of Ti-5Al-5V-5Mo-3Cr (Ti-5553) high-strength beta titanium components for aerospace landing gear and structural applications. Our AS9100D-certified facility offers precision forging, 5-axis CNC machining, and vacuum heat treatment with full material traceability NDT inspection."
+    whyChooseUs: "BOZE CNC Ti is a precision manufacturer of Ti-5Al-5V-5Mo-3Cr (Ti-5553) high-strength beta titanium components for aerospace landing gear and structural applications. Our AS9100D-certified facility offers precision forging, 3/4/5-axis CNC machining, and vacuum heat treatment with full material traceability NDT inspection."
   },
 
 
@@ -1731,7 +1731,7 @@ export const GRADE_DATA: GradeMap = {
       description: "Ti-6211 can be processed using the following manufacturing techniques:",
       items: [
         "CNC machining — Good with sharp carbide tools, rigid setups, and adequate coolant flow",
-        "5-axis CNC machining — Suitable for complex pressure vessel components and submersible structures",
+        "3/4/5-axis CNC machining — Suitable for complex pressure vessel components and submersible structures",
         "Wire EDM — Ideal for precision cutouts and thick-section profiling",
         "TIG welding — Excellent with matching filler metal; low HAZ crack sensitivity enables heavy-section welding",
         "Laser beam welding — Good weld quality with proper joint design and inert gas shielding",
@@ -1787,7 +1787,7 @@ export const GRADE_DATA: GradeMap = {
       { question: "What is Ti-6211 (Ti-6Al-2Nb-1Ta-0.8Mo) titanium alloy?", answer: "Ti-6211, also known as Ti-621/0.8, is a near-alpha titanium alloy developed by the U.S. Navy for deep-submergence pressure hulls. Its unique niobium + tantalum stabilizer system provides exceptional resistance to stress corrosion cracking in seawater, combined with outstanding fracture toughness and excellent weldability for thick-section marine structures." },
       { question: "What makes Ti-6211 different from Grade 5 (Ti-6Al-4V) for marine applications?", answer: "While Grade 5 offers excellent general corrosion resistance, Ti-6211 is specifically formulated for the demanding conditions of deep-sea service. The Nb+Ta additions dramatically improve resistance to stress corrosion cracking (SCC) under sustained load in seawater — a critical failure risk for pressure vessels. Ti-6211 also exhibits superior fracture toughness (85–110 MPa√m) and significantly better weldability for thick-section welding." },
       { question: "What welding processes are suitable for Ti-6211? Can you weld thick plates?", answer: "Ti-6211 is one of the most weldable high-strength titanium alloys. TIG, laser beam, and electron beam welding are all applicable. Its low crack sensitivity in the heat-affected zone makes it particularly suitable for heavy-section (50 mm+) plate welding required for pressure hull fabrication. Matching filler metal with strict inert gas shielding is essential for all welding operations." },
-      { question: "What machining capabilities do you have for Ti-6211 components?", answer: "We offer precision 5-axis CNC machining, CNC turning, and wire EDM for Ti-6211 components. Our DMG Mori and Mazak machining centers with high-pressure coolant systems can handle complex pressure vessel components and structural parts. CMM dimensional verification per AS9102 is available for all critical features." }
+      { question: "What machining capabilities do you have for Ti-6211 components?", answer: "We offer precision 3/4/5-axis CNC machining, CNC turning, and wire EDM for Ti-6211 components. Our DMG Mori and Mazak machining centers with high-pressure coolant systems can handle complex pressure vessel components and structural parts. CMM dimensional verification per AS9102 is available for all critical features." }
     ],
     whyChooseUs: "BOZE CNC Ti is a precision manufacturer of Ti-6211 (Ti-6Al-2Nb-1Ta-0.8Mo) near-alpha titanium components for defense, deep-sea exploration, and marine engineering applications. Our AS9100D-certified facility sources 100% certified Ti-6211 plate, bars, and forgings, and transforms them into complex pressure vessel components, structural assemblies, and subsea hardware using state-of-the-art 5-axis CNC machining centers, precision turning, advanced TIG/laser welding, and wire EDM. Every component is produced under AS9100D and ISO 9001:2015 quality systems with full material traceability from mill to finished part. Our engineering team provides 24-hour DFM review and competitive quoting, backed by decades of metallurgical expertise in near-alpha titanium processing for critical marine service."
   },
@@ -1865,7 +1865,7 @@ export const GRADE_DATA: GradeMap = {
       description: "Grade 7 is processed using the same techniques as Grade 2 CP-Ti:",
       items: [
         "CNC machining — Fair; sharp carbide tools with high-pressure coolant",
-        "5-axis CNC machining — Suitable for complex chemical processing components",
+        "3/4/5-axis CNC machining — Suitable for complex chemical processing components",
         "TIG welding — Excellent; matching ERTi-7 filler recommended for dissimilar joints",
         "Hot forming — Readily formable at 260–540°C (500–1,000°F)",
         "Cold forming — Good; similar to Grade 2",
@@ -1989,7 +1989,7 @@ export const GRADE_DATA: GradeMap = {
       description: "Grade 12 processes like a CP-Ti with slightly higher strength:",
       items: [
         "CNC machining — Fair; sharp carbide tools with high-pressure coolant recommended",
-        "5-axis CNC machining — Suitable for complex chemical process equipment",
+        "3/4/5-axis CNC machining — Suitable for complex chemical process equipment",
         "TIG welding — Good; matching ERTi-12 filler for critical corrosion service",
         "Hot forming — Readily formable at 260–540°C (500–1,000°F)",
         "Cold forming — Limited compared to Grade 2 due to higher strength",

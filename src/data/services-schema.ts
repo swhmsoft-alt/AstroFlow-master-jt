@@ -67,7 +67,7 @@ export const servicesHierarchyData: Record<string, ServiceNode> = {
       pl: "Kompleksowe Usługi Produkcji i Obróbki Tytanu",
     },
     description: {
-      en: "End-to-end titanium contract manufacturing solutions including 5-axis CNC machining, additive manufacturing, fabrication, heavy forming, and advanced surface treatments.",
+      en: "End-to-end titanium contract manufacturing solutions including 3/4/5-axis CNC machining, additive manufacturing, fabrication, heavy forming, and advanced surface treatments.",
       de: "End-to-End-Auftragsfertigung für Titan, einschließlich 5-Achsen-CNC-Bearbeitung, additiver Fertigung, Blechverarbeitung, Umformung und Oberflächenbehandlung.",
       ja: "5軸CNC加工、増材製造、製缶板金、熱間成形、高度表面処理を含むエンドツーエンドのチタン受託製造ソリューション。",
       fr: "Solutions de fabrication à forfait de titane de bout en bout, comprenant l'usinage CNC 5 axes, la fabrication additive, la tôlerie, le formage et les traitements de surface avancés.",

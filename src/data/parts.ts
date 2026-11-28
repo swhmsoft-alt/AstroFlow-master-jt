@@ -227,10 +227,10 @@ export const PARTS_LANDING: PartsLandingData = {
     {
       name: 'Titanium CNC Parts',
       slug: 'titanium-cnc-parts',
-      blurb: 'Precision CNC milled, turned and wire-EDM titanium components to ±0.005 mm.',
+      blurb: 'Precision CNC milled, turned and wire-EDM titanium components to ±0.005 mm to ±0.05 mm.',
       image: '/images/products/ti-parts-cat-cnc-machined-bracket_min.webp',
-      imageAlt: '5-axis CNC machined titanium bracket with pocketed cavities and precision-milled hole pattern',
-      reviewFactors: ['3/5-axis CNC', '±0.005 mm tolerance', 'Prototype → 10,000+ pc', '1.0–2.5× cost index'],
+      imageAlt: '3/4/5-axis CNC machined titanium bracket with pocketed cavities and precision-milled hole pattern',
+      reviewFactors: ['3/5-axis CNC', '±0.005 mm to ±0.05 mm tolerance', 'Prototype → 10,000+ pc', '1.0–2.5× cost index'],
     },
     {
       name: 'Titanium Fabricated Parts',
@@ -266,7 +266,7 @@ export const PARTS_LANDING: PartsLandingData = {
       image: '/images/products/hydrofoil/hydrofoil-fuselage-hero.webp',
       imageAlt:
         'Grade 5 titanium hydrofoil fuselage with contoured hydrodynamic profile and machined interfaces',
-      reviewFactors: ['5-axis contouring', '±0.005 mm interface', '1 pc prototype MOQ', 'EN 10204 3.1 MTC'],
+      reviewFactors: ['3/4/5-axis contouring', '±0.005 mm to ±0.05 mm interface', '1 pc prototype MOQ', 'EN 10204 3.1 MTC'],
     },
     {
       name: 'Titanium UAV Components',
@@ -274,7 +274,7 @@ export const PARTS_LANDING: PartsLandingData = {
       blurb: 'Lightweight, high-strength titanium precision parts for UAV and drone airframes.',
       image: '/images/products/ti-parts-cat-uav-airframe-panel-bracket_min.webp',
       imageAlt: 'Lightweight titanium UAV airframe bracket with thin walls, lightening holes and stiffening ribs',
-      reviewFactors: ['5-axis + Swiss-type', '±0.005 mm thin-wall', 'Prototype → 1,000 pc', '1.6–3.0× cost index'],
+      reviewFactors: ['3/4/5-axis + Swiss-type', '±0.005 mm to ±0.05 mm thin-wall', 'Prototype → 1,000 pc', '1.6–3.0× cost index'],
     },
     {
       name: 'Titanium Motorsport Parts',
@@ -338,7 +338,7 @@ export const PARTS_LANDING: PartsLandingData = {
     {
       question: 'Can you hold my tolerance across a production lot, not just on the first article?',
       answer:
-        'Tolerance is verified on production parts, not only on the sample. Critical features are CMM-verified and First Article Inspection gates the batch before release. Tolerance capability by part family is shown in the comparison table on this page — for example ±0.005 mm on titanium CNC parts, ±0.01 mm with Ra ≤ 0.4 µm on medical components.',
+        'Tolerance is verified on production parts, not only on the sample. Critical features are CMM-verified and First Article Inspection gates the batch before release. Tolerance capability by part family is shown in the comparison table on this page — for example ±0.005 mm to ±0.05 mm on titanium CNC parts, ±0.01 mm with Ra ≤ 0.4 µm on medical components.',
     },
     {
       question: 'Can I order prototypes before committing to a production volume?',
@@ -427,11 +427,11 @@ export const PARTS_LANDING: PartsLandingData = {
     intro: 'Engineering-side view of the seven titanium part families BOZE manufactures through /parts/. Cost index is qualitative (CP titanium baseline) and reflects families most commonly procured for multi-vertical OEM programs.',
     columns: ['Part Family', 'Primary Process', 'Typical Tolerance', 'Typical Lot', 'Relative Cost'],
     rows: [
-      { grade: 'Titanium CNC Parts', cells: ['3/5-axis milling, turning, wire EDM', '±0.005 mm (CMM-verified)', 'Prototype → 10,000+ pc', '1.0–2.5×'] },
+      { grade: 'Titanium CNC Parts', cells: ['3/5-axis milling, turning, wire EDM', '±0.005 mm to ±0.05 mm (CMM-verified)', 'Prototype → 10,000+ pc', '1.0–2.5×'] },
       { grade: 'Titanium Fabricated Parts', cells: ['TIG / laser cut / formed', '±0.1 mm typical', '1 → 500 assemblies', '1.1–2.0×'] },
       { grade: 'Titanium Pipe Components', cells: ['Spool fabrication, welded', '±0.2 mm on spool OD', 'Project-orders', '1.2–2.4×'] },
       { grade: 'Titanium Marine Parts', cells: ['CNC + fabrication', '±0.05 mm critical features', 'Low-volume to series', '1.4–2.6×'] },
-      { grade: 'Titanium UAV Components', cells: ['5-axis milling, Swiss-type', '±0.005 mm thin-wall', 'Prototype → 1,000 pc', '1.6–3.0×'] },
+      { grade: 'Titanium UAV Components', cells: ['3/4/5-axis milling, Swiss-type', '±0.005 mm to ±0.05 mm thin-wall', 'Prototype → 1,000 pc', '1.6–3.0×'] },
       { grade: 'Titanium Motorsport Parts', cells: ['CNC + welded assemblies', '±0.02 mm suspension', 'Small series', '1.5–2.8×'] },
       { grade: 'Titanium Medical Components', cells: ['CNC, electropolished', '±0.01 mm + Ra ≤ 0.4 µm', 'Project / sterile-pack', '1.8–3.5×'] },
     ],
@@ -496,7 +496,7 @@ export const PART_PAGES: PartsCategory[] = [
     navName: 'Titanium CNC Parts',
     pageTitle: 'Titanium CNC Parts Manufacturing | Custom CNC Machined Titanium | BOZE',
     metaDescription:
-      'Custom titanium CNC parts manufacturing: 3/5-axis milling, turning and wire EDM to ±0.005 mm. Aerospace, medical, UAV and industrial titanium components from Baoji, China.',
+      'Custom titanium CNC parts manufacturing: 3/5-axis milling, turning and wire EDM to ±0.005 mm to ±0.05 mm. Aerospace, medical, UAV and industrial titanium components from Baoji, China.',
     heroBadge: 'Titanium CNC Parts',
     heroH1: 'Custom Titanium CNC Parts Manufacturing',
     heroSubtitle:
@@ -505,7 +505,7 @@ export const PART_PAGES: PartsCategory[] = [
     imageAlt: 'CNC milled titanium flat-mount brake adapter with machined pockets and bolt pattern',
     directIntentResolver: {
       snapshot:
-        'Custom titanium CNC parts from BOZE are precision-machined from certified titanium grades (Gr2, Gr5, Gr9, Gr23) on 3/5-axis CNC centers with ±0.005 mm tolerances. Production runs from single-piece prototypes to 10,000+ piece batches under AS9100D / ISO 9001  quality systems with EN 10204 3.1 mill certificates. Submit drawings via RFQ for a DFM review and quotation within 24–48 hours.',
+        'Custom titanium CNC parts from BOZE are precision-machined from certified titanium grades (Gr2, Gr5, Gr9, Gr23) on 3/5-axis CNC centers with ±0.005 mm to ±0.05 mm tolerances. Production runs from single-piece prototypes to 10,000+ piece batches under AS9100D / ISO 9001  quality systems with EN 10204 3.1 mill certificates. Submit drawings via RFQ for a DFM review and quotation within 24–48 hours.',
     },
     customPartFamilies: {
       badge: 'Custom Part Families',
@@ -616,8 +616,8 @@ export const PART_PAGES: PartsCategory[] = [
       body:
         'CNC machined titanium parts are specified wherever high strength-to-weight ratio, corrosion resistance and fatigue life matter. BOZE produces custom titanium precision parts across aerospace, medical, UAV, semiconductor and industrial equipment. Our machining center runs 120+ CNC machines with lights-out production capability for repeatable batch quality.',
       keyPoints: [
-        'Tolerances to ±0.005 mm with CMM verification',
-        '5-axis milling, mill-turn and Swiss-type machining',
+        'Tolerances to ±0.005 mm to ±0.05 mm with CMM verification',
+        '3/4/5-axis milling, mill-turn and Swiss-type machining',
         'Wire EDM for deep, intricate and hardened titanium geometries',
         'Single-piece prototypes through high-volume production',
         'Direct Baoji titanium supply chain for fast material sourcing',
@@ -628,7 +628,7 @@ export const PART_PAGES: PartsCategory[] = [
       intro:
         'We CNC machine a wide range of titanium components to drawing. Examples include:',
       items: [
-        { name: 'Aerospace structural brackets & lugs', grade: 'Ti-6Al-4V (Gr5)', standard: 'AMS 4928 / ASTM B348', note: '5-axis milled, ±0.005 mm' },
+        { name: 'Aerospace structural brackets & lugs', grade: 'Ti-6Al-4V (Gr5)', standard: 'AMS 4928 / ASTM B348', note: '5-axis milled, ±0.005 mm to ±0.05 mm' },
         { name: 'Medical bone screws & surgical instruments', grade: 'Ti-6Al-4V ELI (Gr23)', standard: 'ISO 5832-3 / ASTM F136', note: 'Tight thread tolerances' },
         { name: 'UAV airframe & gimbal components', grade: 'Gr5 / Gr9', standard: 'ASTM B348', note: 'Lightweight thin-wall' },
         { name: 'Semiconductor vacuum chamber hardware', grade: 'Gr2 / Gr5', standard: 'ASTM B348', note: 'UHV-cleaned surfaces' },
@@ -680,7 +680,7 @@ export const PART_PAGES: PartsCategory[] = [
       title: 'Technical Capabilities',
       intro: 'Typical machining capabilities for titanium CNC parts:',
       capabilities: [
-        { label: 'Dimensional Tolerance', value: '±0.005 mm' },
+        { label: 'Dimensional Tolerance', value: '±0.005 mm to ±0.05 mm' },
         { label: 'Surface Finish', value: 'Ra 0.2–0.8 µm as specified' },
         { label: 'Part Size', value: 'From micro-parts to 1.2 m machined envelopes' },
         { label: 'Axes', value: '3-axis, 5-axis, turn-mill, Swiss-type' },
@@ -726,7 +726,7 @@ export const PART_PAGES: PartsCategory[] = [
       commonMistakes: [
         { mistake: 'Specifying Ra 0.1 µm on functional (non-sealing) surfaces', fix: 'Standard machined Ra 0.4–0.8 µm is achievable; sub-Ra 0.2 µm requires secondary polishing — add to drawing and quote.' },
         { mistake: 'Internal corner radii below the tool nose radius', fix: 'Internal corners are limited by the cutting tool. Specify ≥ R0.5 mm for Gr5, ≥ R0.3 mm for Gr2 to avoid EDM secondary operations.' },
-        { mistake: 'Tight ±0.005 mm on non-critical datums', fix: 'Apply tight tolerance only to functional features. Wide-tolerance defaults to ISO 2768-m; this typically halves machining time.' },
+        { mistake: 'Tight ±0.005 mm to ±0.05 mm on non-critical datums', fix: 'Apply tight tolerance only to functional features. Wide-tolerance defaults to ISO 2768-m; this typically halves machining time.' },
         { mistake: 'Forgetting to specify MTC type (3.1 vs 3.2)', fix: 'EN 10204 3.1 is the standard mill certificate; 3.2 requires independent third-party validation — flag this on the PO.' },
       ],
     },
@@ -739,7 +739,7 @@ export const PART_PAGES: PartsCategory[] = [
       {
         question: 'What tolerances can you hold on titanium CNC parts?',
         answer:
-          'We hold dimensional tolerances to ±0.005 mm on features that require it, verified by CMM. Standard machining tolerances follow ISO 2768-m unless drawing specifies tighter.',
+          'We hold dimensional tolerances to ±0.005 mm to ±0.05 mm on features that require it, verified by CMM. Standard machining tolerances follow ISO 2768-m unless drawing specifies tighter.',
       },
       {
         question: 'Can you produce a single titanium prototype?',
@@ -1059,10 +1059,10 @@ export const PART_PAGES: PartsCategory[] = [
       title: 'Technical Capabilities',
       intro: 'Marine part manufacturing capabilities:',
       capabilities: [
-        { label: 'Tolerance', value: '±0.005 mm on critical features' },
+        { label: 'Tolerance', value: '±0.005 mm to ±0.05 mm on critical features' },
         { label: 'Corrosion', value: 'Seawater & subsea rated' },
         { label: 'Surface Finish', value: 'Ra 0.4–0.8 µm as specified' },
-        { label: 'Machining', value: 'CNC turning, milling, 5-axis' },
+        { label: 'Machining', value: 'CNC turning, milling, 3/4/5-axis' },
         { label: 'Welding', value: 'TIG, controlled atmosphere' },
         { label: 'Testing', value: 'PT, UT, hydrostatic as required' },
       ],
@@ -1133,7 +1133,7 @@ export const PART_PAGES: PartsCategory[] = [
         'Every gram of weight matters in UAV design. Titanium offers a superior strength-to-weight ratio to steel and better stiffness and fatigue life than many aluminium alloys in thin sections. BOZE provides UAV precision machining of titanium components — airframe brackets, gimbal housings, motor mounts and payload structures — with tight tolerances and repeatability for flight-critical parts.',
       keyPoints: [
         'High strength-to-weight for flight-critical parts',
-        'Tight tolerances (±0.005 mm) for moving assemblies',
+        'Tight tolerances (±0.005 mm to ±0.05 mm) for moving assemblies',
         'Thin-wall machining for maximum weight saving',
         'Repeatable quality for production UAV programs',
         'Lightweight titanium for gimbals, mounts & payloads',
@@ -1177,7 +1177,7 @@ export const PART_PAGES: PartsCategory[] = [
       title: 'Technical Capabilities',
       intro: 'UAV component manufacturing capabilities:',
       capabilities: [
-        { label: 'Tolerance', value: '±0.005 mm' },
+        { label: 'Tolerance', value: '±0.005 mm to ±0.05 mm' },
         { label: 'Wall Thickness', value: 'Thin-wall machining for weight saving' },
         { label: 'Axes', value: '3-axis, 5-axis, turn-mill' },
         { label: 'Surface Finish', value: 'Ra 0.4–0.8 µm as specified' },
@@ -1211,7 +1211,7 @@ export const PART_PAGES: PartsCategory[] = [
       {
         question: 'Can you hold tight tolerances on thin-wall titanium parts?',
         answer:
-          'Yes. Using 5-axis machining and wire EDM we hold tolerances to ±0.005 mm even on thin-wall titanium components, verified by CMM.',
+          'Yes. Using 3/4/5-axis machining and wire EDM we hold tolerances to ±0.005 mm to ±0.05 mm even on thin-wall titanium components, verified by CMM.',
       },
       {
         question: 'Do you support UAV production runs?',
@@ -1283,11 +1283,11 @@ export const PART_PAGES: PartsCategory[] = [
       title: 'Technical Capabilities',
       intro: 'Motorsport part manufacturing capabilities:',
       capabilities: [
-        { label: 'Tolerance', value: '±0.005 mm' },
+        { label: 'Tolerance', value: '±0.005 mm to ±0.05 mm' },
         { label: 'Strength', value: 'Gr5 / Gr23 high-strength alloys' },
         { label: 'Temperature', value: 'High-temp exhaust compatible' },
         { label: 'Surface Finish', value: 'Ra 0.4–0.8 µm as specified' },
-        { label: 'Machining', value: 'CNC turning, milling, 5-axis' },
+        { label: 'Machining', value: 'CNC turning, milling, 3/4/5-axis' },
         { label: 'Heat-Treatment', value: 'Stress relief available' },
       ],
     },
@@ -1389,7 +1389,7 @@ export const PART_PAGES: PartsCategory[] = [
       title: 'Technical Capabilities',
       intro: 'Medical component manufacturing capabilities:',
       capabilities: [
-        { label: 'Tolerance', value: '±0.005 mm on critical features' },
+        { label: 'Tolerance', value: '±0.005 mm to ±0.05 mm on critical features' },
         { label: 'Materials', value: 'Gr23 ELI, Gr4 ELI, Gr5, Gr2' },
         { label: 'Standards', value: 'ISO 5832-3, ASTM F136, ASTM F67' },
         { label: 'Surface Finish', value: 'Ra 0.2–0.8 µm as specified' },

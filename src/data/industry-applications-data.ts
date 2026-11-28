@@ -457,9 +457,9 @@ export const INDUSTRY_APPLICATIONS: readonly ApplicationCard[] = [
   {
     id: 'aerospace-structural-bracket-5axis',
     slug: 'aerospace-structural-bracket-5axis',
-    title: 'Aerospace & Defence Structural Brackets — 5-Axis CNC',
+    title: 'Aerospace & Defence Structural Brackets — 3/4/5-Axis CNC',
     directAnswer:
-      '5-axis CNC machined Grade 5 titanium (AMS 4928) structural brackets with 42% weight saving vs 4140 chromoly steel, full MTR EN 10204 3.1 traceability, and CMM inspection per ISO 10360-2.',
+      '3/4/5-axis CNC machined Grade 5 titanium (AMS 4928) structural brackets with 42% weight saving vs 4140 chromoly steel, full MTR EN 10204 3.1 traceability, and CMM inspection per ISO 10360-2.',
     description:
       'Aerospace structural brackets, bulkhead fittings, and engine mounting components require the highest strength-to-weight ratio combined with absolute batch traceability. Boze machines Grade 5 (Ti-6Al-4V) per AMS 4928 with 5-axis simultaneous milling, controlled 70+ bar through-tool coolant, and full heat-number-locked MTR EN 10204 3.1. Every lot ships with a CMM geometric verification report (Zeiss PRISMO, ISO 10360-2 calibrated).',
     intent: 'commercial-investigation',
@@ -488,7 +488,7 @@ export const INDUSTRY_APPLICATIONS: readonly ApplicationCard[] = [
       '5-axis simultaneous CNC milling on DMG MORI / Haas UMC-class machines, 70+ bar through-tool coolant, trochoidal tool paths for thin-wall pockets, controlled 0.005 mm/mm thermal drift. Every lot ships with AS9102 FAIR, CMM report, and heat-locked MTR.',
     evidenceMetrics: [
       { label: 'Weight saving vs 4140 chromoly steel', value: '−42%', baseline: 'vs 7.85 g/cm³', standard: 'ASTM B348 / AMS 4928', emphasis: 'high' },
-      { label: '5-axis positional tolerance', value: '±0.005 mm', baseline: 'on 200 mm envelope', standard: 'ISO 10360-2 / ASME Y14.5', emphasis: 'high' },
+      { label: '3/4/5-axis positional tolerance', value: '±0.005 mm to ±0.05 mm', baseline: 'on 200 mm envelope', standard: 'ISO 10360-2 / ASME Y14.5', emphasis: 'high' },
       { label: 'Ultimate tensile strength (Grade 5 annealed)', value: '≥ 895 MPa', baseline: 'vs 1020 MPa heat-treated', standard: 'ASTM E8 / AMS 4928', emphasis: 'high' },
       { label: 'High-pressure coolant (through-tool)', value: '≥ 70 bar', baseline: 'vs 20 bar flood', standard: 'ISO 9001 §8.5.1', emphasis: 'medium' },
       { label: 'Liquid penetrant inspection coverage', value: '100% critical surfaces', baseline: 'on all flight-critical features', standard: 'ASTM E1417 Type II', emphasis: 'medium' },
@@ -549,7 +549,7 @@ export const INDUSTRY_APPLICATIONS: readonly ApplicationCard[] = [
     challenge:
       'Implant buyers require  QMS + ASTM F136 Grade 23 ELI (not commercial Grade 5) + validated biocompatibility per ISO 10993 + zero surface contamination. Stainless 316L implants cause nickel-ion sensitisation; CoCrMo is not MRI-conditional. Tight thread tolerances (M1.0–M4.0) and mirror finishes (Ra ≤ 0.2 µm) are not achievable on a general-purpose shop floor.',
     solution:
-      'Dedicated ISO Class 7 cleanroom production cell, single-point micro-turning for threads (M1.0–M4.0), 5-axis milling of plates, electropolish + Type II anodize for color size-coding, 100% ultrasonic cleaning in deionised water. Full DMR (Device Master Record) per  §4.2.3 with biocompatibility reports.',
+      'Dedicated ISO Class 7 cleanroom production cell, single-point micro-turning for threads (M1.0–M4.0), 3/4/5-axis milling of plates, electropolish + Type II anodize for color size-coding, 100% ultrasonic cleaning in deionised water. Full DMR (Device Master Record) per  §4.2.3 with biocompatibility reports.',
     evidenceMetrics: [
       { label: 'Surface finish (post-electropolish)', value: 'Ra ≤ 0.2 µm', baseline: 'mirror-grade for bone-contact', standard: 'ASTM F86 / ISO 25178', emphasis: 'high' },
       { label: 'Cytotoxicity (ISO 10993-5)', value: 'Grade 0 (no reactivity)', baseline: 'vs negative control', standard: 'ISO 10993-5', emphasis: 'high' },
@@ -729,7 +729,7 @@ export const INDUSTRY_APPLICATIONS: readonly ApplicationCard[] = [
     challenge:
       'Subsea buyers require 30 MPa hydrostatic survival + H₂S compatibility + 1×10⁻⁹ mbar·L/s helium leak rate. 316L stainless suffers crevice corrosion in subsea bolted joints; aluminium bronze dezincifies; super-duplex 2507 is difficult to machine. Subsea OEMs require NACE MR0175 sour-service compliance for any downhole tooling.',
     solution:
-      'Grade 7 (Ti-0.2Pd) for seawater immersion — its 0.2% Pd addition prevents crevice corrosion in subsea bolted joints. Grade 12 (Ti-0.3Mo-0.8Ni) for sour (H₂S) service per NACE MR0175. Single-pass 5-axis CNC milling of complex port geometries, orbital TIG welding of end-caps per ASME IX, 100% He leak test, hydrostatic proof test to 1.5× working pressure.',
+      'Grade 7 (Ti-0.2Pd) for seawater immersion — its 0.2% Pd addition prevents crevice corrosion in subsea bolted joints. Grade 12 (Ti-0.3Mo-0.8Ni) for sour (H₂S) service per NACE MR0175. Single-pass 3/4/5-axis CNC milling of complex port geometries, orbital TIG welding of end-caps per ASME IX, 100% He leak test, hydrostatic proof test to 1.5× working pressure.',
     evidenceMetrics: [
       { label: 'Hydrostatic proof test (housing)', value: '1.5× working pressure, 100%', baseline: 'vs 1.0× typical industry', standard: 'EU PED 2014/68/EU', emphasis: 'high' },
       { label: 'Helium leak rate', value: '≤ 1×10⁻⁹ mbar·L/s', baseline: 'vs typical 1×10⁻⁷ spec', standard: 'ASTM E493 / EN 13185', emphasis: 'high' },

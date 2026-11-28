@@ -8,7 +8,7 @@ titanium_grade: "Grade 2 CP-Ti"
 standards: ["MIL-STD-810H","ASTM B117"]
 compliance: ["EN 10204 3.1","REACH","RoHS 3","ISO 2768-m"]
 surface_finish: "PVD TiAlN coating (2-3um, HV2500)"
-manufacturing_process: "5-axis CNC contouring, electropolishing, ultrasonic clean, vision inspection"
+manufacturing_process: "3/4/5-axis CNC contouring, electropolishing, ultrasonic clean, vision inspection"
 weight_reduction: "Weight optimized through topology analysis - 30% lighter than baseline"
 function: "Ball valve stem (Grade 5) for chemical valve"
 aliases: ["Valve stem","Ball stem","Valve shaft"]

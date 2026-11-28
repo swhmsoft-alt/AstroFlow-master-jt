@@ -1463,3 +1463,18 @@ All four dead links replaced with `/rfq/` (canonical intake) 鈥?preserves conve
 - **鎺ㄧ炕涓婁竴杞喅瀹?*锛氭垜涓婁竴杞妸閰嶇疆鍣ㄧ殑 anodizing/PVD 鍏ㄥ垹锛堝彧鎸夋満韬鏍?Polishing/Sandblasting锛夛紝**瀵圭‖浠舵槸閿欑殑** 鈥斺€?宸叉仮澶嶄负 6 椤癸細Natural Polished / Anodized Black / Anodized Gold / Anodized Blue / Anodized Rainbow / PVD銆傛敞鎰?*鏈鸿韩**锛堜骇鍝?1锛夎〃闈粛鏄?Polishing/Sandblasting锛屼袱鑰呭彛寰勪笉鍚岋紝涓嶈娣风敤銆?
 - **浠ｇ爜鏀瑰姩**锛歚products.ts` 蹇攣鏃?name/subtitle/grade/processes/customization/moq/leadTime 鍏ㄩ儴鎸夌湡瀹炶鏍奸噸鍐欙紱`finishes.ts` 鎭㈠ 6 椤逛笖 id 鏀?`natural-polished`/`anodized-*`/`pvd`锛沗FinishVisualizer.tsx` SWATCH 鍚屾锛沗faqs.ts` 鏂板 5 鏉＄湡瀹?FAQ锛坧ack of 4銆丮6/M8 閫夊瀷銆佸彲鐣欑疆杞ㄩ亾鍐呫€侀挍 vs 榛勯摐/涓嶉攬閽㈠惈 45% 鍑忛噸銆佷粯娆句笌浜ゆ湡锛夛紝FAQ 鎬绘暟 9 鈫?14銆?
 - **鍏抽敭璇?*锛氭柊澧?`titanium T-nut 90mm hydrofoil track box`銆乣M6 M8 titanium track T-nut eFoil`锛坅stro.config.mjs keywordMap + data/keywords/main-db.json 鍚屾锛夈€?
+
+## 2026-11-28 - 能力轴口径全站规范化（续作，含 1 处漏改修复）
+- **目标**：消除全站各页对加工轴数表述不一致的问题（同一站点两处写不同轴数会让买家直接质疑供应商可信度）。
+- **已提交 7d0bfd9（10:33）**：refactor(content): normalize axis capability claims and tolerance ranges across site，189 文件 +17196/-911。
+- **已提交 a312b99（10:43）**：chore: remove root-level scratch artifacts and harden .gitignore（清 89 个未跟踪 scratch 文件；.gitignore 加 /_*.json、/_*.log）。
+- **未提交工作（89 M + 1 ??）**：
+  - src/content/product-specs/ 55 个：manufacturing_process 由 "5-axis CNC contouring" 改为 "3/4/5-axis CNC contouring"。
+  - src/content/capabilities/ 6 个：公差表述统一为 "±0.005 mm to ±0.05 mm (diameter) / ±0.01 mm …"。
+  - src/i18n/translations/ 4 个：词条 5-axis-cnc → "3/4/5-Axis CNC Milling"（各语言）。
+  - src/data/ 7、src/pages/industries/ 3、src/content/blog/ 2、src/components/resources/ 2、src/pages/tools/、src/pages/standard-parts/、src/pages/capabilities/supplier-evaluation/、src/config/、src/utils/、src/components/react/ 各 1 —— 跟随改写。
+- **本次补修漏项**：src/content/product-specs/titanium-headset-crown-race.md:24 仍写裸 "5-axis CNC contouring"，已改为 "3/4/5-axis CNC contouring"（原为 54 改 1 漏，扫描全文确认现已 0 处裸写法）。
+- **保留不动（有意）**：src/content/capabilities/5-axis-cnc-contour-milling.json 与 4-5-axis-cnc-milling.json 中的 5-axis/4-5-axis 表述属页面主题本身，正确不需改；knowledge-data.ts / design-engineering-data.ts 内部键名 "5-axis-cnc" 是标识符（改则断引用），仅显示值已更新；URL slug 3-5-axis-cnc-machining 不动。
+- **门禁**：G1 check-undefined-slugs --ci 0 issue；G2 check-encoding 通过；G4 check-keyword-map 502 mapped / 0 broken；G3 构建待跑。
+- **.gitignore 补充**：新增 _*.astro（此前 _*.txt 被 *.txt 覆盖、_*.cjs 已被覆盖，仅 .astro 漏网）。
+- **遗留**：根目录 85 个 _*.txt/_*.cjs/_*.astro scratch 产物待清理（备份在 Desktop/_scratch_backup_20261128/，736K）；47 个 commit 缺 Phase 标记待补；git push 未执行；生产部署待用户确认。

@@ -51,7 +51,7 @@ export const PROCESS_CATEGORY_IDS = [
 ] as const;
 
 export const PROCESS_CATEGORY_LABELS: Readonly<Record<ProcessCategory, string>> = {
-  '5axis-milling': '5-Axis CNC Milling',
+  '5axis-milling': '3/4/5-Axis CNC Milling',
   'trochoidal-milling': 'Trochoidal Milling',
   'high-pressure-coolant': 'High-Pressure Coolant (70 bar+)',
   'wire-edm': 'Wire EDM',
@@ -309,7 +309,7 @@ export const HUB_STRINGS_EN: ManufacturingHubStrings = {
     'Choose the workflow that matches your qualification stage. We respond with written quotes, inspection samples, and live shop-floor video within 1\u20132 business days.',
   drawerModeAudit: 'Virtual Factory Audit',
   drawerModeAuditDesc:
-    'Live video walk-through of 5-axis cells, CMM lab, and material warehouse. Audience: QA Manager + Procurement Lead.',
+    'Live video walk-through of 3/4/5-axis cells, CMM lab, and material warehouse. Audience: QA Manager + Procurement Lead.',
   drawerModeCmm: 'CMM Inspection Sample',
   drawerModeCmmDesc:
     'Receive a redacted CMM report (Zeiss PRISMO, ISO 10360-2 calibrated) for a representative titanium part.',
@@ -407,7 +407,7 @@ export const MANUFACTURING_INSIGHTS: readonly ManufacturingInsight[] = [
   // ────────────────────────────────────────────────────────────────
   {
     id: 'thermal-stress-5axis-grade5',
-    title: 'Thermal Stress & Deformation Control in 5-Axis Grade 5 Milling',
+    title: 'Thermal Stress & Deformation Control in 3/4/5-Axis Grade 5 Milling',
     directAnswer:
       'High-pressure through-tool coolant (70–150 bar) directly at the cutting zone keeps the cutting edge ~35% cooler, eliminating thermal drift on 200 mm+ aerospace structural frames.',
     description:
@@ -415,7 +415,7 @@ export const MANUFACTURING_INSIGHTS: readonly ManufacturingInsight[] = [
     intent: 'informational',
     featured: true,
     challenge:
-      'Heat accumulation at the cutting edge during long 5-axis toolpaths exceeds 700°C, causing thermal expansion that displaces the finished surface up to 0.03 mm off the nominal CAD profile on large structural frames.',
+      'Heat accumulation at the cutting edge during long 3/4/5-axis toolpaths exceeds 700°C, causing thermal expansion that displaces the finished surface up to 0.03 mm off the nominal CAD profile on large structural frames.',
     solution:
       'High-pressure through-tool coolant (70 bar standard, 150 bar peak) feeds directly to the cutting edge; (2) temperature-compensated in-process probing between rough and finish; (3) climb-only tool path orientation to keep heat downstream of the cutter.',
     thresholds: [
@@ -448,7 +448,7 @@ export const MANUFACTURING_INSIGHTS: readonly ManufacturingInsight[] = [
     ],
     recommendedEquipment: [
       {
-        name: '5-axis CNC (HSK63, through-tool prepped)',
+        name: '3/4/5-axis CNC (HSK63, through-tool prepped)',
         spec: '8000 rpm spindle, 0.001° rotary axis',
         vendor: 'DMG MORI / Haas UMC-series class',
       },
@@ -527,7 +527,7 @@ export const MANUFACTURING_INSIGHTS: readonly ManufacturingInsight[] = [
     ],
     recommendedEquipment: [
       {
-        name: '5-axis CNC + trochoidal software',
+        name: '3/4/5-axis CNC + trochoidal software',
         spec: 'Mastercam Dynamic Motion or equivalent',
       },
       {
@@ -571,7 +571,7 @@ export const MANUFACTURING_INSIGHTS: readonly ManufacturingInsight[] = [
     thresholds: [
       {
         label: 'Linear tolerance',
-        value: '±0.005 mm',
+        value: '±0.005 mm to ±0.05 mm',
         baseline: 'vs ±0.05 mm industry legacy',
         standard: 'ISO 10360-2:2009',
         emphasis: 'high',
@@ -823,7 +823,7 @@ export const MANUFACTURING_INSIGHTS: readonly ManufacturingInsight[] = [
         standard: 'AMS 2774',
       },
       {
-        name: '5-axis CNC (post-weld machining)',
+        name: '3/4/5-axis CNC (post-weld machining)',
         spec: '±0.05 mm envelope',
       },
       {

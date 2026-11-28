@@ -33,7 +33,7 @@ howto:
       text: Capture design temperature range (-50 to 400 °C typical), fatigue life target, safety factor per ASME BTH-1 or aerospace damage tolerance rules, and required certification scope (ASTM B348, AMS 4928, ASTM F136, or ISO 5832-3 for medical).
     - position: 2
       name: Select raw form factor and stock allowance
-      text: Choose round bar, square bar, plate, or near-net forging based on the part envelope. Apply 3-6 mm stock allowance per side for finish machining and 1.5-3 mm for re-fixturing set-up on 5-axis fixtures; specify MTR EN 10204 3.1 with heat-number traceability.
+      text: Choose round bar, square bar, plate, or near-net forging based on the part envelope. Apply 3-6 mm stock allowance per side for finish machining and 1.5-3 mm for re-fixturing set-up on 3/4/5-axis fixtures; specify MTR EN 10204 3.1 with heat-number traceability.
     - position: 3
       name: Lock cutting parameter envelope
       text: Constrain cutting speed to 35-55 SFM (10-17 m/min) for carbide, feed per tooth 0.05-0.12 mm, radial depth of cut below 25 percent of cutter diameter, and engage trochoidal paths to keep tool contact below 10 percent for thermal load control.
@@ -271,7 +271,7 @@ The CAD formats we accept natively are **STEP AP242**, **IGES**, **SolidWorks (2
 
 Standard machining tolerances:
 - **±0.025 mm** (0.001 in) for milled profiles on parts under 300 mm.
-- **±0.005 mm** (0.0002 in) on critical-to-quality features where the customer specifies (typical for medical and aerospace fatigue-critical dimensions).
+- **±0.005 mm to ±0.05 mm** (0.0002 in) on critical-to-quality features where the customer specifies (typical for medical and aerospace fatigue-critical dimensions).
 - **Surface roughness** down to Ra 0.4 µm (16 µin) by precision milling; down to Ra 0.1 µm (4 µin) by post-process polishing or electropolishing.
 - **Flatness / parallelism** to 0.01 mm over 100 mm on precision ground features.
 - **Hole position** ±0.01 mm to true position 0.05 mm at MMC when required.

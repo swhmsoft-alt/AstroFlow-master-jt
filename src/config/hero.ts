@@ -525,7 +525,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
   },
   '/equipment': {
     h1: 'CNC Manufacturing Equipment Inventory',
-    subtitle: 'Comprehensive equipment specification sheets for our complete titanium CNC manufacturing facility — from 5-axis machining centers and multi-tasking turn-mill machines to CMM inspection, heat treatment, and automated pallet systems.',
+    subtitle: 'Comprehensive equipment specification sheets for our complete titanium CNC manufacturing facility — from 3/4/5-axis machining centers and multi-tasking turn-mill machines to CMM inspection, heat treatment, and automated pallet systems.',
     badge: 'Manufacturing Equipment Specification Sheet',
 
     keyMetrics: [

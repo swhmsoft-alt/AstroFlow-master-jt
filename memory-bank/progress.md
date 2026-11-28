@@ -49,7 +49,7 @@
 - ✅ **Fix #3** — BaseLayout.astro: Changed `property="twitter:*"` → `name="twitter:*"` for all 3 Twitter Card tags
 - ✅ **Fix #4** — Footer.astro: Added `target="_blank" rel="noopener noreferrer"` to LinkedIn link; improved `aria-label`
 - ✅ **Fix #5** — ServicesOverview.astro: Migrated all 4 `onmouseover`/`onmouseout` handlers (card border+shadow, title color, corner accent, bottom CTA) to scoped CSS with `:hover` rules
-
+- [ ] **AXIS-NORM-2026-11-28 — 能力轴口径全站规范化收尾（未提交）** — 89 M + 1 ?? 已就绪：product-specs 55 个 manufacturing_process 补全 3/4/5-axis；capabilities 6 个公差统一 ±0.005–±0.05 mm；i18n 4 语种词条改 3/4/5-Axis CNC Milling；data/industries/blog/tools/standard-parts/supplier-evaluation/config/utils/components 跟随改写。已补修漏项 titanium-headset-crown-race.md（54 改 1 漏，现 0 处裸写法）。门禁 G1 0 issue / G2 通过 / G4 502 mapped 0 broken，G3 构建待跑。.gitignore 补 _*.astro。根目录 85 个 scratch 产物待清理（备份 Desktop/_scratch_backup_20261128/）。
 ## Pending
 - [ ] `git push`（HEAD=`ada264cf` 未推送到 origin/main）
 - [ ] Trust Layer 生产部署（`npm run deploy:inc`，待用户确认）

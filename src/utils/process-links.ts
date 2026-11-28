@@ -30,7 +30,7 @@ const PROCESS_LINK_MAP: ProcessLinkRule[] = [
   // CNC 加工 → CNC 服务
   {
     keywords: [
-      '5-axis cnc contouring',
+      '3/4/5-axis cnc contouring',
       'cnc swiss turning',
       'cnc precision machining',
       'cnc turning',

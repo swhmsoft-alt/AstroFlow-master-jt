@@ -8,7 +8,7 @@ titanium_grade: "Grade 12 Ti-0.3Mo-0.8Ni"
 standards: ["MIL-STD-810H","ASTM B117"]
 compliance: ["EN 10204 3.1","REACH","RoHS 3","ISO 2768-m"]
 surface_finish: "PVD TiAlN coating (2-3um, HV2500)"
-manufacturing_process: "5-axis CNC contouring, electropolishing, ultrasonic clean, vision inspection"
+manufacturing_process: "3/4/5-axis CNC contouring, electropolishing, ultrasonic clean, vision inspection"
 weight_reduction: "Weight optimized through topology analysis - 30% lighter than baseline"
 function: "Explosion-bonded PTA reactor lining plate (Gr 7 clad)"
 aliases: ["Lining plate","Clad plate","Reactor liner"]

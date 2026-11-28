@@ -92,7 +92,7 @@ export const GRADE_LABELS: Readonly<Record<KnowledgeGrade, string>> = {
 };
 
 export const PROCESS_LABELS: Readonly<Record<KnowledgeProcess, string>> = {
-  "5-axis-cnc": "5-Axis CNC Milling",
+  "5-axis-cnc": "3/4/5-Axis CNC Milling",
   "swiss-lathe": "Swiss Lathe Turning",
   "wire-edm": "Wire EDM",
   "anodizing": "Anodizing",

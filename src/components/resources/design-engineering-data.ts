@@ -66,7 +66,7 @@ export const MACHINING_PROCESS_IDS = [
 export type MachiningProcess = (typeof MACHINING_PROCESS_IDS)[number];
 
 export const MACHINING_PROCESS_LABELS: Readonly<Record<MachiningProcess, string>> = {
-  '5-axis-cnc': '5-Axis CNC Milling',
+  '5-axis-cnc': '3/4/5-Axis CNC Milling',
   '3-axis-cnc': '3-Axis CNC Milling',
   'swiss-lathe': 'Swiss-Type Turning',
   'wire-edm': 'Wire EDM',

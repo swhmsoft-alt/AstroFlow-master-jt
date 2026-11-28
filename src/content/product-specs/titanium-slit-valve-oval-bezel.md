@@ -11,7 +11,7 @@ compliance: ["EN 10204 3.1","REACH","RoHS 3","ISO 2768-m"]
 surface_finish: "PVD TiAlN coating (2-3um, HV2500)"
 surface_roughness: "Ra ≤ 0.4 µm"
 ndt_methods: "Helium Mass Spectrometry Leak Detection per ASTM E493 (<1e-9 mbar·L/s); Particle Count Verification per SEMI E98 (Class 100); Surface Profilometry per ISO 4287 (Ra verification); Positive Material Identification (PMI) via XRF per ASTM E1476; Dimensional verification via CMM per ISO 10360"
-manufacturing_process: "5-axis CNC contouring, electropolishing, ultrasonic clean, vision inspection"
+manufacturing_process: "3/4/5-axis CNC contouring, electropolishing, ultrasonic clean, vision inspection"
 weight_reduction: "Weight optimized through topology analysis - 30% lighter than baseline"
 particle_control: "ISO Class 100 (ISO 5) Cleanroom; Double-bagged UHP nylon film"
 function: "Oval slit-valve sealing bezel for wafer transfer"
