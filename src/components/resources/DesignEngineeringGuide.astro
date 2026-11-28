@@ -64,7 +64,7 @@ const resourcesHref = localizePath('/resources/', currentLang);
   description={hero?.subtitle ?? 'Engineering design guide for titanium CNC machined parts: thin-wall limits (≥ 0.8 mm), corner radius optimization (R ≥ 1.15 × tool radius), deep-hole drilling L/D ratios (5:1 blind, 12:1 gun-drill), and GD&T per ASME Y14.5-2018.'}
   canonicalURL={pageUrl}
   serviceName="Titanium DFM Engineering Hub"
-  serviceDescription="Authoritative Design-for-Manufacturability (DFM) reference for titanium 5-axis CNC machining — minimum wall thickness, internal corner radius, deep-hole L/D ratio, thread depth limits, 5-axis toolpath engagement, and AMS 2801 stress relief."
+  serviceDescription="Authoritative Design-for-Manufacturability (DFM) reference for titanium 3/4/5-axis CNC machining — minimum wall thickness, internal corner radius, deep-hole L/D ratio, thread depth limits, 3/4/5-axis toolpath engagement, and AMS 2801 stress relief."
   serviceCategory="Engineering Reference & DFM Best Practices"
   faqItems={[...faqItems]}
   faqName="Titanium DFM — Frequently Asked Questions"
@@ -101,17 +101,17 @@ const resourcesHref = localizePath('/resources/', currentLang);
     badge="Titanium DFM Engineering Hub · ASTM B348 / AMS 4928 / ASME Y14.5"
     title="The Engineer's Guide to"
     highlight="Titanium DFM & CNC Machinability"
-    subtitle="Authoritative Design-for-Manufacturability rules for titanium 5-axis CNC machining — minimum wall thickness, internal corner radius, deep-hole L/D ratio, thread depth limits, 5-axis toolpath engagement, and AMS 2801 stress relief — each backed by physics, real standards, and BOZE production data."
+    subtitle="Authoritative Design-for-Manufacturability rules for titanium 3/4/5-axis CNC machining — minimum wall thickness, internal corner radius, deep-hole L/D ratio, thread depth limits, 3/4/5-axis toolpath engagement, and AMS 2801 stress relief — each backed by physics, real standards, and BOZE production data."
     entityChips={[
       'ASME Y14.5-2018',
       'ISO 2768-f',
       'ASTM B348 / AMS 4928',
-      '5-Axis CNC',
+      '3/4/5-Axis CNC',
       'CMM ±1.9 µm',
       'EN 10204 3.1',
     ]}
     keyMetrics={[
-      { value: '±0.005 mm', label: 'Tight tolerance' },
+      { value: '±0.005 mm to ±0.05 mm', label: 'Tight tolerance' },
       { value: '12 : 1', label: 'Deep hole L/D max' },
       { value: '650 °C', label: 'Vacuum stress relief' },
       { value: '6', label: 'DFM rules' },

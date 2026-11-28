@@ -119,7 +119,7 @@ export function buildSupplementaryKnowsAbout(
       if (t.standard !== undefined) set.add(t.standard);
     }
     // Always include the page-level manufacturing vocabulary.
-    set.add('5-Axis CNC Milling of Titanium Alloys');
+    set.add('3/4/5-Axis CNC Milling of Titanium Alloys');
     set.add('Trochoidal Milling for Thin-Wall Titanium');
     set.add('High-Pressure Through-Tool Coolant Machining');
     set.add('Zeiss PRISMO CMM Inspection');

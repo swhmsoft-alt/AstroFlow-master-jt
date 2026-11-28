@@ -29,7 +29,7 @@ We will publish in-depth technical articles covering machining best practices, m
 
 ### Industry Insights
 
-Stay informed about the latest trends in manufacturing technology, including advances in 5-axis machining, automation, quality inspection systems, and material science innovations that are shaping the future of precision components.
+Stay informed about the latest trends in manufacturing technology, including advances in 3/4/5-axis machining, automation, quality inspection systems, and material science innovations that are shaping the future of precision components.
 
 ### Company Updates
 

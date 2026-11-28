@@ -11,7 +11,7 @@ specs:
   - param: "Nuance de matériau"
     value: "6061-T6, 7075-T6, 5052-H32, 6082-T6"
   - param: "Précision d'usinage"
-    value: "\u00B10.005mm"
+    value: "±0.005 mm to ±0.05 mm"
   - param: "Finition de surface"
     value: "As machined, Anodized, Powder coated, Bead blasted"
   - param: "Taille maximale de pièce"

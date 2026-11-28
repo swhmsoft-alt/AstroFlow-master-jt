@@ -147,7 +147,7 @@ export function buildSupplementaryKnowsAbout(
 
   // Always include the 6 hub-level industry-vocabulary entries so the
   // page is surfaced for the broadest commercial-investigation queries.
-  set.add('5-Axis CNC Machining of Industry-Specific Titanium Components');
+  set.add('3/4/5-Axis CNC Machining of Industry-Specific Titanium Components');
   set.add('Vertical Industry Titanium Compliance Documentation');
   set.add('Titanium Weight Saving vs 316L Stainless / 4140 Steel');
   set.add('ASTM F136 / ISO 5832-3 Implant-Grade Titanium Manufacturing');

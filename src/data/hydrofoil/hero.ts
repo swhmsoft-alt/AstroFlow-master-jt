@@ -7,7 +7,7 @@ export const HYDROFOIL_SEO = {
   pageTitle:
     'Titanium Hydrofoil Fuselage & Foil Hardware | Custom Grade 5 CNC Machining | BOZE',
   metaDescription:
-    'Custom Grade 5 (Ti-6Al-4V) titanium hydrofoil fuselages and foil hardware for foiling equipment: 5-axis hydrodynamic contouring, ±0.005 mm connection interfaces, quick-lock and standard track T-nuts, barrel nuts and DIN 7991 countersunk screws. MOQ 30 pcs, samples accepted.',
+    'Custom Grade 5 (Ti-6Al-4V) titanium hydrofoil fuselages and foil hardware for foiling equipment: 3/4/5-axis hydrodynamic contouring, ±0.005 mm to ±0.05 mm connection interfaces, quick-lock and standard track T-nuts, barrel nuts and DIN 7991 countersunk screws. MOQ 30 pcs, samples accepted.',
   navName: 'Titanium Hydrofoil Parts',
   breadcrumbName: 'Titanium Hydrofoil Fuselage & Foil Hardware',
 };
@@ -22,8 +22,8 @@ export const HYDROFOIL_HERO = {
     'Grade 5 titanium hydrofoil fuselage — contoured body with front-wing connection fork, carbon mast socket and rear stabilizer mounting face',
   trustBadges: [
     { value: 'Ti-6Al-4V (Grade 5)', label: 'Certified with EN 10204 3.1 MTC' },
-    { value: '±0.005 mm', label: 'Connection interface tolerance' },
-    { value: '5-axis', label: 'Hydrodynamic contouring' },
+    { value: '±0.005 mm to ±0.05 mm', label: 'Connection interface tolerance' },
+    { value: '3/4/5-axis', label: 'Hydrodynamic contouring' },
     { value: 'NDA · 7-day', label: 'Prototype turnaround' },
   ],
   stats: [
@@ -44,7 +44,7 @@ export const HYDROFOIL_RELATED: HydrofoilRelatedLink[] = [
   { name: 'Titanium CNC Parts', href: '/parts/titanium-cnc-parts/', relation: 'Process' },
   { name: 'Grade 5 Titanium (Ti-6Al-4V)', href: '/materials/grade-5/', relation: 'Material' },
   {
-    name: '5-Axis CNC Machining',
+    name: '3/4/5-axis CNC Machining',
     href: '/titanium-cnc-machining-services/3-5-axis-cnc-machining/',
     relation: 'Process',
   },

@@ -99,7 +99,6 @@ export interface HydrofoilComparisonRow {
 }
 
 export interface HydrofoilTimelineEntry {
-  timecode: string;
   title: string;
   finding: string;
   control: string;

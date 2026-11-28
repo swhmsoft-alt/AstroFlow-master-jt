@@ -14,7 +14,7 @@ export const HYDROFOIL_FAQS: HydrofoilFaq[] = [
     question:
       'Can you machine custom connection interfaces to match our proprietary carbon mast and front wing?',
     answer:
-      'Yes. We manufacture strictly to your 3D CAD drawings (STEP, X_T, SLDPRT, IGES). Whether your system uses tapered sockets, interlocking slots or flat-mount saddles, our 5-axis CNC centres hold ±0.005 mm tolerances for a zero-play, plug-and-play fit.',
+      'Yes. We manufacture strictly to your 3D CAD drawings (STEP, X_T, SLDPRT, IGES). Whether your system uses tapered sockets, interlocking slots or flat-mount saddles, our 3/4/5-axis CNC centres hold ±0.005 mm to ±0.05 mm tolerances for a zero-play, plug-and-play fit.',
   },
   {
     question: 'What is your minimum order quantity (MOQ) for new hydrofoil fuselage prototypes?',

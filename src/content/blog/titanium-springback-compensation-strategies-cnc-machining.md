@@ -56,7 +56,7 @@ In pocket machining, leaving strategic support ribs that are removed in a separa
 
 ---
 
-For thin-wall and precision titanium features where springback compensation is critical, [request a process study](/rfq/) and our [5-axis titanium machining services](/titanium-cnc-machining-services/3-5-axis-cnc-machining/) will validate the CAM compensation strategy for your geometry.
+For thin-wall and precision titanium features where springback compensation is critical, [request a process study](/rfq/) and our [3/4/5-axis titanium machining services](/titanium-cnc-machining-services/3-5-axis-cnc-machining/) will validate the CAM compensation strategy for your geometry.
 
 <!-- VISUAL CONTENT BRIEF (for content planning only — NOT rendered on page)
 Fig 1 — Springback deflection diagram: Cross-section of a thin wall during and after cutting, showing the deflected position under load and the sprung-back position after tool passage. Overlaid tolerance zone shows the dimensional error. Supports queries about springback compensation in thin-wall titanium machining.

@@ -16,7 +16,7 @@ export const HYDROFOIL_PRODUCTS = {
       grade: 'Ti-6Al-4V (Grade 5)',
       standard: 'ASTM B348 / AMS 4928',
       processes:
-        '5-axis simultaneous milling, deep-hole drilling, precision interface boring, stress relief',
+        '3/4/5-axis simultaneous milling, deep-hole drilling, precision interface boring, stress relief',
       customization:
         'Interface geometry matched to your carbon mast and front wing, standard length or custom per drawing; polishing or sandblasting, laser logo engraving',
       moq: 'MOQ 30 pcs · samples accepted',

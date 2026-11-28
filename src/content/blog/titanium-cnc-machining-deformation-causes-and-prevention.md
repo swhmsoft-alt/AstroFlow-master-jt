@@ -96,7 +96,7 @@ Multiple semi-finishing passes are more effective for deformation control than a
 
 ---
 
-For components where deformation control is critical to holding tolerance, [request a process study](/rfq/) and our [5-axis titanium machining services](/titanium-cnc-machining-services/3-5-axis-cnc-machining/) will define the toolpath and fixturing strategy for your geometry.
+For components where deformation control is critical to holding tolerance, [request a process study](/rfq/) and our [3/4/5-axis titanium machining services](/titanium-cnc-machining-services/3-5-axis-cnc-machining/) will define the toolpath and fixturing strategy for your geometry.
 
 <!-- VISUAL CONTENT BRIEF (for content planning only — NOT rendered on page)
 Fig 1 — Deformation mechanism diagram: Three side-by-side schematics showing thermal expansion (localized heating expansion zone), elastic springback (wall deflection under tool force, returning after tool passes), and residual stress redistribution (initial stress state vs post-machining bowed state). Each with labeled drivers. Supports queries about why titanium parts warp during machining.

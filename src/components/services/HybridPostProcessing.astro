@@ -11,12 +11,12 @@ const workflows: Workflow[] = [
   {
     title: "CNC Post-Machining Integration",
     problem: "As-printed SLM titanium components have surface roughness (Ra 6-12 µm) and dimensional tolerances (±0.1-0.2 mm) that are insufficient for bearing bores, threaded holes, precision mating surfaces, and tight-tolerance interface features required in aerospace and medical assemblies.",
-    solution: "Strategic Allowances on Printed Blanks → 5-Axis CNC Finishing to ±0.005 mm",
+    solution: "Strategic Allowances on Printed Blanks → 3/4/5-Axis CNC Finishing to ±0.005 mm to ±0.05 mm",
     details: [
       "Printed blanks designed with 0.3-0.5 mm stock allowance on all critical features — bearing bores, threaded holes, dowel pin locations, and sealing surfaces",
-      "Blanks transferred to 5-axis machining centers with integrated soft-jaw or custom fixture referencing the as-printed datum surfaces established during build",
-      "CNC finishing achieves tolerances up to ±0.005 mm on critical features — matching full-production machined component specifications",
-      "Single setup on 5-axis machine enables concentricity correction: printed bore centerlines are re-machined true to each other, eliminating any as-built positional drift"
+      "Blanks transferred to 3/4/5-axis machining centers with integrated soft-jaw or custom fixture referencing the as-printed datum surfaces established during build",
+      "CNC finishing achieves tolerances up to ±0.005 mm to ±0.05 mm on critical features — matching full-production machined component specifications",
+      "Single setup on 3/4/5-axis machine enables concentricity correction: printed bore centerlines are re-machined true to each other, eliminating any as-built positional drift"
     ],
     icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
   },
@@ -54,7 +54,7 @@ const t = useTranslations(currentLang);
         Hybrid Additive-Subtractive <span style="color: var(--theme-primary);">{t('services.hybridpostprocessing.postprocessing')}</span>
       </h2>
       <p class="text-xl max-w-3xl mx-auto leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
-        Combining the geometric freedom of SLM with the precision of 5-axis machining and surface finishing — delivering prototypes that meet production-grade tolerances and surface quality.
+        Combining the geometric freedom of SLM with the precision of 3/4/5-axis machining and surface finishing — delivering prototypes that meet production-grade tolerances and surface quality.
       </p>
     </div>
 

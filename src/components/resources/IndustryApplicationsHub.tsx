@@ -451,8 +451,8 @@ export function IndustryApplicationsHub({ strings }: IndustryApplicationsHubProp
         {/* Cross-industry metrics row */}
         <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-md border px-3 py-2" style={{ borderColor: COLOR_TEXT_15, backgroundColor: COLOR_SURFACE }}>
-            <div className="text-[10px] uppercase tracking-wider" style={{ color: COLOR_TEXT_55 }}>5-axis tolerance</div>
-            <div className="font-mono text-lg font-bold" style={{ color: COLOR_ACCENT }}>±0.005 mm</div>
+            <div className="text-[10px] uppercase tracking-wider" style={{ color: COLOR_TEXT_55 }}>3/4/5-axis tolerance</div>
+            <div className="font-mono text-lg font-bold" style={{ color: COLOR_ACCENT }}>±0.005 mm to ±0.05 mm</div>
           </div>
           <div className="rounded-md border px-3 py-2" style={{ borderColor: COLOR_TEXT_15, backgroundColor: COLOR_SURFACE }}>
             <div className="text-[10px] uppercase tracking-wider" style={{ color: COLOR_TEXT_55 }}>MTR coverage</div>

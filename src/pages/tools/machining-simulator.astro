@@ -16,7 +16,7 @@ const faqItems = [
   {
     question: 'Why is titanium harder to machine than aluminium or steel?',
     answer:
-      'Titanium has roughly half the thermal conductivity of steel (~7 W/m·K vs ~50 W/m·K) and a high strength-to-weight ratio. Cutting energy concentrates at the tool edge instead of being carried away by the chip, which accelerates crater wear and work-hardening. Combined with low modulus (~110 GPa), this drives thin-wall deflection and chatter on 5-axis aerospace components.',
+      'Titanium has roughly half the thermal conductivity of steel (~7 W/m·K vs ~50 W/m·K) and a high strength-to-weight ratio. Cutting energy concentrates at the tool edge instead of being carried away by the chip, which accelerates crater wear and work-hardening. Combined with low modulus (~110 GPa), this drives thin-wall deflection and chatter on 3/4/5-axis aerospace components.',
   },
   {
     question: 'What does a safe 1500 N cutting-force limit mean for a Ø10 mm cutter?',
@@ -34,7 +34,7 @@ const faqItems = [
       'HPC at 70-150 bar penetrates the tool-chip interface, disrupting the built-up edge and carrying heat away. For titanium it typically delivers 2-3× longer tool life and enables aggressive parameters in trochoidal milling. The simulator does not model HPC explicitly, but the projected tool-life values assume baseline flood cooling with an AlTiN tool.',
   },
   {
-    question: 'Should I use DLC/TiB₂ or AlTiN for titanium 5-axis work?',
+    question: 'Should I use DLC/TiB₂ or AlTiN for titanium 3/4/5-axis work?',
     answer:
       'AlTiN is the aerospace industry baseline — it handles the temperatures generated in Ti-6Al-4V well. DLC/TiB₂ can extend tool life by 30-50 % on aluminium and some titanium alloys but is more sensitive to thermal shock. For hard Ti-5553 and Ti-10V-2Fe-3Al beta alloys, AlTiN-TiN nano-multilayer or TiB₂ coatings often outperform DLC.',
   },
@@ -55,13 +55,13 @@ const iconPath =
 ---
 
 <BaseLayout
-  title="Titanium 5-Axis CNC Machining Simulator | Cutting Force, Tool Life & MRR Calculator | Boze Titanium Manufacturing Center"
-  description="Free interactive simulator for 5-axis titanium CNC machining. Adjust cutting speed, feed per tooth, axial / radial depth, alloy grade, and tool coating to instantly see spindle RPM, feed rate, MRR, cutting force vs safe limit, and Taylor tool-life projection. Designed for aerospace procurement and process engineers."
+  title="Titanium 3/4/5-Axis CNC Machining Simulator | Cutting Force, Tool Life & MRR Calculator | Boze Titanium Manufacturing Center"
+  description="Free interactive simulator for 3/4/5-axis titanium CNC machining. Adjust cutting speed, feed per tooth, axial / radial depth, alloy grade, and tool coating to instantly see spindle RPM, feed rate, MRR, cutting force vs safe limit, and Taylor tool-life projection. Designed for aerospace procurement and process engineers."
   pageType="tool-detail"
-  toolName="Titanium 5-Axis CNC Machining Simulator"
+  toolName="Titanium 3/4/5-Axis CNC Machining Simulator"
   toolSubCategory="CNC Machining Simulator"
   faqItems={faqItems}
-  faqName="Titanium 5-Axis CNC Machining Simulator — Frequently Asked Questions"
+  faqName="Titanium 3/4/5-Axis CNC Machining Simulator — Frequently Asked Questions"
 >
   <nav
     class="border-b"
@@ -85,7 +85,7 @@ const iconPath =
           <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: color-mix(in srgb, var(--theme-text) 35%, transparent);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
         </li>
         <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
-          <span itemprop="name" class="font-semibold" style="color: var(--theme-text);">Titanium 5-Axis CNC Machining Simulator</span>
+          <span itemprop="name" class="font-semibold" style="color: var(--theme-text);">Titanium 3/4/5-Axis CNC Machining Simulator</span>
           <meta itemprop="position" content="3" />
         </li>
       </ol>
@@ -93,7 +93,7 @@ const iconPath =
   </nav>
 
   <SubpageHero
-    h1="Titanium 5-Axis CNC Machining Simulator"
+    h1="Titanium 3/4/5-Axis CNC Machining Simulator"
     badge="Interactive Engineering Tool"
     subtitle="Plan cutting parameters for titanium aerospace components in real time. Adjust cutting speed, feed per tooth, depth of cut, alloy grade, and tool coating — instantly see spindle RPM, feed rate, material removal rate, cutting force versus a 1500 N safety envelope, and Taylor tool-life projection. Built for procurement engineers, design engineers, and 5-axis machinists working on Ti-6Al-4V, Ti-5553, and CP Grade 2."
     badgeIcon={iconPath}
@@ -154,7 +154,7 @@ const iconPath =
         <h3>Feed per Tooth (fz) — Productivity vs Surface Integrity</h3>
         <p>
           Feed per tooth controls chip thickness and, indirectly, the radial force component that
-          determines chatter stability. For 5-axis profiling of thin-wall features (wall thickness
+          determines chatter stability. For 3/4/5-axis profiling of thin-wall features (wall thickness
           below 1.5 mm is common on aerospace brackets, engine housings, and manifold rings), low
           fz values (0.02-0.05 mm/tooth) keep cutting force inside the safe envelope but sacrifice
           cycle time. High-feed machining (HEM), with fz values of 0.08-0.15 mm/tooth combined with
@@ -187,7 +187,7 @@ const iconPath =
           weld and carries heat away in the chip itself. Documented production gains on Ti-6Al-4V
           include 2-3× longer tool life, surface-finish gains of one Ra grade, and the ability to
           run at higher Vc without crossing the coating thermal limit. Through-tool (Z-inner) or
-          spindle-jet (Z-outer) HPC is therefore a hard requirement for serious 5-axis titanium
+          spindle-jet (Z-outer) HPC is therefore a hard requirement for serious 3/4/5-axis titanium
           work, not an optional upgrade.
         </p>
 
@@ -229,7 +229,7 @@ const iconPath =
           <li><a href="/tools/surface-roughness-comparator/" style="color: var(--theme-primary);">Surface Roughness Comparator</a> — match Ra/Rz targets to achievable processes and visual references.</li>
           <li><a href="/tools/titanium-weight-calculator/" style="color: var(--theme-primary);">Titanium Weight &amp; Cost Estimator</a> — convert final geometry into raw-material weight and PO cost.</li>
           <li><a href="/tools/titanium-selection-workflow/" style="color: var(--theme-primary);">Material Selection Workflow</a> — 9-step guided decision from working environment to procurement spec.</li>
-          <li><a href="/titanium-cnc-machining-services/3-5-axis-cnc-machining/" style="color: var(--theme-primary);">5-Axis CNC Machining Service</a> — full outsource path for AS9100-certified titanium components.</li>
+          <li><a href="/titanium-cnc-machining-services/3-5-axis-cnc-machining/" style="color: var(--theme-primary);">3/4/5-Axis CNC Machining Service</a> — full outsource path for AS9100-certified titanium components.</li>
           <li><a href="/industries/aerospace/" style="color: var(--theme-primary);">Aerospace Titanium Components</a> — industry page with case studies, materials, and certifications.</li>
         </ul>
 
@@ -251,7 +251,7 @@ const iconPath =
           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all"
           style="background: linear-gradient(135deg, var(--theme-primary), var(--theme-accent)); color: #0F172A;"
         >
-          Request a Quote for Titanium 5-Axis Machining →
+          Request a Quote for Titanium 3/4/5-Axis Machining →
         </a>
         <p class="text-xs mt-3" style="color: color-mix(in srgb, var(--theme-text) 50%, transparent);">
           AS9100D certified · full MTR traceability · Cpk &gt; 1.67 on critical dimensions.

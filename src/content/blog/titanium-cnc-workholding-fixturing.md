@@ -146,7 +146,7 @@ The matrix below summarises the workholding selection for the most common titani
 | Medical implant (Grade 23 ELI) | Any lot size, bio-clean | Custom fixture, single-use lot for bio-burden control | 2–4 kN, soft-jaw or wax | ±0.01 mm |
 | Thin-wall tube, turning | Length > 100 mm, L/D > 4:1 | Hydraulic mandrel, tail stock support | 0.05–0.10 mm wall-to-mandrel clearance | ±0.02 mm |
 | Long shaft, turning | Length > 200 mm | Collet + steady rest, tail stock | Per chuck spec | ±0.02 mm |
-| Multi-face aerospace bracket | > 50 parts, 3+ setups | 5-axis fixture with one locating datum across all ops | Per fixture design | ±0.03 mm |
+| Multi-face aerospace bracket | > 50 parts, 3+ setups | 3/4/5-axis fixture with one locating datum across all ops | Per fixture design | ±0.03 mm |
 | Sheet-metal thin parts | < 0.5 mm thickness | Adhesive or wax mounting to carrier plate | N/A | ±0.01 mm |
 
 The matrix is a starting point, not a fixed recipe. The actual workholding for a specific part depends on the machine, the lot size, the workpiece condition, and the inspection line item budget. The next section's checklist is a more practical decision aid for the day-to-day.

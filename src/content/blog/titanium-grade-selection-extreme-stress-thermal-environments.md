@@ -24,7 +24,7 @@ For procurement managers, supplier quality engineers (SQEs), and manufacturing e
 1. **Microstructural Yield & Fatigue Limits** under cyclic loading.
 2. **Interstitial Oxygen Contamination Thresholds** affecting fracture toughness ($K_{IC}$).
 3. **Thermal Creep and Phase Degradation** at elevated service temperatures.
-4. **Machinability & Work-Hardening Rates** during 5-axis CNC processing.
+4. **Machinability & Work-Hardening Rates** during 3/4/5-axis CNC processing.
 
 This guide provides a comprehensive engineering framework to evaluate $\text{Ti-6Al-4V}$ Grade 5, $\text{Ti-6Al-4V}$ Grade 23 (ELI), $\text{Ti-6Al-2Sn-4Zr-2Mo}$ (6-2-4-2), and Beta alloys (e.g., Grade 19 / Beta C), accompanied by a 5-point Mill Test Report (MTR) audit checklist for AS9100 Rev D and NADCAP compliance.
 

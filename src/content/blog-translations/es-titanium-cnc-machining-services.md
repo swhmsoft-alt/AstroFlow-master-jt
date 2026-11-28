@@ -248,7 +248,7 @@ Fresas estándar
 
 Estabilidad dimensional
 
-±0.005 mm verificado
+±0.005 mm to ±0.05 mm verificado
 
 ±0.02 mm común
 
@@ -271,6 +271,6 @@ Basado en datos de verificación de producción de 2026, el desbaste adaptativo 
 | **Presión de refrigerante**           | 70–100 bar                                 | 15–20 bar refrigerante por inundación    |
 | **Velocidad de corte típica**      | 15–35 m/min                                | A menudo incorrectamente >50 m/min |
 | **Estrategia de herramienta**              | Carburo de hélice variable + trayectoria adaptativa | Fresas estándar         |
-| **Estabilidad dimensional**      | ±0.005 mm verificado                         | ±0.02 mm común            |
+| **Estabilidad dimensional**      | ±0.005 mm to ±0.05 mm verificado                         | ±0.02 mm común            |
 | **Compensación de deriva térmica** | Ciclos de sondeo activos                      | Generalmente ausente             |
 | **Capacidad de proceso**         | Cpk > 1.67 en características críticos            | Raramente documentado          |

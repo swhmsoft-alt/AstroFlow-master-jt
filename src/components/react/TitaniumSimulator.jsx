@@ -1,7 +1,7 @@
 /**
  * TitaniumSimulator.jsx
  *
- * Interactive Titanium 5-Axis CNC Machining Simulator.
+ * Interactive Titanium 3/4/5-Axis CNC Machining Simulator.
  *
  * Real-time calculation engine (60 fps) using Taylor's tool-life equation
  * and aerospace-grade cutting-force models. Renders two live Chart.js
@@ -74,7 +74,7 @@ const ALLOYS = [
     id: 'ti6al4v',
     name: 'Ti-6Al-4V (Grade 5)',
     factor: 1.0,
-    note: 'α-β alloy, aerospace baseline — most common 5-axis material.',
+    note: 'α-β alloy, aerospace baseline — most common 3/4/5-axis material.',
   },
   {
     id: 'ti5553',
@@ -583,7 +583,7 @@ export default function TitaniumSimulator() {
           </div>
           <div>
             <h3 className="text-base font-bold" style={{ color: 'var(--theme-text)' }}>
-              Titanium 5-Axis Machining Simulator
+              Titanium 3/4/5-Axis Machining Simulator
             </h3>
             <p className="text-[11px]" style={{ color: 'color-mix(in srgb, var(--theme-text) 55%, transparent)' }}>
               Ø10 mm 4-flute carbide · Taylor tool-life model · aerospace reference

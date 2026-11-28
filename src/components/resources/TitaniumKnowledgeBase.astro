@@ -123,7 +123,7 @@ const articles: KnowledgeArticle[] = titaniumEntries
 // ── Hub strings (single-language: en per P2-7 scope) ──────────────────────
 const strings: KnowledgeHubStrings = {
   heroPlaceholder:
-    "Search titanium articles by grade (Grade 5, Grade 23), standard (ASTM B348, AMS 4928), or process (5-axis, anodizing)",
+    "Search titanium articles by grade (Grade 5, Grade 23), standard (ASTM B348, AMS 4928), or process (3/4/5-axis, anodizing)",
   heroShortcutHint: "or press ⌘K",
   heroResultTotalTemplate: "Showing {n} technical articles",
   heroResultFilteredTemplate: "Showing {matched} of {total} articles",
@@ -168,7 +168,7 @@ const popularTopics = [
   { id: "grade-5", label: "Grade 5 Titanium", query: "Grade 5" },
   { id: "grade-23", label: "Grade 23 ELI", query: "Grade 23" },
   { id: "astm-b348", label: "ASTM B348", query: "ASTM B348" },
-  { id: "5-axis", label: "5-Axis Machining", query: "5-Axis Machining" },
+  { id: "5-axis", label: "3/4/5-Axis Machining", query: "5-axis" },
   { id: "aerospace", label: "Aerospace", query: "Aerospace" },
 ];
 
@@ -195,13 +195,13 @@ const articleAbout = Array.from(allAbout).slice(0, 12);
 
 <BaseLayout
   title="Titanium Knowledge Base | CNC Machining, Grades, ASTM/AMS Standards"
-  description="Engineering knowledge base on titanium CNC machining: existing technical references curated from the BOZE blog, covering Grade 5 / Grade 23 selection, ASTM B348 / AMS 4928 / ASTM F136 specifications, 5-axis milling, anodizing, and B2B procurement workflows."
+  description="Engineering knowledge base on titanium CNC machining: existing technical references curated from the BOZE blog, covering Grade 5 / Grade 23 selection, ASTM B348 / AMS 4928 / ASTM F136 specifications, 3/4/5-axis milling, anodizing, and B2B procurement workflows."
   pageType="tech-article"
   pageName="Titanium Knowledge Base"
   pageUrl={pageUrl}
   inLanguage="en-US"
   articleHeadline="Titanium Knowledge Base: CNC Machining, Grades, and Standards Reference"
-  articleDescription="Curated titanium engineering references from the BOZE blog — covering Grade 5 / Grade 23 selection, ASTM B348 / AMS 4928 / ASTM F136 specifications, 5-axis milling, anodizing, and B2B procurement."
+  articleDescription="Curated titanium engineering references from the BOZE blog — covering Grade 5 / Grade 23 selection, ASTM B348 / AMS 4928 / ASTM F136 specifications, 3/4/5-axis milling, anodizing, and B2B procurement."
   articleAuthor="Boze Titanium Engineering Center"
   articleDatePublished="2026-08-12"
   articleDateModified={new Date().toISOString().slice(0, 10)}
@@ -213,7 +213,7 @@ const articleAbout = Array.from(allAbout).slice(0, 12);
   <SubpageHero
     title="Titanium Knowledge Base"
     highlight="Curated from the BOZE blog"
-    subtitle="Engineering references on titanium CNC machining: grade selection, ASTM/AMS spec interpretation, 5-axis milling, anodizing, and B2B procurement workflows. Every link points to a real published article."
+    subtitle="Engineering references on titanium CNC machining: grade selection, ASTM/AMS spec interpretation, 3/4/5-axis milling, anodizing, and B2B procurement workflows. Every link points to a real published article."
     badge="Pillar Reference"
     keyMetrics={[
       { value: String(articles.length), label: "Articles curated" },
@@ -239,7 +239,7 @@ const articleAbout = Array.from(allAbout).slice(0, 12);
       class="mb-3 text-base leading-relaxed"
       style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);"
     >
-      The Titanium Knowledge Base curates existing engineering references from the BOZE blog. Every article here is a real, published piece — not generated content. The curation surfaces content across grade selection, ASTM/AMS spec interpretation, 5-axis milling, surface treatment, and B2B procurement workflows.
+      The Titanium Knowledge Base curates existing engineering references from the BOZE blog. Every article here is a real, published piece — not generated content. The curation surfaces content across grade selection, ASTM/AMS spec interpretation, 3/4/5-axis milling, surface treatment, and B2B procurement workflows.
     </p>
     <p
       id="tkb-aio-thesis-2"

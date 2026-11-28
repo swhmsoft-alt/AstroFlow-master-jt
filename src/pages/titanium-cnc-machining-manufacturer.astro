@@ -16,7 +16,7 @@ import Applications from '../components/landing/Applications.astro';
 const pageTitle =
   'Titanium CNC Machining Manufacturer | AS9100D Certified | Boze Titanium Manufacturing Center';
 const pageDescription =
-  'AS9100D-certified titanium CNC machining manufacturer. 120+ advanced machining centers, 16 years of titanium-specific experience, tolerances to ±0.005 mm. From raw titanium stock to certified aerospace and medical components — submit your drawing for a formal quotation.';
+  'AS9100D-certified titanium CNC machining manufacturer. 120+ advanced machining centers, 16 years of titanium-specific experience, tolerances to ±0.005 mm to ±0.05 mm. From raw titanium stock to certified aerospace and medical components — submit your drawing for a formal quotation.';
 const canonicalUrl = 'https://cnc.bozemetal.com/titanium-cnc-machining-manufacturer/';
 
 // ── Supplementary JSON-LD: Service + ManufacturingPlant + OfferCatalog ──
@@ -45,7 +45,7 @@ const supplierSchema = {
         },
       },
       description:
-        'AS9100D-certified titanium CNC machining manufacturer producing precision aerospace and medical components from Grade 5 Ti-6Al-4V, Grade 2, and Grade 23 alloys with tolerances to ±0.005 mm.',
+        'AS9100D-certified titanium CNC machining manufacturer producing precision aerospace and medical components from Grade 5 Ti-6Al-4V, Grade 2, and Grade 23 alloys with tolerances to ±0.005 mm to ±0.05 mm.',
       areaServed: 'Worldwide',
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -55,7 +55,7 @@ const supplierSchema = {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: '5-Axis Titanium Milling & Turning',
+              name: '3/4/5-Axis Titanium Milling & Turning',
             },
           },
           {
@@ -121,14 +121,14 @@ const materials = [
   <SubpageHero
     h1="Titanium CNC Machining Manufacturer"
     badge="AS9100D Certified · Aerospace & Medical"
-    subtitle="Boze Titanium Manufacturing Center is a vertically integrated titanium CNC machining manufacturer in Baoji, China — converting raw titanium stock into certified aerospace, medical, and industrial components with tolerances to ±0.005 mm."
+    subtitle="Boze Titanium Manufacturing Center is a vertically integrated titanium CNC machining manufacturer in Baoji, China — converting raw titanium stock into certified aerospace, medical, and industrial components with tolerances to ±0.005 mm to ±0.05 mm."
     keyMetrics={[
       { value: '120+', label: 'CNC Machining Centers' },
       { value: '16+', label: 'Years Titanium-Specific' },
       { value: '<48h', label: 'Technical RFQ Response' },
       { value: 'AS9100D', label: 'Aerospace Certified' },
     ]}
-    entityChips={['5-Axis CNC', 'CNC Milling', 'CNC Turning', 'Wire EDM', 'CMM Inspection']}
+    entityChips={['3/4/5-Axis CNC', 'CNC Milling', 'CNC Turning', 'Wire EDM', 'CMM Inspection']}
   >
     <div class="mt-8 flex flex-wrap justify-center gap-4">
       <a
@@ -166,7 +166,7 @@ const materials = [
           <p class="mt-5 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
             Since our founding, Boze Titanium Manufacturing Center has focused exclusively on titanium machining — not mixed-material job shop work.
             That focus drives our <strong style="color: var(--theme-text);">vertical integration</strong>: raw material sourcing with mill certifications,
-            in-house 5-axis CNC machining, surface treatment, and CMM inspection under one roof.
+            in-house 3/4/5-axis CNC machining, surface treatment, and CMM inspection under one roof.
           </p>
           <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
             Every component is traceable from the mill heat number to the finished part, and every shipment includes

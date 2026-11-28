@@ -197,7 +197,7 @@ The shop-floor economics of process choice (rough ranges for a Grade 5 part, all
 | Process | Typical machine hourly rate | Best for |
 |---|---|---|
 | 3-axis milling | $80-150 | Prismatic parts, medium complexity |
-| 5-axis milling | $150-250 | Complex aerospace surfaces, single-setup parts |
+| 3/4/5-axis milling | $150-250 | Complex aerospace surfaces, single-setup parts |
 | Turning | $80-120 | Rotational parts, OD/ID features |
 | Wire EDM | $120-200 | Hardened features, sharp corners, micro-slots |
 | Sinker EDM | $130-220 | 3D cavities, forging die trim |

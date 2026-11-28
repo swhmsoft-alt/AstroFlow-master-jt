@@ -236,7 +236,7 @@ export const GRADES_GUIDE_FAQ_ITEMS: ReadonlyArray<{
       'Grade 5 (Ti-6Al-4V) and Grade 23 (Ti-6Al-4V ELI) share the same alpha-beta composition, but Grade 23 has lower interstitial limits (O ≤ 0.13%, N, C, Fe), giving superior fracture toughness, ductility at cryogenic temperatures, and biocompatibility. Grade 23 is qualified to ASTM F136 for surgical implants; Grade 5 is qualified to AMS 4928 and ASTM B348 for aerospace structures and engines.',
   },
   {
-    question: 'Which titanium grade is best for 5-axis aerospace CNC machining?',
+    question: 'Which titanium grade is best for 3/4/5-axis aerospace CNC machining?',
     answer:
       'Grade 5 (Ti-6Al-4V) is the aerospace workhorse — approximately 50% of all titanium usage worldwide. It is qualified to AMS 4928 and ASTM B348, has the best strength-to-weight ratio (Rm 895 MPa min annealed, up to 1,100+ MPa in STA condition), and is heat-treatable. For cryogenic or fracture-critical aerospace components, Grade 23 ELI (AMS 4930) is preferred.',
   },

@@ -122,7 +122,7 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
     category: 'cnc-machining',
     question: 'What GD&T tolerances can you hold on titanium machined parts?',
     answerHtml:
-      'Standard dimensional tolerance: <strong>±0.025 mm</strong>. Critical features: <strong>±0.005 mm</strong>. GD&T per ASME Y14.5 verified on ZEISS CMM with ±1.9 µm volumetric accuracy. True position 0.01–0.05 mm routinely achieved on 5-axis machined components. We do not claim impossible tolerances without a written engineering feasibility review — every drawing is DFM-checked before any material is cut.',
+      'Standard dimensional tolerance: <strong>±0.025 mm</strong>. Critical features: <strong>±0.005 mm to ±0.05 mm</strong>. GD&T per ASME Y14.5 verified on ZEISS CMM with ±1.9 µm volumetric accuracy. True position 0.01–0.05 mm routinely achieved on 3/4/5-axis machined components. We do not claim impossible tolerances without a written engineering feasibility review — every drawing is DFM-checked before any material is cut.',
     tags: ['tolerance', 'gdt', 'asme-y14.5', 'cmms', 'zeiss', 'machining'],
   },
   {
@@ -130,13 +130,13 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
     category: 'cnc-machining',
     question: 'What is the minimum machinable wall thickness in titanium?',
     answerHtml:
-      '5-axis milled: down to <strong>0.5 mm</strong> using trochoidal milling with thermal-compensated spindles. Swiss turned: down to <strong>0.3 mm</strong> with guide bushing support. Below 0.3 mm wall thickness, we redirect to <strong>additive manufacturing (SLM)</strong> where thin walls are built monolithically rather than milled from solid bar — often faster and cheaper for complex geometries.',
-    tags: ['wall-thickness', 'thin-wall', '5-axis', 'swiss', 'trochoidal', 'machining'],
+      '3/4/5-axis milled: down to <strong>0.5 mm</strong> using trochoidal milling with thermal-compensated spindles. Swiss turned: down to <strong>0.3 mm</strong> with guide bushing support. Below 0.3 mm wall thickness, we redirect to <strong>additive manufacturing (SLM)</strong> where thin walls are built monolithically rather than milled from solid bar — often faster and cheaper for complex geometries.',
+    tags: ['wall-thickness', 'thin-wall', '3/4/5-axis', 'swiss', 'trochoidal', 'machining'],
   },
   {
     id: '5-axis-capability',
     category: 'cnc-machining',
-    question: 'Do you support 5-axis CNC machining on titanium?',
+    question: 'Do you support 3/4/5-axis CNC machining on titanium?',
     answerHtml:
       'Yes — we run a fleet of 5-axis simultaneous machining centers (DMG MORI DMU 50, DMU 65 monoBLOCK, Hermle C 250U). 5-axis lets us machine complex contoured surfaces, undercuts, and angled holes in a single fixturing, which is essential for <strong>aerospace blisks, blings, and medical implant geometries</strong>. For deep-pocket features, we combine 5-axis milling with <strong>trochoidal tool paths</strong> and high-pressure through-tool coolant.',
     tags: ['5-axis', 'simultaneous', 'dmg-mori', 'hermle', 'blisk', 'bling', 'machining'],
@@ -278,7 +278,7 @@ export const CATEGORY_META_DEFAULT: readonly CategoryMeta[] = [
   },
   {
     id: 'cnc-machining',
-    label: '5-Axis CNC Machining',
+    label: '3/4/5-Axis CNC Machining',
     description: 'Tolerances, wall thickness, 3-axis vs 5-axis selection.',
   },
   {

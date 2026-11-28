@@ -11,7 +11,7 @@ specs:
   - param: "Grau do Material"
     value: "6061-T6, 7075-T6, 5052-H32, 6082-T6"
   - param: "Precisão de Usinagem"
-    value: "\u00B10.005mm"
+    value: "±0.005 mm to ±0.05 mm"
   - param: "Acabamento de Superfície"
     value: "As machined, Anodized, Powder coated, Bead blasted"
   - param: "Tamanho Máximo da Peça"

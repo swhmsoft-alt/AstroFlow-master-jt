@@ -23,7 +23,7 @@ The two processes have fundamentally different capability envelopes. The part ge
 | --- | --- | --- |
 | Minimum wall thickness | 1.5 to 2.0 mm (thin walls difficult) | 0.5 mm (limited by tooling) |
 | Internal passages | Yes (with ceramic cores) | Yes (limited by tool access) |
-| Undercuts | Yes (multi-piece die) | Limited (5-axis may reach) |
+| Undercuts | Yes (multi-piece die) | Limited (3/4/5-axis may reach) |
 | Tolerances (as-cast) | +/- 0.3 to 0.5 mm typical | +/- 0.025 mm typical |
 | Tolerances (machined) | +/- 0.05 to 0.1 mm after secondary | +/- 0.025 mm direct |
 | Surface finish (as-cast) | Ra 1.6 to 6.3 µm | Ra 0.4 to 1.6 µm direct |

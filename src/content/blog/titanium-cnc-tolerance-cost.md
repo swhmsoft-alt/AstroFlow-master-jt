@@ -58,7 +58,7 @@ The relationship between tolerance and cost is not linear. Halving the tolerance
 - The machinist waits for thermal stabilization between cuts because titanium's low thermal conductivity keeps heat at the cutting interface, distorting the part until it cools.
 - An in-process probing cycle triggers, usually between roughing and finishing, to verify dimension before continuing. Each probe cycle adds 30–90 seconds, and on a part with several critical features the cycles add up.
 
-Beyond ±0.025 mm, the cost driver shifts from machining to inspection. CMM cycle time for a part with 30 inspected features runs 45–90 minutes at ±0.05 mm; the same part at ±0.005 mm runs 2–3 hours because probe selection changes, datum alignment tightens, and re-measurement frequency increases. Optical scanning replaces CMM for some surface-finish-critical features but adds 30–60 minutes per scanned area and typically costs more per cycle than tactile CMM at this tolerance band.
+Beyond ±0.025 mm, the cost driver shifts from machining to inspection. CMM cycle time for a part with 30 inspected features runs 45–90 minutes at ±0.05 mm; the same part at ±0.005 mm to ±0.05 mm runs 2–3 hours because probe selection changes, datum alignment tightens, and re-measurement frequency increases. Optical scanning replaces CMM for some surface-finish-critical features but adds 30–60 minutes per scanned area and typically costs more per cycle than tactile CMM at this tolerance band.
 
 The third cost driver is scrap. A 5% scrap rate at ±0.05 mm is manageable; the same scrap rate at ±0.01 mm makes the program uneconomic. Most shops will not quote ±0.01 mm on a production run without a written acceptance that the buyer absorbs the additional scrap cost, or without a clearly bounded scrap reserve line item on the quote.
 
@@ -68,7 +68,7 @@ The third cost driver is scrap. A 5% scrap rate at ±0.05 mm is manageable; the 
 | ±0.05 mm (ISO 2768-f) | 1.2–1.5x | CMM on key features | Functional fits, mount interfaces |
 | ±0.025 mm | 1.5–2.5x | CMM with probe qualification, optical comparator | Bearing seats, register pins |
 | ±0.01 mm | 2.5–4x | CMM + environmental control, gauge calibration | Gauge blocks, optical mounts |
-| ±0.005 mm | 4x+, requires grinding or EDM | CMM in climate-controlled room, sub-micron probe | Not standard for production titanium — gauge, metrology only |
+| ±0.005 mm to ±0.05 mm | 4x+, requires grinding or EDM | CMM in climate-controlled room, sub-micron probe | Not standard for production titanium — gauge, metrology only |
 
 The numbers are deliberately ranges, not fixed multipliers, because the multiplier depends on the feature type (a ±0.025 mm hole is cheaper than a ±0.025 mm flatness), the lot size, and the machine's qualification. The order of magnitude is consistent: each halving of tolerance past ISO 2768-f typically adds 25–60% to the part cost. A buyer who halves tolerance on 5 features pays roughly twice the unit cost on those 5 features — not twice the unit cost on the part.
 
@@ -113,7 +113,7 @@ The fastest way to get a usable quote is to attach the following to the RFQ pack
 - The next operation downstream if any feature is to be reamed, honed, or ground.
 - The acceptable scrap rate or the cost-sharing agreement for out-of-tolerance parts.
 
-The [5-axis titanium machining services](/titanium-cnc-machining-services/) and [engineering review capability](/capabilities/) at Boze review each RFQ against this checklist before any tooling is ordered, and the typical outcome is a tolerance review that surfaces 2–3 over-specified features per drawing — saving the buyer 15–30% on the part cost without changing the functional design.
+The [3/4/5-axis titanium machining services](/titanium-cnc-machining-services/) and [engineering review capability](/capabilities/) at Boze review each RFQ against this checklist before any tooling is ordered, and the typical outcome is a tolerance review that surfaces 2–3 over-specified features per drawing — saving the buyer 15–30% on the part cost without changing the functional design.
 
 ## Tolerance specification checklist
 

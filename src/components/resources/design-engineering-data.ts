@@ -117,7 +117,7 @@ export type OptimizationGoal = (typeof OPTIMIZATION_GOAL_IDS)[number];
 export const OPTIMIZATION_GOAL_LABELS: Readonly<Record<OptimizationGoal, string>> = {
   'cost-reduction': 'Cost Reduction',
   'weight-savings': 'Weight Savings',
-  'high-precision': 'High Precision (±0.005 mm)',
+  'high-precision': 'High Precision (±0.005 mm to ±0.05 mm)',
   'lead-time': 'Lead Time Compression',
   'fatigue-life': 'Fatigue Life Maximization',
   'hermetic-seal': 'Hermetic Seal (UHV / medical)',
@@ -309,14 +309,14 @@ const SVG_5AXIS_BAD = `<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/
   <text x="80" y="100" text-anchor="middle" font-size="8" fill="#ef4444">✗ chatter, poor surface</text>
 </svg>`;
 
-/** Good: 5-axis tilt 15° reduces radial engagement. */
-const SVG_5AXIS_GOOD = `<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Good: 5-axis tilt 15 degrees keeps tool engaged at low radial force">
+/** Good: 3/4/5-axis tilt 15° reduces radial engagement. */
+const SVG_5AXIS_GOOD = `<svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Good: 3/4/5-axis tilt 15 degrees keeps tool engaged at low radial force">
   <rect x="2" y="2" width="156" height="116" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>
   <path d="M 30 80 L 130 80" stroke="currentColor" stroke-width="1.5"/>
   <line x1="60" y1="80" x2="100" y2="30" stroke="currentColor" stroke-width="1.5"/>
   <circle cx="100" cy="30" r="4" fill="#10b981" fill-opacity="0.4" stroke="#10b981" stroke-width="1.2"/>
   <path d="M 60 80 A 50 50 0 0 1 100 30" fill="none" stroke="#10b981" stroke-width="0.8" stroke-dasharray="2 2"/>
-  <text x="80" y="8" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">5-axis tilt 15°</text>
+  <text x="80" y="8" text-anchor="middle" font-size="9" fill="currentColor" opacity="0.75">3/4/5-axis tilt 15°</text>
   <text x="80" y="100" text-anchor="middle" font-size="8" fill="#10b981">✓ low radial engagement</text>
 </svg>`;
 
@@ -346,7 +346,7 @@ const STD_TOLERANCES_5AXIS: Tolerances = {
   gdntStandard: 'ASME Y14.5-2018',
   isoStandard: 'ISO 2768-f (fine)',
   typicalLinearMm: '±0.025 mm',
-  achievableTightMm: '±0.005 mm',
+  achievableTightMm: '±0.005 mm to ±0.05 mm',
   inspectionMethod: 'ZEISS CMM (±1.9 µm volumetric accuracy)',
   surfaceRoughnessRa: 'Ra 0.4–3.2 µm',
   materialCert: 'EN 10204 Type 3.1 MTR + ASTM B348 / AMS 4928 lot trace',
@@ -615,11 +615,11 @@ export const DFM_RULES: readonly DFMRule[] = [
   },
 
   // ───────────────────────────────────────────────
-  // Rule 5 — 5-Axis Toolpath Optimization
+  // Rule 5 — 3/4/5-Axis Toolpath Optimization
   // ───────────────────────────────────────────────
   {
     id: '5axis-toolpath',
-    title: '5-Axis Toolpath Angle & Engagement Optimization',
+    title: '3/4/5-Axis Toolpath Angle & Engagement Optimization',
     directAnswer:
       'Use 5-axis simultaneous machining with tool tilt 10–20° and lead angle 5–15° to keep radial engagement < 30 % — eliminates chatter, improves surface finish 2×, and reduces cycle time 30–50 %.',
     dimension: 'D2',
@@ -648,8 +648,8 @@ export const DFM_RULES: readonly DFMRule[] = [
       summary:
         '5-axis simultaneous machining with controlled tool tilt maintains constant chip load. Mastercam / HyperMill / Vericut toolpath strategies include "swarf", "flow" and "multi-axis contour" for this purpose.',
       strategies: [
-        '5-axis swarf cut along ruled surfaces',
-        '5-axis flow cut for free-form cavities',
+        '3/4/5-axis swarf cut along ruled surfaces',
+        '3/4/5-axis flow cut for free-form cavities',
         'Tool holder balance G2.5 @ 25 000 rpm',
         'Engagement control: keep ae/D ≤ 0.30 throughout',
         'CMM verification with 0.008 mm spacing',
@@ -662,7 +662,7 @@ export const DFM_RULES: readonly DFMRule[] = [
       badDescription:
         '3-axis ball-end mill at 90° to free-form surface. Full radial engagement, chatter, surface Ra 1.6+ μm, fatigue life −30 %. Part fails helium leak test.',
       badCostImpact: '+1 re-cut, +90 min cycle time, 50 % leak test fail',
-      goodLabel: '5-axis tilt 15°, radial engagement 25 %',
+      goodLabel: '3/4/5-axis tilt 15°, radial engagement 25 %',
       goodDescription:
         '5-axis simultaneous cut with 15° tool tilt, radial engagement 25 %. Surface Ra 0.4 μm, no chatter, 1 finishing pass, 0 % leak failure.',
       goodCostImpact: '−50 % cycle time, 1 finishing pass, 0 % leak failure',
@@ -980,13 +980,13 @@ export const HUB_STRINGS_EN: DesignEngineeringHubStrings = {
   heroTitlePrefix: 'The Engineer\u2019s Guide to',
   heroTitleHighlight: 'Titanium DFM & CNC Machinability',
   heroSubtitle:
-    'Authoritative Design-for-Manufacturability rules for titanium 5-axis CNC machining — minimum wall thickness, internal corner radius, deep-hole L/D ratio, thread depth limits, 5-axis toolpath engagement, and AMS 2801 stress relief — each backed by physics, real standards, and BOZE production data.',
+    'Authoritative Design-for-Manufacturability rules for titanium 3/4/5-axis CNC machining — minimum wall thickness, internal corner radius, deep-hole L/D ratio, thread depth limits, 3/4/5-axis toolpath engagement, and AMS 2801 stress relief — each backed by physics, real standards, and BOZE production data.',
   quickCheckerTitle: 'Quick-Check: Core Engineering Parameters',
   quickCheckerSubtitle: 'Click any gauge to open the matching DFM rule.',
   quickCheckerWallLabel: 'Min. wall thickness',
   quickCheckerWallValue: '\u2265 0.8 mm',
   quickCheckerToleranceLabel: 'Tight tolerance',
-  quickCheckerToleranceValue: '\u00B1 0.005 mm',
+  quickCheckerToleranceValue: '±0.005 mm to ±0.05 mm',
   quickCheckerDeepHoleLabel: 'Deep hole L/D',
   quickCheckerDeepHoleValue: '12 : 1 max',
   quickCheckerThreadLabel: 'Blind thread depth',
@@ -1073,7 +1073,7 @@ export const DESIGN_ENGINEERING_FAQ_ITEMS: ReadonlyArray<{
     answer: 'Limit blind-hole thread depth to ≤ 2.0 × D (for through-holes ≤ 2.5 × D, where D is the nominal thread diameter). Beyond this, the chip pack in the flute spikes tap torque past the fracture limit. For any blind thread in Grade 5 or Grade 23, replace cut tapping with thread milling (solid carbide, single-point 60° profile, radial interpolation Ø = thread Ø − 0.1 mm). This eliminates tap breakage and improves thread profile accuracy.',
   },
   {
-    question: 'How does 5-axis machining improve titanium surface finish?',
+    question: 'How does 3/4/5-axis machining improve titanium surface finish?',
     answer: '5-axis simultaneous machining with tool tilt 10–20° and lead angle 5–15° keeps radial engagement (ae/D) below 0.30. This eliminates chatter — the #1 cause of surface waviness in titanium — and improves surface finish by 2–4× (from Ra 1.6 µm to Ra 0.4 µm on a single finishing pass). It also reduces cycle time 30–50 % by enabling 5-axis swarf / flow toolpaths in Mastercam, HyperMill, or Vericut.',
   },
   {

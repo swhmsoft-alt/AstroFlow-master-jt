@@ -51,7 +51,7 @@ The segment table below is the working reference for the rest of the article. Ea
 |---|---|---|---|---|
 | Material sourcing | 3–5 days (stock on hand) | 1–2 weeks (mill order + cert + receiving) | 4–8 weeks (mill run, unusual grade, large size) | Non-standard grade, large bar size, AMS spec, MTR not in stock |
 | Queue position | 1–3 days (slot available) | 1–2 weeks (queue + setup) | 4–6 weeks (capacity constraint) | Shop at capacity, large setup, complex fixture |
-| Machining cycle | 4–8 hours (simple part) | 1–3 days (multi-op) | 1–2 weeks (complex multi-face, 5-axis) | Tight tolerance, 5-axis, multiple setups, exotic alloy |
+| Machining cycle | 4–8 hours (simple part) | 1–3 days (multi-op) | 1–2 weeks (complex multi-face, 3/4/5-axis) | Tight tolerance, 3/4/5-axis, multiple setups, exotic alloy |
 | Inspection and FAI | 4–8 hours | 1–2 days | 3–5 days (tight tolerance, large CMM cycle) | Tight tolerance, complex datum scheme, AS9102 scope |
 | Surface treatment and heat treatment | 1 week | 1–2 weeks | 3–6 weeks (vendor queue) | Outside-vendor queue, multiple processes, certification |
 | Documentation and packaging | 1–2 days | 2–5 days | 1–2 weeks (large AS9102 report, full inspection layout) | Large part count, full inspection layout, customer-specific format |
@@ -156,7 +156,7 @@ The benchmarks below are the typical total order-to-delivery lead times for a pr
 | Low-volume production | 10–50 | Standard, Grade 5, passivation, AS9102 | 4–6 weeks | Queue + surface treatment |
 | Medium-volume production | 50–200 | Standard, Grade 5, passivation, AS9102 | 5–7 weeks | Material + queue + surface treatment |
 | High-volume production | 200+ | Standard, Grade 5, passivation, AS9102 | 6–10 weeks | Material + queue + inspection |
-| Aerospace structural part | 5–50 | 5-axis, tight tolerance, multiple surface treatments | 6–10 weeks | Surface treatment + inspection |
+| Aerospace structural part | 5–50 | 3/4/5-axis, tight tolerance, multiple surface treatments | 6–10 weeks | Surface treatment + inspection |
 | Medical implant | 10–100 | Tight tolerance, electropolishing, full documentation | 5–8 weeks | Surface treatment + documentation |
 | Custom forging or billet | 1–20 | Special stock form, large bar | 8–14 weeks | Material + surface treatment |
 
@@ -177,7 +177,7 @@ The procurement-side question is not "what is your lead time?" but "what is your
 - Plan orders outside the supplier's peak season (Q2 and Q4 for titanium) to avoid the queue segment extending.
 - Ask for the segment-by-segment lead time breakdown on the RFQ response, not just the total. The breakdown identifies which segment is the bottleneck for the specific order.
 
-For a lead time review against a specific titanium program, send the STEP file and the print to the [RFQ intake](/rfq/); the engineering team returns a manufacturability feedback with material, queue, surface treatment, and documentation scope. The [5-axis titanium machining services](/titanium-cnc-machining-services/) and [engineering review capability](/capabilities/) at Boze review every titanium RFQ against the checklist above before any PO is committed, and the typical outcome is a lead time projection that surfaces 1–2 segments where the buyer's specification is forcing a longer schedule than the application requires. For [Ti-6Al-4V Grade 5](/materials/grade-5/) parts in particular, the segment-by-segment lead time review is what determines whether a 4-week schedule is realistic or whether the application actually requires a 6–8 week schedule — and that distinction is what drives the rest of the procurement planning.
+For a lead time review against a specific titanium program, send the STEP file and the print to the [RFQ intake](/rfq/); the engineering team returns a manufacturability feedback with material, queue, surface treatment, and documentation scope. The [3/4/5-axis titanium machining services](/titanium-cnc-machining-services/) and [engineering review capability](/capabilities/) at Boze review every titanium RFQ against the checklist above before any PO is committed, and the typical outcome is a lead time projection that surfaces 1–2 segments where the buyer's specification is forcing a longer schedule than the application requires. For [Ti-6Al-4V Grade 5](/materials/grade-5/) parts in particular, the segment-by-segment lead time review is what determines whether a 4-week schedule is realistic or whether the application actually requires a 6–8 week schedule — and that distinction is what drives the rest of the procurement planning.
 
 <!-- VISUAL CONTENT BRIEF (for content planning only — NOT rendered on page)
 Fig 1 — Lead time segment waterfall: Horizontal stacked bar chart showing the seven lead time segments for a typical 6-week titanium production order, with each segment labeled and sized in days. Supports queries about which segment dominates titanium lead time.

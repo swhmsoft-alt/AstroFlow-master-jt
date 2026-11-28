@@ -13,7 +13,7 @@ specs:
   - param: Material Grade
     value: 6061-T6, 7075-T6, 5052-H32, 6082-T6
   - param: Machining Accuracy
-    value: "\u00B10.005mm"
+    value: "±0.005 mm to ±0.05 mm"
   - param: Surface Finish
     value: As machined, Anodized, Powder coated, Bead blasted
   - param: Max Part Size
@@ -47,7 +47,7 @@ We operate a modern fleet of **3-axis, 4-axis, and 5-axis CNC machining centers*
 
 ### Key Machining Processes
 
-- **High-Speed Milling** — Achieve rapid material removal rates while maintaining tight tolerances of ±0.005mm. Ideal for complex 3D contours and thin-wall structures.
+- **High-Speed Milling** — Achieve rapid material removal rates while maintaining tight tolerances of ±0.005 mm to ±0.05 mm. Ideal for complex 3D contours and thin-wall structures.
 - **Precision Turning** — CNC lathes with live tooling for multi-diameter shafts, threaded components, and rotationally symmetrical parts.
 - **Multi-Axis Machining** — 5-axis simultaneous machining reduces setups, improves accuracy, and enables complex undercut geometries.
 - **EDM (Electrical Discharge Machining)** — Wire EDM and sinker EDM for tight internal features, sharp corners, and hardened materials.
@@ -98,7 +98,7 @@ Our precision components are trusted by leading companies worldwide:
 
 - **50+ years** of titanium manufacturing expertise
 - **ISO 9001:2015 & IATF 16949** certified quality systems
-- **Advanced 5-axis** CNC machining centers
+- **Advanced 3/4/5-axis** CNC machining centers
 - **Rapid prototyping** in as fast as 3-7 working days
 - **Competitive pricing** with global supply chain efficiency
 - **Full traceability** from raw material to finished part

@@ -6,8 +6,8 @@
  * page for water-sports foil brands (Wingfoil / eFoil / prone / kite / SUP).
  *
  * Why a dedicated route rather than a PART_PAGES category:
- *  - This is a multimodal campaign vertical (hotspot explorer, field-review
- *    timeline, finish configurator), not a generic 9-section category.
+ *  - This is a multimodal campaign vertical (hotspot explorer, field review,
+ *    finish configurator), not a generic 9-section category.
  *  - It still lives under the /parts/ hub so the procurement weight of
  *    /parts/ flows to it, and it is cross-linked from the /parts/ hub.
  *
@@ -26,29 +26,14 @@ const SLUG = 'titanium-hydrofoil-fuselage-and-hardware';
 const canonicalUrl = `${SITE}/parts/${SLUG}/`;
 
 /**
- * Supplementary VideoObject — describes the reference on-water review footage
- * that the Module 3 timeline analyses. The thumbnail points at the local
- * poster; the embed URL is the external reference video from the approved
- * source brief. No claim is made that BOZE produced this footage.
- *
- * A SECOND VideoObject describes the BOZE-owned product visualisation clip
- * that is actually played on the page. It carries contentUrl pointing at the
- * local MP4 and the same poster as its thumbnailUrl (the poster is extracted
- * from that exact file's first frame, so they cannot drift apart).
+ * Supplementary VideoObject — describes the BOZE-owned product visualisation
+ * clip that is actually played on the page. It carries contentUrl pointing at
+ * the local MP4 and the same poster as its thumbnailUrl (the poster is
+ * extracted from that exact file's first frame, so they cannot drift apart).
  */
 const supplementarySchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'VideoObject',
-      '@id': `${canonicalUrl}#reference-video`,
-      name: HYDROFOIL_TIMELINE.referenceVideo.name,
-      description: HYDROFOIL_TIMELINE.referenceVideo.description,
-      thumbnailUrl: `${SITE}${HYDROFOIL_TIMELINE.referenceVideo.thumbnailUrl}`,
-      embedUrl: HYDROFOIL_TIMELINE.referenceVideo.url,
-      uploadDate: '2025-01-01',
-      inLanguage: 'en',
-    },
     {
       '@type': 'VideoObject',
       '@id': `${canonicalUrl}#product-visualisation`,

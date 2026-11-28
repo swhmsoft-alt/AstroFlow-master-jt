@@ -17,7 +17,7 @@ howto:
     currency: USD
     value: 850
   tool:
-    - 5-axis CNC machining center (rigid spindle, thermal-stabilised ballscrews)
+    - 3/4/5-axis CNC machining center (rigid spindle, thermal-stabilised ballscrews)
     - 70 bar high-pressure coolant through-tool delivery
     - Trochoidal milling CAM with chip-thinning compensation
     - Calibrated torque wrench for clamping audit
@@ -209,11 +209,11 @@ Procurement teams typically narrow the titanium choice to one of three workhorse
 
 ## 6. Engineering Machining Guidelines: Speeds, Feeds & Tooling Strategy
 
-Ti-6Al-4V has a well-deserved reputation as a challenging alloy to machine, but the difficulties are predictable and quantified. Three workshop observations from our 5-axis cells explain why we deviate so sharply from steel cutting parameters:
+Ti-6Al-4V has a well-deserved reputation as a challenging alloy to machine, but the difficulties are predictable and quantified. Three workshop observations from our 3/4/5-axis cells explain why we deviate so sharply from steel cutting parameters:
 
 > "Three forces collide when cutting Ti-6Al-4V — the elastic modulus of 113.8 GPa is roughly half that of steel, the thermal conductivity of 6.7 W/m·K is about 1/30 of carbon steel, and the alpha-stabilised matrix retains strength at temperature up to roughly 400 °C. The result is that heat concentrates at the cutting edge while the workpiece flexes away from the tool, demanding lower speeds, lower engagement, and much higher coolant pressure than any steel recipe would call for."
 
-The recommended cutting windows below assume uncoated or TiAlN/PVD-coated carbide tools, climb milling, and rigid 5-axis fixturing. Coolant is a synthetic emulsion free of chlorine and amine-based corrosion inhibitors (both attack titanium at temperature).
+The recommended cutting windows below assume uncoated or TiAlN/PVD-coated carbide tools, climb milling, and rigid 3/4/5-axis fixturing. Coolant is a synthetic emulsion free of chlorine and amine-based corrosion inhibitors (both attack titanium at temperature).
 
 <table>
   <thead>
@@ -257,7 +257,7 @@ Ti-6Al-4V is the default alloy for non-rotating airframe fittings, helicopter ro
 
 ### 7.2 Medical Implant Components per ASTM F136
 
-For surgical implants we manufacture exclusively from F136 Grade 23 ELI stock. A representative case is a spinal cage machined from a Ø12 mm bar to ±0.005 mm dimensional tolerance, with surface roughness Ra ≤ 0.4 µm on all tissue-contact faces. Each lot ships with a 100 percent material traceability packet: MTR 3.1 from the mill, in-house PMI verification (Niton XRF for Ti, Al, V), CMM inspection report with ASME Y14.5 datums, surface-finish map per feature, and the manufacturing routing. All implants are produced in an ISO 13485-aligned cell with segregated tooling, dedicated coolant, and validated passivation per ASTM F86.
+For surgical implants we manufacture exclusively from F136 Grade 23 ELI stock. A representative case is a spinal cage machined from a Ø12 mm bar to ±0.005 mm to ±0.05 mm dimensional tolerance, with surface roughness Ra ≤ 0.4 µm on all tissue-contact faces. Each lot ships with a 100 percent material traceability packet: MTR 3.1 from the mill, in-house PMI verification (Niton XRF for Ti, Al, V), CMM inspection report with ASME Y14.5 datums, surface-finish map per feature, and the manufacturing routing. All implants are produced in an ISO 13485-aligned cell with segregated tooling, dedicated coolant, and validated passivation per ASTM F86.
 
 ### 7.3 Marine and Superyacht Hardware
 
@@ -278,7 +278,7 @@ Standard machining tolerances:
 
 ### 8.2 MOQ, Capacity, and Lead Time
 
-Our prototype MOQ is **1 piece**, series MOQ is typically **10 pieces** (with negotiated setup amortization above 200 pieces). Monthly production capacity is **8,000+ CNC machined titanium parts** with two redundant 5-axis cells for capacity-lock on Tier-1 programs. Standard lead times are 5-7 working days for prototype and 15-25 working days for series production, with **expedited 72-hour turnaround** available for emergency AOG and line-down situations.
+Our prototype MOQ is **1 piece**, series MOQ is typically **10 pieces** (with negotiated setup amortization above 200 pieces). Monthly production capacity is **8,000+ CNC machined titanium parts** with two redundant 3/4/5-axis cells for capacity-lock on Tier-1 programs. Standard lead times are 5-7 working days for prototype and 15-25 working days for series production, with **expedited 72-hour turnaround** available for emergency AOG and line-down situations.
 
 ### 8.3 Quality System and Traceability
 
@@ -289,7 +289,7 @@ Every order ships with a traceability packet containing: (1) Mill Test Report EN
 1. Submit STEP / IGES / native CAD plus a 2D drawing through the [RFQ portal](/rfq/) or by email to sales.
 2. Our application engineer confirms GD&T call-outs, identifies critical-to-quality features, and proposes a DFM review (typically inside 24 hours).
 3. We return a fixed-price quotation with lead-time, material origin, MTR sample, and capacity reservation.
-4. For series orders above 200 parts per month, we lock capacity on a dedicated 5-axis cell with monthly volume guarantees and a backup machine identified for redundancy.
+4. For series orders above 200 parts per month, we lock capacity on a dedicated 3/4/5-axis cell with monthly volume guarantees and a backup machine identified for redundancy.
 
 ### 8.5 Material Yield Matrix and Chip Recycling Economics
 
@@ -346,7 +346,7 @@ MTR **3.1** is a mill test report issued and validated by the mill's own quality
 
 **AMS 4911** covers Ti-6Al-4V plate and sheet; **AMS 4928** covers bar, billet, and forging stock. Choose based on the form factor you intend to buy — they are not interchangeable, and the heat-treatment, surface-finish, and ultrasonic-test requirements differ between the two standards. If your part nests from plate, quote against AMS 4911; if it machines from bar or a forging blank, quote against AMS 4928. Mixing the two without re-qualifying the heat-treatment cycle is one of the most common audit findings during AS9100D reviews.
 
-### 9.5 What is the minimum wall thickness Boze can hold on a 5-axis machined Ti-6Al-4V part?
+### 9.5 What is the minimum wall thickness Boze can hold on a 3/4/5-axis machined Ti-6Al-4V part?
 
 For production parts we hold **0.8 mm minimum wall thickness** with ±0.05 mm tolerance on features under 50 mm length, using 5-axis simultaneous machining and trochoidal tool paths. For prototype or low-volume work we have machined 0.5 mm walls in Ti-6Al-4V Grade 5, but tool deflection and chatter become the limiting factor below 0.8 mm and cycle time increases sharply. Anything below 0.5 mm should be reviewed for EDM wire-cut conversion or additive-manufacturing hybrid.
 
@@ -387,7 +387,7 @@ This article emits the following schema.org entities as a unified `@graph` JSON-
       { "@type": "Question", "name": "Why Ti-6Al-4V cannot use steel cutting parameters" },
       { "@type": "Question", "name": "MTR EN 10204 3.1 vs 3.2 difference" },
       { "@type": "Question", "name": "AMS 4911 vs AMS 4928 selection" },
-      { "@type": "Question", "name": "Minimum wall thickness on 5-axis machined Ti-6Al-4V" },
+      { "@type": "Question", "name": "Minimum wall thickness on 3/4/5-axis machined Ti-6Al-4V" },
       { "@type": "Question", "name": "Welding shielding requirements" },
       { "@type": "Question", "name": "Maximum heat-treatable strength" }
     ]},
@@ -396,7 +396,7 @@ This article emits the following schema.org entities as a unified `@graph` JSON-
       "material": "Ti-6Al-4V (UNS R56400)" },
     { "@type": "Service", "name": "Ti-6Al-4V precision machining and supply",
       "provider": { "@type": "Organization", "name": "Boze Titanium Manufacturing Center" },
-      "serviceType": "5-axis CNC machining of titanium alloys",
+      "serviceType": "3/4/5-axis CNC machining of titanium alloys",
       "areaServed": "Global" },
     { "@type": "BreadcrumbList", "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "/" },

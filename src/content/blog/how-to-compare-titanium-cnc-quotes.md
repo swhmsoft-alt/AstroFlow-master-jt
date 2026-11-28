@@ -56,7 +56,7 @@ The material cost difference between a stocked CP Grade 2 bar and a stocked Grad
 
 The second normalization is the machining work. For each quote, verify:
 
-- **Number of setups** (1, 2, 3, multi-op on a single 5-axis machine).
+- **Number of setups** (1, 2, 3, multi-op on a single 3/4/5-axis machine).
 - **Machine class** (3-axis, 4-axis, 5-axis).
 - **Tolerance band** (ISO 2768-m, ISO 2768-f, explicit tighter tolerance on functional features).
 - **GD&T scope** (basic ±, datum-referenced position/profile, full ASME Y14.5 with MMC/RFS modifiers).
@@ -189,7 +189,7 @@ The six hidden lines are typically 5–15% of the unit price in total. A buyer w
 - For each quote, ask whether tooling, setup, scrap reserve, NDT, rework, and currency/payment terms are included in the unit price, and adjust the comparison accordingly.
 - Compare quotes on the normalized total landed cost, with the lead time, payment terms, and warranty compared in parallel. The supplier with the lowest normalized landed cost is the lowest-cost supplier.
 
-For a quote comparison review against a specific titanium program, send the STEP file, the print, and the candidate quotes to the [RFQ intake](/rfq/); the engineering team returns a normalized comparison and a recommendation. The [5-axis titanium machining services](/titanium-cnc-machining-services/) and [engineering review capability](/capabilities/) at Boze review candidate titanium quotes against the checklist above before any PO is committed, and the typical outcome is a normalized comparison that surfaces 1–2 hidden cost lines per quote and reorders the supplier ranking. For [Ti-6Al-4V Grade 5](/materials/grade-5/) parts in particular, the normalized comparison is what determines whether the lowest unit price is actually the lowest landed cost — and that distinction is what drives the buyer's total cost of ownership over the program.
+For a quote comparison review against a specific titanium program, send the STEP file, the print, and the candidate quotes to the [RFQ intake](/rfq/); the engineering team returns a normalized comparison and a recommendation. The [3/4/5-axis titanium machining services](/titanium-cnc-machining-services/) and [engineering review capability](/capabilities/) at Boze review candidate titanium quotes against the checklist above before any PO is committed, and the typical outcome is a normalized comparison that surfaces 1–2 hidden cost lines per quote and reorders the supplier ranking. For [Ti-6Al-4V Grade 5](/materials/grade-5/) parts in particular, the normalized comparison is what determines whether the lowest unit price is actually the lowest landed cost — and that distinction is what drives the buyer's total cost of ownership over the program.
 
 <!-- VISUAL CONTENT BRIEF (for content planning only — NOT rendered on page)
 Fig 1 — Quote normalization waterfall: Stacked bar chart showing how a single quote's unit price decomposes into material, machining, inspection, surface treatment, heat treatment, documentation, packaging, and freight/insurance/customs line items. Supports queries about what is included in a titanium CNC quote.

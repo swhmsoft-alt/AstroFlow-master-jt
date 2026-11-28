@@ -72,7 +72,7 @@ Interbody cages are increasingly manufactured using additive manufacturing (sele
 | Pedicle screw | ASTM F136 Grade 23 | Ra ≤ 0.4 μm, rolled threads | Swiss-type CNC turning + thread rolling | Thread root fatigue strength |
 | Spinal rod (annealed) | ASTM F136 Grade 23 | Ra ≤ 0.4 μm | Centerless grinding + polishing | Straightness, surface integrity |
 | Spinal rod (cold-worked) | ASTM F136 Grade 23 | Ra ≤ 0.4 μm | Cold drawing + stress relief | Consistent strength along length |
-| Interbody cage (machined) | ASTM F136 Grade 23 | Ra ≤ 0.8 μm (bone contact), Ra ≤ 0.4 μm (instrument interface) | 5-axis CNC milling | Pore geometry accuracy |
+| Interbody cage (machined) | ASTM F136 Grade 23 | Ra ≤ 0.8 μm (bone contact), Ra ≤ 0.4 μm (instrument interface) | 3/4/5-axis CNC milling | Pore geometry accuracy |
 | Interbody cage (AM) | Grade 23 powder per ASTM F136 | As-built + chemical milling | Selective laser melting / EBM | Pore interconnectivity, density |
 | Connector / cross-link | ASTM F136 Grade 23 | Ra ≤ 0.8 μm | CNC machining | Fit tolerances with rod/screw |
 

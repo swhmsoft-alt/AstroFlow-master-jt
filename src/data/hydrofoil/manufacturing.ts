@@ -1,5 +1,5 @@
 /**
- * src/data/hydrofoil/manufacturing.ts — Module 5: 5-axis manufacturing & QC.
+ * src/data/hydrofoil/manufacturing.ts — Module 5: 3/4/5-axis manufacturing & QC.
  */
 import type {
   HydrofoilBentoCell,
@@ -8,7 +8,7 @@ import type {
 } from './types';
 
 export const HYDROFOIL_MANUFACTURING = {
-  title: '5-Axis Manufacturing & Quality Control',
+  title: '3/4/5-axis Manufacturing & Quality Control',
   intro:
     'Four agile stages from a signed NDA to a replenishment shipment. Each stage produces a document your engineering or procurement team can hold us to.',
   steps: [
@@ -109,7 +109,7 @@ export const HYDROFOIL_MANUFACTURING = {
       },
       {
         property: 'Achievable interface tolerance',
-        ti: '±0.005 mm',
+        ti: '±0.005 mm to ±0.05 mm',
         alu: '±0.02 mm typical',
         carbon: 'Machined insert required',
       },

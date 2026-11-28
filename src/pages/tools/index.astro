@@ -16,12 +16,12 @@ const t = useTranslations(currentLang);
 
 // F4 — Service entity (the "free engineering calculators" capability)
 const serviceName = 'BOZE Engineering Tools & Calculators Suite';
-const serviceDescription = 'A suite of 8 free interactive engineering calculators for titanium component procurement teams: titanium grade selection, CNC tolerance feasibility, weight & cost estimation, surface roughness comparison, GD&T reference, 9-step material workflow, reverse manufacturing engine, and 5-axis CNC machining simulation.';
+const serviceDescription = 'A suite of 8 free interactive engineering calculators for titanium component procurement teams: titanium grade selection, CNC tolerance feasibility, weight & cost estimation, surface roughness comparison, GD&T reference, 9-step material workflow, reverse manufacturing engine, and 3/4/5-axis CNC machining simulation.';
 const serviceCategory = 'Engineering Calculators';
 
 // F4 — Product entity (the tools as a downloadable / reusable asset)
 const productName = 'BOZE Engineering Tools Suite v1.0';
-const productDescription = 'Browser-based interactive engineering calculators covering 12 titanium grades, 9 CNC tolerance feature types, 5 tolerance bands, 6 surface-roughness grades (Ra/Rz), 13 ASME Y14.5 GD&T symbols, and a 5-axis Taylor tool-life model — built for B2B aerospace, medical, and industrial buyers.';
+const productDescription = 'Browser-based interactive engineering calculators covering 12 titanium grades, 9 CNC tolerance feature types, 5 tolerance bands, 6 surface-roughness grades (Ra/Rz), 13 ASME Y14.5 GD&T symbols, and a 3/4/5-axis Taylor tool-life model — built for B2B aerospace, medical, and industrial buyers.';
 const productCategory = 'Engineering Software / Interactive Calculators';
 
 // F4 — Article entity (the hub page as a long-form reference)
@@ -41,7 +41,7 @@ const toolsCollection = [
   { name: 'GD&T Symbol Reference',                 url: `${SITE.url}/tools/gdt-symbol-reference/` },
   { name: 'Material Selection Workflow',           url: `${SITE.url}/tools/titanium-selection-workflow/` },
   { name: 'Reverse Manufacturing Engine',          url: `${SITE.url}/tools/reverse-manufacturing-engine/` },
-  { name: 'Titanium 5-Axis CNC Machining Simulator', url: `${SITE.url}/tools/machining-simulator/` },
+  { name: 'Titanium 3/4/5-Axis CNC Machining Simulator', url: `${SITE.url}/tools/machining-simulator/` },
 ];
 
 // F4 — FAQPage JSON-LD (6 entries → real accordion + FAQ schema)
@@ -55,12 +55,12 @@ const faqItems: FaqItem[] = [
     answer: 'Yes — all 8 BOZE engineering calculators are 100% free, browser-based, and require no login, installation, or personal data. They are designed for engineers, buyers, and DFM reviewers across aerospace, medical, chemical, marine, semiconductor, and energy industries. Each tool is built on published ISO / ASTM / ASME standards with full source disclosure on this page.',
   },
   {
-    question: 'How accurate is the 5-axis CNC machining simulator?',
-    answer: 'The 5-axis CNC Machining Simulator uses a Taylor tool-life equation with adjustable Vc (cutting speed), fz (feed per tooth), ap (axial depth), ae (radial depth), alloy grade, and tool coating. It projects spindle RPM, table feed, MRR (cm³/min), cutting force vs the 1500 N chatter limit, and expected tool life. Outputs are calibrated against our internal CNC shop data and align with Sandvik and Kennametal machining handbooks.',
+    question: 'How accurate is the 3/4/5-axis CNC machining simulator?',
+    answer: 'The 3/4/5-axis CNC Machining Simulator uses a Taylor tool-life equation with adjustable Vc (cutting speed), fz (feed per tooth), ap (axial depth), ae (radial depth), alloy grade, and tool coating. It projects spindle RPM, table feed, MRR (cm³/min), cutting force vs the 1500 N chatter limit, and expected tool life. Outputs are calibrated against our internal CNC shop data and align with Sandvik and Kennametal machining handbooks.',
   },
   {
     question: 'Can I download my calculator results as a PDF or CSV?',
-    answer: 'Yes. The Titanium Grade Finder, CNC Tolerance Checker, Surface Roughness Comparator, and 5-Axis CNC Machining Simulator all support browser print-to-PDF for engineering reports. The Reverse Manufacturing Engine generates a structured procurement specification that you can copy into your RFQ or paste into the BOZE RFQ form at /rfq/.',
+    answer: 'Yes. The Titanium Grade Finder, CNC Tolerance Checker, Surface Roughness Comparator, and 3/4/5-Axis CNC Machining Simulator all support browser print-to-PDF for engineering reports. The Reverse Manufacturing Engine generates a structured procurement specification that you can copy into your RFQ or paste into the BOZE RFQ form at /rfq/.',
   },
   {
     question: 'Do these tools replace a full DFM review?',
@@ -81,7 +81,7 @@ const howtoItem: HowToItem = {
     { name: 'Define Operating Environment', text: 'Identify temperature, corrosive media, load type (static/cyclic/impact), and regulatory regime (AS9100, NACE MR0175). Output: 1-line environment envelope to feed into the Titanium Grade Finder.', position: 1 },
     { name: 'Filter Material with Grade Finder', text: 'Open the Titanium Grade Finder and filter 12 grades (Grade 1–4 CP-Ti, Grade 5 / 23 Ti-6Al-4V, Grade 7 Ti-0.15Pd, Grade 9 Ti-3Al-2.5V, Grade 12, Grade 19, Grade 23 ELI) by strength, corrosion, weldability, biocompatibility, cost. Output: 1–3 candidate grades.', position: 2 },
     { name: 'Validate Tolerances with CNC Checker', text: 'For each candidate grade, open the CNC Tolerance Checker and select the 9 feature types (hole, true position, flatness, concentricity, surface finish, angularity, parallelism, thread pitch, perpendicularity). Output: pass / precision / ultra-precision feasibility per feature.', position: 3 },
-    { name: 'Estimate Mass & Process Parameters', text: 'Use the Titanium Weight Calculator for shipping/logistics weight, the Surface Roughness Comparator to align Ra targets to inspection, and the 5-Axis CNC Machining Simulator to project RPM, MRR, and tool life for the chosen grade. Output: cost-driving parameters documented for the RFQ.', position: 4 },
+    { name: 'Estimate Mass & Process Parameters', text: 'Use the Titanium Weight Calculator for shipping/logistics weight, the Surface Roughness Comparator to align Ra targets to inspection, and the 3/4/5-Axis CNC Machining Simulator to project RPM, MRR, and tool life for the chosen grade. Output: cost-driving parameters documented for the RFQ.', position: 4 },
     { name: 'Submit RFQ with Calculator Outputs', text: 'Attach the calculator screenshots or exported values to the BOZE RFQ form at /rfq/. The application engineering team will run a free 24-hour DFM review and respond with a firm quote within 1–3 business days. AS9100D and ISO 9001:2015 traceability is included with every shipped part.', position: 5 },
   ],
 };
@@ -216,7 +216,7 @@ const howtoItem: HowToItem = {
 
         <a href="/tools/machining-simulator/" class="rounded-2xl p-6 transition-all hover:-translate-y-1 group" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
           <div class="text-3xl mb-3">⚙️</div>
-          <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">Titanium 5-Axis CNC Machining Simulator</h3>
+          <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">Titanium 3/4/5-Axis CNC Machining Simulator</h3>
           <p class="text-sm mb-3" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">Interactive aerospace cutting-parameter calculator. Adjust Vc, fz, ap, ae, alloy grade, and coating — instantly see RPM, feed, MRR, cutting force vs 1500 N limit, and Taylor tool-life projection.</p>
           <p class="text-xs mb-4 px-2 py-1 rounded inline-block" style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent); color: var(--primary-strong);"><strong>Best For:</strong> Process engineers estimating cycle time, tool life, and chatter risk for Ti-6Al-4V, Ti-5553, and other aerospace titanium alloys.</p>
           <span class="text-sm font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1" style="color: var(--primary-strong);">Open Tool &rarr;</span>
@@ -276,7 +276,7 @@ const howtoItem: HowToItem = {
               <td class="p-3">Tolerance feasibility</td>
             </tr>
             <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
-              <td class="p-3 font-semibold">5-Axis CNC Machining Simulator</td>
+              <td class="p-3 font-semibold">3/4/5-Axis CNC Machining Simulator</td>
               <td class="p-3">Validation</td>
               <td class="p-3">Vc / fz / ap / ae / alloy / coating</td>
               <td class="p-3">RPM, feed, MRR, force, tool life</td>
@@ -341,7 +341,7 @@ const howtoItem: HowToItem = {
           <div class="text-2xl font-bold mb-2" style="color: var(--primary-strong);">4. Process</div>
           <h3 class="font-bold mb-2" style="color: var(--theme-text);">Estimate Process</h3>
           <p class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">RPM, MRR, tool life, cutting force. Cycle-time and cost drivers captured for RFQ economics.</p>
-          <p class="text-xs mt-2" style="color: var(--primary-strong);"><em>Tool: → 5-Axis Machining Simulator</em></p>
+          <p class="text-xs mt-2" style="color: var(--primary-strong);"><em>Tool: → 3/4/5-Axis Machining Simulator</em></p>
         </li>
         <li class="rounded-xl p-5" style="background: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
           <div class="text-2xl font-bold mb-2" style="color: var(--primary-strong);">5. RFQ</div>
@@ -382,7 +382,7 @@ const howtoItem: HowToItem = {
         </div>
         <div class="p-4 rounded-xl" style="background: var(--theme-bg); border: 1px solid color-mix(in srgb, var(--theme-primary) 10%, transparent);">
           <h3 class="font-bold mb-1" style="color: var(--theme-text);">AMS 4928 / Sandvik Machining Handbook</h3>
-          <p class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">Aerospace Ti-6Al-4V bar/forging (AMS 4928) and the Sandvik Coromant Machining Handbook. Source of the Taylor tool-life equation coefficients and recommended Vc/fz values in the 5-Axis Machining Simulator.</p>
+          <p class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">Aerospace Ti-6Al-4V bar/forging (AMS 4928) and the Sandvik Coromant Machining Handbook. Source of the Taylor tool-life equation coefficients and recommended Vc/fz values in the 3/4/5-Axis Machining Simulator.</p>
         </div>
         <div class="p-4 rounded-xl" style="background: var(--theme-bg); border: 1px solid color-mix(in srgb, var(--theme-primary) 10%, transparent);">
           <h3 class="font-bold mb-1" style="color: var(--theme-text);">ISO 5832-3</h3>

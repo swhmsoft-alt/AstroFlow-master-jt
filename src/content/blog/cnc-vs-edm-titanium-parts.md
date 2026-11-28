@@ -33,7 +33,7 @@ Thin-wall titanium components illustrate the geometric difference well. A titani
 
 ## Tolerance and surface finish capabilities
 
-CNC machining of titanium with sharp carbide tooling and rigid fixturing can hold tolerances of ±0.025 mm for most features and ±0.005 mm for precision-ground surfaces under stable conditions. Surface finish of Ra 0.4 to 0.8 µm is achievable with conventional finishing parameters. The surface is free of recast layer and heat-affected zone, making it suitable for fatigue-critical applications without secondary processing.
+CNC machining of titanium with sharp carbide tooling and rigid fixturing can hold tolerances of ±0.025 mm for most features and ±0.005 mm to ±0.05 mm for precision-ground surfaces under stable conditions. Surface finish of Ra 0.4 to 0.8 µm is achievable with conventional finishing parameters. The surface is free of recast layer and heat-affected zone, making it suitable for fatigue-critical applications without secondary processing.
 
 Wire EDM with multiple skim cuts can hold tolerances of ±0.005 to ±0.015 mm depending on the part thickness and the number of finishing passes. Surface finish of Ra 0.8 to 1.5 µm is achievable with multiple skim cuts, though the surface retains a thin recast layer typically 2 to 8 µm thick. For fatigue-critical applications, this layer should be removed by light machining or chemical milling. Sinker EDM produces rougher surfaces, typically Ra 3 to 6 µm, with a thicker recast layer.
 
@@ -41,7 +41,7 @@ Wire EDM with multiple skim cuts can hold tolerances of ±0.005 to ±0.015 mm de
 
 | Capability | CNC machining (milling/turning) | Wire EDM | Sinker EDM |
 | --- | --- | --- | --- |
-| Typical tolerance | ±0.025 mm (standard)<br>±0.005 mm (precision) | ±0.005–0.015 mm | ±0.025–0.050 mm |
+| Typical tolerance | ±0.025 mm (standard)<br>±0.005 mm to ±0.05 mm (precision) | ±0.005–0.015 mm | ±0.025–0.050 mm |
 | Surface finish Ra | 0.4–1.6 µm | 0.8–1.5 µm (skim cut) | 3–6 µm |
 | Recast layer | None | 2–30 µm | 10–30 µm |
 | Material removal rate | High (reference) | 5–15% of CNC | 3–10% of CNC |

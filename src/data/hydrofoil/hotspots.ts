@@ -19,8 +19,8 @@ export const HYDROFOIL_HOTSPOTS = {
       pain:
         'A bulky, stepped fuselage generates large drag at high attack angle, while an aluminium body lacks stiffness and corrodes in salt water.',
       solution:
-        'Each fuselage is contoured from solid Grade 5 bar or forging in a single 5-axis setup, producing a continuous low-drag section that keeps torsional stiffness at minimum wall thickness.',
-      spec: '5-axis simultaneous milling · min wall 1.5 mm',
+        'Each fuselage is contoured from solid Grade 5 bar or forging in a single 3/4/5-axis setup, producing a continuous low-drag section that keeps torsional stiffness at minimum wall thickness.',
+      spec: '3/4/5-axis simultaneous milling · min wall 1.5 mm',
     },
     {
       id: 'front-wing-saddle',
@@ -31,7 +31,7 @@ export const HYDROFOIL_HOTSPOTS = {
         'A non-monoblock joint with micrometre-level tolerance error produces wobble, underwater noise and fatigue cracking of the connection under cyclic load.',
       solution:
         'The connection bores and mating faces are finished in one clamped setup so the front wing seats without play — the interface is plug-and-play on the first assembly.',
-      spec: '±0.005 mm linear · CMM verified',
+      spec: '±0.005 mm to ±0.05 mm linear · CMM verified',
     },
     {
       id: 'mast-socket',

@@ -39,7 +39,7 @@ howto:
       url: https://cnc.bozemetal.com/blog/how-to-choose-titanium-grade/#step-4
     - position: 5
       name: "Confirm manufacturability with the supplier"
-      text: "Send the 3D model plus ASME Y14.5-2018 drawing to the manufacturer for DFM review on 5-axis CNC machining. Confirm machine tolerance (typically ±0.005 mm on critical aerospace features per AS9102), CMM inspection scope, and lead time before releasing the PO."
+      text: "Send the 3D model plus ASME Y14.5-2018 drawing to the manufacturer for DFM review on 3/4/5-axis CNC machining. Confirm machine tolerance (typically ±0.005 mm to ±0.05 mm on critical aerospace features per AS9102), CMM inspection scope, and lead time before releasing the PO."
       url: https://cnc.bozemetal.com/blog/how-to-choose-titanium-grade/#step-5
 
 # ── AIO — Speakable anchors (3 thesis-first paragraphs at the top of the body) ──
@@ -183,7 +183,7 @@ A detailed walkthrough of every MTR field is in our [titanium Mill Test Report f
 
 The grade is selected, but two parts that share a drawing can have very different manufacturability profiles. Before releasing a PO, run a manufacturability review with the supplier on:
 
-- **Machine tolerance capability** — Confirm the supplier's standard machining tolerance (typically ±0.025 mm on milled features and ±0.005 mm on critical aerospace features per AS9102). Our shop-floor baseline for [5-axis titanium machining](/capabilities/manufacturing/) is ±0.005 mm on critical aerospace features, verified by Zeiss CMM calibrated to ISO 10360-2:2009.
+- **Machine tolerance capability** — Confirm the supplier's standard machining tolerance (typically ±0.025 mm on milled features and ±0.005 mm to ±0.05 mm on critical aerospace features per AS9102). Our shop-floor baseline for [3/4/5-axis titanium machining](/capabilities/manufacturing/) is ±0.005 mm to ±0.05 mm on critical aerospace features, verified by Zeiss CMM calibrated to ISO 10360-2:2009.
 - **Tooling and coolant** — Titanium machining requires high-pressure coolant (70 bar minimum, 100+ bar preferred) and rigid tooling. A shop without through-spindle coolant will struggle to hold ±0.025 mm and surface-finish targets on thin-wall sections; this is why the [titanium machining capability matrix](/capabilities/manufacturing/) is a primary filter.
 - **Surface finish and post-processing** — Specify Ra values explicitly. Common titanium finishes: as-milled Ra 1.6 µm, bead-blasted Ra 3.2 µm, electropolished Ra 0.4 µm, passivated per ASTM F86 (medical). For medical implants, ASTM F86 passivation is mandatory; for aerospace fracture-critical parts, AMS 2430 shot-peening is often required.
 - **Inspection scope** — 100 % CMM inspection versus sampling. For AS9102 first article, full dimensional on every feature is the rule; for production lots, AQL 1.0 sampling (per ANSI/ASQ Z1.4) is typical.
@@ -195,4 +195,4 @@ When the grade, standard, traceability requirements and manufacturability are al
 
 ## Author & manufacturing context
 
-This procedure is maintained by the engineering team at Boze Titanium Manufacturing Center (Baoji Boze Metal Products Co., Ltd., Shaanxi, China). Boze is an AS9100D- and ISO 9001:2015-certified titanium machining facility operating 5-axis Hermle C25 / DMU 50 milling, Mazak Integrex i-200S turn-mill, Sodick AQ400LS wire EDM and Zeiss Contura CMM inspection. We ship Grade 2 / Grade 5 / Grade 12 / Grade 23 titanium components to aerospace (commercial, defense, UAV), medical (implants, instruments), chemical-process (valves, reactors), subsea (ROV, manifolds) and semiconductor (vacuum chambers, gas-distribution) customers worldwide with full MTR and EN 10204 3.1 / 3.2 documentation. For help on a specific grade-selection question, [submit your drawing and target application for a formal quotation](/rfq/); typical engineering response is under 48 hours.
+This procedure is maintained by the engineering team at Boze Titanium Manufacturing Center (Baoji Boze Metal Products Co., Ltd., Shaanxi, China). Boze is an AS9100D- and ISO 9001:2015-certified titanium machining facility operating 3/4/5-axis Hermle C25 / DMU 50 milling, Mazak Integrex i-200S turn-mill, Sodick AQ400LS wire EDM and Zeiss Contura CMM inspection. We ship Grade 2 / Grade 5 / Grade 12 / Grade 23 titanium components to aerospace (commercial, defense, UAV), medical (implants, instruments), chemical-process (valves, reactors), subsea (ROV, manifolds) and semiconductor (vacuum chambers, gas-distribution) customers worldwide with full MTR and EN 10204 3.1 / 3.2 documentation. For help on a specific grade-selection question, [submit your drawing and target application for a formal quotation](/rfq/); typical engineering response is under 48 hours.

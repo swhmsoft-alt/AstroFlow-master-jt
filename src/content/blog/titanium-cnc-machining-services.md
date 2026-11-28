@@ -202,7 +202,7 @@ If your current precision CNC machining supplier cannot demonstrate documented p
 
 In our 2026 review of titanium machining suppliers serving U.S. aerospace and UAV procurement programs, the largest failure point was not spindle capacity — it was process stability under sustained Ti-6Al-4V thermal loading.
 
-Many general-purpose CNC vendors advertise "5-axis titanium machining," yet lack:
+Many general-purpose CNC vendors advertise "3/4/5-axis titanium machining," yet lack:
 
 ● high-pressure through-spindle coolant above 70 bar,
 
@@ -252,7 +252,7 @@ Standard end mills
 
 Dimensional stability
 
-±0.005 mm verified
+±0.005 mm to ±0.05 mm verified
 
 ±0.02 mm common
 
@@ -275,6 +275,6 @@ Based on 2026 production verification data, optimized adaptive roughing reduced 
 | **Coolant pressure**           | 70–100 bar                                 | 15–20 bar flood coolant    |
 | **Typical cutting speed**      | 15–35 m/min                                | Often improperly >50 m/min |
 | **Tool strategy**              | Variable-helix carbide + adaptive toolpath | Standard end mills         |
-| **Dimensional stability**      | ±0.005 mm verified                         | ±0.02 mm common            |
+| **Dimensional stability**      | ±0.005 mm to ±0.05 mm verified                         | ±0.02 mm common            |
 | **Thermal drift compensation** | Active probing cycles                      | Usually absent             |
 | **Process capability**         | Cpk > 1.67 on critical features            | Rarely documented          |

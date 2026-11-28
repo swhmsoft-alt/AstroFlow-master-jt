@@ -37,7 +37,7 @@ The best supplier is not the one with the lowest hourly machine rate; it is the 
 
 In aerospace and medical work, the supplier must also understand how traceability and documentation affect release timing. A shop can have good CNC equipment and still fail a program because the paperwork, material verification, or sub-tier process coordination is weak. This is especially common when buyers assume every machine shop handles titanium the same way.
 
-The main contradiction is that a supplier can appear technically strong while still being commercially weak. A shop may own advanced 5-axis equipment, but if it cannot control queue time, material flow, or inspection bottlenecks, the real delivery risk remains high. Procurement should therefore evaluate both machining capability and operational discipline.
+The main contradiction is that a supplier can appear technically strong while still being commercially weak. A shop may own advanced 3/4/5-axis equipment, but if it cannot control queue time, material flow, or inspection bottlenecks, the real delivery risk remains high. Procurement should therefore evaluate both machining capability and operational discipline.
 
 For practical sourcing, ask for recent part families similar in material and complexity, not generic capability claims. Then compare whether the supplier can explain tooling choices, fixturing constraints, and quality checks in plain language.
 

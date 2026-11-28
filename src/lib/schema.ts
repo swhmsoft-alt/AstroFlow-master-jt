@@ -352,7 +352,7 @@ export function buildOrganization(): Organization {
       'Aerospace Titanium Components',
       'Medical Titanium Components',
       'Chemical Corrosion Resistant Components',
-      '5-Axis CNC Machining',
+      '3/4/5-Axis CNC Machining',
       'CMM Inspection & Metrology',
       'Material Traceability (MTR)',
       // Industrial standards (2026-10-15): every designator below is live
@@ -915,7 +915,7 @@ export function buildService(input: {
   category?: string;
   /**
    * Schema.org Service.serviceType -e.g. "Precision CNC Machining",
-   * "5-axis CNC machining". Forwarded verbatim when provided.
+   * "3/4/5-axis CNC machining". Forwarded verbatim when provided.
    * IMPORTANT: only declare processes the page actually advertises.
    */
   serviceType?: string;

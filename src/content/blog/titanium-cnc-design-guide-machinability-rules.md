@@ -60,7 +60,7 @@ Pocket floor flatness is affected by tool deflection and thermal expansion. For 
 
 ## Tool accessibility and feature spacing
 
-Tool accessibility determines whether a feature can be machined with a standard tool path or requires specialized tooling or multiple setups. Features that are accessible from a single direction — all features on the same side of the component — can typically be machined in one setup. Features on opposite sides require either a second setup or a 5-axis machine with the ability to reach around the component.
+Tool accessibility determines whether a feature can be machined with a standard tool path or requires specialized tooling or multiple setups. Features that are accessible from a single direction — all features on the same side of the component — can typically be machined in one setup. Features on opposite sides require either a second setup or a 3/4/5-axis machine with the ability to reach around the component.
 
 For components machined on 3-axis machines, the tool access direction is vertical, and features on the top surface are accessible while features on the side or bottom are not. Undercuts — features where the tool must reach under an overhanging surface — cannot be machined with standard 3-axis approaches and require either 5-axis machining, EDM, or a design change.
 

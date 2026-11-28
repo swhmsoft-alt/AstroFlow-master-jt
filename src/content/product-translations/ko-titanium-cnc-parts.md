@@ -11,7 +11,7 @@ specs:
   - param: "소재 등급"
     value: "6061-T6, 7075-T6, 5052-H32, 6082-T6"
   - param: "가공 정밀도"
-    value: "\u00B10.005mm"
+    value: "±0.005 mm to ±0.05 mm"
   - param: "표면 마감"
     value: "As machined, Anodized, Powder coated, Bead blasted"
   - param: "최대 부품 크기"

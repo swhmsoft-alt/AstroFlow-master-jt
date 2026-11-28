@@ -371,7 +371,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
                 "label": "Aerospace"
           },
           {
-                "value": "\u00b10.005mm",
+                "value": "±0.005 mm to ±0.05 mm",
                 "label": "Dimensional"
           }
     ],
@@ -534,7 +534,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
                 "label": "CNC Machines"
           },
           {
-                "value": "5-Axis",
+                "value": "3/4/5-Axis",
                 "label": "Centers"
           },
           {
@@ -543,7 +543,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
           }
     ],
     entityChips: [
-          "5-Axis Machining",
+          "3/4/5-Axis Machining",
           "Swiss Lathe",
           "Wire EDM",
           "CMM Metrology",
@@ -562,7 +562,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
                 "label": "CNC Services"
           },
           {
-                "value": "\u00b10.005mm",
+                "value": "±0.005 mm to ±0.05 mm",
                 "label": "Tolerance"
           },
           {
@@ -593,7 +593,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
                 "label": "Alloy Range"
           },
           {
-                "value": "±0.005mm",
+                "value": "±0.005 mm to ±0.05 mm",
                 "label": "Tolerance"
           }
     ],
@@ -607,12 +607,12 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
   },
   '/titanium-cnc-machining-services/cnc-milling-turning': {
     h1: 'CNC Milling & Turning Services',
-    subtitle: 'Precision CNC turning, milling, and turn-mill multi-tasking for titanium: bone screws, prismatic components, complete single-setup parts. Tolerances ±0.005 mm.',
+    subtitle: 'Precision CNC turning, milling, and turn-mill multi-tasking for titanium: bone screws, prismatic components, complete single-setup parts. Tolerances ±0.005 mm to ±0.05 mm.',
     badge: 'Precision Manufacturing',
 
     keyMetrics: [
           {
-                "value": "\u00b10.005mm",
+                "value": "±0.005 mm to ±0.05 mm",
                 "label": "Tolerance"
           },
           {
@@ -1169,7 +1169,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
 
     keyMetrics: [
           {
-                "value": "\u00b10.005mm",
+                "value": "±0.005 mm to ±0.05 mm",
                 "label": "Tolerance"
           },
           {
@@ -1182,7 +1182,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
           }
     ],
     entityChips: [
-          "5-Axis CNC Milling",
+          "3/4/5-Axis CNC Milling",
           "Swiss Lathe Turning",
           "Wire EDM",
           "Ti-6Al-4V",
@@ -1392,7 +1392,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
                 "label": "Cert"
           },
           {
-                "value": "5-Axis",
+                "value": "3/4/5-Axis",
                 "label": "CNC"
           },
           {
@@ -1402,7 +1402,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     ],
     entityChips: [
           "AS9100D",
-          "5-Axis CNC",
+          "3/4/5-Axis CNC",
           "Grade 5 Ti",
           "EN 10204 3.1",
           "FAIR"
@@ -1437,12 +1437,12 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
   },
   '/industries/luxury-hardware-and-displays': {
     h1: 'Bespoke Titanium Hardware & Retail Display Solutions',
-    subtitle: 'Aerospace-grade 5-axis CNC machining of Grade 2 and Grade 5 (Ti-6Al-4V) titanium for boutique fixture hardware, internal hanger skeletons, concealed structural connectors and premium fashion & leather-goods hardware — machined from your 3D CAD with a 1-piece prototype MOQ.',
+    subtitle: 'Aerospace-grade 3/4/5-axis CNC machining of Grade 2 and Grade 5 (Ti-6Al-4V) titanium for boutique fixture hardware, internal hanger skeletons, concealed structural connectors and premium fashion & leather-goods hardware — machined from your 3D CAD with a 1-piece prototype MOQ.',
     badge: 'Luxury Hardware & Retail Displays',
 
     keyMetrics: [
           {
-            "value": "±0.005mm",
+            "value": "±0.005 mm to ±0.05 mm",
             "label": "Tolerance"
           },
           {
@@ -1457,7 +1457,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     entityChips: [
           "Ti-6Al-4V",
           "Grade 2 CP-Ti",
-          "5-Axis CNC",
+          "3/4/5-Axis CNC",
           "AS9100D",
           "MTR Traceable"
     ]
@@ -1484,14 +1484,14 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     entityChips: [
           "Ti-6Al-4V",
           "Grade 2 CP-Ti",
-          "5-Axis CNC",
+          "3/4/5-Axis CNC",
           "Seawater Service",
           "MTR Traceable"
     ]
   },
   '/industries/uav-drones': {
     h1: 'Lightweight Titanium CNC Machining for UAVs & Drones',
-    subtitle: 'High strength-to-weight ratio precision titanium component manufacturing engineered to optimize drone flight endurance, payload capacity, and impact resistance. Specializing in 5-axis thin-wall milling and dynamic balanced structural hardware.',
+    subtitle: 'High strength-to-weight ratio precision titanium component manufacturing engineered to optimize drone flight endurance, payload capacity, and impact resistance. Specializing in 3/4/5-axis thin-wall milling and dynamic balanced structural hardware.',
     badge: 'UAV & Drones',
 
     keyMetrics: [
@@ -1504,12 +1504,12 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
                 "label": "Weight"
           },
           {
-                "value": "\u00b10.005mm",
+                "value": "±0.005 mm to ±0.05 mm",
                 "label": "Balance"
           }
     ],
     entityChips: [
-          "5-Axis CNC",
+          "3/4/5-Axis CNC",
           "Grade 5 Ti",
           "Lightweight",
           "Gimbal Mounts",
@@ -1612,7 +1612,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
                 "label": "Fatigue"
           },
           {
-                "value": "\u00b10.005mm",
+                "value": "±0.005 mm to ±0.05 mm",
                 "label": "CRDM"
           }
     ],
@@ -1706,25 +1706,25 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
   '/titanium-cnc-machining-services/grade-5-titanium-cnc-machining': {
     h1: 'Grade 5 Titanium CNC Machining Services — Ti-6Al-4V (UNS R56400)',
     subtitle:
-      'Precision Ti-6Al-4V (Grade 5) components for aerospace, medical, and advanced industrial applications. Controlled cutting temperatures, thin-wall deformation management, and documented material traceability. AS9100D  controlled process, ±0.005 mm tolerance target, MTR supported.',
+      'Precision Ti-6Al-4V (Grade 5) components for aerospace, medical, and advanced industrial applications. Controlled cutting temperatures, thin-wall deformation management, and documented material traceability. AS9100D  controlled process, ±0.005 mm to ±0.05 mm tolerance target, MTR supported.',
     badge: 'Grade 5 Ti-6Al-4V | AS9100D ',
     keyMetrics: [
-      { value: '±0.005mm', label: 'Tolerance' },
+      { value: '±0.005 mm to ±0.05 mm', label: 'Tolerance' },
       { value: 'Ra 0.8μm', label: 'Finish' },
       { value: '1 piece', label: 'MOQ' },
       { value: '5–7 d', label: 'Prototype' },
     ],
-    entityChips: ['Ti-6Al-4V', 'UNS R56400', 'AS9100D', '', 'MTR', '5-Axis'],
+    entityChips: ['Ti-6Al-4V', 'UNS R56400', 'AS9100D', '', 'MTR', '3/4/5-Axis'],
   },
   // BSI 2026-10-13 — Grade 23 Ti-6Al-4V ELI material-specific machining sub-page
   // (5-inbound #1: heroKey for /titanium-cnc-machining-services/grade-23-titanium-cnc-machining/)
   '/titanium-cnc-machining-services/grade-23-titanium-cnc-machining': {
     h1: 'Grade 23 Titanium CNC Machining Services — Ti-6Al-4V ELI (UNS R56407)',
     subtitle:
-      'Precision Ti-6Al-4V ELI (Grade 23) components for orthopedic, spinal, dental, and surgical-instrument applications. ASTM F136 / ISO 5832-3 controlled process with ELI interstitial verification, ASTM F86 surface preparation, and sterilization-compatible finishing. ±0.005 mm tolerance target on validated micro-features.',
+      'Precision Ti-6Al-4V ELI (Grade 23) components for orthopedic, spinal, dental, and surgical-instrument applications. ASTM F136 / ISO 5832-3 controlled process with ELI interstitial verification, ASTM F86 surface preparation, and sterilization-compatible finishing. ±0.005 mm to ±0.05 mm tolerance target on validated micro-features.',
     badge: 'Grade 23 Ti-6Al-4V ELI | ASTM F136 ',
     keyMetrics: [
-      { value: '±0.005mm', label: 'Tolerance' },
+      { value: '±0.005 mm to ±0.05 mm', label: 'Tolerance' },
       { value: 'ASTM F136', label: 'Standard' },
       { value: '1 piece', label: 'MOQ' },
       { value: '5–7 d', label: 'Prototype' },

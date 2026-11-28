@@ -15,9 +15,9 @@ import { refsFromIds } from '../lib/entity-graph';
 
 // ── SEO: page title & meta description (5-axis differentiation intent) ──
 const pageTitle =
-  '5-Axis Titanium Machining Services | ±0.005 mm Tolerances | AS9100D Certified';
+  '5-Axis Titanium Machining Services | ±0.005 mm to ±0.05 mm Tolerances | AS9100D Certified';
 const pageDescription =
-  '5-axis titanium CNC machining for complex aerospace and medical components. Single-setup machining of thin-wall and contoured geometries, tolerances to ±0.005 mm, in-process probing, and CMM verification. Request a 5-axis quote within 48 hours.';
+  '5-axis titanium CNC machining for complex aerospace and medical components. Single-setup machining of thin-wall and contoured geometries, tolerances to ±0.005 mm to ±0.05 mm, in-process probing, and CMM verification. Request a 5-axis quote within 48 hours.';
 const canonicalUrl = 'https://cnc.bozemetal.com/5-axis-titanium-machining/';
 
 // F3 — Entity graph bridge (mirrors data/entities/entity-registry.json).
@@ -53,7 +53,7 @@ const supplierSchema = {
         },
       },
       description:
-        '5-axis titanium CNC machining of complex aerospace and medical components in a single setup, with tolerances to ±0.005 mm, in-process probing, and CMM verification.',
+        '5-axis titanium CNC machining of complex aerospace and medical components in a single setup, with tolerances to ±0.005 mm to ±0.05 mm, in-process probing, and CMM verification.',
       areaServed: 'Worldwide',
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -112,7 +112,7 @@ const whyFiveAxis = [
   },
   {
     title: 'Tighter Tolerances',
-    desc: 'In-process probing and thermal compensation hold critical dimensions to ±0.005 mm on large aerospace components.',
+    desc: 'In-process probing and thermal compensation hold critical dimensions to ±0.005 mm to ±0.05 mm on large aerospace components.',
   },
   {
     title: 'Better Surface Integrity',
@@ -123,7 +123,7 @@ const whyFiveAxis = [
 // ── 5-axis capability facts ──
 const capabilityFacts = [
   { value: '5-Axis', label: 'Simultaneous & 3+2 machining centers' },
-  { value: '±0.005 mm', label: 'CMM-verified dimensional tolerance' },
+  { value: '±0.005 mm to ±0.05 mm', label: 'CMM-verified dimensional tolerance' },
   { value: '1.0 mm', label: 'Minimum thin-wall thickness supported' },
   { value: 'Ra 0.4 μm', label: 'Machined surface finish capability' },
 ];
@@ -153,10 +153,10 @@ const rfqPrepItems = [
   <SubpageHero
     h1="5-Axis Titanium Machining Services"
     badge="5-Axis CNC · Aerospace & Medical"
-    subtitle="Boze Titanium Manufacturing Center machines complex titanium components on dedicated 5-axis machining centers — contoured aerospace structures, thin-wall features, and medical implants finished in a single setup with tolerances to ±0.005 mm."
+    subtitle="Boze Titanium Manufacturing Center machines complex titanium components on dedicated 5-axis machining centers — contoured aerospace structures, thin-wall features, and medical implants finished in a single setup with tolerances to ±0.005 mm to ±0.05 mm."
     keyMetrics={[
       { value: '5-Axis', label: 'Simultaneous & 3+2 Centers' },
-      { value: '±0.005 mm', label: 'CMM-Verified Tolerances' },
+      { value: '±0.005 mm to ±0.05 mm', label: 'CMM-Verified Tolerances' },
       { value: '<48h', label: 'Technical RFQ Response' },
       { value: 'AS9100D', label: 'Aerospace Certified' },
     ]}

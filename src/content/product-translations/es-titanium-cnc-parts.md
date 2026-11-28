@@ -11,7 +11,7 @@ specs:
   - param: "Grado de Material"
     value: "6061-T6, 7075-T6, 5052-H32, 6082-T6"
   - param: "Precisión de Mecanizado"
-    value: "\u00B10.005mm"
+    value: "±0.005 mm to ±0.05 mm"
   - param: "Acabado Superficial"
     value: "As machined, Anodized, Powder coated, Bead blasted"
   - param: "Tamaño máximo de pieza"
@@ -45,7 +45,7 @@ Operamos una flota moderna de **centros de mecanizado CNC de 3 ejes, 4 ejes y 5 
 
 ### Procesos Clave de Mecanizado
 
-- **Fresado de Alta Velocidad** — Logra altas tasas de remoción de material mientras mantiene tolerancias ajustadas de ±0.005mm. Ideal para contornos 3D complejos y estructuras de pared delgada.
+- **Fresado de Alta Velocidad** — Logra altas tasas de remoción de material mientras mantiene tolerancias ajustadas de ±0.005 mm to ±0.05 mm. Ideal para contornos 3D complejos y estructuras de pared delgada.
 - **Torneado de Precisión** — Tornos CNC con herramientas vivas para ejes de múltiples diámetros, componentes roscados y piezas con simetría rotacional.
 - **Mecanizado Multieje** — Mecanizado simultáneo de 5 ejes que reduce configuraciones, mejora la precisión y permite geometrías complejas con socavados.
 - **EDM (Mecanizado por Descarga Eléctrica)** — EDM de hilo y EDM de penetración para características internas ajustadas, esquinas afiladas y materiales endurecidos.

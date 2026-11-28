@@ -40,7 +40,7 @@ Standard metric drill sizes per ISO 494 (and the inch equivalent per ASME B94.11
 | Metric clearance hole for bolt | ISO 273 medium clearance | ±0.10 mm standard; ±0.05 mm precision |
 | Imperial clearance hole for bolt | ASME B18.10 medium clearance | ±0.005 in standard; ±0.002 in precision |
 | Tap drill (pre-tap) | ISO 230/1 tap drill chart | Tap drill tolerance per ISO 230; cut thread standard, roll thread ±0.05 mm |
-| Dowel / reamed pin | ISO 8734 (parallel pin) or ASME B18.8.2 | ±0.01 mm reamed; ±0.005 mm ground |
+| Dowel / reamed pin | ISO 8734 (parallel pin) or ASME B18.8.2 | ±0.01 mm reamed; ±0.005 mm to ±0.05 mm ground |
 | Helicoil / threaded insert | Manufacturer tap drill chart (e.g. Tanged/Helicoil) | ±0.05 mm tap drill |
 
 Minimum practical diameter on titanium is governed less by drill availability than by drill rigidity. A Ø 1.0 mm carbide drill can produce a 5 mm deep hole in Ti-6Al-4V with peck cycles and high-pressure coolant, but the same drill at 30 mm depth will fail within a few parts because titanium's cutting forces deflect the drill into a wandering path and the flute area is too small to evacuate chips. Practical minimum for production runs:

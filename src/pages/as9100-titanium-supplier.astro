@@ -68,7 +68,7 @@ const as9100Scope = [
 const evidenceDocs = [
   { label: 'Mill Test Reports (MTR)', note: 'Chemical composition and mechanical properties certified per heat number.' },
   { label: 'First Article Inspection (FAIR)', note: 'Dimensional, surface, and material verification for every new part number.' },
-  { label: 'CMM Inspection Reports', note: 'GD&T verification of critical dimensions to ±0.005 mm.' },
+  { label: 'CMM Inspection Reports', note: 'GD&T verification of critical dimensions to ±0.005 mm to ±0.05 mm.' },
   { label: 'PPAP & Lot Documentation', note: 'Complete quality records packaged for prime and Tier-1 approval.' },
 ];
 ---
@@ -92,7 +92,7 @@ const evidenceDocs = [
     keyMetrics={[
       { value: 'AS9100D', label: 'Aerospace QMS Certified' },
       { value: 'MTR', label: 'Heat-Level Traceability' },
-      { value: '±0.005 mm', label: 'CMM-Verified Tolerances' },
+      { value: '±0.005 mm to ±0.05 mm', label: 'CMM-Verified Tolerances' },
       { value: '<48h', label: 'Technical RFQ Response' },
     ]}
     entityChips={['AS9100D QMS', 'Material Traceability', 'CMM Inspection', 'FAIR Reports', 'Risk Management']}

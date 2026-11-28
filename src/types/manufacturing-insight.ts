@@ -62,7 +62,7 @@ export type InsightIntent = 'informational' | 'commercial' | 'transactional';
 export interface QualityMetric {
   /** Human-readable label, e.g. "HPC Pressure". */
   readonly label: string;
-  /** Measured / specified value with unit, e.g. "\u2265 70 bar" or "\u00b10.005 mm". */
+  /** Measured / specified value with unit, e.g. "\u2265 70 bar" or "±0.005 mm to ±0.05 mm". */
   readonly value: string;
   /** Optional comparison / baseline, e.g. "vs 20 bar flood coolant". */
   readonly baseline?: string;

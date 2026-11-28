@@ -84,7 +84,7 @@ The combination of large workpiece mass, demanding tolerances, and difficult-to-
 
 ### Workpiece stability and vibration control
 
-Subsea components are typically machined from large forgings or bar stock — valve bodies exceeding 200 kg, connector hubs 300–500 mm in diameter, manifold blocks requiring 5-axis machining from multiple orientations. Workpiece clamping must resist cutting forces while avoiding distortion of thin-walled sections. Custom hydraulic or pneumatic clamping fixtures with programmable clamping force profiles are used. Where standard vises or chucks are inadequate, vacuum fixturing or magnetic clamping (for magnetic-permitting materials) is applied.
+Subsea components are typically machined from large forgings or bar stock — valve bodies exceeding 200 kg, connector hubs 300–500 mm in diameter, manifold blocks requiring 3/4/5-axis machining from multiple orientations. Workpiece clamping must resist cutting forces while avoiding distortion of thin-walled sections. Custom hydraulic or pneumatic clamping fixtures with programmable clamping force profiles are used. Where standard vises or chucks are inadequate, vacuum fixturing or magnetic clamping (for magnetic-permitting materials) is applied.
 
 ### Chip evacuation and coolant management
 

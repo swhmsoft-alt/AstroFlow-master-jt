@@ -120,7 +120,7 @@ The following checklist covers the critical capability areas that should be conf
 |----------------|-------------------|-------------------------------------------|
 | AS9100D / AS9100 certification | Required | With NADCAP heat treat and NDT scope |
 | High-pressure coolant system | 50 bar minimum | 70 bar through-tool |
-| 5-axis CNC capacity | At least one machine | Multiple machines with in-process probing |
+| 3/4/5-axis CNC capacity | At least one machine | Multiple machines with in-process probing |
 | Ti-6242 process history | At least one completed project | Five or more production programs |
 | Tool coating capability | AlTiN or TiAlN coated carbide | Vendor-specific Ti-6242 grade geometries |
 | Heat treatment furnace | Vacuum furnace with ±5°C uniformity | Certification traceable to AMS 2750 |

@@ -28,7 +28,7 @@ howto:
       url: https://cnc.bozemetal.com/blog/how-to-specify-titanium-cnc-machined-part/#step-1
     - position: 2
       name: "Set GD&T per ASME Y14.5-2018"
-      text: "Apply ASME Y14.5-2018 geometric dimensioning & tolerancing on all critical features. State the datum scheme (typically primary-plane / secondary-axis / tertiary-axis), MMC / LMC / RFS modifiers, and the project tolerance zone (default ±0.1 mm unless otherwise noted; ±0.025 mm for general machined features; ±0.005 mm for aerospace fracture-critical features)."
+      text: "Apply ASME Y14.5-2018 geometric dimensioning & tolerancing on all critical features. State the datum scheme (typically primary-plane / secondary-axis / tertiary-axis), MMC / LMC / RFS modifiers, and the project tolerance zone (default ±0.1 mm unless otherwise noted; ±0.025 mm for general machined features; ±0.005 mm to ±0.05 mm for aerospace fracture-critical features)."
       url: https://cnc.bozemetal.com/blog/how-to-specify-titanium-cnc-machined-part/#step-2
     - position: 3
       name: "Define surface finish and post-processing"
@@ -112,7 +112,7 @@ ALL DIMENSIONS ±0.1 mm UNLESS OTHERWISE NOTED
 GD&T PER ASME Y14.5-2018
 ```
 
-For aerospace fracture-critical features, tighten to ±0.005 mm (or ±0.025 mm for general machined features). For industrial chemical service, ISO 2768 medium is usually acceptable.
+For aerospace fracture-critical features, tighten to ±0.005 mm to ±0.05 mm (or ±0.025 mm for general machined features). For industrial chemical service, ISO 2768 medium is usually acceptable.
 
 **Datum modifiers** — use MMC (Ⓜ) on fastener holes and mating features to allow bonus tolerance as the feature departs from MMC. This lets the supplier hold a looser tolerance on the as-built part without sacrificing functional fit.
 
@@ -244,4 +244,4 @@ Every section in the example above is sourced from real drawings our customers s
 
 ## Author & manufacturing context
 
-This procedure is maintained by the engineering team at Boze Titanium Manufacturing Center (Baoji Boze Metal Products Co., Ltd., Shaanxi, China). Boze operates an AS9100D-certified titanium machining facility with 5-axis Hermle / DMU milling, Mazak turn-mill, Sodick EDM, vacuum heat treatment (AMS 2774), Zeiss CMM inspection, and full AS9102 first-article inspection per the procedure above. We help buyers finalize incomplete drawings before RFQ release, and we maintain a library of ASME Y14.5-2018 drawing templates for common titanium aerospace, medical and chemical-process parts. For a drawing-review session or a sample drawing template, [submit your STEP file and target application for a free manufacturability review](/rfq/).
+This procedure is maintained by the engineering team at Boze Titanium Manufacturing Center (Baoji Boze Metal Products Co., Ltd., Shaanxi, China). Boze operates an AS9100D-certified titanium machining facility with 3/4/5-axis Hermle / DMU milling, Mazak turn-mill, Sodick EDM, vacuum heat treatment (AMS 2774), Zeiss CMM inspection, and full AS9102 first-article inspection per the procedure above. We help buyers finalize incomplete drawings before RFQ release, and we maintain a library of ASME Y14.5-2018 drawing templates for common titanium aerospace, medical and chemical-process parts. For a drawing-review session or a sample drawing template, [submit your STEP file and target application for a free manufacturability review](/rfq/).
