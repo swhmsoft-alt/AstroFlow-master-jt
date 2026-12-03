@@ -65,6 +65,23 @@ interface Props {
    * forwarded to the Offer.
    */
   productDeliveryLeadTime?: string;
+  /**
+   * P0-1 — Opt out of the schema.org Product entity for
+   * `pageType="standard-part-detail"` pages.
+   *
+   * GSC applies the retail product-enhancement check to any page carrying a
+   * Product entity and then requires offers.price / review / aggregateRating /
+   * availability. BOZE is a B2B made-to-order business (per drawing / per
+   * specification) with no retail price, stock SKU or consumer review, so
+   * those fields cannot be provided truthfully — filling them would be
+   * fabricated data. The /mill-products/* product-form procurement pages
+   * therefore suppress Product and carry their entity semantics through
+   * Service + WebPage.mentions instead.
+   *
+   * Omit (default) → Product is emitted as before. /standard-parts/* must
+   * keep Product (genuine piece-goods parts).
+   */
+  suppressProductEntity?: boolean;
   // Phase 2C — tool detail (WebApplication schema entity)
   toolName?: string;
   toolDescription?: string;
@@ -226,6 +243,7 @@ const {
   productHowto,
   productFaqItems,
   productDeliveryLeadTime,
+  suppressProductEntity,
   toolName,
   toolDescription,
   toolCategory,
@@ -321,6 +339,8 @@ const schemaData = {
   productSku, productMaterial, productHowto, productFaqItems,
   // Phase G-2.2 — Offer.deliveryLeadTime for standard-part-detail Product
   productDeliveryLeadTime,
+  // P0-1 — opt out of the Product entity (standard-part-detail only)
+  suppressProductEntity,
   // Phase 2C — tool detail (WebApplication)
   toolName, toolDescription, toolCategory, toolSubCategory, toolRfqPath,
 };

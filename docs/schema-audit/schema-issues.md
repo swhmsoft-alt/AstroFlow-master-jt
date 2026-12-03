@@ -293,3 +293,66 @@ Every HTML page exists in up to 12 language variants. The schema entity graph is
 - ❌ Did not create or delete any dist files.
 
 Phase 2 should be executed only after ChatGPT produces the **Page Type → Entity Type → Schema Governance Matrix** based on this audit.
+
+---
+
+## RESOLVED 2026-12-03 — `/mill-products/` structured-data alignment with `/parts/`
+
+**Scope:** the 9 pages under `src/pages/mill-products/` (hub + 8 detail pages).
+
+### RES-1 — `Product` entity removed from all mill-products pages (P0 class)
+
+- **Root cause:** `src/lib/schema.ts` emitted a `Product` node for the `service-detail` /
+  `products-hub` page types regardless of whether the page described a retail SKU. Every
+  mill-products page therefore triggered the GSC "Product structured-data enhancement"
+  warning (missing `review` / `aggregateRating` / `price` / `priceCurrency` / `availability`).
+- **Fix:** new opt-in input `suppressProductEntity?: boolean` on the schema input type.
+  `buildProduct()` is only called when `!data.suppressProductEntity`.
+  `BaseLayout.astro` forwards the prop. All 9 mill-products pages pass `suppressProductEntity`.
+- **Red line respected:** no fabricated `price`, `priceCurrency`, `availability`, `review`
+  or `aggregateRating` was added anywhere. These are B2B made-to-order pages: no retail price,
+  no ratings.
+- **Blast radius:** default behaviour unchanged. `/standard-parts/*` and every other page
+  still emit `Product`.
+
+### RES-2 — dedicated `mill-products-hub` page type
+
+- `/mill-products/` previously reused the shared `products-hub` type. A dedicated
+  `PageType = 'mill-products-hub'` branch was added in `src/lib/schema.ts` so the
+  mill-products hub can declare `CollectionPage` + `ItemList` + `Service` + `FAQPage`
+  without altering the behaviour of the `/products/` hub.
+- Resulting `@type` set for all 9 pages: `CollectionPage`, `ItemList`, `Service`,
+  `FAQPage`, `WebPage`, `BreadcrumbList`, `Organization` — and no `Product`.
+
+### RES-3 — `WebPage.mentions` added
+
+- All 9 pages now pass `mentions={hubMentionsForCategory('service')}`.
+- `mentions` is emitted by `buildWebPage()` via `refsFromIds()` (`src/lib/entity-graph.ts`),
+  so every mention `@id` resolves to a registered entity `page_url` in
+  `data/entities/entity-registry.json`.
+- This is what replaces the `Product` node as the entity-level signal for these pages.
+
+### RES-4 — hero background image channel (T6)
+
+- `SubpageHero` accepts `backgroundImage`; `src/config/hero.ts` `HERO_CONFIG` now sets it
+  for the mill-products pages whose asset is semantically verified to match the product form:
+  - `/mill-products/bars-rods` -> `titanium-threaded-rod-1m.webp` (rod form)
+  - `/mill-products/plates-sheets` -> `titanium-ballistic-armor-plate.webp` (plate form)
+  - `/mill-products/tubes-pipes` -> `titanium-air-sparger-pipe.webp` (pipe form)
+- **Deliberately NOT wired** (no semantically matching asset available; a wrong-form image is
+  worse than the default): `foil-coils`, `wire`, `mesh`, `ingot`, and the
+  `/mill-products/` hub. `dental-titanium-disc` already had a correct asset.
+- `material` entities remain deferred — no `Material` / `Product` fabrication without
+  first-party evidence.
+
+### RES-5 — regression gate (防复发, T8)
+
+- New script `scripts/check-mill-products-schema.mjs`, wired into `npm run build` as
+  Step 7/7 (also runnable via `npm run check:mill-products-schema`).
+- Asserts, over `dist/mill-products/**`:
+  1. no `Product` node on any page;
+  2. `CollectionPage` + `ItemList` + `Service` + `FAQPage` present on every page;
+  3. `WebPage.mentions` non-empty and every mention resolves to a registered `page_url`;
+  4. the `@type` set is identical across all 9 pages.
+- Any failure exits non-zero, so a regression fails the build instead of surfacing later
+  in GSC.

@@ -24,6 +24,7 @@ import TrustBadges from '../../components/landing/TrustBadges.astro';
 import QualityControl from '../../components/landing/QualityControl.astro';
 import Applications from '../../components/landing/Applications.astro';
 import { HERO_CONFIG } from '../../config/hero';
+import { hubMentionsForCategory } from '../../lib/hub-mentions';
 
 const hero = HERO_CONFIG['/mill-products/ingot'];
 
@@ -155,6 +156,8 @@ const itemListItems = [
   description={pageDescription}
   canonicalURL={canonicalUrl}
   pageType="standard-part-detail"
+  suppressProductEntity
+  mentions={hubMentionsForCategory('service')}
   serviceName="Titanium Ingot Mill Stock"
   serviceDescription="Titanium and titanium alloy ingots to ASTM B977/B977M in CP Grade 1 / 2 / 3 / 4, aerospace Grade 5 (Ti-6Al-4V) UNS R56400, ELI Grade 23 (Ti-6Al-4V ELI) UNS R56401, Grade 7 (Ti-Pd) and Grade 12 (Ti-0.3Mo-0.8Ni). VAR single, double or triple melt routing per AMS 2380. 5-60 kg weight class, Ø150-600 mm cylindrical geometry, as-cast / skin-machined / pickled surface, EN 10204 3.1 certification with heat-level traceability."
   serviceCategory="Raw Materials, Non-Ferrous Metals, Titanium"
@@ -167,7 +170,7 @@ const itemListItems = [
   productDeliveryLeadTime="Quotation-specific"
 >
 
-  <SubpageHero h1={hero.h1} subtitle={hero.subtitle} badge={hero.badge} keyMetrics={hero.keyMetrics} entityChips={hero.entityChips} />
+  <SubpageHero h1={hero.h1} subtitle={hero.subtitle} badge={hero.badge} keyMetrics={hero.keyMetrics} entityChips={hero.entityChips} backgroundImage={hero.backgroundImage} />
 <section id="honest-positioning" class="py-16 lg:py-20" style="background: var(--theme-bg);">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <header class="max-w-3xl">

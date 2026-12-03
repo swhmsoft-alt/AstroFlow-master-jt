@@ -39,6 +39,7 @@ import ImageTextSplit from '../../components/ui/ImageTextSplit.astro';
 import TrustBadges from '../../components/landing/TrustBadges.astro';
 import QualityControl from '../../components/landing/QualityControl.astro';
 import { HERO_CONFIG } from '../../config/hero';
+import { hubMentionsForCategory } from '../../lib/hub-mentions';
 
 const hero = HERO_CONFIG['/mill-products/dental-titanium-disc'];
 
@@ -366,6 +367,8 @@ const geometryDiagrams = [
   description={pageDescription}
   canonicalURL={canonicalUrl}
   pageType="standard-part-detail"
+  suppressProductEntity
+  mentions={hubMentionsForCategory('service')}
   serviceName="Dental Titanium CAD/CAM Disc Blanks"
   serviceDescription="Dental titanium disc blanks for CAD/CAM milling centres, in commercially pure Grade 2 / Grade 4 to ASTM F67 and ISO 5832-2 and Grade 23 Ti-6Al-4V ELI to ASTM F136 and ISO 5832-3. Open-system 98 mm with central register step, Zirkonzahn 95 mm and Amann Girrbach 89 mm with side notch. Vacuum annealed for residual stress relief, EN 10204 3.1 certification with heat-level batch traceability, manufactured under an ISO 13485:2016-certified authorised contract manufacturing partner."
   serviceCategory="Raw Materials, Non-Ferrous Metals, Titanium"

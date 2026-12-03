@@ -85,6 +85,9 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'Titanium Plate & Sheet — Industrial Mill Stock',
     subtitle: 'Precision-rolled titanium plate and sheet in CP Gr1/2/3/4, aerospace Gr5 / Ti-6Al-2Sn-4Zr-2Mo, and corrosion-resistant Gr7 / Gr12. Plate thickness up to 6″ with sheet in the 0.5–4.8 mm range. EN 10204 3.1/3.2 mill certification; standard stock ships in 3–5 days with non-standard alloys and custom rolling in 6–8 weeks.',
     badge: 'Mill Products / Plate & Sheet | AS9100D',
+    // 2026-12-03 T6 — 形态匹配资产（板材形态），实测存在于
+    // public/images/products/titanium-ballistic-armor-plate.webp
+    backgroundImage: '/images/products/titanium-ballistic-armor-plate.webp',
     keyMetrics: [
       { value: '0.5 mm–6″', label: 'Sheet–plate thickness range' },
       { value: '12′×50′', label: 'Max dimensions' },
@@ -105,6 +108,9 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'Titanium Bar & Rod — Industrial Mill Stock',
     subtitle: 'Round, square and hexagonal titanium bar and rod stock in CP Gr1/2, aerospace Gr5 (Ti-6Al-4V), medical Gr23 (Ti-6Al-4V ELI) and corrosion-resistant Gr7 / Gr9 / Gr12. Diameter range Ø3.0–300 mm, centerless-ground and cold-drawn h7–h9 tolerance where specified. EN 10204 3.1 mill certification; standard stock ships in 3–5 days with non-standard alloys and custom heat-treat in 4–6 weeks.',
     badge: 'Mill Products / Bar & Rod | AS9100D',
+    // 2026-12-03 T6 — 形态匹配资产（螺纹棒 / 棒材形态），实测存在于
+    // public/images/products/titanium-threaded-rod-1m.webp
+    backgroundImage: '/images/products/titanium-threaded-rod-1m.webp',
     keyMetrics: [
       { value: 'Ø3.0–300 mm', label: 'Diameter range' },
       { value: 'h7–h9', label: 'Tolerance grade' },
@@ -125,6 +131,9 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'Titanium Tubes & Pipes — Heat Exchanger & Process Mill Stock',
     subtitle: 'Seamless and welded titanium tubes and pipes in CP Gr1/2, near-α Gr9 (Ti-3Al-2.5V), Pd-stabilized Gr7, and Gr12 (Ti-0.3Mo-0.8Ni). OD Ø3–219 mm, WT within ±10% of nominal, lengths up to 18 000 mm. Supplied to ASTM B338 / B861 / B862 with EN 10204 3.1 MTR and 100% eddy-current testing; standard stock ships in 5–7 days with non-standard dimensions and alloy in 6–8 weeks.',
     badge: 'Mill Products / Tubes & Pipes | AS9100D',
+    // 2026-12-03 T6 — 形态匹配资产（管材形态），实测存在于
+    // public/images/products/titanium-air-sparger-pipe.webp
+    backgroundImage: '/images/products/titanium-air-sparger-pipe.webp',
     keyMetrics: [
       { value: 'Ø3–219 mm', label: 'OD range' },
       { value: '±10%', label: 'WT tolerance' },

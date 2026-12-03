@@ -6,6 +6,7 @@ import TrustBadges from '../../components/landing/TrustBadges.astro';
 import QualityControl from '../../components/landing/QualityControl.astro';
 import Applications from '../../components/landing/Applications.astro';
 import { HERO_CONFIG } from '../../config/hero';
+import { hubMentionsForCategory } from '../../lib/hub-mentions';
 
 const hero = HERO_CONFIG['/mill-products/wire'];
 const pageTitle = 'Titanium Wire | ASTM B863 / AMS 4951 | BOZE Metal';
@@ -94,6 +95,8 @@ const itemListItems = [
   description={pageDescription}
   canonicalURL={canonicalUrl}
   pageType="standard-part-detail"
+  suppressProductEntity
+  mentions={hubMentionsForCategory('service')}
   serviceName="Titanium Wire Mill Stock"
   serviceDescription="Industrial titanium wire in coil and straight lengths (0.10-6.0 mm) for welding feedstock, medical device forming, additive-manufacturing feedstock, spring and clip forming, and mesh and filter production. Supplied in CP Gr1 / Gr2 / Gr3 / Gr4, aerospace Gr5 (Ti-6Al-4V), medical Gr23 (Ti-6Al-4V ELI), near-alpha Gr9 (Ti-3Al-2.5V), and corrosion-resistant Gr7 (Ti-Pd). Manufactured to ASTM B863, AMS 4951, AWS A5.16 with EN 10204 3.1 or 3.2 mill certification, full heat-to-wire material traceability."
   serviceCategory="Raw Materials, Non-Ferrous Metals, Titanium"
@@ -112,6 +115,7 @@ const itemListItems = [
     badge={hero.badge}
     keyMetrics={hero.keyMetrics}
     entityChips={hero.entityChips}
+    backgroundImage={hero.backgroundImage}
   />
 
 

@@ -33,6 +33,7 @@ import TrustBadges from '../../components/landing/TrustBadges.astro';
 import QualityControl from '../../components/landing/QualityControl.astro';
 import Applications from '../../components/landing/Applications.astro';
 import { HERO_CONFIG } from '../../config/hero';
+import { hubMentionsForCategory } from '../../lib/hub-mentions';
 
 const pageTitle = 'Titanium Mill Products | Bars, Plates, Tubes & More | BOZE Metal';
 const pageDescription = 'Certified titanium mill products including ingots, bars, plates, tubes, wire, foil and mesh. Multiple grades, ASTM/AMS specifications, MTR traceability and custom sizing from BOZE Metal in Baoji, China.';
@@ -396,7 +397,8 @@ const itemListEntries = productForms.map((p) => ({ name: p.name, url: `${canonic
   title={pageTitle}
   description={pageDescription}
   canonicalURL={canonicalUrl}
-  pageType="products-hub"
+  pageType="mill-products-hub"
+  mentions={hubMentionsForCategory('service')}
   collectionName="Titanium Mill Products Collection"
   collectionDescription={pageDescription}
   itemCount={productForms.length}
@@ -419,6 +421,7 @@ const itemListEntries = productForms.map((p) => ({ name: p.name, url: `${canonic
     badge={hero.badge}
     keyMetrics={hero.keyMetrics}
     entityChips={hero.entityChips}
+    backgroundImage={hero.backgroundImage}
   />
 
   <!-- ═══════════════════════════════════════════════════════════════ -->

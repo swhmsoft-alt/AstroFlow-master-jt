@@ -218,6 +218,7 @@ export type PageType =
   | 'rfq'
   | 'standard-parts-hub'
   | 'standard-part-detail'
+  | 'mill-products-hub'
   | 'generic';
 
 // 鈹€鈹€ Helpers 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
@@ -1325,6 +1326,20 @@ export interface SchemaPageData {
    */
   productDeliveryLeadTime?: string;
   /**
+   * P0-1 -关闭 standard-part-detail 页面的 Product 实体。
+   *
+   * 背景：GSC 对任何带 Product 的页面启动零售商品增强校验，要求
+   * offers.price / review / aggregateRating / availability。本站是 B2B
+   * 出口 + 按图/按样报价，无零售价与用户评价，这些字段无法真实提供，
+   * 补齐即等于伪造数据。故按 schema-issues.md P0-1「修类型不伪造字段」，
+   * 对「按产品形态报价」的采购落地页（/mill-products/*）关闭 Product，
+   * 改由 Service + WebPage.mentions 承载实体语义。
+   *
+   * 仅对 standard-part-detail 生效；/standard-parts/* 保持 Product。
+   * 缺省 undefined → 全站行为零变化。
+   */
+  suppressProductEntity?: boolean;
+  /**
    * Phase 3 -Override howToItem for product-detail pages. When the page has
    * a spec-driven manufacturing_process list, pass it as a HowToItem so the
    * main graph emits a single HowTo entity without a parallel page-level script.
@@ -1579,6 +1594,12 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
     // procurement landing page, not a per-SKU page.
     case 'standard-parts-hub':
     case 'standard-part-detail':
+    // 2026-12-03 — /mill-products/ hub. Dedicated pageType (NOT folded into
+    // 'products-hub', which is shared by the six /products/ hubs and must not
+    // gain a Service entity site-wide). Emits the same shape as /parts/:
+    // CollectionPage + ItemList + Service — no Product (product-form
+    // procurement pages are not retail goods, see P0-1 notes above).
+    case 'mill-products-hub':
       if (data.collectionName) {
         const itemListId = `${data.pageUrl}#item-list`;
         graph.push(buildCollectionPage({
@@ -1618,7 +1639,23 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
       // B2B goods quoted per drawing, so no Offer is emitted at all — the
       // procurement path stays expressed by the Service entity above plus the
       // site-wide Organization.makesOffer / OfferCatalog nodes.
-      if (pageType === 'standard-part-detail') {
+      // P0-1 (2026-12-03): the Product entity is opt-out via
+      // `suppressProductEntity`. Rationale: GSC runs the retail product
+      // enhancement check on ANY page carrying a Product entity and then
+      // demands offers.price / review / aggregateRating / availability.
+      // BOZE is a B2B export + made-to-order business quoting per drawing or
+      // per specification — there is no retail price, no stock SKU and no
+      // consumer review, so those fields cannot be supplied truthfully.
+      // Filling them would mean fabricating data. Instead we fix the TYPE:
+      // the /mill-products/* family (product-form procurement landing pages)
+      // opts out of Product and carries its entity semantics through
+      // Service + WebPage.mentions instead.
+      //
+      // /standard-parts/* keeps Product — those pages describe genuine
+      // piece-goods parts where a Product entity is the correct modelling.
+      // Default (undefined) → `!undefined === true` → behaviour unchanged
+      // for every existing page. Do not remove this switch.
+      if (pageType === 'standard-part-detail' && !data.suppressProductEntity) {
         const productName = data.productName ?? data.serviceName;
         if (productName) {
           graph.push(buildProduct({

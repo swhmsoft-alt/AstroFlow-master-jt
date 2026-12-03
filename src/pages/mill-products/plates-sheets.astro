@@ -13,6 +13,7 @@ import TrustBadges from '../../components/landing/TrustBadges.astro';
 import QualityControl from '../../components/landing/QualityControl.astro';
 import Applications from '../../components/landing/Applications.astro';
 import { HERO_CONFIG } from '../../config/hero';
+import { hubMentionsForCategory } from '../../lib/hub-mentions';
 
 const hero = HERO_CONFIG['/mill-products/plates-sheets'];
 
@@ -121,6 +122,8 @@ const itemListItems = [
   description={pageDescription}
   canonicalURL={canonicalUrl}
   pageType="standard-part-detail"
+  suppressProductEntity
+  mentions={hubMentionsForCategory('service')}
   serviceName="Titanium Plate & Sheet Mill Stock"
   serviceDescription="Industrial titanium plate and sheet stock in CP Gr1/2/3/4, aerospace Gr5 / Ti-6Al-2Sn-4Zr-2Mo, and corrosion-resistant Gr7 / Gr12. Supplied to ASTM B265 / ASME SB265 / AMS 4911 / AMS 4919 with EN 10204 3.1 / 3.2 mill certification. Standard stock 3–5 days; custom rolling 6–8 weeks."
   serviceCategory="Raw Materials > Non-Ferrous Metals > Titanium"
@@ -140,6 +143,7 @@ const itemListItems = [
     badge={hero.badge}
     keyMetrics={hero.keyMetrics}
     entityChips={hero.entityChips}
+    backgroundImage={hero.backgroundImage}
   />
 
   <!-- ═══ S01 What We Don't Cover — Honest Positioning ② ═══ -->

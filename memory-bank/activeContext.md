@@ -1480,3 +1480,31 @@ All four dead links replaced with `/rfq/` (canonical intake) 鈥?preserves conve
 - **遗留**：根目录 85 个 _*.txt/_*.cjs/_*.astro scratch 产物待清理（备份在 Desktop/_scratch_backup_20261128/，736K）；47 个 commit 缺 Phase 标记待补；git push 未执行；生产部署待用户确认。
 
 - ✅ **DENTAL-DISC-REBUILD（2026-11-30）· `/mill-products/dental-titanium-disc/` 重建完成并通过全部门禁** — 页内 M0–M8 九模块骨架、2 张数据表、6 张诚实定位卡、9 条 FAQ、5 条相关链接、RFQ CTA 全部落地；4 张真实实拍照与 3 张 AI 场景图严格分离且互不重复（AI 图 alt/caption 均标注 "not product photography"，不含任何数值）；hero 背景改用真实实拍照 `titanium-dental-disc-98mm-01.webp`（原指向未通过 G7 的 AI 图，已修正并同步 `src/config/hero.ts`）；构建 2388 页通过，`check-undefined-slugs` 0 issue，`check-keyword-map` 0 broken，sitemap 已收录，五入站齐备，移动端 390px 无横向溢出。详见 `memory-bank/progress.md` 同名条目。**未部署**。
+
+## 2026-12-03 — MILL-PRODUCTS-SCHEMA-ALIGNMENT: `/mill-products/` 对齐 `/parts/` 的结构化数据
+
+- **问题**: `/mill-products/` 9 个页面（hub + 8 个 detail）继承了 `service-detail` /
+  `products-hub` 的 `Product` 实体，触发 GSC「Product 结构化数据增强」警告
+  （缺 review / aggregateRating / price / priceCurrency / availability）。
+  B2B 按图定制页没有零售价、也不是被评价的 SKU，**不伪造任何价格/评分字段**。
+- **T1 schema**: `src/lib/schema.ts` 新增 `suppressProductEntity?: boolean`，
+  `buildProduct()` 仅在 `!data.suppressProductEntity` 时调用；默认行为不变，
+  `/standard-parts/*` 仍输出 `Product`。
+- **T2 专用 hub 类型**: 新增 `PageType = 'mill-products-hub'` 独立分支，
+  不改动共享 `/products/` hub 的行为。
+- **T3 mentions**: 9 个页面全部传 `mentions={hubMentionsForCategory('service')}`，
+  由 `buildWebPage()` → `refsFromIds()` 输出，@id 全部可回溯到
+  `data/entities/entity-registry.json` 的 `page_url`。
+- **T6 hero 背景图**: `src/config/hero.ts` 仅对**形态已核实**的 3 个页面接线 —
+  bars-rods → `titanium-threaded-rod-1m.webp`、plates-sheets →
+  `titanium-ballistic-armor-plate.webp`、tubes-pipes → `titanium-air-sparger-pipe.webp`。
+  foil-coils / wire / mesh / ingot / hub **保持默认背景图**（无形态匹配资产，
+  错配图比不配图更糟）。`material` 实体延后处理（缺第一方证据）。
+- **T8 防复发门禁**: 新增 `scripts/check-mill-products-schema.mjs`，
+  挂到 `npm run build` Step 7/7（另有 `npm run check:mill-products-schema`）。
+  断言：无 `Product`；必有 `CollectionPage` + `ItemList` + `Service` + `FAQPage`；
+  `WebPage.mentions` 非空且每个都能解析到注册表 `page_url`；9 页 `@type` 集合完全一致。
+  任一失败 → 退出码非 0，构建期即拦截。
+- **文档**: `docs/schema-audit/schema-issues.md` 新增 RES-1 ~ RES-5 章节。
+- **红线**: 未新增/篡改任何 URL；未伪造 price / rating / review；
+  `dist/` 与既有 `/parts/`、`/standard-parts/*` 行为不受影响。

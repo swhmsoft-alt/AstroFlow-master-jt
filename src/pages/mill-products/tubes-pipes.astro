@@ -13,6 +13,7 @@ import TrustBadges from '../../components/landing/TrustBadges.astro';
 import QualityControl from '../../components/landing/QualityControl.astro';
 import Applications from '../../components/landing/Applications.astro';
 import { HERO_CONFIG } from '../../config/hero';
+import { hubMentionsForCategory } from '../../lib/hub-mentions';
 
 const hero = HERO_CONFIG['/mill-products/tubes-pipes'];
 
@@ -105,6 +106,8 @@ const itemListItems = [
   description={pageDescription}
   canonicalURL={canonicalUrl}
   pageType="standard-part-detail"
+  suppressProductEntity
+  mentions={hubMentionsForCategory('service')}
   serviceName="Titanium Tube and Pipe Mill Stock"
   serviceDescription="Industrial seamless and welded titanium tubes and pipes (O.D. 3-219 mm) for heat-exchanger, condenser, chemical-processing and hydraulic service. Supplied in CP Gr1 or Gr2, near-alpha Gr9 (Ti-3Al-2.5V), Pd-stabilized Gr7, Gr12 (Ti-0.3Mo-0.8Ni), and aerospace Gr5 (Ti-6Al-4V). Manufactured to ASTM B338 or B861 or B862 with EN 10204 3.1 or 3.2 mill certification, 100 percent eddy-current testing, and full heat-to-tube material traceability."
   serviceCategory="Raw Materials, Non-Ferrous Metals, Titanium"
@@ -124,6 +127,7 @@ const itemListItems = [
     badge={hero.badge}
     keyMetrics={hero.keyMetrics}
     entityChips={hero.entityChips}
+    backgroundImage={hero.backgroundImage}
   />
 
 
