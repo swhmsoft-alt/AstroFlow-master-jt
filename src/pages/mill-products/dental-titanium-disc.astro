@@ -1,35 +1,37 @@
 ---
 /**
  * /mill-products/dental-titanium-disc/ — Dental Titanium CAD/CAM Disc Blanks
- * Buyer Search Intelligence Phase G-10 · Mill Products Dental Titanium Disc
  *
- * UI / logic reference: the CAD/CAM disc-blank product family (open-system
- * Ø98 mm, Zirkonzahn Ø95 mm, Amann Girrbach Ø89 mm) as consumed by dental
- * laboratories and milling centres.
+ * Full rebuild 2026-11-30 (docs/2026.11.30/dental-disc-rebuild-plan.md).
+ * 9-module skeleton M0–M8 · 2 tables · differentiated modules.
  *
  * Schema: pageType="standard-part-detail" → CollectionPage + ItemList +
  * Service + Product + FAQPage + BreadcrumbList (auto-emitted via
  * src/lib/schema.ts; F4 compliant, no inline JSON-LD).
- * F2: No new component for a single page. F3: { question, answer } keys.
+ * F2: no new component for a single page. F3: { question, answer } keys.
  * F9: trailing slash on every internal URL.
  *
- * Honest scope (verified 2026-11-03 against src/data/titanium-grades.ts
- * GRADE_DATA SSoT and src/pages/mill-products/ingot.astro):
+ * Honest scope (verified against src/data/titanium-grades.ts GRADE_DATA SSoT):
  * - BOZE Metal is a sourcing + processing partner, NOT a melter and NOT a
  *   disc mill. Disc blanks are machined from sourced bar / plate.
  * - ISO 13485:2016 is held by our AUTHORISED CONTRACT MANUFACTURING PARTNER,
- *   not by Baoji Boze Metal Products Co., Ltd. The partner is authorised to
- *   supply BOZE. We never claim to hold the certificate ourselves, and we
- *   never claim the blank itself is a certified medical device.
+ *   not by Baoji Boze Metal Products Co., Ltd. We never claim to hold the
+ *   certificate ourselves, and we never claim the blank is a registered
+ *   medical device.
  * - Material conformity is carried by ASTM F67 / F136 and ISO 5832-2 /
  *   5832-3 plus EN 10204 3.1 MTR — NOT by the QMS certificate.
- * - Interface brand names (Roland, VHF, Imes-Icore, Yenadent, Zirkonzahn,
- *   Amann Girrbach) appear as published chuck-geometry compatibility
- *   references only; no affiliation or endorsement is implied.
+ * - ASTM E2375 UT is NOT applicable to a solid disc blank (tubular standard).
+ * - Interface brand names identify published chuck geometry only.
  * - No fixed MOQ / lead time — quotation-specific values.
  *
- * Every mechanical and chemistry figure below is sourced from GRADE_DATA
- * (src/data/titanium-grades.ts) — Grade 1 / 2 / 3 / 4 and Grade 23 ELI.
+ * Every mechanical and chemistry figure below is sourced from GRADE_DATA.
+ * AI scene images carry no numeric claims and no structural detail; all
+ * numerals on this page live in the EAV table and the SVG diagrams only.
+ *
+ * Media note 2026-11-30: the AI scene image "dental-disc-hero-mill.webp"
+ * failed G7 visual review (the workpiece rendered as a ring with a large
+ * through hole and was not clamped), so it is NOT referenced on this page.
+ * The hero background therefore uses the real product photograph.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SubpageHero from '../../components/ui/SubpageHero.astro';
@@ -40,234 +42,276 @@ import { HERO_CONFIG } from '../../config/hero';
 
 const hero = HERO_CONFIG['/mill-products/dental-titanium-disc'];
 
-const pageTitle = 'Dental Titanium Discs | CAD/CAM Disc Blanks ASTM F67/F136 | BOZE Metal';
-const pageDescription = 'Dental titanium CAD/CAM disc blanks in CP Grade 1-4 (ASTM F67 / ISO 5832-2) and Grade 23 Ti-6Al-4V ELI (ASTM F136 / ISO 5832-3). Open-system 98 mm, Zirkonzahn 95 mm, Amann Girrbach 89 mm. Vacuum annealed, EN 10204 3.1 MTR with batch traceability.';
+const pageTitle = 'Dental Titanium Disc | CAD/CAM Milling Blank ASTM F67/F136 | BOZE Metal';
+const pageDescription =
+  'Dental titanium CAD/CAM disc blanks (milling blanks, pucks) in CP Grade 2 and Grade 4 to ASTM F67 / ISO 5832-2 and Ti-6Al-4V ELI Grade 23 to ASTM F136 / ISO 5832-3. Open system Ø98 mm with central register step, Zirkonzahn Ø95 mm, Amann Girrbach Ø89 mm. Eight published thicknesses, vacuum annealed, CMM verified, EN 10204 3.1 MTR with heat-level batch traceability.';
 const canonicalUrl = 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/';
 
-// ── S01 Interface geometry matrix (CAD/CAM chuck standards) ─────────────────
-// Diameters are the published blank geometries for each milling system.
-// "Step" = the central register boss that indexes the blank in the chuck;
-// "Side notch" = the peripheral locating feature on the AG blank.
-const interfaceMatrix = [
+// ── M2 · Grade comparison (values from GRADE_DATA SSoT) ─────────────────────
+const gradeComparison = [
+  {
+    grade: 'Grade 2 (CP Ti)',
+    uns: 'R50400',
+    rm: '≥ 345 MPa (50 ksi)',
+    yld: '≥ 275 MPa (40 ksi)',
+    elong: '≥ 20%',
+    hardness: '160–210 HV',
+    o2: '≤ 0.13% typical mill-stock ceiling',
+    verdict: 'Single crowns, general abutments and most prosthetic frameworks. The default CP grade for dental supply.',
+  },
+  {
+    grade: 'Grade 4 (CP Ti)',
+    uns: 'R50700',
+    rm: '≥ 550 MPa (80 ksi)',
+    yld: '≥ 485 MPa (70 ksi)',
+    elong: '≥ 15%',
+    hardness: '160–210 HV',
+    o2: 'Highest CP oxygen ceiling — highest CP strength',
+    verdict: 'Load-bearing implant components and surgical hardware where CP Grade 2 is not strong enough.',
+  },
+  {
+    grade: 'Grade 23 (Ti-6Al-4V ELI)',
+    uns: 'R56401',
+    rm: '≥ 860 MPa (125 ksi)',
+    yld: '≥ 795 MPa (115 ksi)',
+    elong: '≥ 10%',
+    hardness: '30–36 HRC',
+    o2: '≤ 0.13% maximum — extra-low interstitial',
+    verdict: 'Custom implant abutments, screw-retained frameworks and fatigue-critical parts.',
+  },
+];
+
+// ── M2 · Selection decision cards ──────────────────────────────────────────
+const selectionDecisions = [
+  {
+    question: 'Is the part load-bearing and fatigue-critical?',
+    answer: 'If the component carries cyclic load — an implant abutment, a screw-retained framework, an All-on-4/6 bar — specify Ti-6Al-4V ELI Grade 23 to ASTM F136. It holds 860 MPa tensile against 345 MPa for Grade 2.',
+    picks: 'Grade 23 ELI',
+  },
+  {
+    question: 'Is the part a crown or a conventional framework?',
+    answer: 'For single crowns and general prosthetics, CP Grade 2 to ASTM F67 remains the most widely specified dental titanium, with 20% elongation giving the ductility the milling operation needs.',
+    picks: 'Grade 2 CP',
+  },
+  {
+    question: 'Does the blank carry the highest CP strength available?',
+    answer: 'Grade 4 CP Ti raises tensile strength to 550 MPa while keeping 15% elongation. Choose it where strength dominates and Grade 2 ductility is not required.',
+    picks: 'Grade 4 CP',
+  },
+  {
+    question: 'Is the standard the deciding factor, not the number?',
+    answer: 'A Grade 23 callout cannot be satisfied with a Grade 5 UNS number on the mill test report, even when the dimensional results are equivalent. State the standard revision and the UNS number on the order.',
+    picks: 'State the revision',
+  },
+];
+
+// ── M3 · Interface geometry cards (not a table) ─────────────────────────────
+const interfaceCards = [
   {
     system: 'Open system',
-    dia: 'Ø98 mm (nominal)',
+    dia: 'Ø98 mm nominal',
     feature: 'Central register step',
     machines: 'Roland, VHF, Imes-Icore, Yenadent and other open-interface chucks',
-    note: 'The most common CAD/CAM disc geometry. Chucks clamp on the outer diameter with the step locating the blank axially.',
+    note: 'The most common CAD/CAM disc geometry. Chucks clamp on the outer diameter while the step locates the blank axially.',
   },
   {
     system: 'Zirkonzahn system',
     dia: 'Ø95 mm',
     feature: 'Zirkonzahn-specific blank geometry',
     machines: 'Zirkonzahn 3/4/5-axis milling units',
-    note: 'A dedicated interface, not interchangeable with the Ø98 mm open-system blank.',
+    note: 'A dedicated interface. Not interchangeable with the Ø98 mm open-system blank.',
   },
   {
     system: 'Amann Girrbach system',
     dia: 'Ø89 mm',
-    feature: 'Side notch locating feature',
+    feature: 'Peripheral side notch',
     machines: 'Amann Girrbach milling centres',
     note: 'Located by a peripheral notch rather than a central step. Not interchangeable with Ø95 mm or Ø98 mm blanks.',
   },
 ];
 
-// ── S02 Grade × indication matrix (values from GRADE_DATA SSoT) ────────────
-const gradeMatrix = [
+// ── M3 · Published thickness ladder ─────────────────────────────────────────
+const thicknessLadder = ['TK10', 'TK12', 'TK14', 'TK16', 'TK18', 'TK20', 'TK22', 'TK25'];
+
+// ── M4 · Metallurgy control points (cards, not a table) ─────────────────────
+const metallurgyPoints = [
   {
-    family: 'CP Titanium',
-    grade: 'Grade 1',
-    uns: 'R50250',
-    rm: '≥ 240 MPa (35 ksi)',
-    yld: '≥ 170 MPa (25 ksi)',
-    elong: '≥ 24%',
-    o2: 'Lowest interstitial of the CP grades',
-    use: 'High-ductility frameworks, burners, and full-arch structures where formability dominates',
+    element: 'Oxygen (O)',
+    role: 'The dominant solid-solution strengthener in titanium and, at the same time, the primary ductility killer. It raises tensile strength while reducing elongation, toughness and as-machined integrity.',
+    limit: '≤ 0.13% maximum on Grade 23 ELI',
+    std: 'ASTM F136 / ISO 5832-3',
   },
   {
-    family: 'CP Titanium',
-    grade: 'Grade 2',
-    uns: 'R50400',
-    rm: '≥ 345 MPa (50 ksi)',
-    yld: '≥ 275 MPa (40 ksi)',
-    elong: '≥ 20%',
-    o2: 'Typical max 0.13% for mill-stock supply',
-    use: 'Single crowns, abutments and general prosthetics — the most widely specified CP grade',
+    element: 'Nitrogen (N)',
+    role: 'The most damaging interstitial for ductility. Above specification it embeds at grain boundaries and contributes directly to hydrogen-assisted cracking.',
+    limit: 'Held to the low-interstitial envelope; reported on the MTR',
+    std: 'ASTM F136 / ISO 5832-3',
   },
   {
-    family: 'CP Titanium',
-    grade: 'Grade 3',
-    uns: 'R50550',
-    rm: '≥ 450 MPa (65 ksi)',
-    yld: '≥ 380 MPa (55 ksi)',
-    elong: '≥ 18%',
-    o2: 'Elevated by design — solid-solution strengthened',
-    use: 'Higher-load abutments and copings where CP Grade 2 strength is insufficient',
+    element: 'Hydrogen (H)',
+    role: 'Diffuses into titanium during pickling, heat treatment and extended exposure to hydrogen-bearing environments, promoting delayed hydrogen-assisted cracking.',
+    limit: 'Vacuum-annealed processing; reported on the MTR',
+    std: 'ASTM F136 / ISO 5832-3',
   },
   {
-    family: 'CP Titanium',
-    grade: 'Grade 4',
-    uns: 'R50700',
-    rm: '≥ 550 MPa (80 ksi)',
-    yld: '≥ 485 MPa (70 ksi)',
-    elong: '≥ 15%',
-    o2: 'Highest CP oxygen ceiling — highest CP strength',
-    use: 'Load-bearing implant components and surgical hardware; the strongest CP grade',
+    element: 'Iron (Fe)',
+    role: 'A common mill contaminant that forms brittle intermetallic phases, reducing ductility and fatigue life. Fe is the usual difference between a certified implant-grade heat and a general industrial heat.',
+    limit: 'Reported on the MTR against the specification',
+    std: 'ASTM F67 / F136',
   },
   {
-    family: 'α-β ELI alloy',
-    grade: 'Grade 23 (Ti-6Al-4V ELI)',
-    uns: 'R56401',
-    rm: '≥ 860 MPa (125 ksi)',
-    yld: '≥ 795 MPa (115 ksi)',
-    elong: '≥ 10%',
-    o2: '≤ 0.13% maximum — extra-low interstitial',
-    use: 'Implant abutments, screw-retained frameworks and fatigue-critical components',
+    element: 'Carbon (C)',
+    role: 'Forms carbides at grain boundaries when elevated, again reducing toughness and fatigue resistance under cyclic loading.',
+    limit: 'Reported on the MTR against the specification',
+    std: 'ASTM F67 / F136',
   },
 ];
 
-// ── S03 Specification EAV ──────────────────────────────────────────────────
-const specAttributes = [
-  { attr: 'Blank outside diameter', value: 'Ø98 mm open system / Ø95 mm Zirkonzahn / Ø89 mm Amann Girrbach', std: 'CAD/CAM interface geometry' },
-  { attr: 'Blank thickness', value: 'Commonly 10-16 mm; confirmed against machine pocket depth and part height', std: 'Machine capability' },
-  { attr: 'Material grades', value: 'CP Grade 1 / 2 / 3 / 4 and Grade 23 Ti-6Al-4V ELI', std: 'ASTM F67, F136, ISO 5832-2, 5832-3' },
-  { attr: 'Interstitial control (ELI)', value: 'Oxygen ≤ 0.13% maximum on Grade 23; nitrogen, carbon and hydrogen held to the same low-interstitial envelope', std: 'ASTM F136 / ISO 5832-3' },
-  { attr: 'Grain size control', value: 'Fine equiaxed alpha-beta microstructure reported per the accepted grain-size method', std: 'ASTM E112' },
-  { attr: 'Heat treatment', value: 'Vacuum annealing — stress relief at 700-800°C for Grade 23 where specified', std: 'Vacuum cycle per order' },
-  { attr: 'Hardness', value: 'Reported as micro-Vickers or the equivalent scale named on the order', std: 'ASTM E18' },
-  { attr: 'Dimensional inspection', value: 'CMM verification of diameter, thickness, step height and concentricity', std: 'Order specification' },
-  { attr: 'Surface defect inspection', value: 'Dye penetrant inspection where surface-defect acceptance is specified', std: 'ASTM E1417' },
-  { attr: 'Mill certification', value: 'EN 10204 Type 3.1 standard; Type 3.2 with independent witness on request', std: 'EN 10204' },
-  { attr: 'Batch traceability', value: 'Heat identity carried from incoming bar or plate through to the shipped blank', std: 'EN 10204 3.1' },
-  { attr: 'Manufacturing QMS', value: 'Manufactured under an ISO 13485:2016-certified contract manufacturing partner; authorisation available on request', std: 'ISO 13485:2016' },
+// ── M4 · Traceability timeline ─────────────────────────────────────────────
+const timelineSteps = [
+  { stage: 'Mill heat', detail: 'Material produced and certified at the mill; the heat identity and its chemistry enter the order basis.' },
+  { stage: 'Incoming bar / plate', detail: 'Certified stock received against the named grade and standard revision; heat identity recorded on the MTR.' },
+  { stage: 'Water cut & turn milling', detail: 'Blanks cut from certified plate and machined to the interface geometry and tolerance in one setup.' },
+  { stage: 'Vacuum annealing', detail: 'Residual stress relieved so the disc does not move or distort under a five-axis finishing cut.' },
+  { stage: 'CMM verification', detail: 'Diameter, thickness, step height and concentricity measured against the order specification.' },
+  { stage: 'Marking & release', detail: 'Laser marking of grade, size and unique heat-lot number on the rim, with the 3.1 MTR released against the same reference.' },
 ];
 
-// ── S04 Order basis — what to fix before quoting ───────────────────────────
-const orderBasis = [
-  { title: 'Interface and machine', body: 'Name the milling system and the exact blank diameter and feature geometry it expects. A Ø98 mm blank will not enter a Ø95 mm or Ø89 mm chuck, and the mismatch is discovered at the machine, not at the purchasing desk.' },
-  { title: 'Grade and specification', body: 'State the grade and the governing standard revision — ASTM F67 or ASTM F136 for the material, or the ISO 5832-2 / 5832-3 equivalent. Grade 2 and Grade 23 are not interchangeable in a clinical supply chain even when dimensions match.' },
-  { title: 'Blank geometry', body: 'Give the thickness and the machined-part height the laboratory intends to produce, so the blank can be sized against the machine pocket and the planned restoration height.' },
-  { title: 'Documentation scope', body: 'Define the mill certification level, the traceability granularity, the inspection characteristics required and the third-party witness arrangement before the order is placed.' },
+// ── M5 · EAV specification table (16 rows, with Source column) ─────────────
+const eavRows = [
+  { attr: 'Product Category', value: 'CAD/CAM Dental Milling Blank / Medical Titanium Ingot Disc', std: '—', source: 'Published catalogue' },
+  { attr: 'Material Grades', value: 'Ti-6Al-4V ELI (Grade 23); CP Titanium (Grade 2, Grade 4)', std: 'ASTM F136 / F67', source: 'Published catalogue' },
+  { attr: 'Applicable Standards', value: 'ASTM F136, ISO 5832-3 (ELI); ASTM F67, ISO 5832-2 (CP Ti)', std: '—', source: 'GRADE_DATA SSoT' },
+  { attr: 'Quality Management System', value: 'Manufactured under an ISO 13485:2016-certified authorised contract manufacturing partner', std: 'ISO 13485:2016', source: 'Partner arrangement' },
+  { attr: 'Standard Outer Diameters', value: 'Ø98 mm nominal (central register step); Ø95 mm Zirkonzahn; Ø89 mm Amann Girrbach', std: 'CAD/CAM interface geometry', source: 'Published catalogue' },
+  { attr: 'Standard Thicknesses', value: 'TK10, TK12, TK14, TK16, TK18, TK20, TK22, TK25', std: '—', source: 'Published catalogue' },
+  { attr: 'Dimensional Tolerances', value: 'Diameter ±0.05 mm; Thickness ±0.05 mm; Parallelism ≤ 0.02 mm', std: 'Order specification', source: 'Published catalogue' },
+  { attr: 'Tensile Strength (Ti-6Al-4V ELI)', value: '≥ 860 MPa (125 ksi), annealed', std: 'ASTM F136', source: 'GRADE_DATA SSoT' },
+  { attr: 'Yield Strength (Ti-6Al-4V ELI)', value: '≥ 795 MPa (115 ksi), 0.2% offset', std: 'ASTM F136', source: 'GRADE_DATA SSoT' },
+  { attr: 'Elongation (Ti-6Al-4V ELI)', value: '≥ 10% (in 4D)', std: 'ASTM F136', source: 'GRADE_DATA SSoT' },
+  { attr: 'Fracture Toughness (Ti-6Al-4V ELI)', value: 'KIC 70–85 MPa√m', std: 'ASTM F136', source: 'GRADE_DATA SSoT' },
+  { attr: 'Hardness', value: '30–36 HRC (ELI); 160–210 HV (CP Gr2–4)', std: 'ASTM E18', source: 'GRADE_DATA SSoT' },
+  { attr: 'Surface Finish', value: 'Precision CNC turned & ground, Ra ≤ 0.8 μm, burr-free, oil-free', std: 'Order specification', source: 'Published catalogue' },
+  { attr: 'Inspection Methods', value: 'CMM dimensional; ASTM E112 grain size; ASTM E18 hardness; ASTM E1417 dye penetrant where specified. UT per ASTM E2375 not applicable to a solid disc blank', std: 'ASTM E112 / E18 / E1417', source: 'Corrected' },
+  { attr: 'Traceability Marking', value: 'Laser-engraved grade, size and unique heat-lot number on the rim; EN 10204 3.1 MTR', std: 'EN 10204 3.1', source: 'Published catalogue' },
+  { attr: 'Clinical Applications', value: 'Custom implant abutments, crowns, multi-unit bridges, All-on-4/6 implant bars', std: '—', source: 'Published catalogue' },
 ];
 
-// ── S05 Chemistry control (interstitials that separate medical from industrial) ──
-const chemistryControls = [
-  { element: 'Oxygen (O)', role: 'Primary solid-solution strengthener in titanium and the dominant ductility killer. It raises tensile strength and simultaneously reduces elongation, toughness and as-machined integrity.', limit: '≤ 0.13% max on Grade 23 ELI', std: 'ASTM F136 / ISO 5832-3' },
-  { element: 'Nitrogen (N)', role: 'The most damaging interstitial for ductility. Above specification it embeds at grain boundaries and is a primary contributor to hydrogen-assisted cracking and embrittlement.', limit: 'Held to the low-interstitial envelope; reported on the MTR', std: 'ASTM F136 / ISO 5832-3' },
-  { element: 'Hydrogen (H)', role: 'Diffuses into titanium during pickling, heat treatment and extended exposure to hydrogen-bearing environments, promoting delayed hydrogen-assisted cracking.', limit: 'Vacuum-annealed processing; reported on the MTR', std: 'ASTM F136 / ISO 5832-3' },
-  { element: 'Iron (Fe)', role: 'A common mill contaminant that forms brittle intermetallic phases, reducing ductility and fatigue life. Fe is the usual difference between a certified implant-grade heat and a general industrial heat.', limit: 'Reported on the MTR against the specification', std: 'ASTM F67 / F136' },
-  { element: 'Carbon (C)', role: 'Forms carbides at grain boundaries when elevated, again reducing toughness and fatigue resistance under cyclic loading.', limit: 'Reported on the MTR against the specification', std: 'ASTM F67 / F136' },
+// ── M6 · Milling guidance: Do / Don't ─────────────────────────────────────
+const millingDo = [
+  'Keep the cutting speed clearly below the equivalent steel value. Titanium moves heat into the workpiece rather than into the chip.',
+  'Keep the feed per tooth stable and relatively high for the tool diameter. A light, dwelling feed work-hardens CP titanium and accelerates edge breakdown.',
+  'Deliver coolant at the cutting edge under real pressure — flood or through-spindle. Starved cooling is the most frequent cause of titanium edge burn.',
+  'Use sharp, positive-rake carbide or variable-helix tooling in a rigid setup. Variable helix spreads engagement and lowers edge heat concentration.',
+  'Rough the blank after vacuum annealing, so residual stress is already gone before the laboratory commits to abutment geometry.',
+];
+const millingDont = [
+  'Do not take the surface speed from a generic table. The correct value depends on machine rigidity, holder length, tool diameter and blank grade.',
+  'Do not reduce the feed to "protect" a thin disc. Excessive feed on a thin blank risks deflection and step breakout instead of preventing it.',
+  'Do not accept intermittent or absent coolant delivery. If through-tool supply is unavailable, confirm the alternative before the parameter set is committed.',
+  'Do not select a coated grade by habit. Coating choice is a function of the specific alloy, the cut length and the coolant present.',
+  'Do not assume the grade designation implies stress relief. Residual stress relief is specified per order, not inherited from the material name.',
 ];
 
-// ── S06 Machining envelope (relative guidance — no absolute sfm/f fabricated) ──
-const millingEnvelope = [
-  { parameter: 'Cutting speed', guidance: 'Reduce relative to steel on the same machine and the same tool material. Titanium generates heat at the cutting edge faster than steel because of its low thermal conductivity and its tendency to work-harden under dwell.', boundary: 'The absolute surface speed is set by machine rigidity, holder length, tool diameter and the blank grade — not by a table value.' },
-  { parameter: 'Feed per tooth', guidance: 'Keep the feed per tooth stable and relatively high for the tool diameter rather than reducing it. A light, dwelling feed promotes work hardening and accelerates edge breakdown on CP titanium.', boundary: 'Excessive feed on a thin disc risks deflection and step breakout; the acceptable combination is confirmed during the setup review.' },
-  { parameter: 'Coolant delivery', guidance: 'Flood or through-spindle coolant with sufficient pressure to reach the cutting edge and the full tooth space. Intermittent or starved cooling is the most common cause of titanium edge burn.', boundary: 'Coolant delivery capability varies by machine and by holder; confirm whether through-tool supply is available before the parameter set is committed.' },
-  { parameter: 'Tool strategy', guidance: 'Sharp, positive-rake carbide or a variable-helix geometry suited to titanium, with a rigid setup. Variable helix spreads engagement along the edge and reduces the heat concentration that causes burn.', boundary: 'Coated tooling selection is a function of the specific alloy, the cut length and the coolant present.' },
-  { parameter: 'Blank stability', guidance: 'Vacuum annealing before roughing removes residual stress from the machining of the blank itself, so the disc does not move or distort once the laboratory begins cutting abutment geometry.', boundary: 'Residual stress relief is specified per order; it is not implied by the grade designation alone.' },
+// ── M7 · Honest positioning cards ──────────────────────────────────────────
+const honestCards = [
+  {
+    icon: '🏥',
+    title: 'Not a medical device registration',
+    body: 'A titanium blank is a semi-finished material product. It carries material conformity to ASTM F67 or ASTM F136, not a device approval. Device-level certification, clinical validation and CE or FDA registration remain the responsibility of the dental laboratory or manufacturer who mills the final restoration.',
+  },
+  {
+    icon: '📜',
+    title: 'The ISO 13485 certificate is the partner’s',
+    body: 'Manufacturing is performed under a contract manufacturing partner that holds ISO 13485:2016 and is authorised to supply BOZE. The certificate is issued to that partner, not to Baoji Boze Metal Products Co., Ltd. The certificate scope and the authorisation letter are available on request.',
+  },
+  {
+    icon: '🏭',
+    title: 'Not a disc mill',
+    body: 'We do not roll or press titanium disc. Discs are sourced as bar and plate and machined to the interface geometry. Our scope is grade and specification review, interface geometry agreement, machining coordination, inspection, documentation and shipment.',
+  },
+  {
+    icon: '🤝',
+    title: 'Brand names identify geometry only',
+    body: 'Roland, VHF, Imes-Icore, Yenadent, Zirkonzahn and Amann Girrbach are referenced solely to identify the published chuck geometry each blank is machined to. No affiliation, partnership or endorsement by those manufacturers is claimed or implied.',
+  },
+  {
+    icon: '🦷',
+    title: 'Not finished prosthetics',
+    body: 'We supply the starting blank. Crowns, abutments, full-arch frameworks, screw-retained prostheses and any other finished restoration are milled from it by the dental laboratory or milling centre that owns the machine.',
+  },
+  {
+    icon: '⏱️',
+    title: 'No fixed MOQ or lead time',
+    body: 'Minimum order quantity and schedule depend on grade, interface geometry, blank dimensions, quantity, current bar and plate availability and the machining plan. Treat them as quotation-specific values confirmed during engineering review.',
+  },
 ];
 
-// ── S07 Evidence / traceability cards ─────────────────────────────────────
-const evidenceCards = [
-  { icon: '🧾', title: 'EN 10204 3.1 mill test report', body: 'Every batch ships with a 3.1 MTR declaring the chemistry and mechanical results of the actual heat. Type 3.2 with an independent inspection witness can be arranged where the customer process requires it.' },
-  { icon: '🔗', title: 'Heat-to-blank batch traceability', body: 'The incoming bar or plate heat identity is carried through machining, inspection and shipment, so the certificate, the geometry and the blank can be reconciled against one order basis.' },
-  { icon: '🏥', title: 'ISO 13485 partner arrangement', body: 'Disc blanks are manufactured under a contract manufacturing partner holding ISO 13485:2016, authorised to supply BOZE. The certificate scope and the authorisation letter are available on request. The certificate is issued to the partner, not to Baoji Boze Metal Products Co., Ltd.' },
-  { icon: '🔬', title: 'Material, not device, conformity', body: 'The blank conforms to the material standards ASTM F67 or ASTM F136 and the ISO 5832-2 / 5832-3 equivalents. A material conformity statement is not a finished medical device approval, and device-level certification remains with the dental laboratory or manufacturer.' },
-];
-
-// ── S08 Before you order ──────────────────────────────────────────────────
-const orderControls = [
-  { title: 'Verify the interface', body: 'Confirm the blank diameter and locating feature against the actual machine model before the order, not against the reseller listing.' },
-  { title: 'Name the standard revision', body: 'ASTM F67 and ASTM F136 have revisions, and the MTR must declare the revision in force for the order. State it explicitly.' },
-  { title: 'Confirm the documentation set', body: 'Agree the mill certification level, the inspection characteristics and the third-party witness requirement in advance of manufacture.' },
-  { title: 'Separate material from device claims', body: 'Ask for material conformity to ASTM F67 / F136 and the material test report. A QMS certificate is a different document answering a different question.' },
-];
-
-// ── S09 Supply chain ───────────────────────────────────────────────────────
-const supplyChain = [
-  { icon: '🏭', title: 'Material sourcing', body: 'CP Grade 1-4 and Grade 23 ELI bar and plate are sourced against the specification named on the order, with the mill identity recorded on the MTR.' },
-  { icon: '⚙️', title: 'Precision machining', body: 'Blanks are turned and milled to the interface geometry and tolerance, with the register step and locating features produced in the same setup as the face and OD.' },
-  { icon: '🌡️', title: 'Vacuum processing', body: 'Vacuum annealing relieves residual stress so the disc stays dimensionally stable under the load of a five-axis finishing cut.' },
-  { icon: '🔍', title: 'Inspection and release', body: 'CMM dimensional verification, hardness and surface condition checks against the order, with the document pack released against the same order reference.' },
-];
-
-// ── S10 Comparison (disc blank vs bar vs plate) ───────────────────────────
-const formComparison = [
-  { form: 'Dental titanium disc blank', body: 'A finished, ready-to-clamp circular blank sized to a specific CAD/CAM chuck geometry. The laboratory buys this when it mills prosthetic restorations and does not want to cut blanks itself.', href: '/mill-products/dental-titanium-disc/' },
-  { form: 'Bar and rod stock', body: 'Cut lengths of round, square or hexagonal stock for general CNC machining. The right choice when the laboratory machines the blank from solid stock in-house.', href: '/mill-products/bars-rods/' },
-  { form: 'Plate and sheet stock', body: 'Rolled flat stock for fabricated structures. Used when the component is a plate- or sheet-derived part rather than a chuck-held round blank.', href: '/mill-products/plates-sheets/' },
-];
-
-// ── S11 FAQ (F3: { question, answer } keys only) ───────────────────────────
+// ── M8 · FAQ (F3: { question, answer } keys only) ───────────────────────────
 const faqItems = [
-  { question: 'What material grades are available for dental titanium discs?', answer: 'Commercially pure Grade 1, 2, 3 and 4 to ASTM F67 and ISO 5832-2, and Grade 23 Ti-6Al-4V ELI to ASTM F136 and ISO 5832-3. Grade 2 is the most widely specified CP grade for crowns and abutments; Grade 23 ELI is specified for implant abutments and screw-retained frameworks where fatigue-critical behaviour matters. The grade, the standard revision and the mechanical results must all be declared on the mill test report for the order.' },
+  { question: 'What is a dental titanium disc blank?', answer: 'It is a precision-machined circular ingot — also sold as a CAD/CAM milling blank or puck — sized to a specific dental milling chuck geometry so a laboratory can clamp it and mill restorations directly. The dental titanium disc is delivered ready-to-clamp: the outer diameter, the locating feature and the face finish are already produced, so the laboratory machines the restoration rather than making its own blank.' },
+  { question: 'Which material grades can a dental titanium disc be supplied in?', answer: 'Ti-6Al-4V ELI (Grade 23) to ASTM F136 and ISO 5832-3, and commercially pure titanium in Grade 2 and Grade 4 to ASTM F67 and ISO 5832-2. Grade 2 is the most widely specified CP grade for crowns and abutments; Grade 23 ELI is specified for implant abutments and screw-retained frameworks where fatigue-critical behaviour matters. The grade, the standard revision and the mechanical results must all be declared on the mill test report for the order.' },
   { question: 'What diameter blanks fit my CAD/CAM machine?', answer: 'Three published interfaces are supplied: the open system at Ø98 mm nominal with a central register step, the Zirkonzahn system at Ø95 mm, and the Amann Girrbach system at Ø89 mm with a peripheral side notch. The Ø98 mm open blank fits Roland, VHF, Imes-Icore and Yenadent chucks. These geometries are not interchangeable, and the brand names are referenced only to identify the published chuck geometry — they imply no affiliation or endorsement.' },
   { question: 'Is your ISO 13485 certification available for dental titanium discs?', answer: 'The manufacturing is performed by our authorised contract manufacturing partner, which holds ISO 13485:2016. The certificate is issued to that partner, not to Baoji Boze Metal Products Co., Ltd., and the authorisation letter and the certificate scope are available on request. We do not claim to hold the certificate ourselves. For the product itself, material conformity is carried by ASTM F67 or ASTM F136, the ISO 5832-2 or 5832-3 equivalent, and the EN 10204 3.1 mill test report.' },
-  { question: 'What mechanical properties should I expect from a Grade 23 ELI dental disc?', answer: 'For Grade 23 Ti-6Al-4V ELI in the annealed condition: minimum tensile strength 860 MPa (125 ksi), minimum yield strength at 0.2% offset 795 MPa (115 ksi), minimum elongation 10%, and fracture toughness KIC of 70-85 MPa√m. For commercially pure Grade 2 the corresponding minima are 345 MPa tensile, 275 MPa yield and 20% elongation. These are typical annealed-condition minima; the actual values for your order are the ones declared on the mill test report.' },
+  { question: 'What mechanical properties should I expect from a Grade 23 ELI dental disc?', answer: 'For Grade 23 Ti-6Al-4V ELI in the annealed condition: minimum tensile strength 860 MPa (125 ksi), minimum yield strength at 0.2% offset 795 MPa (115 ksi), minimum elongation 10%, and fracture toughness KIC of 70–85 MPa√m. For commercially pure Grade 2 the corresponding minima are 345 MPa tensile, 275 MPa yield and 20% elongation. These are typical annealed-condition minima; the actual values for your order are the ones declared on the mill test report.' },
   { question: 'How is oxygen and other interstitial content controlled?', answer: 'Oxygen is the dominant interstitial in titanium and the primary determinant of the ductility-versus-strength trade-off. Grade 23 ELI is held to a maximum oxygen content of 0.13%, and nitrogen, carbon and hydrogen are controlled to the same low-interstitial envelope. On commercially pure Grade 2, mill-stock supply is typically at a 0.13% maximum. Every heat is reported against the specification on the mill test report, and it is that declared result which governs acceptance rather than the grade name alone.' },
   { question: 'What inspection is performed on the blanks before shipment?', answer: 'Dimensional verification by CMM covering outside diameter, thickness, register step height and concentricity, plus hardness reported per ASTM E18 and surface condition verified against the order. Dye penetrant inspection to ASTM E1417 is applied where surface-defect acceptance is specified. Ultrasonic testing to ASTM E2375 is not applicable to a solid disc blank, because that standard addresses tubular product and a solid blank has no internal geometry to interrogate. Any additional inspection scope is agreed on the order.' },
   { question: 'How should titanium disc blanks be milled to avoid tool wear?', answer: 'Three principles govern the setup. Keep the cutting speed well below the equivalent steel value, because titanium moves heat into the workpiece rather than into the chip. Keep the feed per tooth stable and relatively high for the tool diameter rather than reducing it, since a light dwelling feed work-hardens CP titanium and accelerates edge breakdown. Deliver coolant at the cutting edge under pressure, either flood or through-spindle, because starved cooling is the most frequent cause of titanium edge burn. Variable-helix tooling and a rigid setup complete the strategy. Absolute surface speeds and feeds are confirmed against your machine rigidity, holder, tool diameter and blank grade during the setup review rather than taken from a generic table.' },
   { question: 'What are the minimum order quantity and lead time?', answer: 'Both are quotation-specific. They depend on the grade, the interface geometry, the blank dimensions, the quantity, the current bar and plate availability and the machining capacity of the order. Sample quantities are generally reviewable for engineering evaluation. Treat the confirmed values in the quotation as the operative figures rather than treating any published lead time as a commitment.' },
 ];
 
-// ── S02b Product card — Dental Titanium Disc 98 mm CAD-CAM ─────────────────
-// Catalogue parameters for the flagship Ø98 mm open-system blank, as published
-// on the BOZE CNC-Ti product listing. The commercial rows (MOQ / lead time /
-// payment / certification wording) are that catalogue's own baseline and are
-// reconciled with the page-level honest-positioning statement below:
-// the blank is NOT a device-registered product, and the confirmed values for a
-// specific order are those in the quotation.
+// ── M8 · Related outbound (Tier 1 anchors) ──────────────────────────────────
+const relatedLinks = [
+  { title: 'All Titanium Mill Products', desc: 'Ingots, bars, plates, tubes, wire, foil, mesh and dental discs from one sourcing partner.', href: '/mill-products/' },
+  { title: 'Titanium Bar & Rod Stock', desc: 'The upstream stock for laboratories that cut their own blanks in-house.', href: '/mill-products/bars-rods/' },
+  { title: 'Titanium Grade Library', desc: 'Grade 2 / Grade 4 and Grade 23 ELI chemistry, standards and property references.', href: '/materials/' },
+  { title: 'Material Traceability', desc: 'How heat and lot identity is carried from incoming material to shipment.', href: '/capabilities/traceability/' },
+  { title: 'Request a Quotation', desc: 'Send the interface, grade, geometry and documentation scope for engineering review.', href: '/rfq/' },
+];
+
+// ── CollectionPage / ItemList data (auto-emitted via schema.ts) ────────────
+const itemListItems = [
+  { name: 'Dental Titanium Disc 98 mm CAD-CAM — Product Specification', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#product' },
+  { name: 'Open System Titanium Disc Blank 98 mm', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#geometry' },
+  { name: 'Zirkonzahn System Titanium Disc Blank 95 mm', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#geometry' },
+  { name: 'Amann Girrbach System Titanium Disc Blank 89 mm', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#geometry' },
+  { name: 'Commercially Pure Titanium Dental Disc ASTM F67', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#grade-selection' },
+  { name: 'Grade 23 Ti-6Al-4V ELI Dental Disc ASTM F136', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#grade-selection' },
+  { name: 'Dental Titanium Disc Chemical Composition Control', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#metallurgy' },
+  { name: 'Milling Guidelines for Titanium Disc Blanks', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#milling' },
+];
+
+// ── M1 · Product module content ────────────────────────────────────────────
 const productCard = {
   eyebrow: 'Product — Dental Titanium Disc 98 mm CAD-CAM',
-  title: 'Dental Titanium Disc 98 mm CAD-CAM — The Ø98 mm Open-System Blank',
+  title: 'The Ø98 mm Open-System Blank, Ready to Clamp',
   body:
-    'Our Ø98 mm disc is the open-system CAD/CAM blank made for guided dental milling: ' +
-    'the diameter and the locating feature that a standard open-interface chuck actually ' +
-    'engages, delivered as a ready-to-clamp blank so the laboratory mills restorations ' +
-    'rather than cutting its own discs. It is sourced as certified plate, water-cut and ' +
-    'turn-milled to the published interface geometry, then vacuum annealed and ' +
-    'dimensionally verified before release.',
+    'The dental titanium disc is a precision-machined circular ingot — a CAD/CAM milling blank, also sold as a puck — ' +
+    'sized to the chuck geometry a dental milling centre actually engages. This Ø98 mm open-system blank is water-cut ' +
+    'from certified plate and turn-milled to the published interface geometry, then vacuum annealed and dimensionally ' +
+    'verified, so the laboratory clamps it and mills the restoration instead of cutting its own blank.',
   bullets: [
-    'Premium material — supplied in CP Grade 2 to ASTM F67 and in Grade 23 Ti-6Al-4V ELI to ASTM F136, both with biocompatibility and mechanical properties suited to implant and prosthetic use',
-    'Certified quality — manufactured to ASTM F67 and ASTM F136 under an ISO 13485:2016-certified authorised contract manufacturing partner',
-    'High durability — a stable, stress-relieved blank with the wear resistance and mechanical stability needed for long-lasting restorations',
-    'Versatile applications — full-arch restorations, implant-supported bridges, custom abutments and denture frameworks',
-    'Broad compatibility — suits the major open-interface milling systems, with the Ø98 mm geometry matching the published chuck standard',
+    'Two material families — CP Grade 2 to ASTM F67 for crowns and general frameworks, Grade 23 Ti-6Al-4V ELI to ASTM F136 for implant abutments and fatigue-critical parts',
+    'One order basis — the heat identity of the incoming plate is carried through to the shipped blank and onto the EN 10204 3.1 mill test report',
+    'Verified geometry — outside diameter, thickness, register step height and concentricity confirmed on a CMM before release',
+    'Stress-relieved condition — vacuum annealing removes the residual stress from machining the blank itself, so the disc does not move under a five-axis finishing cut',
+    'Ready-to-clamp delivery — the outer diameter, the locating feature and the face finish are already produced, burr-free and oil-free',
   ],
   ctaLabel: 'Request a quotation for this disc',
   ctaHref: '/rfq/',
 };
 
-// ── S02c Product Introduction — the published catalogue parameter set ───────
-const productIntroduction = [
-  { attr: 'Material', value: 'GR2 (CP Grade 2) / GR5 ELI / TC4 ELI / GR23 (Ti-6Al-4V ELI)', note: 'ASTM F67 for CP, ASTM F136 for the ELI alloy' },
-  { attr: 'Dimension', value: 'Ø98 mm × TK 10–25 mm', note: 'Ø98 mm open-system nominal geometry' },
-  { attr: 'Standard', value: 'ASTM F136 / ASTM F67', note: 'ISO 5832-3 and ISO 5832-2 equivalents' },
-  { attr: 'Processing', value: 'Water cutting and turn milling', note: 'Blanks cut from certified plate, then machined to the interface geometry' },
-  { attr: 'Surface', value: 'Polished or machined', note: 'Specified per order against the machining route' },
-  { attr: 'MOQ', value: '30 pieces', note: 'Catalogue baseline for this item; the confirmed quantity is set in the quotation' },
-  { attr: 'Delivery time', value: '1–3 days ready for shipment', note: 'Catalogue baseline from released stock; the confirmed schedule is set in the quotation' },
-  { attr: 'Customizable', value: 'Dimension, logo, package', note: 'OEM/ODM marking, engraving and packing options' },
-  { attr: 'Payment terms', value: '70% advance payment, balance before delivery', note: 'Standard terms for catalogue orders' },
-  { attr: 'Certified by', value: 'ISO 9001:2015 quality management, with manufacturing under an ISO 13485:2016 partner', note: 'The blank carries material conformity, not device registration — see the note below' },
-];
-
 // Published thickness ladder for the Ø98 mm blank (mm).
 const availableThicknesses = ['TK10', 'TK12', 'TK14', 'TK16', 'TK18', 'TK20', 'TK22', 'TK25'];
 
-// Product photography — real BOZE CNC-Ti Ø98 mm dental disc blanks.
+// Real product photography — genuine BOZE CNC-Ti Ø98 mm dental disc blanks.
+// The "BOZE CNC-Ti" corner mark is intentional and is preserved as-is.
+// Four real product photographs exist. Allocation (no duplicate, each used once):
+//   - 01 pair of blanks  → SubpageHero background (see src/config/hero.ts)
+//   - 02 single close-up → ImageTextSplit (M1 split module)
+//   - 03 thickness view  → this gallery
+//   - 04 stacked blanks  → this gallery
 const productImages = [
-  {
-    src: '/images/products/titanium-dental-disc-98mm-01.webp',
-    alt: 'Two Ø98 mm titanium dental CAD/CAM disc blanks, machined faces with concentric turning marks',
-    caption: 'Pair of Ø98 mm blanks, machined face',
-  },
-  {
-    src: '/images/products/titanium-dental-disc-98mm-02.webp',
-    alt: 'Single Ø98 mm titanium dental CAD/CAM disc blank with polished rim and machined face',
-    caption: 'Single blank, polished rim and machined face',
-  },
   {
     src: '/images/products/titanium-dental-disc-98mm-03.webp',
     alt: 'Two Ø98 mm titanium dental disc blanks at different thicknesses showing the machined edge profile',
@@ -280,26 +324,40 @@ const productImages = [
   },
 ];
 
-// ── S12 Related outbound (Tier 1 anchors) ──────────────────────────────────
-const relatedLinks = [
-  { title: 'All Titanium Mill Products', desc: 'Ingots, bars, plates, tubes, wire, foil, mesh and dental discs from one sourcing partner.', href: '/mill-products/' },
-  { title: 'Titanium Bar & Rod Stock', desc: 'The upstream stock for laboratories that cut their own blanks in-house.', href: '/mill-products/bars-rods/' },
-  { title: 'Titanium Grade Library', desc: 'Grade 1 / 2 / 3 / 4 and Grade 23 ELI chemistry, standards and property references.', href: '/materials/' },
-  { title: 'Material Traceability', desc: 'How heat and lot identity is carried from incoming material to shipment.', href: '/capabilities/traceability/' },
-  { title: 'Request a Quotation', desc: 'Send the interface, grade, geometry and documentation scope for engineering review.', href: '/rfq/' },
-];
+// ── AI scene images ─────────────────────────────────────────────────────────
+// These are AI-GENERATED SCENE ILLUSTRATIONS, not real product photography.
+// They carry no dimensions, tolerances, batch numbers or structural detail.
+// The hero-mill variant failed G7 visual review and is deliberately unused.
+const aiScenes = {
+  anneal: {
+    src: '/images/products/dental-disc/dental-disc-vacuum-anneal.webp',
+    alt: 'AI-generated scene illustration: circular titanium disc blanks resting on a vacuum annealing fixture inside a clean industrial furnace chamber',
+    caption: 'Scene illustration — vacuum annealing of disc blanks (AI-generated, illustrative; not product photography)',
+  },
+  cmm: {
+    src: '/images/products/dental-disc/dental-disc-cmm-lab.webp',
+    alt: 'AI-generated scene illustration: a coordinate measuring machine probe inspecting a circular titanium disc blank on a granite inspection table in a metrology laboratory',
+    caption: 'Scene illustration — CMM dimensional verification (AI-generated, illustrative; not product photography)',
+  },
+  coolant: {
+    src: '/images/products/dental-disc/dental-disc-coolant-swarf.webp',
+    alt: 'AI-generated scene illustration: a carbide end mill cutting a circular titanium disc blank with coolant at the cutting edge and curled bright titanium swarf',
+    caption: 'Scene illustration — titanium milling with coolant and curled swarf (AI-generated, illustrative; not product photography)',
+  },
+};
 
-
-// ── CollectionPage / ItemList data (auto-emitted via schema.ts) ────────────
-const itemListItems = [
-  { name: 'Dental Titanium Disc 98 mm CAD-CAM — Product Specification', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#product' },
-  { name: 'Open System Titanium Disc Blank 98 mm', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#interface-matrix' },
-  { name: 'Zirkonzahn System Titanium Disc Blank 95 mm', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#interface-matrix' },
-  { name: 'Amann Girrbach System Titanium Disc Blank 89 mm', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#interface-matrix' },
-  { name: 'Commercially Pure Titanium Dental Disc ASTM F67', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#grade-matrix' },
-  { name: 'Grade 23 Ti-6Al-4V ELI Dental Disc ASTM F136', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#grade-matrix' },
-  { name: 'Dental Titanium Disc Chemical Composition Control', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#chemistry' },
-  { name: 'Milling Guidelines for Titanium Disc Blanks', url: 'https://cnc.bozemetal.com/mill-products/dental-titanium-disc/#milling' },
+// ── M3 · Technical diagram assets (SVG carries the dimensional truth) ──────
+const geometryDiagrams = [
+  {
+    src: '/images/products/dental-disc/dental-disc-diameter-comparison.svg',
+    alt: 'Scale drawing comparing the three published dental CAD/CAM disc blank outer diameters: Ø98 mm open system with central register step, Ø95 mm Zirkonzahn, Ø89 mm Amann Girrbach with peripheral side notch',
+    caption: 'The three published disc blank diameters, drawn to scale',
+  },
+  {
+    src: '/images/products/dental-disc/dental-disc-thickness-ladder.svg',
+    alt: 'Diagram of the eight published thickness steps for the Ø98 mm dental titanium disc blank, from TK10 to TK25 millimetres, with edge height drawn to scale',
+    caption: 'The eight published thickness steps, TK10 to TK25',
+  },
 ];
 ---
 
@@ -309,10 +367,10 @@ const itemListItems = [
   canonicalURL={canonicalUrl}
   pageType="standard-part-detail"
   serviceName="Dental Titanium CAD/CAM Disc Blanks"
-  serviceDescription="Dental titanium disc blanks for CAD/CAM milling centres, in commercially pure Grade 1 / 2 / 3 / 4 to ASTM F67 and ISO 5832-2 and Grade 23 Ti-6Al-4V ELI to ASTM F136 and ISO 5832-3. Open-system 98 mm with central register step, Zirkonzahn 95 mm and Amann Girrbach 89 mm with side notch. Vacuum annealed for residual stress relief, EN 10204 3.1 certification with heat-level batch traceability, manufactured under an ISO 13485:2016-certified authorised contract manufacturing partner."
+  serviceDescription="Dental titanium disc blanks for CAD/CAM milling centres, in commercially pure Grade 2 / Grade 4 to ASTM F67 and ISO 5832-2 and Grade 23 Ti-6Al-4V ELI to ASTM F136 and ISO 5832-3. Open-system 98 mm with central register step, Zirkonzahn 95 mm and Amann Girrbach 89 mm with side notch. Vacuum annealed for residual stress relief, EN 10204 3.1 certification with heat-level batch traceability, manufactured under an ISO 13485:2016-certified authorised contract manufacturing partner."
   serviceCategory="Raw Materials, Non-Ferrous Metals, Titanium"
   collectionName="Dental Titanium CAD/CAM Disc Blanks"
-  collectionDescription="Titanium disc blanks machined to dental CAD/CAM chuck interfaces, in CP Grade 1-4 and Grade 23 Ti-6Al-4V ELI, supplied with chemistry control, vacuum annealing, dimensional inspection and heat-level material traceability."
+  collectionDescription="Titanium disc blanks machined to dental CAD/CAM chuck interfaces, in CP Grade 2 / Grade 4 and Grade 23 Ti-6Al-4V ELI, supplied with chemistry control, vacuum annealing, dimensional inspection and heat-level material traceability."
   itemCount={itemListItems.length}
   items={itemListItems}
   faqItems={faqItems}
@@ -320,17 +378,28 @@ const itemListItems = [
   productDeliveryLeadTime="Quotation-specific"
 >
 
-  <SubpageHero h1={hero.h1} subtitle={hero.subtitle} badge={hero.badge} keyMetrics={hero.keyMetrics} entityChips={hero.entityChips} />
+  <!-- ═══ M0 · Hero ═══════════════════════════════════════════════════════ -->
+  <SubpageHero
+    h1={hero.h1}
+    subtitle={hero.subtitle}
+    badge={hero.badge}
+    keyMetrics={hero.keyMetrics}
+    entityChips={hero.entityChips}
+    backgroundImage={hero.backgroundImage}
+  />
 
+  <!-- ═══ M1 · Product ════════════════════════════════════════════════════ -->
   <section id="product" class="py-16 lg:py-20" style="background: var(--theme-surface);">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <header class="max-w-3xl">
         <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Product</p>
         <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Dental Titanium Disc 98 mm CAD-CAM</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">The Ø98 mm open-system blank, in the published configuration: the grade, the diameter, the thickness ladder, the processing route and the commercial baseline, stated in full so a laboratory can compare it against a quotation line by line.</p>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          The Ø98 mm open-system blank in its published configuration — grade, diameter, thickness ladder, processing route and documentation — stated in full so a laboratory can compare it against a quotation line by line.
+        </p>
       </header>
 
-      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6">
         {productImages.map((img) => (
           <figure class="overflow-hidden rounded-2xl border" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
             <img
@@ -348,37 +417,21 @@ const itemListItems = [
         ))}
       </div>
 
-      <div class="mt-12 overflow-x-auto">
-        <table class="w-full text-sm" style="border-collapse: collapse;">
-          <thead><tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Parameter</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Published Value</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Note</th>
-          </tr></thead>
-          <tbody>
-            {productIntroduction.map((r, i) => (
-              <tr style={i % 2 === 0 ? 'background: color-mix(in srgb, var(--theme-primary) 3%, transparent);' : ''}>
-                <td class="p-3 font-semibold" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{r.attr}</td>
-                <td class="p-3 font-mono" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{r.value}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{r.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="mt-10">
+      <div class="mt-12">
         <h3 class="text-lg font-bold" style="color: var(--theme-text);">Available thicknesses (mm)</h3>
-        <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Eight published thicknesses on the Ø98 mm blank. The thickness is matched to the machine pocket depth and to the height of the restoration the laboratory intends to mill.</p>
+        <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Eight published thicknesses on the Ø98 mm blank. The thickness is matched to the machine pocket depth and to the height of the restoration the laboratory intends to mill.
+        </p>
         <div class="mt-4 flex flex-wrap gap-2">
           {availableThicknesses.map((t) => (
-            <span class="inline-flex items-center rounded-lg border px-3 py-1.5 font-mono text-sm font-semibold" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent); color: var(--theme-primary);">Φ98 × {t}</span>
+            <span class="inline-flex items-center rounded-lg border px-3 py-1.5 font-mono text-sm font-semibold" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent); color: var(--theme-primary);">Ø98 × {t}</span>
           ))}
         </div>
       </div>
 
       <p class="mt-10 rounded-2xl border p-5 text-sm leading-relaxed" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent); color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
-        <strong class="font-bold" style="color: var(--theme-text);">Reading these values correctly:</strong> the minimum order quantity, the readiness time and the payment terms above are the catalogue baseline for this item, and the values confirmed for a specific order are the ones stated in the quotation. The blank carries material conformity to ASTM F67 and ASTM F136 under an ISO 13485:2016-certified manufacturing partner and BOZE CNC-Ti's ISO 9001:2015 quality management system; it is a semi-finished material product, not a device registration, and FDA or CE device registration remains the responsibility of the laboratory or manufacturer that mills the final restoration.
+        <strong class="font-bold" style="color: var(--theme-text);">Reading these values correctly:</strong>
+        the minimum order quantity, the readiness time and the payment terms are the catalogue baseline for this item, and the values confirmed for a specific order are the ones stated in the quotation. The blank carries material conformity to ASTM F67 and ASTM F136 under an ISO 13485:2016-certified manufacturing partner; it is a semi-finished material product, not a device registration, and CE or FDA device registration remains the responsibility of the laboratory or manufacturer that mills the final restoration.
       </p>
     </div>
   </section>
@@ -396,282 +449,306 @@ const itemListItems = [
     ctaHref={productCard.ctaHref}
   />
 
-  <section id="honest-positioning" class="py-16 lg:py-20" style="background: var(--theme-bg);">
+  <!-- ═══ M2 · Grade selection ════════════════════════════════════════════ -->
+  <section id="grade-selection" class="py-16 lg:py-20" style="background: var(--theme-bg);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Material &amp; Selection</p>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Choose the Grade Against the Restoration, Not Against a Catalogue</h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Three grades cover the dental supply chain: CP Grade 2 and CP Grade 4 to ASTM F67, and Ti-6Al-4V ELI Grade 23 to ASTM F136. The figures below are the annealed-condition minima from the grade reference, and the mill test report for your order is the operative document.
+        </p>
+      </header>
+
+      <div class="mt-12 overflow-x-auto">
+        <table class="w-full text-sm" style="border-collapse: collapse;">
+          <caption class="sr-only">Comparison of CP Grade 2, CP Grade 4 and Grade 23 Ti-6Al-4V ELI dental titanium disc blanks against ASTM F67 and ASTM F136</caption>
+          <thead><tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Grade</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">UNS</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Tensile Rm</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Yield Rp0.2</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Elongation</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Hardness</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Oxygen</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Typical Use</th>
+          </tr></thead>
+          <tbody>
+            {gradeComparison.map((g, i) => (
+              <tr style={i % 2 === 0 ? 'background: color-mix(in srgb, var(--theme-primary) 3%, transparent);' : ''}>
+                <th scope="row" class="p-3 text-left font-semibold" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.grade}</th>
+                <td class="p-3 font-mono" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.uns}</td>
+                <td class="p-3 font-mono" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.rm}</td>
+                <td class="p-3 font-mono" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.yld}</td>
+                <td class="p-3 font-mono" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.elong}</td>
+                <td class="p-3 font-mono" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.hardness}</td>
+                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.o2}</td>
+                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.verdict}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-14">
+        <h3 class="text-2xl font-bold" style="color: var(--theme-text);">Four questions that settle the grade</h3>
+        <div class="mt-6 grid gap-5 md:grid-cols-2">
+          {selectionDecisions.map((d) => (
+            <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+              <div class="flex items-start justify-between gap-4">
+                <h4 class="text-lg font-bold" style="color: var(--theme-text);">{d.question}</h4>
+                <span class="inline-flex shrink-0 items-center rounded-full px-3 py-1 text-xs font-bold" style="background: color-mix(in srgb, var(--theme-primary) 14%, transparent); color: var(--theme-primary);">{d.picks}</span>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{d.answer}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ M3 · Geometry & machine compatibility ═══════════════════════════ -->
+  <section id="geometry" class="py-16 lg:py-20" style="background: var(--theme-surface);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Geometry &amp; Compatibility</p>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Match the Blank to Your Milling Unit Before Anything Else</h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          The chuck engages the outer diameter and the locating feature, so both must match. A Ø98 mm blank will not enter a Ø95 mm or Ø89 mm chuck, and the mismatch is discovered at the machine, not at the purchasing desk. Brand names below identify published chuck geometry only.
+        </p>
+      </header>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {geometryDiagrams.map((d) => (
+          <figure class="overflow-hidden rounded-2xl border" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+            <img
+              src={d.src}
+              alt={d.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block"
+              style="display:block;width:100%;height:auto;"
+            />
+            <figcaption class="px-4 py-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">{d.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {interfaceCards.map((c) => (
+          <article class="rounded-2xl border p-6" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+            <h3 class="text-lg font-bold" style="color: var(--theme-text);">{c.system}</h3>
+            <p class="mt-2 font-mono text-2xl font-bold" style="color: var(--theme-primary);">{c.dia}</p>
+            <p class="mt-3 text-sm font-semibold" style="color: var(--theme-text);">{c.feature}</p>
+            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{c.machines}</p>
+            <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">{c.note}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12">
+        <h3 class="text-lg font-bold" style="color: var(--theme-text);">Published thickness ladder — Ø98 mm blank</h3>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {thicknessLadder.map((t) => (
+            <span class="inline-flex items-center rounded-lg border px-3 py-1.5 font-mono text-sm font-semibold" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent); color: var(--theme-primary);">{t}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ M4 · Metallurgy, traceability ═══════════════════════════════════ -->
+  <section id="metallurgy" class="py-16 lg:py-20" style="background: var(--theme-bg);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Metallurgy &amp; Traceability</p>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Interstitials Decide the Behaviour — and the Heat Number Proves It</h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          What separates a dental-grade titanium heat from a general industrial heat is not the grade name but the interstitial content and the documented result. Five elements are controlled and reported on every heat, and the heat identity follows the blank from the mill to your receiving inspection.
+        </p>
+      </header>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {metallurgyPoints.map((m) => (
+          <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+            <h3 class="text-lg font-bold" style="color: var(--theme-primary);">{m.element}</h3>
+            <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{m.role}</p>
+            <p class="mt-4 text-sm font-semibold" style="color: var(--theme-text);">Limit: {m.limit}</p>
+            <p class="mt-1 text-xs" style="color: color-mix(in srgb, var(--theme-text) 50%, transparent);">{m.std}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-14">
+        <h3 class="text-2xl font-bold" style="color: var(--theme-text);">From mill heat to your receiving inspection</h3>
+        <ol class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {timelineSteps.map((t, i) => (
+            <li class="relative rounded-2xl border p-5 pl-14" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+              <span class="absolute left-4 top-5 flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold" style="background: var(--theme-primary); color: var(--theme-bg);">{i + 1}</span>
+              <h4 class="text-base font-bold" style="color: var(--theme-text);">{t.stage}</h4>
+              <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{t.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <figure class="mt-12 overflow-hidden rounded-2xl border" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+        <img
+          src={aiScenes.anneal.src}
+          alt={aiScenes.anneal.alt}
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto block"
+          style="display:block;width:100%;height:auto;"
+        />
+        <figcaption class="px-4 py-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">{aiScenes.anneal.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══ M5 · Specification (EAV) ═══════════════════════════════════════ -->
+  <section id="specification" class="py-16 lg:py-20" style="background: var(--theme-surface);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Specification</p>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">The Complete Specification, With Every Number Attributed</h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Each row carries its source, so a value can be traced to the published catalogue, to the grade reference, or to the order specification it was agreed under. Where a standard does not apply to this geometry, the row says so rather than leaving it implied.
+        </p>
+      </header>
+
+      <div class="mt-12 overflow-x-auto">
+        <table class="w-full text-sm" style="border-collapse: collapse;">
+          <caption class="sr-only">Dental titanium CAD/CAM disc blank specification: sixteen attributes with value, governing standard and source</caption>
+          <thead><tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Attribute</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Value</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Standard</th>
+            <th scope="col" class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Source</th>
+          </tr></thead>
+          <tbody>
+            {eavRows.map((r, i) => (
+              <tr style={i % 2 === 0 ? 'background: color-mix(in srgb, var(--theme-primary) 3%, transparent);' : ''}>
+                <th scope="row" class="p-3 text-left font-semibold" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{r.attr}</th>
+                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{r.value}</td>
+                <td class="p-3 font-mono text-xs" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{r.std}</td>
+                <td class="p-3 text-xs" style="color: var(--theme-primary); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{r.source}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-2 lg:items-center">
+        <figure class="overflow-hidden rounded-2xl border" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+          <img
+            src={aiScenes.cmm.src}
+            alt={aiScenes.cmm.alt}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block"
+            style="display:block;width:100%;height:auto;"
+          />
+          <figcaption class="px-4 py-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">{aiScenes.cmm.caption}</figcaption>
+        </figure>
+        <div>
+          <h3 class="text-2xl font-bold" style="color: var(--theme-text);">What the mill test report must declare</h3>
+          <ul class="mt-5 space-y-3">
+            <li class="flex items-start">
+              <span class="mt-0.5 mr-3 shrink-0" style="color: var(--theme-primary);" aria-hidden="true">✔</span>
+              <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 72%, transparent);">The grade and the UNS designation, with the standard revision in force for the order — ASTM F67 or ASTM F136, and the ISO 5832-2 / 5832-3 equivalent.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mt-0.5 mr-3 shrink-0" style="color: var(--theme-primary);" aria-hidden="true">✔</span>
+              <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 72%, transparent);">The heat identity, so the chemistry and the mechanical results on the certificate can be reconciled against the heat-lot number marked on the rim.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mt-0.5 mr-3 shrink-0" style="color: var(--theme-primary);" aria-hidden="true">✔</span>
+              <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 72%, transparent);">The interstitial results — oxygen, nitrogen, hydrogen, iron, carbon — against the specification envelope of the ordered grade.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="mt-0.5 mr-3 shrink-0" style="color: var(--theme-primary);" aria-hidden="true">✔</span>
+              <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 72%, transparent);">The mechanical results in the delivered condition — annealed — as tensile, yield, elongation and hardness.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ M6 · Milling guidance ═════════════════════════════════════════ -->
+  <section id="milling" class="py-16 lg:py-20" style="background: var(--theme-bg);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <header class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Milling Guidance</p>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">How to Mill a Titanium Disc Blank Without Burning the Tool</h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Titanium fails by heat, not by force. The guidance below is deliberately relative: absolute surface speeds and feeds depend on machine rigidity, holder length, tool diameter and blank grade, and are confirmed with you during the setup review rather than published as a table.
+        </p>
+      </header>
+
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        <article class="rounded-2xl border p-6 lg:p-8" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent);">
+          <h3 class="flex items-center gap-2 text-xl font-bold" style="color: var(--theme-primary);">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm" style="background: color-mix(in srgb, var(--theme-primary) 16%, transparent);" aria-hidden="true">✓</span>
+            Do this
+          </h3>
+          <ul class="mt-5 space-y-3">
+            {millingDo.map((d) => (
+              <li class="flex items-start">
+                <span class="mt-0.5 mr-3 shrink-0" style="color: var(--theme-primary);" aria-hidden="true">•</span>
+                <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 75%, transparent);">{d}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border p-6 lg:p-8" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent);">
+          <h3 class="flex items-center gap-2 text-xl font-bold" style="color: var(--theme-text);">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm" style="background: color-mix(in srgb, var(--theme-text) 10%, transparent); color: color-mix(in srgb, var(--theme-text) 70%, transparent);" aria-hidden="true">✕</span>
+            Don’t do this
+          </h3>
+          <ul class="mt-5 space-y-3">
+            {millingDont.map((d) => (
+              <li class="flex items-start">
+                <span class="mt-0.5 mr-3 shrink-0" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);" aria-hidden="true">•</span>
+                <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 75%, transparent);">{d}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      </div>
+
+      <figure class="mt-12 overflow-hidden rounded-2xl border" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+        <img
+          src={aiScenes.coolant.src}
+          alt={aiScenes.coolant.alt}
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto block"
+          style="display:block;width:100%;height:auto;"
+        />
+        <figcaption class="px-4 py-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">{aiScenes.coolant.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ═══ M7 · Evidence & honest positioning ══════════════════════════════ -->
+  <section id="evidence" class="py-16 lg:py-20" style="background: var(--theme-surface);">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <header class="max-w-3xl">
         <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Honest Positioning</p>
         <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">What This Product Is, and What It Is Not</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">BOZE Metal is a sourcing and processing partner for titanium disc blanks. We source certified bar and plate, contract the manufacturing to an ISO 13485-certified partner, and control the order basis, geometry, inspection scope and documentation. The following scope clarifications matter for accurate technical and commercial alignment.</p>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          BOZE Metal is a sourcing and processing partner for titanium disc blanks. We source certified bar and plate, contract the manufacturing to an ISO 13485-certified partner, and control the order basis, geometry, inspection scope and documentation. The scope clarifications below exist so that technical and commercial alignment is accurate from the first message.
+        </p>
       </header>
+
       <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <span class="text-2xl" aria-hidden="true">🏥</span>
-          <h3 class="mt-3 text-lg font-bold" style="color: var(--theme-text);">Not a medical device registration</h3>
-          <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">A titanium blank is a semi-finished material product. It carries material conformity to ASTM F67 or ASTM F136, not a device approval. Device-level certification, clinical validation and CE or FDA registration remain the responsibility of the dental laboratory or manufacturer who mills the final restoration.</p>
-        </article>
-        <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <span class="text-2xl" aria-hidden="true">📜</span>
-          <h3 class="mt-3 text-lg font-bold" style="color: var(--theme-text);">The ISO 13485 certificate is the partner's</h3>
-          <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Manufacturing is performed under a contract manufacturing partner that holds ISO 13485:2016 and is authorised to supply BOZE. The certificate is issued to that partner, not to Baoji Boze Metal Products Co., Ltd. The certificate scope and the authorisation letter are available on request.</p>
-        </article>
-        <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <span class="text-2xl" aria-hidden="true">🏭</span>
-          <h3 class="mt-3 text-lg font-bold" style="color: var(--theme-text);">Not a disc mill</h3>
-          <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">We do not roll or press titanium disc. Discs are sourced as bar and plate and machined to the interface geometry. Our scope is grade and specification review, interface geometry agreement, machining coordination, inspection, documentation and shipment.</p>
-        </article>
-        <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <span class="text-2xl" aria-hidden="true">🤝</span>
-          <h3 class="mt-3 text-lg font-bold" style="color: var(--theme-text);">Brand names identify geometry only</h3>
-          <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Roland, VHF, Imes-Icore, Yenadent, Zirkonzahn and Amann Girrbach are referenced solely to identify the published chuck geometry each blank is machined to. No affiliation, partnership or endorsement by those manufacturers is claimed or implied.</p>
-        </article>
-        <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <span class="text-2xl" aria-hidden="true">🦷</span>
-          <h3 class="mt-3 text-lg font-bold" style="color: var(--theme-text);">Not finished prosthetics</h3>
-          <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">We supply the starting blank. Crowns, abutments, full-arch frameworks, screw-retained prostheses and any other finished restoration are milled from it by the dental laboratory or milling centre that owns the machine.</p>
-        </article>
-        <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <span class="text-2xl" aria-hidden="true">⏱️</span>
-          <h3 class="mt-3 text-lg font-bold" style="color: var(--theme-text);">No fixed MOQ or lead time</h3>
-          <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Minimum order quantity and schedule depend on grade, interface geometry, blank dimensions, quantity, current bar and plate availability and the machining plan. Treat them as quotation-specific values confirmed during engineering review.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="order-basis" class="py-16 lg:py-20" style="background: var(--theme-surface);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Order Basis</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Freeze Four Inputs Before Requesting a Quotation</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">A disc blank is fully defined by four inputs. State all four and the quotation can be produced on the first exchange instead of after three clarification rounds.</p>
-      </header>
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {orderBasis.map((o) => (
+        {honestCards.map((c) => (
           <article class="rounded-2xl border p-6" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-            <h3 class="text-lg font-bold" style="color: var(--theme-text);">{o.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{o.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="interface-matrix" class="py-16 lg:py-20" style="background: var(--theme-bg);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Interface Geometry</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Match the Blank Diameter and Locating Feature to Your Machine</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Three published disc geometries cover the dental CAD/CAM installed base. The diameter and the locating feature are what the chuck actually engages, so both must match. Brand names identify the published geometry only.</p>
-      </header>
-      <div class="mt-10 overflow-x-auto">
-        <table class="w-full text-sm" style="border-collapse: collapse;">
-          <thead><tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Interface</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Blank Diameter</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Locating Feature</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Machines Served</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Notes</th>
-          </tr></thead>
-          <tbody>
-            {interfaceMatrix.map((m, i) => (
-              <tr style={i % 2 === 0 ? 'background: color-mix(in srgb, var(--theme-primary) 3%, transparent);' : ''}>
-                <td class="p-3 font-semibold" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{m.system}</td>
-                <td class="p-3 font-mono font-semibold" style="color: var(--theme-primary); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{m.dia}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{m.feature}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{m.machines}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{m.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-8 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
-        The three geometries are not interchangeable. A Ø95 mm blank will not enter a Ø98 mm chuck even though both are described as "titanium discs". If your machine is a hybrid or a retrofit, send the machine model and the current blank part number and the interface is confirmed from those.
-      </p>
-    </div>
-  </section>
-
-  <section id="grade-matrix" class="py-16 lg:py-20" style="background: var(--theme-surface);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Grade Selection</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Commercially Pure and ELI Grades for Dental Restorations</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Five grades, each with a different strength-to-ductility balance. Values are the typical annealed-condition minima recorded for each grade in the titanium grade library; the mill test report for the order governs acceptance.</p>
-      </header>
-      <div class="mt-10 overflow-x-auto">
-        <table class="w-full text-sm" style="border-collapse: collapse;">
-          <thead><tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Grade / UNS</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">R<sub>m</sub> (min)</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">R<sub>p0.2</sub> (min)</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">A<sub>5</sub> (min)</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Oxygen</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Typical Dental Use</th>
-          </tr></thead>
-          <tbody>
-            {gradeMatrix.map((g, i) => (
-              <tr style={i % 2 === 0 ? 'background: color-mix(in srgb, var(--theme-primary) 3%, transparent);' : ''}>
-                <td class="p-3" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);"><span class="font-mono font-semibold" style="color: var(--theme-primary);">{g.grade}</span><span class="block text-xs" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">UNS {g.uns} · {g.family}</span></td>
-                <td class="p-3 font-mono" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.rm}</td>
-                <td class="p-3 font-mono" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.yld}</td>
-                <td class="p-3 font-mono" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.elong}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.o2}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{g.use}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div class="mt-8 grid gap-5 md:grid-cols-2">
-        <div class="flex items-start gap-3 rounded-2xl border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <svg class="h-5 w-5 mt-0.5 shrink-0" fill="none" stroke="var(--theme-primary)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">CP Grade 1-4 are supplied to ASTM F67 and ISO 5832-2. Grade 23 Ti-6Al-4V ELI is supplied to ASTM F136 and ISO 5832-3.</span>
-        </div>
-        <div class="flex items-start gap-3 rounded-2xl border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <svg class="h-5 w-5 mt-0.5 shrink-0" fill="none" stroke="var(--theme-primary)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">Substituting Grade 5 for a Grade 23 callout fails a medical device audit even when the dimensional results are equivalent, because the MTR must declare the correct UNS number.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="spec-eav" class="py-16 lg:py-20" style="background: var(--theme-bg);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Specification Reference</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Dental Titanium Disc Blank Specification EAV</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Twelve procurement-critical attribute, value and standard references. Use this as a cross-check table when drafting an RFQ; the applicable specification is selected per order.</p>
-      </header>
-      <div class="mt-10 overflow-x-auto">
-        <table class="w-full text-sm" style="border-collapse: collapse;">
-          <thead><tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Attribute</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Value / Range</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Standard</th>
-          </tr></thead>
-          <tbody>
-            {specAttributes.map((s, i) => (
-              <tr style={i % 2 === 0 ? 'background: color-mix(in srgb, var(--theme-primary) 3%, transparent);' : ''}>
-                <td class="p-3 font-semibold" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{s.attr}</td>
-                <td class="p-3 font-mono" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{s.value}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{s.std}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="chemistry" class="py-16 lg:py-20" style="background: var(--theme-surface);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Chemical Composition Control</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">The Interstitials That Separate Medical-Grade Titanium from Industrial Titanium</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">A titanium heat can carry the right UNS number on the paperwork and still fail in the mouth. The interstitial elements decide whether the material is genuinely implant-grade or only nominally so.</p>
-      </header>
-      <div class="mt-10 overflow-x-auto">
-        <table class="w-full text-sm" style="border-collapse: collapse;">
-          <thead><tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Element</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Why It Is Controlled</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Control Basis</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Standard</th>
-          </tr></thead>
-          <tbody>
-            {chemistryControls.map((c, i) => (
-              <tr style={i % 2 === 0 ? 'background: color-mix(in srgb, var(--theme-primary) 3%, transparent);' : ''}>
-                <td class="p-3 font-mono font-semibold" style="color: var(--theme-primary); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{c.element}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 75%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{c.role}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{c.limit}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{c.std}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-8 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
-        Every heat is reported against the specification on the mill test report. It is that declared result, not the grade name, which governs acceptance — and it is the document your quality system will audit.
-      </p>
-    </div>
-  </section>
-
-  <section id="milling" class="py-16 lg:py-20" style="background: var(--theme-bg);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Milling Intelligence</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Milling Titanium Disc Blanks Without Burning the Edge</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Titanium is the most difficult common dental metal to machine. These are the principles that govern a stable setup, stated as relationships rather than absolute numbers, because the correct surface speed depends on your machine, not on a table.</p>
-      </header>
-      <div class="mt-10 overflow-x-auto">
-        <table class="w-full text-sm" style="border-collapse: collapse;">
-          <thead><tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Parameter</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-text); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Guidance</th>
-            <th class="text-left p-3 font-bold" style="color: var(--theme-primary); border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 30%, transparent);">Boundary</th>
-          </tr></thead>
-          <tbody>
-            {millingEnvelope.map((m, i) => (
-              <tr style={i % 2 === 0 ? 'background: color-mix(in srgb, var(--theme-primary) 3%, transparent);' : ''}>
-                <td class="p-3 font-semibold" style="color: var(--theme-text); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{m.parameter}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 75%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{m.guidance}</td>
-                <td class="p-3" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">{m.boundary}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-8 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
-        If your machine struggles with titanium in general, the blank geometry is often part of the cause. Send the machine model, the planned part geometry and the tooling in use, and the setup is reviewed against the actual machine rather than against a generic recommendation.
-      </p>
-    </div>
-  </section>
-
-  <ImageTextSplit
-    imageSrc="/images/products/titanium-dental-disc-blank.svg"
-    imageAlt="Machined dental titanium CAD/CAM disc blank with central register step on the polished face"
-    imagePosition="left"
-    background="gray"
-    eyebrow="Traceability, EN 10204 3.1"
-    title="Batch Traceability from Mill Heat to Shipped Blank"
-    body="Every disc batch is released against a heat or lot reference carried through incoming inspection, machining, vacuum annealing, final dimensional verification and shipment. Marking, document set, protective packing and delivery basis are checked before release, so the certificate, the geometry and the blank can be reconciled against one order basis."
-    bullets={['Heat or lot level traceability from incoming bar or plate', 'EN 10204 3.1 standard, 3.2 with independent witness on request', 'Marking, packing list and release documents agreed in advance']}
-    ctaLabel="See the evidence package"
-    ctaHref="/mill-products/dental-titanium-disc/#evidence"
-  />
-
-  <section id="evidence" class="py-16 lg:py-20" style="background: var(--theme-surface);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Supply Scope &amp; Qualification</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Specify the Evidence Needed for Acceptance</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">A certificate name alone does not define the complete acceptance package. State the traceability level, the inspection characteristics, the third-party involvement and the release documents required by the order.</p>
-      </header>
-      <div class="mt-12 grid gap-6 md:grid-cols-2">
-        {evidenceCards.map((c) => (
-          <article class="rounded-2xl border p-6 lg:p-8" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-            <div class="flex items-start gap-3 mb-3">
-              <span class="text-2xl" aria-hidden="true">{c.icon}</span>
-              <h3 class="text-lg font-bold" style="color: var(--theme-text);">{c.title}</h3>
-            </div>
-            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{c.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="before-you-order" class="py-16 lg:py-20" style="background: var(--theme-bg);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Before You Order</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Confirm Four Controls Before You Buy</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Use this short check before comparing quotations. It separates the four questions buyers most often conflate: interface, standard revision, documentation set, and the scope of the material claim.</p>
-      </header>
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {orderControls.map((c) => (
-          <article class="rounded-2xl border p-6" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-            <h3 class="text-lg font-bold" style="color: var(--theme-text);">{c.title}</h3>
+            <span class="text-2xl" aria-hidden="true">{c.icon}</span>
+            <h3 class="mt-3 text-lg font-bold" style="color: var(--theme-text);">{c.title}</h3>
             <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{c.body}</p>
           </article>
         ))}
@@ -679,83 +756,33 @@ const itemListItems = [
     </div>
   </section>
 
-  <section id="supply-chain" class="py-16 lg:py-20" style="background: var(--theme-surface);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Supply Chain</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Sourcing, Machining, Vacuum Processing and Release</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Four supply-side controls that determine whether a specific blank order can be accepted, and on what schedule.</p>
-      </header>
-      <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {supplyChain.map((s) => (
-          <article class="rounded-2xl border p-6" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-            <span class="text-3xl block" aria-hidden="true">{s.icon}</span>
-            <h3 class="mt-3 text-lg font-bold" style="color: var(--theme-text);">{s.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{s.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="comparison" class="py-16 lg:py-20" style="background: var(--theme-bg);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Product Form Selection</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Disc Blank, Bar and Rod, or Plate and Sheet</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Three product forms answer the same underlying need. The controlled purchase description is the exact form, the exact grade, the exact interface and the exact document scope.</p>
-      </header>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
-        {formComparison.map((f) => (
-          <a href={f.href} class="group block rounded-2xl border p-6 transition-transform duration-200 hover:-translate-y-1" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-            <h3 class="text-lg font-bold" style="color: var(--theme-primary);">{f.form}</h3>
-            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{f.body}</p>
-            <span class="mt-3 inline-flex items-center gap-1 text-sm font-bold" style="color: var(--theme-primary);">Continue<svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <TrustBadges />
-
   <QualityControl />
 
-  <section id="faq" class="py-16 lg:py-20" style="background: var(--theme-surface);">
+  <!-- ═══ M8 · FAQ + related + RFQ ════════════════════════════════════════ -->
+  <section id="faq" class="py-16 lg:py-20" style="background: var(--theme-bg);">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Frequently Asked Questions</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Dental Titanium Disc Blank FAQ</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Eight buyer questions on grades, machine interfaces, certification scope, mechanical properties, interstitial control, inspection, milling practice, and order quantities.</p>
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">FAQ</p>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Engineering and Procurement Questions, Answered Directly</h2>
+        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          The nine questions a dental laboratory or a procurement engineer raises most often when qualifying a titanium disc blank supplier.
+        </p>
       </header>
-      <div class="mt-10 max-w-4xl space-y-3">{faqItems.map((f, i) => (<details class="group rounded-xl border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);"><summary class="cursor-pointer flex items-start gap-3 list-none"><span class="shrink-0 flex h-7 w-7 items-center justify-center rounded-full text-sm font-bold" style="background: color-mix(in srgb, var(--theme-primary) 15%, transparent); color: var(--theme-primary);">Q{i + 1}</span><span class="flex-1 text-base font-semibold leading-relaxed" style="color: var(--theme-text);">{f.question}</span><svg class="w-5 h-5 mt-0.5 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--theme-primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></summary><div class="mt-3 ml-10 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 75%, transparent);">{f.answer}</div></details>))}</div>
-    </div>
-  </section>
 
-  <section id="disc-rfq" class="py-16 lg:py-20" style="background: var(--theme-bg);">
-    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-      <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Dental Titanium Disc Inquiry</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Send the Order Basis for Supply Review</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Share the machine model, the interface, the grade and specification revision, the blank geometry, the quantity and the evidence requirements. The machine model and the grade are the two inputs that determine whether the order can be accepted without a clarification round.</p>
-      </header>
-      <div class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <div class="flex items-start gap-3 rounded-2xl border p-5" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <svg class="h-5 w-5 mt-0.5 shrink-0" fill="none" stroke="var(--theme-primary)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">Machine model and blank interface</span>
-        </div>
-        <div class="flex items-start gap-3 rounded-2xl border p-5" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <svg class="h-5 w-5 mt-0.5 shrink-0" fill="none" stroke="var(--theme-primary)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">Grade and standard revision</span>
-        </div>
-        <div class="flex items-start gap-3 rounded-2xl border p-5" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <svg class="h-5 w-5 mt-0.5 shrink-0" fill="none" stroke="var(--theme-primary)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">Blank thickness and geometry</span>
-        </div>
-        <div class="flex items-start gap-3 rounded-2xl border p-5" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
-          <svg class="h-5 w-5 mt-0.5 shrink-0" fill="none" stroke="var(--theme-primary)" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" /></svg>
-          <span class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">Quantity and documentation scope</span>
-        </div>
+      <div class="mt-10 grid gap-4">
+        {faqItems.map((f, i) => (
+          <details class="group rounded-2xl border" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+            <summary class="flex cursor-pointer list-none items-start gap-4 p-5 lg:p-6">
+              <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold" style="background: color-mix(in srgb, var(--theme-primary) 12%, transparent); color: var(--theme-primary);">{i + 1}</span>
+              <span class="text-base font-bold leading-snug md:text-lg" style="color: var(--theme-text);">{f.question}</span>
+              <svg class="ml-auto mt-1 h-5 w-5 shrink-0 transition-transform group-open:rotate-180" style="color: var(--theme-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <p class="px-5 pb-6 pl-[4.25rem] text-sm leading-relaxed md:text-base" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{f.answer}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>
@@ -763,15 +790,67 @@ const itemListItems = [
   <section id="related" class="py-16 lg:py-20" style="background: var(--theme-surface);">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
       <header class="max-w-3xl">
-        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Continue Your Specification Path</p>
-        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Related Stock, Capabilities, and RFQ</h2>
-        <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Five next-step anchors: parent hub, the upstream bar stock, the grade library, traceability evidence, and the quotation route.</p>
+        <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color: var(--theme-primary); letter-spacing: 0.12em;">Related</p>
+        <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">Where This Blank Fits in the Wider Titanium Range</h2>
       </header>
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{relatedLinks.map((r) => (<a href={r.href} class="group block rounded-2xl border p-6 transition-transform duration-200 hover:-translate-y-1" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);"><h3 class="text-base font-bold leading-snug" style="color: var(--theme-text);">{r.title}</h3><p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{r.desc}</p><span class="mt-3 inline-flex items-center gap-1 text-sm font-bold" style="color: var(--theme-primary);">Continue<svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg></span></a>))}</div>
-      <div class="mt-12 flex flex-col sm:flex-row gap-4 items-center justify-center">
-        <a href="/rfq/" class="inline-flex items-center px-8 py-4 text-base font-bold rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg" style="background: var(--theme-primary); color: var(--theme-bg);">Request a quotation and engineering review</a>
-        <a href="/mill-products/" class="inline-flex items-center px-8 py-4 text-base font-bold rounded-xl border transition-colors duration-200" style="border-color: var(--theme-primary); color: var(--theme-primary);">Browse all mill products</a>
+
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {relatedLinks.map((r) => (
+          <a
+            href={r.href}
+            class="group rounded-2xl border p-6 transition-transform duration-200 hover:-translate-y-1"
+            style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);"
+          >
+            <h3 class="flex items-start gap-2 text-lg font-bold" style="color: var(--theme-text);">
+              {r.title}
+              <svg class="mt-1 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" style="color: var(--theme-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">{r.desc}</p>
+          </a>
+        ))}
+      </div>
+
+      <div class="mt-14 rounded-2xl border p-6 lg:p-10 text-center" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent);">
+        <h3 class="text-2xl font-bold" style="color: var(--theme-text);">Send Grade, Diameter, Thickness and Quantity</h3>
+        <p class="mx-auto mt-3 max-w-2xl text-sm leading-relaxed md:text-base" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">
+          The four inputs that define a dental titanium disc: the grade and its governing standard, the interface diameter, the thickness, and the estimated quantity. With those four, engineering review and a formal quotation can be produced on the first exchange. Add the inspection and documentation scope you need, and it will be quoted against the same order basis.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a
+            href="/rfq/"
+            class="inline-flex items-center px-6 py-3 text-base font-semibold rounded-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+            style="background-color: var(--theme-primary); color: var(--theme-bg);"
+          >
+            Request a quotation
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+          <a
+            href="/capabilities/traceability/"
+            class="inline-flex items-center px-6 py-3 text-base font-semibold rounded-lg border transition-colors"
+            style="border-color: color-mix(in srgb, var(--theme-primary) 35%, transparent); color: var(--theme-primary);"
+          >
+            How traceability works
+          </a>
+        </div>
       </div>
     </div>
   </section>
+
 </BaseLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,10 +1,11 @@
 {
-  "task": "hydrofoil-media-2026-11-27",
+  "task": "hydrofoil-media-2026-11-27 + dental-disc-media-2026-11-30",
   "note": "Hard budget gate for AI media generation. The script decrements these counters on every billable API call and refuses to exceed them. Do NOT hand-edit to raise a limit without explicit human approval.",
-  "maxImages": 10,
+  "maxImages": 16,
   "maxVideos": 0,
-  "usedImages": 10,
+  "usedImages": 16,
   "usedVideos": 0,
   "wastedImages": 5,
-  "wasteReason": "First --execute run was launched in the foreground; the shell integration closed the terminal and killed node mid-flight. 5 billable calls were made, 0 images were written. Budget raised by exactly 5 to allow one re-run of the same 5 jobs. No further allowance."
+  "wasteReason": "First --execute run was launched in the foreground; the shell integration closed the terminal and killed node mid-flight. 5 billable calls were made, 0 images were written. Budget raised by exactly 5 to allow one re-run of the same 5 jobs. No further allowance.",
+  "batchNotes": "+4 images on 2026-11-30 with explicit user chat approval ('执行') for the dental-disc batch (docs/2026.11.30/dental-disc-media-brief.md). G7 visual review failed 2 of 4 (hero-mill: no visible round disc blank; coolant-swarf: face mill + dark granular debris instead of end mill + bright curled swarf). User granted full authority to regenerate those 2 with rewritten prompts: +2 more on 2026-11-30 (maxImages 16). No further allowance beyond this."
 }

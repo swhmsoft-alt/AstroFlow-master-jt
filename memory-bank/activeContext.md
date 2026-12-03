@@ -1478,3 +1478,5 @@ All four dead links replaced with `/rfq/` (canonical intake) 鈥?preserves conve
 - **门禁**：G1 check-undefined-slugs --ci 0 issue；G2 check-encoding 通过；G4 check-keyword-map 502 mapped / 0 broken；G3 构建待跑。
 - **.gitignore 补充**：新增 _*.astro（此前 _*.txt 被 *.txt 覆盖、_*.cjs 已被覆盖，仅 .astro 漏网）。
 - **遗留**：根目录 85 个 _*.txt/_*.cjs/_*.astro scratch 产物待清理（备份在 Desktop/_scratch_backup_20261128/，736K）；47 个 commit 缺 Phase 标记待补；git push 未执行；生产部署待用户确认。
+
+- ✅ **DENTAL-DISC-REBUILD（2026-11-30）· `/mill-products/dental-titanium-disc/` 重建完成并通过全部门禁** — 页内 M0–M8 九模块骨架、2 张数据表、6 张诚实定位卡、9 条 FAQ、5 条相关链接、RFQ CTA 全部落地；4 张真实实拍照与 3 张 AI 场景图严格分离且互不重复（AI 图 alt/caption 均标注 "not product photography"，不含任何数值）；hero 背景改用真实实拍照 `titanium-dental-disc-98mm-01.webp`（原指向未通过 G7 的 AI 图，已修正并同步 `src/config/hero.ts`）；构建 2388 页通过，`check-undefined-slugs` 0 issue，`check-keyword-map` 0 broken，sitemap 已收录，五入站齐备，移动端 390px 无横向溢出。详见 `memory-bank/progress.md` 同名条目。**未部署**。

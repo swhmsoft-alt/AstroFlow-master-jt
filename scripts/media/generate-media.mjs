@@ -52,8 +52,11 @@ const ROOT = path.resolve(__dirname, '..', '..');
 
 const BUDGET_PATH = path.join(ROOT, 'data', 'media', 'media-budget.json');
 const LOG_PATH = path.join(ROOT, 'data', 'media', 'calls.log');
-const OUT_DIR = path.join(ROOT, 'public', 'images', 'products', 'hydrofoil');
+const DEFAULT_OUT_DIR = path.join(ROOT, 'public', 'images', 'products', 'hydrofoil');
 const PREVIEW_DIR = path.join(process.env.TEMP || ROOT, 'media-preview');
+
+// Output directory for the ACTIVE batch. Overridden by --manifest.
+let OUT_DIR = DEFAULT_OUT_DIR;
 
 const API_BASE = 'https://api.minimaxi.com/v1';
 const WEBP_QUALITY = 82;
@@ -325,9 +328,65 @@ async function writeWebp(raw, job) {
 
 // ─── Main ────────────────────────────────────────────────────────────────────
 
+// ─── Job manifest (external, optional) ───────────────────────────────────────
+// `--manifest <path>` loads a batch from a JSON file:
+//
+//   {
+//     "id": "dental-disc",
+//     "outDir": "public/images/products/dental-disc",
+//     "basePrompt": "...shared style baseline...",
+//     "jobs": [
+//       { "file": "...webp", "width": 1600, "height": 900,
+//         "label": "...", "prompt": "...specific suffix..." }
+//     ]
+//   }
+//
+// When `basePrompt` is present it is prepended to every job prompt, so a batch
+// cannot drift stylistically. Without --manifest the built-in hydrofoil job
+// list above is used and the script behaves exactly as before.
+
+function loadManifest(manifestPath) {
+  const abs = path.isAbsolute(manifestPath)
+    ? manifestPath
+    : path.join(ROOT, manifestPath);
+  if (!fs.existsSync(abs)) {
+    throw new Error(`Manifest file not found: ${abs}`);
+  }
+  let m;
+  try {
+    m = JSON.parse(fs.readFileSync(abs, 'utf8'));
+  } catch (err) {
+    throw new Error(`Manifest is not valid JSON: ${abs} (${err.message})`);
+  }
+  if (!Array.isArray(m.jobs) || m.jobs.length === 0) {
+    throw new Error(`Manifest has no jobs: ${abs}`);
+  }
+  const base = (m.basePrompt || '').trim();
+  const jobs = m.jobs.map((j, i) => {
+    for (const k of ['file', 'prompt', 'width', 'height']) {
+      if (!j[k]) throw new Error(`Manifest job #${i + 1} is missing "${k}": ${abs}`);
+    }
+    return {
+      file: j.file,
+      width: Number(j.width),
+      height: Number(j.height),
+      label: j.label || j.file,
+      prompt: base ? `${base} ${j.prompt}` : j.prompt,
+    };
+  });
+  const outDir = m.outDir
+    ? path.isAbsolute(m.outDir)
+      ? m.outDir
+      : path.join(ROOT, m.outDir)
+    : DEFAULT_OUT_DIR;
+  return { id: m.id || path.basename(abs), jobs, outDir };
+}
+
 function parseArgs(argv) {
+  const mi = argv.indexOf('--manifest');
   return {
     execute: argv.includes('--execute'),
+    manifest: mi > -1 ? argv[mi + 1] : null,
     videoBudget: (() => {
       const i = argv.indexOf('--video-budget');
       return i > -1 ? Number(argv[i + 1]) || 0 : 0;
@@ -339,12 +398,20 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const budget = readBudget();
 
+  const batch = args.manifest
+    ? loadManifest(args.manifest)
+    : { id: 'hydrofoil', jobs: IMAGE_JOBS, outDir: DEFAULT_OUT_DIR };
+  const JOBS = batch.jobs;
+  OUT_DIR = batch.outDir;
+
   console.log('─── Media generation plan ───');
+  console.log(`batch: ${batch.id}`);
+  console.log(`out dir: ${path.relative(ROOT, OUT_DIR)}`);
   console.log(`budget: images ${budget.usedImages}/${budget.maxImages}, videos ${budget.usedVideos}/${budget.maxVideos}`);
-  console.log(`billed image calls: ${IMAGE_JOBS.length}`);
+  console.log(`billed image calls: ${JOBS.length}`);
   console.log(`billed video calls: ${args.videoBudget}`);
   console.log('');
-  for (const j of IMAGE_JOBS) {
+  for (const j of JOBS) {
     console.log(`  ${j.file}  ${j.width}x${j.height}  ${j.label}`);
   }
   console.log('');
@@ -369,7 +436,7 @@ async function main() {
   // cover every pending job. Without this, a partially-funded run would
   // bill the jobs it can afford and then fail the rest mid-flight.
   const completedState = readCompleted();
-  const pending = IMAGE_JOBS.filter(
+  const pending = JOBS.filter(
     (j) => !(completedState[j.file] && fs.existsSync(path.join(OUT_DIR, j.file))),
   );
   const pre = readBudget();
@@ -407,7 +474,7 @@ async function main() {
   // Run all image jobs concurrently: one round-trip for the whole batch.
   // A failure is reported, never retried.
   const results = await Promise.allSettled(
-    IMAGE_JOBS.map(async (job) => {
+    JOBS.map(async (job) => {
       // Never re-bill a job that already produced a file.
       if (completed[job.file] && fs.existsSync(path.join(OUT_DIR, job.file))) {
         return { job, skipped: true };
