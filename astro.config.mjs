@@ -1157,6 +1157,22 @@ export default defineConfig({
             "href": "/industries/industrial-equipment/"
           },
           // 2026-11-27 — dedicated hydrofoil vertical (5-inbound #5 keywordMap).
+          // 2026-12-04 — dedicated titanium RC parts vertical (5-inbound #5 keywordMap).
+          "custom titanium RC parts": {
+            "href": "/parts/custom-titanium-rc-parts/"
+          },
+          "titanium RC parts manufacturer": {
+            "href": "/parts/custom-titanium-rc-parts/"
+          },
+          "OEM titanium RC screw kits": {
+            "href": "/parts/custom-titanium-rc-parts/"
+          },
+          "titanium RC turnbuckles CNC machining": {
+            "href": "/parts/custom-titanium-rc-parts/"
+          },
+          "private label titanium RC hardware": {
+            "href": "/parts/custom-titanium-rc-parts/"
+          },
           "titanium hydrofoil fuselage": {
             "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
           },

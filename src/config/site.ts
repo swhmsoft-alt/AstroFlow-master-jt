@@ -299,6 +299,8 @@ export function getNavigation(lang: string): NavItem[] {
           // Solutions dropdown is English-only as well, so this entry never
           // appears in a non-English locale.
           { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/' },
+          // 2026-12-04 — dedicated titanium RC parts vertical (English-only).
+          { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/' },
           { name: 'Titanium Solutions', href: '/products/' },
           { name: 'Titanium Standard Parts', href: '/standard-parts/' },
           { name: 'Titanium Mill Products', href: '/mill-products/' },

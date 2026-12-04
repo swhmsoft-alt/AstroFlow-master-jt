@@ -1,0 +1,659 @@
+---
+/**
+ * src/components/parts/RCPartsLanding.astro
+ *
+ * Body of /parts/custom-titanium-rc-parts/ — Sections 1–7 of the B2B OEM
+ * landing page:
+ *   1. Hero + Key Facts strip + dual CTA
+ *   2. Core OEM manufacturing matrix (4 capability cards)
+ *   3. Turnkey private-label workflow (4 steps)
+ *   4. B2B sourcing comparison table
+ *   5. AS9100D quality system + internal links
+ *   6. GEO FAQ (visible accordion, same text as FAQPage schema)
+ *   7. #rfq-form B2B inquiry form (POST /submit-rfq.php)
+ *
+ * Style discipline: compact padding (p-3…p-5), no oversized whitespace,
+ * no retail pricing / "Buy Now" language, no torque K-factor / galling /
+ * friction test claims.
+ */
+import SubpageHero from '../ui/SubpageHero.astro';
+import {
+  RC_AUTHOR,
+  RC_CAPABILITIES,
+  RC_CAPACITY_METRICS,
+  RC_COMPARISON,
+  RC_FAQS,
+  RC_FILE_REQUIREMENTS,
+  RC_FINISH_OPTIONS,
+  RC_GUIDANCE,
+  RC_HERO,
+  RC_LEAD_TIME_FACTORS,
+  RC_LEAD_TIMES,
+  RC_QUALITY_MODULES,
+  RC_RELATED,
+  RC_SOURCES,
+  RC_TOLERANCES,
+  RC_WORKFLOW,
+} from '../../data/rc-parts';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+
+const inputStyle =
+  'w-full rounded-lg border px-3 py-2.5 text-sm outline-none transition focus:ring-2';
+const inputVars =
+  'background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: var(--theme-text);';
+const labelStyle =
+  'mb-1.5 block text-sm font-semibold uppercase tracking-wider';
+const labelVars = 'color: color-mix(in srgb, var(--theme-text) 78%, transparent);';
+---
+
+<!-- Breadcrumb -->
+<nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 py-4 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/" itemprop="item" class="transition-colors" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+          <span itemprop="name">{t('nav.home')}</span>
+        </a>
+        <meta itemprop="position" content="1" />
+        <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/parts/" itemprop="item" class="transition-colors" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+          <span itemprop="name">{t('nav.parts')}</span>
+        </a>
+        <meta itemprop="position" content="2" />
+        <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span itemprop="name" class="font-semibold" style="color: var(--theme-text);">Custom Titanium RC Parts</span>
+        <meta itemprop="position" content="3" />
+      </li>
+    </ol>
+  </div>
+</nav>
+
+<!-- SECTION 1 — Hero + Key Facts strip + dual CTA -->
+<SubpageHero
+  h1={RC_HERO.h1}
+  badge={RC_HERO.eyebrow}
+  subtitle={RC_HERO.lead}
+  subtitleMaxChars={420}
+  badgeIcon="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a6 6 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A6 6 0 009 10.172V5L8 4z"
+  backgroundImage="/images/rc-parts/hero-rc-titanium-parts.webp"
+>
+  <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+    <a href="#rfq-form" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg transition-all" style="background: var(--theme-primary); color: var(--theme-text);">
+      Submit BOM / Drawing for Quote
+    </a>
+    <a href="#rfq-form" id="rc-sample-kit-cta" class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg border transition-all" style="color: var(--theme-text); border-color: color-mix(in srgb, var(--theme-primary) 40%, transparent);">
+      Request OEM Sample Kit
+    </a>
+  </div>
+</SubpageHero>
+
+<!-- Key Facts strip — compact 5-cell wireframe band -->
+<section aria-label="Key facts" class="border-b" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <dl class="grid grid-cols-2 md:grid-cols-5 gap-px" style="background: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+      {RC_HERO.keyFacts.map((f) => (
+        <div class="p-5 text-center" style="background: var(--theme-surface);">
+          <dt class="text-base font-bold leading-snug" style="color: var(--theme-primary);">{f.value}</dt>
+          <dd class="mt-1.5 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);">{f.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+
+<!-- SECTION 2 — Core OEM manufacturing matrix -->
+<section class="py-12" style="background: var(--theme-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Custom Titanium RC Components &amp; OEM Kitting Capabilities
+    </h2>
+    <p class="mt-2 mb-8 max-w-3xl text-sm" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+      Four capability lines covering the hardware an RC brand actually ships — from the full-chassis screw kit down to the drone frame standoff. As an OEM titanium RC screw kits supplier, we quote every custom titanium RC component from your drawing or sample.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {RC_CAPABILITIES.map((c) => (
+        <article class="flex flex-col rounded-xl border overflow-hidden" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <div class="aspect-[4/3] overflow-hidden" style="background: color-mix(in srgb, var(--theme-primary) 4%, var(--theme-bg));">
+            <img src={c.image} alt={c.imageAlt} loading="lazy" decoding="async" class="w-full h-full object-cover" width="400" height="300" />
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="text-lg font-bold leading-snug" style="color: var(--theme-text);">{c.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">
+              <strong style="color: var(--theme-primary);">Process:</strong> {c.process}
+            </p>
+            <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">
+              <strong style="color: var(--theme-primary);">Value:</strong> {c.value}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed italic" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+              {c.valueLabel}
+            </p>
+            <p class="mt-4 pt-4 border-t text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              {c.datum}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+              <strong style="color: var(--theme-primary);">Source:</strong> {c.source}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 3 — Turnkey private-label workflow -->
+<section class="py-12" style="background: var(--theme-surface);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      From Your BOM to Retail-Ready Titanium Kits — Turnkey Private-Label Workflow
+    </h2>
+    <p class="mt-2 mb-8 max-w-3xl text-sm" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+      Four controlled stages, each closing with a document you can file — the route that turns a plain CNC drawing into private label RC titanium upgrades your customers buy under your own brand.
+    </p>
+    <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {RC_WORKFLOW.map((w) => (
+        <li class="rounded-xl border p-6" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <div class="flex items-center justify-between gap-3">
+            <span class="font-mono text-base font-bold" style="color: var(--theme-primary);">{w.step}</span>
+            <span class="rounded-full px-3 py-1.5 text-sm font-semibold" style="background: color-mix(in srgb, var(--theme-primary) 10%, transparent); color: var(--theme-primary);">
+              {w.deliverable}
+            </span>
+          </div>
+          <h3 class="mt-3 text-base font-bold leading-snug" style="color: var(--theme-text);">{w.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">{w.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<!-- SECTION 8 — Lead time & capacity (buyer stage: how long / can you scale) -->
+<section class="py-12" style="background: var(--theme-surface);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Titanium RC Part Lead Times &amp; Production Capacity
+    </h2>
+    <p class="mt-2 mb-8 max-w-3xl text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      The delivery windows below are our factory-level baseline, measured across all production tiers. They are planning figures for
+      building your schedule — not a commitment for any individual enquiry, which is confirmed only after drawing review. Price,
+      delivery date, special requirements and factory audits are all settled directly with our sales and engineering team once your
+      enquiry is in.
+    </p>
+
+    <!-- Lead time tiers -->
+    <div class="overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+      <table class="w-full text-sm border-collapse">
+        <caption class="sr-only">Production tier lead times for custom titanium RC parts</caption>
+        <thead>
+          <tr style="background: color-mix(in srgb, var(--theme-primary) 8%, var(--theme-bg));">
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">Production tier</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">Quantity</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-primary);">Baseline lead time</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">What drives it</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">Compressed option</th>
+          </tr>
+        </thead>
+        <tbody>
+          {RC_LEAD_TIMES.map((row) => (
+            <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); background: var(--theme-bg);">
+              <th scope="row" class="px-4 py-3 text-left align-top text-sm font-semibold" style="color: var(--theme-text);">{row.tier}</th>
+              <td class="px-4 py-3 align-top text-sm" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">{row.qty}</td>
+              <td class="px-4 py-3 align-top text-sm font-semibold" style="color: var(--theme-primary);">{row.baseline}</td>
+              <td class="px-4 py-3 align-top text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);">{row.factors}</td>
+              <td class="px-4 py-3 align-top text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);">{row.compressTo}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      Full tier definitions, the six factors below and the compression paths are documented on our
+      <a href="/capabilities/lead-time/" class="underline" style="color: var(--theme-primary);">titanium lead time guide</a>.
+    </p>
+
+    <!-- Delivery factors -->
+    <h3 class="mt-10 text-xl font-bold" style="color: var(--theme-text);">The six factors that move your delivery date</h3>
+    <ul class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+      {RC_LEAD_TIME_FACTORS.map((f) => (
+        <li class="rounded-xl border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-base font-bold" style="color: var(--theme-text);">{f.factor}</span>
+            <span
+              class="rounded-full px-3 py-1 text-sm font-semibold"
+              style={f.impact === 'High'
+                ? 'background: color-mix(in srgb, #ef4444 14%, transparent); color: #fca5a5;'
+                : f.impact === 'Medium'
+                  ? 'background: color-mix(in srgb, #f59e0b 14%, transparent); color: #fcd34d;'
+                  : 'background: color-mix(in srgb, var(--theme-primary) 10%, transparent); color: var(--theme-primary);'}
+            >
+              {f.impact} impact
+            </span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">{f.note}</p>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Capacity metrics -->
+    <h3 class="mt-12 text-xl font-bold" style="color: var(--theme-text);">Can you scale with us?</h3>
+    <p class="mt-3 mb-6 max-w-3xl text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      These are the throughput numbers behind our on-time delivery record. They are factory-level baselines and are quoted
+      against all programs, not a reserved slot for any single order.
+    </p>
+    <dl class="grid grid-cols-2 md:grid-cols-5 gap-px" style="background: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+      {RC_CAPACITY_METRICS.map((m) => (
+        <div class="p-5 text-center" style="background: var(--theme-bg);">
+          <dt class="text-base font-bold leading-snug" style="color: var(--theme-primary);">{m.value}</dt>
+          <dd class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);">{m.label}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      Capacity planning detail is on our <a href="/capabilities/capacity/" class="underline" style="color: var(--theme-primary);">production capacity &amp; scaling</a> page.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 4 — B2B sourcing comparison -->
+<section class="py-12" style="background: var(--theme-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      {RC_COMPARISON.title}
+    </h2>
+    <p class="mt-2 mb-6 max-w-3xl text-sm" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+      {RC_COMPARISON.intro}
+    </p>
+    <div class="overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+      <table class="w-full text-sm border-collapse">
+        <thead>
+          <tr style="background: color-mix(in srgb, var(--theme-primary) 8%, var(--theme-surface));">
+            {RC_COMPARISON.columns.map((c, i) => (
+              <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style={i === 2 ? 'color: var(--theme-primary);' : 'color: var(--theme-text);'}>
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {RC_COMPARISON.rows.map((row) => (
+            <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); background: var(--theme-surface);">
+              <th scope="row" class="px-4 py-3 text-left align-top text-sm font-semibold" style="color: var(--theme-text);">{row.dimension}</th>
+              <td class="px-4 py-3 align-top text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);">{row.trading}</td>
+              <td class="px-4 py-3 align-top text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 88%, transparent);">{row.boze}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+
+<!-- SECTION 5 — AS9100D quality system + internal links -->
+<section class="py-12" style="background: var(--theme-surface);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      AS9100D Quality System — Aerospace Discipline Applied to RC Titanium Manufacturing
+    </h2>
+    <p class="mt-2 mb-8 max-w-3xl text-sm" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+      The same process-control framework that governs our aerospace programs governs every RC program we run in our CNC Ti-6Al-4V RC parts factory.
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {RC_QUALITY_MODULES.map((m) => (
+        <div class="rounded-xl border p-6" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <h3 class="text-base font-bold leading-snug" style="color: var(--theme-text);">{m.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">{m.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Internal link cluster (Tier-1 semantic neighbours) -->
+    <nav aria-label="Related titanium manufacturing pages" class="mt-8 pt-6 border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+      <h3 class="text-sm font-bold uppercase tracking-widest" style="color: var(--theme-primary);">Related Manufacturing Pages</h3>
+      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+        {RC_RELATED.map((r) => (
+          <li>
+            <a href={r.href} class="text-sm font-medium inline-flex items-center gap-1 transition-opacity hover:opacity-80" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);">
+              {r.name}
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--theme-primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- SECTION 9 — Tolerance, metrology & surface finish capability -->
+<section class="py-12" style="background: var(--theme-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Tolerance, Metrology &amp; Surface-Finish Capability
+    </h2>
+    <p class="mt-2 mb-8 max-w-3xl text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      Every measurement below was actually taken on a published manufacturing program — it is not a universal guarantee for
+      every part. Your drawing sets the real tolerance; these figures tell you what our machines and inspection hold in
+      practice, and where the evidence comes from.
+    </p>
+
+    <div class="overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+      <table class="w-full text-sm border-collapse">
+        <caption class="sr-only">Measured tolerance and surface-finish capability with evidence and source</caption>
+        <thead>
+          <tr style="background: color-mix(in srgb, var(--theme-primary) 8%, var(--theme-surface));">
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">Characteristic</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-primary);">Capability</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">Evidence</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {RC_TOLERANCES.map((row) => (
+            <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); background: var(--theme-surface);">
+              <th scope="row" class="px-4 py-3 text-left align-top text-sm font-semibold" style="color: var(--theme-text);">{row.characteristic}</th>
+              <td class="px-4 py-3 align-top text-sm font-semibold" style="color: var(--theme-primary);">{row.capability}</td>
+              <td class="px-4 py-3 align-top text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">{row.evidence}</td>
+              <td class="px-4 py-3 align-top text-sm">
+                <a href={row.source} class="underline" style="color: var(--theme-primary);">{row.source}</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="mt-12 text-xl font-bold" style="color: var(--theme-text);">Finishing options and the time each one adds</h3>
+    <p class="mt-3 mb-6 max-w-3xl text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      Finishing is a separate process chain, so it adds to the delivery date. The chain times below are the ones quoted on our
+      lead time page.
+    </p>
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {RC_FINISH_OPTIONS.map((f) => (
+        <li class="rounded-xl border p-5" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <h4 class="text-base font-bold leading-snug" style="color: var(--theme-text);">{f.finish}</h4>
+          <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">{f.detail}</p>
+          <p class="mt-3 text-sm font-semibold" style="color: var(--theme-primary);">{f.chainTime}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      Full process detail on <a href="/titanium-surface-treatment/" class="underline" style="color: var(--theme-primary);">titanium surface treatment</a>;
+      inspection scope on <a href="/capabilities/inspection/" class="underline" style="color: var(--theme-primary);">metrology &amp; inspection</a>.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 10 — Honest positioning: best for / not suitable for -->
+<section class="py-12" style="background: var(--theme-surface);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Is This the Right Route for Your Order? — and Where It Is Not
+    </h2>
+    <p class="mt-2 mb-8 max-w-3xl text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      We would rather you self-select out before you send an enquiry than quote you for work our factory is not set up to run.
+      Here is exactly where this route fits, and where it does not.
+    </p>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-xl border p-6" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 16%, transparent);">
+        <h3 class="text-lg font-bold" style="color: var(--theme-primary);">{RC_GUIDANCE.bestFor.title}</h3>
+        <ul class="mt-4 space-y-3">
+          {RC_GUIDANCE.bestFor.points.map((p) => (
+            <li class="flex gap-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 84%, transparent);">
+              <span aria-hidden="true" class="mt-0.5 shrink-0 font-bold" style="color: var(--theme-primary);">✓</span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-xl border p-6" style="background: var(--theme-bg); border-color: color-mix(in srgb, #ef4444 24%, transparent);">
+        <h3 class="text-lg font-bold" style="color: #fca5a5;">{RC_GUIDANCE.notSuitableFor.title}</h3>
+        <ul class="mt-4 space-y-3">
+          {RC_GUIDANCE.notSuitableFor.points.map((p) => (
+            <li class="flex gap-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 84%, transparent);">
+              <span aria-hidden="true" class="mt-0.5 shrink-0 font-bold" style="color: #fca5a5;">✕</span>
+              <span>{p}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11 — What to send us (file preparation checklist) -->
+<section class="py-12" style="background: var(--theme-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      What to Send With Your Enquiry — File &amp; Data Checklist
+    </h2>
+    <p class="mt-2 mb-8 max-w-3xl text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      The more of this list you can supply, the faster we return a real price. Anything missing is fine — we will ask — but
+      items 1–3 decide whether a quote is possible on the first reply.
+    </p>
+    <ol class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      {RC_FILE_REQUIREMENTS.map((f, i) => (
+        <li class="rounded-xl border p-5" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <div class="flex items-start gap-3">
+            <span class="font-mono text-base font-bold" style="color: var(--theme-primary);">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="text-base font-bold leading-snug" style="color: var(--theme-text);">{f.item}</h3>
+              <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">{f.detail}</p>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-6 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      Accepted formats: <strong style="color: var(--theme-text);">2D PDF / DWG / DXF</strong> and
+      <strong style="color: var(--theme-text);">3D STEP / IGES</strong>. No drawing? Send the physical sample and we will
+      reverse-engineer it under NDA.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 6 — GEO FAQ -->
+<section class="py-12" style="background: var(--theme-bg);">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      OEM Titanium RC Parts — Sourcing &amp; Engineering FAQ
+    </h2>
+    <div class="mt-6 divide-y" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+      {RC_FAQS.map((f) => (
+        <details class="group py-3">
+          <summary class="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-semibold" style="color: var(--theme-text);">
+            <span>{f.question}</span>
+            <svg class="w-4 h-4 mt-0.5 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--theme-primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);">{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 12 — Reviewer attribution, methodology & sources -->
+<section class="py-12" style="background: var(--theme-surface);">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Who Wrote This, Who Checked It, and Where the Numbers Come From
+    </h2>
+    <p class="mt-2 mb-8 max-w-3xl text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      Every quantitative claim on this page traces back to one of the sources listed below. If a figure here is not backed by a
+      source we can show you, we have not published it.
+    </p>
+
+    <!-- Reviewer -->
+    <div class="rounded-xl border p-6" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 16%, transparent);">
+      <h3 class="text-lg font-bold" style="color: var(--theme-text);">Technical review</h3>
+      <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 84%, transparent);">
+        Reviewed by
+        <a href={RC_AUTHOR.reviewerHref} rel="author" class="font-semibold underline" style="color: var(--theme-primary);">{RC_AUTHOR.reviewerName}</a>
+        — {RC_AUTHOR.reviewerRole}, Boze Metal.
+      </p>
+      <p class="mt-2 text-sm font-semibold" style="color: var(--theme-primary);">{RC_AUTHOR.reviewedDateLabel}</p>
+      <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 80%, transparent);">
+        {RC_AUTHOR.disclosure}
+      </p>
+    </div>
+
+    <!-- Sources -->
+    <h3 class="mt-10 text-xl font-bold" style="color: var(--theme-text);">Sources</h3>
+    <ul class="mt-5 space-y-4">
+      {RC_SOURCES.map((s) => (
+        <li class="rounded-lg border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <a href={s.href} class="text-base font-semibold underline" style="color: var(--theme-primary);">{s.label}</a>
+          <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 82%, transparent);">{s.note}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-8 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+      This page is published in English only and has no localized version. Material standards referenced: ASTM B265, ASTM B348,
+      ASTM F86, ASTM F136, ISO 5832-3 and EN 10204 3.1.
+    </p>
+  </div>
+</section>
+
+
+<!-- SECTION 7 — #rfq-form B2B inquiry form -->
+<section id="rfq-form" class="py-12 scroll-mt-20" style="background: var(--theme-surface);">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Request a Quote for Custom Titanium RC Parts
+    </h2>
+    <p class="mt-2 mb-6 max-w-3xl text-sm" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+      B2B OEM / ODM inquiries only — MOQ is 100 sets for full-chassis screw kits and 500 pcs per SKU for individual CNC titanium components. Send the BOM, drawing or sample and our engineers reply with a DFM review within 24 hours.
+    </p>
+
+    <p id="rc-form-error" role="status" aria-live="polite" class="mb-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
+
+    <form id="rc-rfq-form" method="POST" action="/submit-rfq.php" enctype="multipart/form-data" class="rounded-2xl border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+      <!-- Honeypot anti-spam field (bots fill hidden inputs; humans don't) -->
+      <input type="hidden" name="bot-field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <!-- Same-origin return path so a server-side validation error comes back here -->
+      <input type="hidden" name="return_to" value="/parts/custom-titanium-rc-parts/" />
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="rc-name" class={labelStyle} style={labelVars}>Name <span style="color: var(--theme-primary);">*</span></label>
+          <input id="rc-name" name="name" type="text" required autocomplete="name" placeholder="John Carter" class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="rc-email" class={labelStyle} style={labelVars}>Corporate Email <span style="color: var(--theme-primary);">*</span></label>
+          <input id="rc-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com" class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="rc-phone" class={labelStyle} style={labelVars}>Phone <span style="color: var(--theme-primary);">*</span></label>
+          <input id="rc-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 555 000 1234" class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="rc-company" class={labelStyle} style={labelVars}>Company</label>
+          <input id="rc-company" name="company" type="text" autocomplete="organization" placeholder="RC Brand Co." class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="rc-business-type" class={labelStyle} style={labelVars}>Business Type</label>
+          <select id="rc-business-type" name="business_type" class={inputStyle} style={inputVars}>
+            <option value="">Select business type</option>
+            <option value="RC brand / manufacturer">RC brand / manufacturer</option>
+            <option value="Distributor / wholesaler">Distributor / wholesaler</option>
+            <option value="E-commerce retailer">E-commerce retailer</option>
+            <option value="Model shop / race team">Model shop / race team</option>
+            <option value="Other B2B">Other B2B</option>
+          </select>
+        </div>
+        <div>
+          <label for="rc-part-category" class={labelStyle} style={labelVars}>Part Category</label>
+          <select id="rc-part-category" name="part_category" class={inputStyle} style={inputVars}>
+            <option value="">Select part category</option>
+            <option value="Screw kit / chassis fasteners">Screw kit / chassis fasteners</option>
+            <option value="Turnbuckles &amp; linkages">Turnbuckles &amp; linkages</option>
+            <option value="Drivetrain &amp; suspension hardware">Drivetrain &amp; suspension hardware</option>
+            <option value="FPV drone / UAV hardware">FPV drone / UAV hardware</option>
+            <option value="OEM sample kit">OEM sample kit</option>
+            <option value="Mixed BOM">Mixed BOM</option>
+          </select>
+        </div>
+        <div>
+          <label for="rc-quantity" class={labelStyle} style={labelVars}>Estimated Quantity per SKU</label>
+          <input id="rc-quantity" name="quantity" type="text" placeholder="e.g. 100 sets / 500 pcs" class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="rc-material" class={labelStyle} style={labelVars}>Material / Finish</label>
+          <input id="rc-material" name="material" type="text" placeholder="Grade 5 Ti-6Al-4V, anodized black" class={inputStyle} style={inputVars} />
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label for="rc-details" class={labelStyle} style={labelVars}>Project Details <span style="color: var(--theme-primary);">*</span></label>
+        <textarea id="rc-details" name="details" rows="5" required placeholder="Model platform, BOM or drawing references, tolerances, packaging requirement, target delivery window…" class={`${inputStyle} resize-none`} style={inputVars}></textarea>
+      </div>
+
+      <div class="mt-4">
+        <label for="rc-drawing" class={labelStyle} style={labelVars}>Drawing / BOM Attachment</label>
+        <input id="rc-drawing" name="drawing_attachment" type="file" accept=".step,.stp,.igs,.iges,.pdf,.dwg,.dxf,.zip" class="w-full text-sm" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);" />
+        <p class="mt-1.5 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+          STEP, IGES, PDF, DWG, DXF or ZIP (max 25 MB). Prefer to keep drawings out of the mail path? Send them to
+          <a href="mailto:info@bozemetal.com" class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">info@bozemetal.com</a> instead.
+        </p>
+      </div>
+
+      <button type="submit" class="mt-5 w-full rounded-xl px-8 py-3.5 text-base font-bold text-white transition-all duration-200 hover:opacity-90 focus:outline-none" style="background: linear-gradient(135deg, #ff8a3d 0%, #ff5a00 100%);">
+        Submit B2B Inquiry
+      </button>
+      <p class="mt-3 text-center text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+        100% confidential · Drawings and BOMs handled under a mutual NDA · No retail orders accepted
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  // RFQ form client-side enhancement (vanilla JS, no React island).
+  // The form natively POSTs to /submit-rfq.php; JS only:
+  //   1. "Submitting…" state to prevent double submission
+  //   2. Error banner when the handler redirects back with ?rfq=error
+  //   3. Pre-selects "OEM sample kit" when the secondary hero CTA is used
+  (() => {
+    const form = document.getElementById('rc-rfq-form');
+    const errBox = document.getElementById('rc-form-error');
+    const submitBtn = form ? form.querySelector<HTMLButtonElement>('button[type="submit"]') : null;
+    let toastTimer = 0;
+
+    if (new URLSearchParams(window.location.search).get('rfq') === 'error') {
+      showToast('Sorry, your inquiry could not be sent. Please check the required fields and try again, or email us directly at info@bozemetal.com.');
+    }
+
+    function showToast(msg: string) {
+      if (!errBox) return;
+      errBox.textContent = msg;
+      errBox.classList.remove('hidden');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => errBox.classList.add('hidden'), 10000);
+    }
+
+    if (form && submitBtn) {
+      form.addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting…';
+      });
+    }
+
+    // Secondary CTA: "Request OEM Sample Kit" pre-selects the sample-kit part
+    // category so the buyer does not have to re-type the request.
+    const sampleCta = document.getElementById('rc-sample-kit-cta');
+    const categorySelect = document.getElementById('rc-part-category') as HTMLSelectElement | null;
+    if (sampleCta && categorySelect) {
+      sampleCta.addEventListener('click', () => {
+        categorySelect.value = 'OEM sample kit';
+      });
+    }
+  })();
+</script>

@@ -1,0 +1,60 @@
+---
+/**
+ * /parts/custom-titanium-rc-parts/
+ *
+ * Dedicated B2B OEM/ODM landing page for custom titanium RC parts:
+ * turnkey screw kits, CNC turnbuckles & linkages, drivetrain / suspension
+ * hardware, FPV drone & UAV titanium fasteners, private-label packaging.
+ *
+ * Why a dedicated route rather than a PART_PAGES category:
+ *  - It is a campaign vertical with its own B2B filter mechanics (MOQ,
+ *    business-type gating, turnkey private-label workflow), not a generic
+ *    9-section category.
+ *  - It still lives under the /parts/ hub so the procurement weight of
+ *    /parts/ flows to it, and it is cross-linked from the /parts/ hub.
+ *
+ * Schema:
+ *  - BaseLayout pageType="service-detail" emits Service + BreadcrumbList.
+ *    No Product entity: this is a made-to-order B2B service page, not a
+ *    retail SKU (GSC Merchant Listings safety).
+ *  - faqItems prop emits FAQPage inside the same @graph. The visible FAQ
+ *    accordion renders from the SAME RC_FAQS array, so visible text and
+ *    schema text are identical by construction.
+ *  - serviceOfferCatalog attaches the page-scoped OfferCatalog (4 core
+ *    capability lines) to the Service entity.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RCPartsLanding from '../../../components/parts/RCPartsLanding.astro';
+import { RC_AUTHOR, RC_FAQS, RC_OFFER_ITEMS, RC_SEO } from '../../../data/rc-parts';
+
+const SITE = 'https://cnc.bozemetal.com';
+const SLUG = 'custom-titanium-rc-parts';
+const canonicalUrl = `${SITE}/parts/${SLUG}/`;
+---
+<BaseLayout
+  title={RC_SEO.pageTitle}
+  description={RC_SEO.metaDescription}
+  pageType="service-detail"
+  serviceName="Custom Titanium RC Parts Manufacturer"
+  serviceDescription={RC_SEO.metaDescription}
+  serviceCategory="Custom Titanium RC Parts"
+  serviceType="Titanium RC Parts OEM/ODM Manufacturing"
+  serviceOfferCatalog={{
+    name: 'Core OEM Manufacturing Capabilities',
+    items: RC_OFFER_ITEMS,
+  }}
+  canonicalURL={canonicalUrl}
+  ogImage={`${SITE}${RC_SEO.ogImage}`}
+  alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
+  articleAuthor={RC_AUTHOR.reviewerName}
+  articleDateModified={RC_AUTHOR.reviewedDate}
+  faqItems={RC_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
+  faqName="OEM Titanium RC Parts — Frequently Asked Questions"
+  breadcrumbItems={[
+    { position: 1, name: 'Home', item: `${SITE}/` },
+    { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
+    { position: 3, name: RC_SEO.breadcrumbName, item: canonicalUrl },
+  ]}
+>
+  <RCPartsLanding />
+</BaseLayout>

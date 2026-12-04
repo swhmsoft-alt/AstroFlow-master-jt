@@ -63,3 +63,53 @@
 - ✅ **Theme System Refactor — 6 themes + manual control via src/config/themes.ts**（2026-09-24）— 状态：用户原 5 个主题实际只在 Dark/Light 两类间切换，感知"只有 2 个"。重构后：新建 `src/config/themes.ts`（THEMES 注册表 + ACTIVE_THEME_ID 编译期常量 + 0/2+⚠️校验）；保留 2 个 existing（aerospace-precision 深 + light-beige 浅）+ 新增 4 个（cold-titanium-steel / aerospace-gold / warm-modern-beige / pure-bw-orange），共 6 主题 3 深 3 浅均衡分布。`src/styles/global.css` 重写：移除 4 个旧主题块（legacy-original / classic-titanium / anodized-colorway / sustainable-metallics），保留 2 个 + 新增 4 个 `[data-theme="..."]` 块（每块 7 个 `--theme-*` 变量）。`BaseLayout.astro` 第 334 行 inline script 从 `localStorage.getItem('titanium-theme')` 改为 `<script is:inline define:vars={{ themeId: ACTIVE_THEME_ID }}>` 编译期注入；删除 dead `hideThemeSwitcher` prop。**删除** `src/components/ThemeSwitcher.astro`（运行时太阳/月亮切换）+ `src/lib/cmsThemes.ts`（orphan）+ `src/pages/theme-demo.astro`（dev-only 引用 ThemeSwitcher，sitemap 已排除）。`src/components/Header.astro` 移除 ThemeSwitcher import + 引用。**改主题 = 编辑 `src/config/themes.ts` 把目标 `enabled: true` → 重 build，无运行时切换器**。`check-undefined-slugs.mjs` ✅ 0 issue；`npx astro build` ✅ 2309 HTML / 71.94s；dist/index.html 验证 `(function(){const themeId = "aerospace-precision";document.documentElement.setAttribute('data-theme', themeId);})();` 编译期正确注入；git status 7 个预期变更（3 M + 3 D + 1 ??）；未部署。
 
 - ✅ **DENTAL-DISC-REBUILD — `/mill-products/dental-titanium-disc/` 全页重建 + 4 张 AI 场景图 + 2 张技术 SVG（2026-11-30）** — 按 `docs/2026.11.30/dental-disc-rebuild-plan.md` 全量重建该页。**新建**：`public/images/products/dental-disc/` 4 张 AI 场景图（vacuum-anneal / cmm-lab / coolant-swarf / hero-mill）+ 2 张手写 SVG（diameter-comparison / thickness-ladder）。**修改**：`src/pages/mill-products/dental-titanium-disc.astro`（M0–M8 九模块骨架 + 2 张表 + 6 张诚实定位卡 + 9 条 FAQ + 5 条相关链接 + RFQ CTA）、`src/config/hero.ts`（新增 `backgroundImage` 字段支持）、`data/media/{media-budget,approvals,completed}.json`。**媒体额度闭环 16/16**：G7 视觉复核 4 张中 3 张通过（真空退火 / CMM / 冷却液切屑），**hero-mill 因呈现为大通孔环状件而非被夹持的实心盘坯，G7 判定 FAIL 并从页面剔除**（文件保留但零引用）。**实拍与 AI 严格分离**：4 张真实 BOZE CNC-Ti 实拍照（含品牌角标，零裁切）分别用于 hero 背景(01) / ImageTextSplit(02) / M1 图廊(03,04)，每张仅用一次；3 张 AI 图 alt 与 figcaption 均明示 "AI-generated scene illustration … not product photography"，且**不含任何数字、尺寸、批次号或结构细节**，全部数值仅存在于 EAV 表与 SVG。**口径合规**：ASTM E2375 UT 不适用于实心盘坯（已剔除，替换 ASTM E112/E18/E1417 + CMM）；ISO 13485:2016 明确归属于**授权合同制造方**而非 BOZE 自身；全站零处声称毛坯为已注册医疗器械；MOQ/交期为报价相关值。**门禁全通过**：G1 check-undefined-slugs 0 issue · G2 构建 **2388 页 / 69.69s / Complete!** · G3 dist 校验 `ld+json` 块 = 1（F4 合规）/ @graph 含 CollectionPage+ItemList+Service+Product+FAQPage(9 Question)+BreadcrumbList+WebPage / canonical 带尾斜杠 / 0 处 `href="…undefined"` / 10 张 `<img>` 全部加载且 naturalWidth>0 · G4 check-keyword-map 543 entries / 0 broken + main-db 502 mapped / 0 broken · G5 五入站（site.ts NAV L320 · Footer 继承 · mill-products/index.astro productForms · main-db 14 处 · keywordMap 6 处）全部到位且 sitemap 已收录 · G6 临时文件（`_verify2.mjs` / `_verify3.mjs` / 截图）已清理。**响应式**：390px 移动端实测 docScrollW = clientW = 390（无横向溢出），两张宽表均置于 `.overflow-x-auto` 容器内。**未部署**。
+
+- ✅ **Custom Titanium RC Parts 专题垂直上线 — `/parts/custom-titanium-rc-parts/`（2026-12-04）** — 按 `docs/2026.12.04/custom-titanium-rc-parts-landing-page-sp.md` 实现 B2B OEM/ODM 钛 RC 零件落地页。**新建**：`src/pages/parts/custom-titanium-rc-parts/index.astro`、`src/components/parts/RCPartsLanding.astro`（Section 1–7：Hero + Key Facts Strip + 4 卡能力矩阵 + 4 步私牌工作流 + B2B 对比表 + AS9100D 4 模块 + FAQ 6 题 + `#rfq-form` 表单）、`src/data/rc-parts/{types,content,index}.ts`、`docs/2026.12.04/custom-titanium-rc-parts-dev-plan.md`。**修改 10 文件**：`src/lib/schema.ts`（`buildService()` 新增可选 `offerCatalog` → 页级 `hasOfferCatalog`，F10 扩展非复制；`serviceOfferCatalog` 透传；`NAV_LABEL_MAP` 面包屑标签）、`src/layouts/BaseLayout.astro`（新增 `serviceOfferCatalog` prop）、`src/config/site.ts`（NAV 入链）、`src/components/Footer.astro`（Quick Link 入链）、`src/data/parts.ts`（分类卡片 + 4 处 relatedEntities 入链）、`src/pages/parts/index.astro`（ItemList + itemCount）、`src/config/route-availability.mjs`（EN-only 前缀）、`astro.config.mjs`（keywordMap 5 短语）、`data/keywords/main-db.json`（5 条 mapped）、`public/submit-rfq.php`（新增 `business_type`/`part_category` 可选字段 + `return_to` 同源回跳，9 处错误跳转改用 `$error_url`）。**Schema**：`pageType="service-detail"` → Service + FAQPage + BreadcrumbList，**无 Product / 无 Offer**（B2B 按图生产，规避 GSC Merchant Listings）；FAQ 可见文本与 FAQPage schema 同源渲染，6/6 逐字一致。**合规**：无零售定价 / Buy Now / torque K-factor / galling / 摩擦数据；40–50% 减重标注行业参考区间；对比表无竞品名。**未核验外链 `fastener.bozemetal.com` 已剔除**，改用站内 `/standard-parts/fasteners/`。**付费生图未执行**（待人工批准），当前使用 `public/images/products/` 已存在的真实图片。**门禁全通过**：G1 0 issue · G2 build **2389 页 / 75.94s / Complete!** · G3 dist 校验 Service(hasOfferCatalog 4)+FAQPage(6)+BreadcrumbList，Product=0/Offer=0 · G4 keywordMap 548 entries + main-db 507 mapped **0 broken** · G5 死链仅既有本地化路径问题 · G6 5 处入站全部到位 · G7 sitemap 已收录 · G8 临时文件已清理。**未部署**。⚠️ 教训：PowerShell `Get-Content|Set-Content` 重写含 UTF-8 特殊字符的已跟踪文件会损坏编码（本次 `public/submit-rfq.php` 乱码，已 `git checkout` 回滚并改用 editor + Node codemod 重做）。
+
+
+---
+
+## 2026-12-04 · RC Parts 图片替换：路线决定 A（人工实拍）— 基础设施已就位，待交付照片
+
+**决策**：人工在 A/B/C 三条路线中选择 **A：由人工提供真实 RC 产品摄影**。零生成额度消耗。
+
+- `data/media/media-budget.json` **未修改**（usedImages=43 / maxImages=47 保持原状）。
+- **未创建** `data/media/jobs/rc-parts.json`，**未写入** `data/media/approvals.json` ——
+  这两项只属于路线 B/C，A 路线不涉及计费。
+- 页面图片路径与 alt **暂未切换**：照片未到位时改路径会产生 404 图片，因此保持现状
+  （`content.ts` 仍指向借来的 `public/images/products/*`，`RCPartsLanding.astro` 仍指向
+  `/uploads/Golden Hour CNC Workshop.webp`）。
+
+**已交付的零成本基础设施**：
+
+| 文件 | 作用 |
+|---|---|
+| `docs/2026.12.04/rc-parts-photography-delivery-spec.md` | 交付契约：8 个文件名、尺寸、内容要求、禁止项（无水印/无文字/无 logo）、alt 文本 |
+| `docs/2026.12.04/custom-titanium-rc-parts-image-replacement-plan.md` §9 | 路线决定与脚本设计说明（原 §5 额度阻塞项作废） |
+| `public/images/rc-parts/.gitkeep` | 交付目标目录占位 |
+| `scripts/check-rc-parts-images.mjs` | 用 sharp 校验 6 必交 + 2 可选文件的**真实像素尺寸**，并报告代码处于「未替换/已替换/混合」状态 |
+| `scripts/swap-rc-parts-images.mjs` | 精确匹配 + 幂等的替换脚本（OG + 4 张卡图与 alt + hero 背景图） |
+
+**替换脚本设计要点**：
+
+- **门禁**：照片未到位时拒绝写入，杜绝上线 404 图片。
+- **精确匹配**：每处 old 文本必须恰好命中 1 次才替换，否则报错退出，不会半应用。
+- **幂等**：已替换项跳过，重复执行是 no-op（已实测第二次执行 6/6 全部 skipped）。
+- **CRLF 兼容**：读取时归一化为 LF 匹配，写回时还原原行尾 —— 否则 Windows 上多行匹配失败。
+- **OG 与 Card 01 当前共用同一个借来文件**，用各自完整上下文分别替换，互不干扰。
+- `--verify` 模式：不写文件、不要求照片到位，仅校验替换目标是否仍精确命中（当前 6/6 命中）。
+
+**端到端演练（已完成，随后已回滚）**：临时生成 6 张合规尺寸占位图 → `check` 通过 →
+`swap --apply` 成功 → `npx astro build` 成功 → dist 抽查确认 4 个 `<img src=/images/rc-parts/... alt=...>`
++ hero `background-image: url(/images/rc-parts/...)` + `og:image` 全部指向新路径，
+**借来资源残留引用为 0**。演练后已还原源文件并删除占位图，页面回到替换前状态。
+
+**剩余人工动作**：按交付契约把实拍图放进 `public/images/rc-parts/`（6 必交，2 R2 可选）→
+`node scripts/check-rc-parts-images.mjs` → `node scripts/swap-rc-parts-images.mjs --apply` →
+`npx astro build` → 抽查 dist。
+
+**未部署。** 部署属 Ops 范围（`npm run deploy:inc`），不在 Cline 工作流内。
+
+- ✅ **RC-PARTS-SEO — `/parts/custom-titanium-rc-parts/` SEO Meta 与长尾词矩阵（2026-12-04）** — 按用户提供的 SEO 规范落地该页 Title / Description / H1 / 关键词矩阵。**实测差异**：Title 现状 73 字符（含 `| BOZE`）→ 按规范改为 **66 字符**（规范原文实测 66 字符，非标注的 64；**品牌后缀移除**，品牌改由 `og:site_name` 承载）；Description 现状 **281 字符**（会被 SERP 截断）→ 压到 **158 字符**；**H1 现状已与规范完全一致（76 字符），未改动**。**长尾词矩阵原 6/6 全部 0 命中**，现全部落地且**均出现在可见正文**：`titanium RC parts manufacturer`（Hero 副标题 / Title / Description / `Service.name`）· `custom titanium RC components`（Section 2 H2 + 导语）· `OEM titanium RC screw kits supplier`（Section 2 导语）· `bulk titanium turnbuckles machining`（能力卡 02 + 新增 FAQ）· `private label RC titanium upgrades`（Section 3 导语 + 新增 FAQ）· `CNC Ti-6Al-4V RC parts factory`（Section 5 导语）。**FAQ 6 → 7 条**，可见 `<details>` 与 FAQPage schema 同源于 `RC_FAQS` 单一数组，dist 实测 **7 = 7**。**Service 实体对齐主词**（`serviceName` = `Custom Titanium RC Parts Manufacturer`）。**修改 3 文件**：`src/data/rc-parts/content.ts` · `src/components/parts/RCPartsLanding.astro` · `src/pages/parts/custom-titanium-rc-parts/index.astro`。**门禁**：`npx astro build` → **Complete!**；dist 实测 `<title>` 66 / description 158 / og + twitter 同步 / H1 唯一 / canonical 正确 / og:image 指向 `/images/rc-parts/rc-titanium-og-image.webp`；JSON-LD 单块 @graph 含 Service + FAQPage(7) + BreadcrumbList + WebPage + OfferCatalog；`check-rc-parts-images.mjs` 仍 **6/6**。**未部署。**
+> **前条 RC-PARTS-IMG 的「剩余人工动作」已完成**：6 张实拍图交付 → 尺寸归一（sharp cover 至规格，OG 由 2.33:1 校正为 1.91:1）→ `check` 6/6 → `swap --apply` 完成 6/6 替换 → 构建通过 → dist 确认 4 张卡图 + OG + hero 全部指向 `/images/rc-parts/`，**借来资源残留引用 0**。
+

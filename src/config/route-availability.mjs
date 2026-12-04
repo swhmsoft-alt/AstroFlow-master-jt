@@ -84,6 +84,8 @@ export const EN_ONLY_PREFIXES = Object.freeze([
   '/parts/titanium-anode/',
   // 2026-11-27 — dedicated hydrofoil vertical (English-only campaign page).
   '/parts/titanium-hydrofoil-fuselage-and-hardware/',
+  // 2026-12-04 — dedicated titanium RC parts vertical (English-only campaign page).
+  '/parts/custom-titanium-rc-parts/',
 
   // ── 2026-09-17 dead-link audit (derived from dist/sitemap-*.xml) ──────
   // Each prefix below was verified as: present in the English sitemap while

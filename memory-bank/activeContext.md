@@ -1548,3 +1548,103 @@ All four dead links replaced with `/rfq/` (canonical intake) 鈥?preserves conve
 - **文档**: `docs/schema-audit/schema-issues.md` 新增 RES-1 ~ RES-5 章节。
 - **红线**: 未新增/篡改任何 URL；未伪造 price / rating / review；
   `dist/` 与既有 `/parts/`、`/standard-parts/*` 行为不受影响。
+
+## 2026-12-04 — Custom Titanium RC Parts 专题垂直上线（`/parts/custom-titanium-rc-parts/`）
+
+- **Hub-Mapping-First**：D2（Who can）→ 归属 `/parts/` Hub 下做**独立专题路由**（不新建根级路径），与水翼专题 `/parts/titanium-hydrofoil-fuselage-and-hardware/` 同模式（独立页面 + 独立组件 + 独立数据模块），仍被父 Hub 交叉链接。English-only（`EN_ONLY_PREFIXES` 新增该前缀）。
+- **新建 5 文件**：`src/pages/parts/custom-titanium-rc-parts/index.astro`（BaseLayout props 驱动，无页面级手写 JSON-LD，F4 合规）、`src/components/parts/RCPartsLanding.astro`（Section 1–7：Hero + Key Facts Strip + 4 卡能力矩阵 + 4 步私牌工作流 + 对比表 + AS9100D 4 模块 + FAQ 6 题 + `#rfq-form` B2B 表单 + 客户端 JS）、`src/data/rc-parts/{types,content,index}.ts`。
+- **Schema 扩展（F10：扩展而非复制 builder）**：`src/lib/schema.ts` 的 `buildService()` 新增可选 `offerCatalog` 入参 → 页级 `hasOfferCatalog`（4 条核心能力线）；`SchemaPageData` 新增 `serviceOfferCatalog`；`src/layouts/BaseLayout.astro` 新增同名 prop 并透传。`Service.provider` 指向全局 `ORG_ID`，**不重复定义 Organization**。**不输出 Product / Offer**（B2B 按图生产，规避 GSC Merchant Listings）。FAQPage 由 `faqItems`（`{question,answer}` 键名）产出，与可见手风琴**同源渲染**，逐字一致为构造性保证。
+- **询盘端点扩展（`public/submit-rfq.php`，纯增量）**：新增可选字段 `business_type` / `part_category`（B2B 过滤字段，缺省打印 "Not specified"，不改变既有表单行为）；新增 `return_to` 同源回跳（仅接受 `/` 开头且非 `//` 开头的路径，阻断 open redirect），9 处硬编码 `/titanium-machining/?rfq=error` 改为 `$error_url`。⚠️ 曾用 PowerShell `Get-Content | Set-Content` 重写该文件导致 UTF-8 → 乱码损坏，已 `git checkout` 回滚并改用 editor 工具 + Node codemod 重做。**教训：不要用 PowerShell 重写含中文/特殊字符的已跟踪文件**。
+- **5 处入站全部到位**：`src/config/site.ts` NAV（Solutions 下拉）· `src/components/Footer.astro` Quick Links（EN-only）· `src/data/parts.ts`（`PARTS_LANDING.categories` 卡片 + 4 处 `relatedEntities`）· `data/keywords/main-db.json`（5 条 mapped）· `astro.config.mjs` keywordMap（5 短语）。另：`src/pages/parts/index.astro` ItemList + `itemCount +1→+2`；`src/lib/schema.ts` `NAV_LABEL_MAP` 面包屑标签。
+- **内链白名单**：仅用项目内已存在路由（`/parts/`、`/parts/titanium-cnc-parts/`、`/materials/grade-5/`、`/as9100-titanium-supplier/`、`/titanium-cnc-machining-services/`、`/titanium-surface-treatment/`、`/standard-parts/fasteners/`、`/industries/aerospace/`、`/rfq/`）。**规格稿中的 `https://fastener.bozemetal.com/` 未核验 → 剔除**，改用站内 `/standard-parts/fasteners/`。
+- **合规边界**：无零售定价 / Buy Now / 单件语言；无 torque K-factor / galling / 摩擦系数数据；40–50% 减重标注为行业参考区间且非逐件保证；对比表无竞品名、无绝对化表述；AS9100D 引用与既有证书一致。
+- **图片**：付费生图**未执行**（需人工逐项批准）。当前使用 `public/images/products/` 下**已存在的真实文件**（titanium-socket-head-cap-screw-iso-4762 / titanium-linkage-pivot-bolt / titanium-main-pivot-axle / ti-parts-cat-uav-airframe-panel-bracket_min），alt 与实际内容一致，无 404、无占位外链。`public/images/rc-parts/` 7 个最终摄影目标路径与 alt 记录在 `docs/2026.12.04/custom-titanium-rc-parts-dev-plan.md` §6。
+- **门禁**：G1 check-undefined-slugs 0 issue · G2 build **2389 页 / 75.94s / Complete!** · G3 dist 校验 Service(含 hasOfferCatalog 4 项)+FAQPage(6 Question)+BreadcrumbList+2 OfferCatalog，**Product=0 / Offer=0**，`id="rfq-form"`=1 · G4 check-keyword-map keywordMap 548 entries 0 broken + main-db 507 mapped 0 broken · G5 死链仅既有本地化路径问题，与新页无关 · G7 sitemap 已收录 `/parts/custom-titanium-rc-parts/` · G8 `git status --short` 无临时文件残留（`_audit/`、`build-rc.log`、`_fix-rfq-redirect.mjs`、`_check-faq.mjs` 均已清理）。**未部署**。
+- **文档**：`docs/2026.12.04/custom-titanium-rc-parts-dev-plan.md`（决策摘要 / 文件清单 / 页面结构 / Schema 设计 / 内链白名单 / 5 入链 / 图片清单 / 合规自查 / 表单契约 / 门禁 / 遗留项）。
+
+
+---
+
+## 2026-12-04 · RC Parts 图片替换：路线决定 A（人工实拍）— 基础设施已就位，待交付照片
+
+**决策**：人工在 A/B/C 三条路线中选择 **A：由人工提供真实 RC 产品摄影**。零生成额度消耗。
+
+- `data/media/media-budget.json` **未修改**（usedImages=43 / maxImages=47 保持原状）。
+- **未创建** `data/media/jobs/rc-parts.json`，**未写入** `data/media/approvals.json` ——
+  这两项只属于路线 B/C，A 路线不涉及计费。
+- 页面图片路径与 alt **暂未切换**：照片未到位时改路径会产生 404 图片，因此保持现状
+  （`content.ts` 仍指向借来的 `public/images/products/*`，`RCPartsLanding.astro` 仍指向
+  `/uploads/Golden Hour CNC Workshop.webp`）。
+
+**已交付的零成本基础设施**：
+
+| 文件 | 作用 |
+|---|---|
+| `docs/2026.12.04/rc-parts-photography-delivery-spec.md` | 交付契约：8 个文件名、尺寸、内容要求、禁止项（无水印/无文字/无 logo）、alt 文本 |
+| `docs/2026.12.04/custom-titanium-rc-parts-image-replacement-plan.md` §9 | 路线决定与脚本设计说明（原 §5 额度阻塞项作废） |
+| `public/images/rc-parts/.gitkeep` | 交付目标目录占位 |
+| `scripts/check-rc-parts-images.mjs` | 用 sharp 校验 6 必交 + 2 可选文件的**真实像素尺寸**，并报告代码处于「未替换/已替换/混合」状态 |
+| `scripts/swap-rc-parts-images.mjs` | 精确匹配 + 幂等的替换脚本（OG + 4 张卡图与 alt + hero 背景图） |
+
+**替换脚本设计要点**：
+
+- **门禁**：照片未到位时拒绝写入，杜绝上线 404 图片。
+- **精确匹配**：每处 old 文本必须恰好命中 1 次才替换，否则报错退出，不会半应用。
+- **幂等**：已替换项跳过，重复执行是 no-op（已实测第二次执行 6/6 全部 skipped）。
+- **CRLF 兼容**：读取时归一化为 LF 匹配，写回时还原原行尾 —— 否则 Windows 上多行匹配失败。
+- **OG 与 Card 01 当前共用同一个借来文件**，用各自完整上下文分别替换，互不干扰。
+- `--verify` 模式：不写文件、不要求照片到位，仅校验替换目标是否仍精确命中（当前 6/6 命中）。
+
+**端到端演练（已完成，随后已回滚）**：临时生成 6 张合规尺寸占位图 → `check` 通过 →
+`swap --apply` 成功 → `npx astro build` 成功 → dist 抽查确认 4 个 `<img src=/images/rc-parts/... alt=...>`
++ hero `background-image: url(/images/rc-parts/...)` + `og:image` 全部指向新路径，
+**借来资源残留引用为 0**。演练后已还原源文件并删除占位图，页面回到替换前状态。
+
+**剩余人工动作**：按交付契约把实拍图放进 `public/images/rc-parts/`（6 必交，2 R2 可选）→
+`node scripts/check-rc-parts-images.mjs` → `node scripts/swap-rc-parts-images.mjs --apply` →
+`npx astro build` → 抽查 dist。
+
+**未部署。** 部署属 Ops 范围（`npm run deploy:inc`），不在 Cline 工作流内。
+
+---
+
+## RC-PARTS-SEO — `/parts/custom-titanium-rc-parts/` SEO Meta 与关键词矩阵（2026-12-04）
+
+**触发**：用户提供 SEO 规范（Title 64 字符 / Description 158 字符 / H1 / 主词与长尾词矩阵），要求落到 RC 钛件落地页。
+
+**实测差异与处置（先量后改，不凭印象）**：
+
+- Title：现状 73 字符（含 `| BOZE` 品牌后缀）→ 按规范原文改为 **66 字符**。规范标注 64，**实测该字符串为 66**（`&` 计 1 字符），按用户原文落地，未擅自改动字词。
+- Meta Description：现状 **281 字符**（远超 158，会被 SERP 截断）→ 按规范压到 **158 字符**。
+- H1：现状 `Custom Titanium RC Parts Manufacturing — OEM/ODM CNC Components & Screw Kits`（76 字符）**已与规范完全一致，不改**。
+- **品牌后缀移除的取舍**：原 Title 结尾的 `| BOZE` 让位于规范主词，理由是 66 字符已逼近 SERP 截断位；站点品牌改由 `og:site_name` 独立承载，不丢失实体信号。
+
+**架构确认（避免改错地方）**：
+
+- `BaseLayout.astro` L294 `const title = seoTitleFromConfig || explicitTitle || SITE.title` → **title 直通，不追加品牌后缀**。
+- `src/config/seo.ts` **无 `/parts/custom-titanium-rc-parts/` 条目**，故 `seoTitleFromConfig` 为 undefined，页面自行控制 meta。
+- title/description 同时驱动 `<title>` / `meta description` / `og:title` / `og:description` / `twitter:title` / `twitter:description` —— **改一处即 6 处同步**，无遗漏面。
+- `SubpageHero` 的 `subtitleMaxChars={420}` 只触发 CSS `line-clamp`，**副标题全文仍在 HTML 中**，关键词可被收录。
+- `RC_SEO.metaDescription` 同时作为 JSON-LD `Service.description`，压缩后描述更聚焦。
+
+**长尾词落地（自然措辞，非堆砌）**：6 条目标词原先**全部 0 命中**，现全部 ≥1，且**均出现在可见正文**（非仅 meta/schema）：
+
+| 词 | 落点 |
+|---|---|
+| titanium RC parts manufacturer | Hero 副标题 + Title + Description + `Service.name` |
+| custom titanium RC components | Section 2 H2 + 导语 |
+| OEM titanium RC screw kits supplier | Section 2 导语 |
+| bulk titanium turnbuckles machining | 能力卡 02（turnbuckle）process 文案 + 新增 FAQ |
+| private label RC titanium upgrades | Section 3 导语 + 新增 FAQ |
+| CNC Ti-6Al-4V RC parts factory | Section 5 导语 |
+
+**FAQ 扩容**：6 → **7** 条，新增 `Do you handle bulk titanium turnbuckles machining and private label RC titanium upgrades?`。可见 `<details>` 与 FAQPage schema 同源于 `RC_FAQS` 单一数组，**dist 实测 7 = 7**，可见文本与 schema 恒等。
+
+**Service 实体对齐主词**：`serviceName` → `Custom Titanium RC Parts Manufacturer`；`serviceType` → `Titanium RC Parts OEM/ODM Manufacturing`。
+
+**修改文件（3）**：`src/data/rc-parts/content.ts`（RC_SEO.pageTitle / metaDescription / RC_HERO.lead / turnbuckle 卡文案 / RC_FAQS +1）· `src/components/parts/RCPartsLanding.astro`（Section 2 H2 + 导语、Section 3 导语、Section 5 导语）· `src/pages/parts/custom-titanium-rc-parts/index.astro`（serviceName / serviceType）。
+
+**门禁全通过**：`npx astro build` → **Complete!**；dist 实测 `<title>` 66 字符（HTML 转义后 70）、description 158 字符（转义后 166）、og/twitter title 与 description 同步、H1 唯一、canonical `https://cnc.bozemetal.com/parts/custom-titanium-rc-parts/`、og:image 指向 `/images/rc-parts/rc-titanium-og-image.webp`；JSON-LD 单块 @graph 含 Service / FAQPage(7) / BreadcrumbList / WebPage / OfferCatalog；`check-rc-parts-images.mjs` 仍 **6/6**。
+
+**未部署。** 部署属 Ops 范围（`npm run deploy:inc`），不在 Cline 工作流内。
+

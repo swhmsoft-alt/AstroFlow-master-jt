@@ -43,6 +43,18 @@ if (!empty($_POST['bot-field'])) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// 2b. RETURN PATH — where a validation error redirects the visitor
+// ─────────────────────────────────────────────────────────────────────────────
+// Same-origin return path. Only paths starting with '/' and NOT '//' are
+// accepted (blocks protocol-relative / open redirect). The default keeps the
+// historic Google Ads landing page behaviour for every pre-existing form.
+$return_to = trim($_POST['return_to'] ?? '');
+if ($return_to === '' || $return_to[0] !== '/' || substr($return_to, 0, 2) === '//' || strpos($return_to, "\n") !== false || strpos($return_to, "\r") !== false) {
+    $return_to = '/titanium-machining/';
+}
+$error_url = $return_to . (strpos($return_to, '?') === false ? '?' : '&') . 'rfq=error';
+
+// ─────────────────────────────────────────────────────────────────────────────
 // 3. COLLECT + SANITIZE TEXT FIELDS (CR/LF stripped to prevent header injection)
 // ─────────────────────────────────────────────────────────────────────────────
 $name    = preg_replace('/[\r\n]+/', ' ', trim($_POST['name'] ?? ''));
@@ -52,15 +64,15 @@ $company = preg_replace('/[\r\n]+/', ' ', trim($_POST['company'] ?? ''));
 $details = preg_replace('/[\r\n]+/', "\n", trim($_POST['details'] ?? ''));
 
 if ($name === '' || $email === '' || $details === '') {
-    header('Location: /titanium-machining/?rfq=error');
+    header('Location: ' . $error_url);
     exit;
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    header('Location: /titanium-machining/?rfq=error');
+    header('Location: ' . $error_url);
     exit;
 }
 if (strlen($name) > 120 || strlen($phone) > 30 || strlen($details) > 5000) {
-    header('Location: /titanium-machining/?rfq=error');
+    header('Location: ' . $error_url);
     exit;
 }
 
@@ -73,6 +85,13 @@ $material          = preg_replace('/[\r\n]+/', ' ', trim($_POST['material'] ?? '
 $eco_control       = trim($_POST['eco_control'] ?? '');
 $anodizing_tolerance = trim($_POST['anodizing_tolerance'] ?? '');
 $kitting           = trim($_POST['kitting'] ?? '');
+
+// ── B2B OEM/ODM filters (2026-12-04, titanium RC parts vertical) ─────
+// Optional fields. Purely additive: when absent (every pre-existing form)
+// they resolve to '' and the archive / email body prints "Not specified",
+// so no existing landing page behaviour changes.
+$business_type  = preg_replace('/[\r\n]+/', ' ', trim($_POST['business_type'] ?? ''));
+$part_category  = preg_replace('/[\r\n]+/', ' ', trim($_POST['part_category'] ?? ''));
 
 $flagYes = function (string $v): string { return $v === 'yes' ? 'Yes' : 'Not requested'; };
 
@@ -95,6 +114,8 @@ $archiveTxt .= "Material: "          . ($material          !== '' ? $material   
 $archiveTxt .= "ECO Control: "       . $flagYes($eco_control)       . "\n";
 $archiveTxt .= "Anodizing Tolerance: " . $flagYes($anodizing_tolerance) . "\n";
 $archiveTxt .= "Kitting / Sub-Assembly: " . $flagYes($kitting)   . "\n";
+$archiveTxt .= "Business Type: "      . ($business_type !== '' ? $business_type : 'Not specified') . "\n";
+$archiveTxt .= "Part Category: "      . ($part_category !== '' ? $part_category : 'Not specified') . "\n";
 $archiveTxt .= str_repeat('-', 40) . "\n";
 @file_put_contents($archiveLog, $archiveTxt, FILE_APPEND);
 
@@ -111,17 +132,17 @@ if (isset($_FILES['drawing_attachment']) && is_array($_FILES['drawing_attachment
     if ($file['error'] === UPLOAD_ERR_NO_FILE) {
         // input is marked required on the page; stay defensive if missing
     } elseif ($file['error'] !== UPLOAD_ERR_OK) {
-        header('Location: /titanium-machining/?rfq=error');
+        header('Location: ' . $error_url);
         exit;
     } else {
         if ($file['size'] <= 0 || $file['size'] > $maxFileSize) {
-            header('Location: /titanium-machining/?rfq=error');
+            header('Location: ' . $error_url);
             exit;
         }
 
         $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
         if (!in_array($ext, $allowedExt, true)) {
-            header('Location: /titanium-machining/?rfq=error');
+            header('Location: ' . $error_url);
             exit;
         }
 
@@ -153,13 +174,13 @@ if (isset($_FILES['drawing_attachment']) && is_array($_FILES['drawing_attachment
             'application/x-executable', 'application/x-msdownload',
         );
         if (in_array($mime, $blockedMime, true)) {
-            header('Location: /titanium-machining/?rfq=error');
+            header('Location: ' . $error_url);
             exit;
         }
 
         $content = file_get_contents($file['tmp_name']);
         if ($content === false) {
-            header('Location: /titanium-machining/?rfq=error');
+            header('Location: ' . $error_url);
             exit;
         }
         $attachment     = $content;
@@ -209,7 +230,9 @@ if ($attachment === null || $attachmentName === null) {
     $body .= "Material: "              . ($material          !== '' ? $material          : 'Not specified') . "\r\n";
     $body .= "ECO Control: "           . $flagYes($eco_control)       . "\r\n";
     $body .= "Anodizing Tolerance: "   . $flagYes($anodizing_tolerance) . "\r\n";
-    $body .= "Kitting / Sub-Assembly: " . $flagYes($kitting)           . "\r\n\r\n";
+    $body .= "Kitting / Sub-Assembly: " . $flagYes($kitting)           . "\r\n";
+    $body .= "Business Type: "      . ($business_type !== '' ? $business_type : 'Not specified') . "\r\n";
+    $body .= "Part Category: "      . ($part_category !== '' ? $part_category : 'Not specified') . "\r\n\r\n";
     $headers  = "From: $fromName <$fromEmail>\r\n";
     $headers .= "Reply-To: $email\r\n";
     $headers .= "MIME-Version: 1.0\r\n";
@@ -233,7 +256,9 @@ if ($attachment === null || $attachmentName === null) {
     $body .= "Material: "              . ($material          !== '' ? $material          : 'Not specified') . "\r\n";
     $body .= "ECO Control: "           . $flagYes($eco_control)       . "\r\n";
     $body .= "Anodizing Tolerance: "   . $flagYes($anodizing_tolerance) . "\r\n";
-    $body .= "Kitting / Sub-Assembly: " . $flagYes($kitting)           . "\r\n\r\n";
+    $body .= "Kitting / Sub-Assembly: " . $flagYes($kitting)           . "\r\n";
+    $body .= "Business Type: "      . ($business_type !== '' ? $business_type : 'Not specified') . "\r\n";
+    $body .= "Part Category: "      . ($part_category !== '' ? $part_category : 'Not specified') . "\r\n\r\n";
     if ($storedName !== '') {
         $body .= "Server copy: /rfq-files/$storedName (if the email attachment is missing, download this file via FTP/cPanel)\r\n\r\n";
     }
@@ -262,6 +287,6 @@ if (!$sent) {
 if ($sent) {
     header('Location: /thank-you/');
 } else {
-    header('Location: /titanium-machining/?rfq=error');
+    header('Location: ' . $error_url);
 }
 exit;

@@ -269,6 +269,18 @@ export const PARTS_LANDING: PartsLandingData = {
       reviewFactors: ['3/4/5-axis contouring', '±0.005 mm to ±0.05 mm interface', '1 pc prototype MOQ', 'EN 10204 3.1 MTC'],
     },
     {
+      // 2026-12-04 — dedicated titanium RC parts vertical. Grid card links to
+      // the real route /parts/custom-titanium-rc-parts/ (5-inbound #3).
+      name: 'Custom Titanium RC Parts',
+      slug: 'custom-titanium-rc-parts',
+      blurb:
+        'Factory-direct Grade 5 titanium RC parts for brands and distributors: turnkey screw kits, CNC turnbuckles and linkages, drivetrain hardware, FPV drone fasteners and private-label packaging.',
+      image: '/images/products/titanium-socket-head-cap-screw-iso-4762.webp',
+      imageAlt:
+        'Grade 5 titanium hex socket head cap screw, the fastener format used in titanium RC chassis screw kits',
+      reviewFactors: ['Cold heading + Swiss turning', 'MOQ 100 sets / 500 pcs per SKU', '24h DFM & BOM review', 'AS9100D · MTC · FAI'],
+    },
+    {
       name: 'Titanium UAV Components',
       slug: 'titanium-uav-components',
       blurb: 'Lightweight, high-strength titanium precision parts for UAV and drone airframes.',
@@ -482,6 +494,8 @@ export const PARTS_LANDING: PartsLandingData = {
       { name: 'Medical Titanium Components', href: '/industries/medical/', relation: 'Industry' },
       // 2026-11-27 — dedicated hydrofoil vertical (5-inbound #3 hub cross-link)
       { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'Industry' },
+      // 2026-12-04 — dedicated titanium RC parts vertical (5-inbound #3 hub cross-link)
+      { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'Industry' },
       { name: 'Technical Capabilities', href: '/capabilities/', relation: 'Capability' },
       { name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },
       { name: 'Request a Quote (RFQ)', href: '/rfq/', relation: 'Commercial' },
@@ -780,6 +794,8 @@ export const PART_PAGES: PartsCategory[] = [
         { name: 'Marine Parts', href: '/parts/titanium-marine-parts/', relation: 'industry-vertical' },
         // 2026-11-27 — dedicated hydrofoil vertical (5-inbound #3 parent hub cross-link)
         { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'industry-vertical' },
+        // 2026-12-04 — dedicated titanium RC parts vertical (5-inbound #3 parent hub cross-link)
+        { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'industry-vertical' },
       ],
     },
   },
@@ -1106,6 +1122,8 @@ export const PART_PAGES: PartsCategory[] = [
       items: [
         // 2026-11-27 — dedicated hydrofoil vertical (5-inbound #3 parent hub cross-link).
         { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'industry-vertical' },
+        // 2026-12-04 — dedicated titanium RC parts vertical (5-inbound #3 parent hub cross-link).
+        { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'industry-vertical' },
         { name: 'Grade 5 Titanium (Ti-6Al-4V)', href: '/materials/grade-5/', relation: 'material' },
         { name: 'Titanium CNC Parts', href: '/parts/titanium-cnc-parts/', relation: 'process' },
         { name: '5-Axis CNC Machining', href: '/titanium-cnc-machining-services/3-5-axis-cnc-machining/', relation: 'process' },

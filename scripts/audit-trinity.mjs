@@ -158,6 +158,7 @@ function auditOne(rawSlug) {
   else if (/^industries\//.test(slug) || slug === 'industries') pageType = 'industry';
   else if (/^materials\//.test(slug) || slug === 'materials') pageType = 'material';
   else if (/^capabilities\//.test(slug) || slug === 'capabilities') pageType = 'capability';
+  else if (/^parts\//.test(slug) || slug === 'parts') pageType = 'part';
   // Content-based fallbacks
   else if (/IndustryHub|industries-served/.test(content)) pageType = 'industry';
   else if (content.includes('AudienceHub industry=')) pageType = 'service';
@@ -167,37 +168,40 @@ function auditOne(rawSlug) {
   else if (slug.startsWith('part')) pageType = 'part';
 
   // 1. BUYER DECISION CHAIN (12 stages)
+  // Scan allContent (page file + imported components), NOT just `content` —
+  // landing pages keep their body copy inside a component, so scanning the
+  // page file alone produces structural false negatives.
   const buyerChecks = {
-    awareness:        /\bneed to\b|\bi need\b|require[ds]?|looking for|titanium parts?/i.test(content.slice(0, 5000)),
-    painIdentification: /pain|challeng|difficult|hard|issue|problem/i.test(content),
-    solutionExplore:  /solution|approach|method|capability|axis|process/i.test(content),
-    capabilityValid:  /part|component|Blisk|implant|bracket|assembly|we (machin|provid|deliver)/i.test(content),
-    costAssessment:   /cost|price|pricing|\$\d|\d+\s*×\s*baseline|MOQ|minimum order/i.test(content),
-    timeDecision:     /lead time|weeks?|delivery|turnaround|rush|expedit/i.test(content),
-    fileProcess:      /\bSTEP\b|\bIGES\b|\bDWG\b|\bDXF\b|\bSolidWorks\b|\bCATIA\b|\bNX\b|CAD|file format|upload drawing|send drawing/i.test(content),
-    riskMitigation:   /Cpk|capability|yield|defect rate|scrap/i.test(content),
-    decisionRfq:      /RFQ|quote|submit|request|call to action|CTA/i.test(content),
-    comparison:       /\bvs\.\b|\bvs\s+(Typical|Job|CNC|Shop|Overseas)|compared|alternative|competitor|different from/i.test(content),
-    capacityLock:     /capacity|monthly|backup machine|redundancy|production volume/i.test(content),
-    faqResolution:    /FAQ|frequently asked|question/i.test(content),
+    awareness:        /\bneed to\b|\bi need\b|require[ds]?|looking for|titanium parts?/i.test(allContent.slice(0, 5000)),
+    painIdentification: /pain|challeng|difficult|hard|issue|problem/i.test(allContent),
+    solutionExplore:  /solution|approach|method|capability|axis|process/i.test(allContent),
+    capabilityValid:  /part|component|Blisk|implant|bracket|assembly|we (machin|provid|deliver)/i.test(allContent),
+    costAssessment:   /cost|price|pricing|\$\d|\d+\s*×\s*baseline|MOQ|minimum order/i.test(allContent),
+    timeDecision:     /lead time|weeks?|delivery|turnaround|rush|expedit/i.test(allContent),
+    fileProcess:      /\bSTEP\b|\bIGES\b|\bDWG\b|\bDXF\b|\bSolidWorks\b|\bCATIA\b|\bNX\b|CAD|file format|upload drawing|send drawing/i.test(allContent),
+    riskMitigation:   /Cpk|capability|yield|defect rate|scrap/i.test(allContent),
+    decisionRfq:      /RFQ|quote|submit|request|call to action|CTA/i.test(allContent),
+    comparison:       /\bvs\.\b|\bvs\s+(Typical|Job|CNC|Shop|Overseas)|compared|alternative|competitor|different from/i.test(allContent),
+    capacityLock:     /capacity|monthly|backup machine|redundancy|production volume/i.test(allContent),
+    faqResolution:    /FAQ|frequently asked|question/i.test(allContent),
   };
   const buyerScore = Math.round(Object.values(buyerChecks).filter(Boolean).length / Object.keys(buyerChecks).length * 100);
 
   // 2. GOOGLE EEAT + INFORMATION GAIN
   const eeatChecks = {
-    experienceSignal: /case stud|client|customer|yield|reduction|delivery|prototype|production run/i.test(content),
+    experienceSignal: /case stud|client|customer|yield|reduction|delivery|prototype|production run/i.test(allContent),
     yearsInBusiness:   /\bsince\s*20\d{2}|founded in 20\d{2}/i.test(allContent),
     specificMetrics:  (allContent.match(/\b\d+(\.\d+)?\s*(mm|μm|Ra|W\/m·K|°C|bar|kg|ksi|MPa|years?|months?|weeks?|parts?|pcs)\b/gi) || []).length,
-    specificExamples: /for example|e\.g\.|such as|instance|case stud/i.test(content),
-    standardCitation: /ASTM|ISO|ASME|AMS|AS9100|NADCAP|MIL-STD|Fed-Std/i.test(content),
+    specificExamples: /for example|e\.g\.|such as|instance|case stud/i.test(allContent),
+    standardCitation: /ASTM|ISO|ASME|AMS|AS9100|NADCAP|MIL-STD|Fed-Std/i.test(allContent),
     certification:    /ISO 9001|AS9100|NADCAP| certified|certification/i.test(allContent),
     externalLinks:    (allContent.match(/https?:\/\/(?!cnc\.bozemetal\.com|bozemetal\.com|#)/gi) || []).length,
-    teamAuthority:    /team|engineer|technician|operator|expert|specialist/i.test(content),
-    quantified:       /\d+(\.\d+)?\s*%|\d+(\.\d+)?\s*x|\$\d+/i.test(content),
-    sourceDisclosure: /source:|reference:|cited from|according to/i.test(content),
-    freshnessDate:    /20\d{2}-\d{2}-\d{2}|updated|revised|published/i.test(content),
-    uniqueDataPoint:  /proprietary|original (research|data|study)|first-hand|our (test|measure|study)/i.test(content),
-    proprietaryFrame: /framework|methodology|decision matrix|selection matrix/i.test(content),
+    teamAuthority:    /team|engineer|technician|operator|expert|specialist/i.test(allContent),
+    quantified:       /\d+(\.\d+)?\s*%|\d+(\.\d+)?\s*x|\$\d+/i.test(allContent),
+    sourceDisclosure: /source:|reference:|cited from|according to/i.test(allContent),
+    freshnessDate:    /20\d{2}-\d{2}-\d{2}|updated|revised|published/i.test(allContent),
+    uniqueDataPoint:  /proprietary|original (research|data|study)|first-hand|our (test|measure|study)/i.test(allContent),
+    proprietaryFrame: /framework|methodology|decision matrix|selection matrix/i.test(allContent),
   };
   const eeatScore = Math.round(
     (Object.values(eeatChecks).filter((v, i) => {
@@ -222,6 +226,7 @@ function auditOne(rawSlug) {
     'industry':   ['Service'],
     'equipment':  ['Product'],
     'equipment-detail': ['Product'],
+    'part':       ['Service'],
     'material':   [],          // no industry-standard core type for material page
     'capability': [],
     'tool-detail':['WebApplication'],
@@ -264,6 +269,9 @@ function auditOne(rawSlug) {
                                    : /itemListElement|BreadcrumbList/.test(allContent),
     faqSchema:        runtimeTypes ? runtimeTypes.has('FAQPage') : /FAQPage/.test(allContent),
     howToSchema:      runtimeTypes ? runtimeTypes.has('HowTo') : /"@type":\s*"HowTo"/.test(allContent),
+    // Article schema only applies to editorial content types. Service and
+    // landing pages MUST NOT emit Article/BlogPosting (entity-type
+    // mismatch), so it is not a scored requirement there (see aiScore).
     articleSchema:    runtimeTypes ? (runtimeTypes.has('BlogPosting') || runtimeTypes.has('Article') || runtimeTypes.has('NewsArticle'))
                                    : /"@type":\s*"(Article|BlogPosting|NewsArticle)"/.test(allContent),
     productSchema:    runtimeTypes ? (runtimeTypes.has('Product') || runtimeTypes.has('Service'))
@@ -271,16 +279,18 @@ function auditOne(rawSlug) {
     faqHtmlPattern:   /<details>|"@type":\s*"Question"/i.test(allContent),
     realTableElement: /<table[^>]*>/.test(allContent),
     bestForPattern:   /Best for[:\s]|Not for[:\s]|Ideal for|Not suitable for/i.test(allContent),
-    headingNumbered:   /Step\s+\d+:|^##\s+\d+\.|^###\s+\d+\./m.test(content),
-    bulletOrStepList: /<ol[^>]*>|<ul[^>]*>/i.test(content),
+    headingNumbered:   /Step\s+\d+:|^##\s+\d+\.|^###\s+\d+\./m.test(allContent),
+    bulletOrStepList: /<ol[^>]*>|<ul[^>]*>/i.test(allContent),
     quotedSpec:       /"[^"]{20,200}"/.test(allContent) && !/"[a-z]+(-[a-z0-9]+){2,}"/.test(allContent),
   };
+  // Checks that do not apply to this page type are excluded from the score
+  // denominator instead of being counted as failures.
+  const AI_CHECK_NOT_APPLICABLE = {
+    articleSchema: !['blog-post', 'case-study'].includes(pageType),
+  };
+  const applicableAiChecks = Object.keys(aiChecks).filter(k => !AI_CHECK_NOT_APPLICABLE[k]);
   const aiScore = Math.round(
-    (Object.values(aiChecks).filter((v, i) => {
-      const k = Object.keys(aiChecks)[i];
-      if (k === 'realTableElement' || k === 'bulletOrStepList' || k === 'quotedSpec') return v === true;
-      return v === true;
-    }).length / Object.keys(aiChecks).length) * 100
+    (applicableAiChecks.filter(k => aiChecks[k] === true).length / applicableAiChecks.length) * 100
   );
 
   const total = Math.round((buyerScore + eeatScore + aiScore) / 3);

@@ -143,6 +143,13 @@ interface Props {
    */
   serviceAreaServed?: string | string[];
   /**
+   * Page-scoped OfferCatalog for the Service entity. Enumerates the core
+   * capability lines of a vertical landing page (e.g. the titanium RC parts
+   * vertical). The site-wide export catalog stays on the Organization —
+   * this is the page-level subset.
+   */
+  serviceOfferCatalog?: { name: string; items: { name: string; serviceType: string }[] };
+  /**
    * Optional override for the auto-generated JSON-LD BreadcrumbList. When
    * provided, these items replace the auto-derived `breadcrumbRaw` produced
    * from URL segments + SEO_CONFIG. The visible HTML breadcrumb on the page
@@ -265,6 +272,7 @@ const {
   serviceType,
   serviceAreaServed,
   serviceAdditionalProperty,
+  serviceOfferCatalog,
   breadcrumbItems: breadcrumbItemsOverride,
   serviceHubKey,
   alternateLinks: explicitAlternateLinks,
@@ -328,7 +336,7 @@ const schemaData = {
   articleDatePublished: pubDate ?? undefined, articleDateModified: articleDateModified ?? undefined, articleImage,
   articleAbout,
   serviceName: resolvedServiceName, serviceDescription: serviceDescription ?? (resolvedServiceName ? description : undefined),
-  serviceCategory, serviceType, serviceAreaServed, serviceAdditionalProperty, productName, productDescription: productDescription ?? (productName ? description : undefined), productImage, productCategory,
+  serviceCategory, serviceType, serviceAreaServed, serviceAdditionalProperty, serviceOfferCatalog, productName, productDescription: productDescription ?? (productName ? description : undefined), productImage, productCategory,
   productRfqUrl, productDatePublished: pubDate ?? null, collectionName: collectionName ?? title, collectionDescription, itemCount, items,
   faqItems, faqName,
   howtoItem,

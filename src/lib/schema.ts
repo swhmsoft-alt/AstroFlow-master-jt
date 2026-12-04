@@ -572,6 +572,13 @@ export interface WebPageInput {
   inLanguage: string;
   datePublished?: string | null;
   /**
+   * WebPage.dateModified (ISO 8601). WebPage is a CreativeWork, so this is a
+   * schema.org-valid property. Emitted ONLY when the caller supplies a real
+   * review date - never defaulted to build time, which would be a fabricated
+   * freshness signal.
+   */
+  dateModified?: string | null;
+  /**
    * F3 -绔欑偣瀹炰綋鍥俱€?
    * 浼犲叆 entity-registry.json 涓殑 entity.id 鍒楄〃锛屾湰鍑芥暟瑙ｆ瀽涓?
    * schema.org @id 寮曠敤骞朵互 WebPage.mentions 褰㈠紡杈撳嚭锛屼緵 LLM crawler
@@ -591,7 +598,7 @@ export interface WebPageInput {
 }
 
 export function buildWebPage(input: WebPageInput): WebPage {
-  const { name, description, url, inLanguage, datePublished, mentions, speakableSelectors } = input;
+  const { name, description, url, inLanguage, datePublished, dateModified, mentions, speakableSelectors } = input;
   const mentionRefs = mentions ? refsFromIds(mentions) : [];
   const hasSpeakable = Array.isArray(speakableSelectors) && speakableSelectors.length > 0;
   return {
@@ -614,6 +621,7 @@ export function buildWebPage(input: WebPageInput): WebPage {
     breadcrumb: { '@id': `${SITEROOT}/#breadcrumb` },
     mainEntity: { '@id': `${url}#service` },
     ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
     ...(mentionRefs.length > 0 ? { mentions: mentionRefs } : {}),
     ...(hasSpeakable
       ? {
@@ -934,6 +942,21 @@ export function buildService(input: {
    */
   serviceAdditionalProperty?: { name: string; value: number | string; unitText?: string }[];
   /**
+   * Page-scoped OfferCatalog attached to the Service via `hasOfferCatalog`.
+   * Use it on a vertical landing page that enumerates a small set of core
+   * capability lines (e.g. the titanium RC parts vertical). The site-wide
+   * catalog (OFFER_CATALOG_ITEMS / buildOfferCatalog) stays the parent
+   * catalog on the Organization; this is the page-level subset.
+   *
+   * Each item is emitted as an Offer whose itemOffered is a Service carrying
+   * the capability name + serviceType and a `provider` @id pointer to the
+   * global Organization (never a duplicated Organization definition).
+   */
+  offerCatalog?: {
+    name: string;
+    items: { name: string; serviceType: string }[];
+  };
+  /**
    * Schema.org additionalProperty (PropertyValue[]) -quantitative
    * capability claims that the page renders as visible text (tolerance,
    * surface finish, yield, monthly capacity, etc.). The values MUST be
@@ -955,6 +978,31 @@ export function buildService(input: {
     // mainEntityOfPage therefore points at the WebPage entity directly.
     mainEntityOfPage: { '@id': input.url },
     provider: { '@id': ORG_ID },
+    // Page-scoped OfferCatalog subset (e.g. the core capability lines of a
+    // vertical landing page). The full export catalog stays on the
+    // Organization (OFFER_CATALOG_ID) — this is the page-level subset.
+    ...(input.offerCatalog
+      ? {
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: input.offerCatalog.name,
+            itemListElement: input.offerCatalog.items.map((item, i) => ({
+              '@type': 'ListItem' as const,
+              position: i + 1,
+              item: {
+                '@type': 'Offer' as const,
+                url: input.url,
+                itemOffered: {
+                  '@type': 'Service' as const,
+                  name: item.name,
+                  serviceType: item.serviceType,
+                  provider: { '@id': ORG_ID },
+                },
+              },
+            })),
+          },
+        }
+      : {}),
     ...(input.category ? { category: input.category } : {}),
     ...(input.serviceType ? { serviceType: input.serviceType } : {}),
     ...(input.areaServed ? { areaServed: input.areaServed } : {}),
@@ -1218,6 +1266,8 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   // auto-derived BreadcrumbList; the page also passes explicit
   // breadcrumbItems so the JSON-LD matches the visible breadcrumb).
   '/parts/titanium-hydrofoil-fuselage-and-hardware': 'Titanium Hydrofoil Fuselage & Hardware',
+  // 2026-12-04 — dedicated titanium RC parts vertical (breadcrumb label).
+  '/parts/custom-titanium-rc-parts': 'Custom Titanium RC Parts',
 };
 
 const humanizeSeg = (seg: string) =>
@@ -1295,6 +1345,12 @@ export interface SchemaPageData {
    * audience (e.g. a domestic-only landing page).
    */
   serviceAreaServed?: string | string[];
+  /**
+   * Page-scoped OfferCatalog for the Service entity (see buildService()
+   * `offerCatalog`). Enumerates the core capability lines of a vertical
+   * landing page. The site-wide catalog stays on the Organization.
+   */
+  serviceOfferCatalog?: { name: string; items: { name: string; serviceType: string }[] };
 
   // Product
   productName?: string;
@@ -1463,6 +1519,7 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
     url: data.pageUrl,
     inLanguage: data.inLanguage ?? 'en-US',
     datePublished: data.articleDatePublished ?? null,
+    dateModified: data.articleDateModified ?? null,
     mentions: data.mentions,
     speakableSelectors: data.speakableSelectors,
   }));
@@ -1578,6 +1635,7 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
           ...(data.serviceAdditionalProperty?.length
             ? { additionalProperty: data.serviceAdditionalProperty }
             : {}),
+          ...(data.serviceOfferCatalog ? { offerCatalog: data.serviceOfferCatalog } : {}),
         }));
       }
       break;
