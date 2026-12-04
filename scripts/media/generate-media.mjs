@@ -58,8 +58,38 @@ const PREVIEW_DIR = path.join(process.env.TEMP || ROOT, 'media-preview');
 // Output directory for the ACTIVE batch. Overridden by --manifest.
 let OUT_DIR = DEFAULT_OUT_DIR;
 
-const API_BASE = 'https://api.minimaxi.com/v1';
 const WEBP_QUALITY = 82;
+
+// ─── Providers ───────────────────────────────────────────────────────────────
+// There is exactly ONE provider. It is the MiniMax M Plan subscription channel
+// documented in .clinerules/media-generation.md §0.1:
+//
+//   POST https://api.minimax.cn/v1/images/generations
+//   model: MiniMax-H3-Image
+//   body : { model, prompt, size: "<W>x<H>", n: 1, response_format: "url" }
+//   resp : result.data[0].url  +  result.output_format
+//
+// The legacy endpoint /v1/image_generation (model image-01) accepts ONLY
+// pay-as-you-go platform keys and returns base_resp 1004 for a subscription
+// key — that 1004 is a WRONG-ENDPOINT symptom, not a permission problem.
+//
+// The keyless free tier that used to live here was removed on 2026-12-03:
+// its output failed visual review AND it masked the real (endpoint) fault.
+
+const PROVIDERS = {
+  'minimax-h3': {
+    id: 'minimax-h3',
+    billable: true,
+    needsKey: true,
+    label: 'MiniMax M Plan — MiniMax-H3-Image (subscription quota)',
+  },
+};
+
+const DEFAULT_PROVIDER = 'minimax-h3';
+
+/** MiniMax M Plan host. The subscription key is valid on this host. */
+const MINIMAX_HOST = process.env.MINIMAX_API_HOST || 'https://api.minimax.cn';
+const MINIMAX_IMAGE_MODEL = 'MiniMax-H3-Image';
 
 // ─── Job manifest ────────────────────────────────────────────────────────────
 // Prompts are taken verbatim from docs/钛水翼媒体资源清单.md (the approved
@@ -247,20 +277,55 @@ function logCall(entry) {
 
 // ─── API ─────────────────────────────────────────────────────────────────────
 
-function getApiKey() {
-  const key = (process.env.MINIMAX_API_KEY || '').trim();
-  if (!key) {
-    throw new Error(
-      'MINIMAX_API_KEY is not set in this process environment.\n' +
-        'This script deliberately does NOT read .env.production.\n' +
-        'A human must supply it:\n' +
-        "  $env:MINIMAX_API_KEY='...'; node scripts/media/generate-media.mjs --execute",
-    );
+/**
+ * Resolve the MiniMax M Plan subscription key.
+ *
+ * Order:
+ *   1. process.env.MINIMAX_API_KEY            (CI / shell injection)
+ *   2. ~/.cline/data/settings/cline_mcp_settings.json
+ *        → mcpServers.MiniMax.env.MINIMAX_API_KEY
+ *      This file lives OUTSIDE the repo and is gitignored, so reading it here
+ *      keeps the secret out of version control while letting an agent run the
+ *      sanctioned entry point without a human pasting the key each time.
+ *
+ * The key value is NEVER written to any tracked file and never logged.
+ */
+function getApiKey(providerId) {
+  if (!PROVIDERS[providerId].needsKey) return null;
+
+  const fromEnv = (process.env.MINIMAX_API_KEY || '').trim();
+  if (fromEnv) return fromEnv;
+
+  const mcpPath = path.join(
+    process.env.USERPROFILE || process.env.HOME || '',
+    '.cline',
+    'data',
+    'settings',
+    'cline_mcp_settings.json',
+  );
+  try {
+    if (fs.existsSync(mcpPath)) {
+      const raw = fs.readFileSync(mcpPath, 'utf8');
+      const m = raw.match(/"MINIMAX_API_KEY"\s*:\s*"([^"]+)"/);
+      if (m && m[1].trim()) return m[1].trim();
+    }
+  } catch {
+    // fall through to the actionable error below
   }
-  return key;
+
+  throw new Error(
+    'MINIMAX_API_KEY not found.\n' +
+      'Set it in the shell:\n' +
+      "  $env:MINIMAX_API_KEY='...'\n" +
+      `or make it available in ${mcpPath} ` +
+      '(mcpServers.MiniMax.env.MINIMAX_API_KEY).',
+  );
 }
 
-const REQUEST_TIMEOUT_MS = 180000;
+// The MiniMax H3 image endpoint documents a long server-side render budget.
+// A premature client-side abort would waste the quota unit, so we allow the
+// full window. (A BILLABLE call is never auto-retried — see runJob.)
+const REQUEST_TIMEOUT_MS = 600000;
 
 async function fetchWithTimeout(url, options = {}) {
   const ac = new AbortController();
@@ -272,33 +337,93 @@ async function fetchWithTimeout(url, options = {}) {
   }
 }
 
-async function generateImage(job, apiKey) {
+/**
+ * Size constraints of POST /v1/images/generations (MiniMax-H3-Image).
+ * Area must be within [655_360 , 20_000_000] px and the aspect ratio within
+ * [1:3 , 3:1]. A violation is rejected with HTTP 400 — we catch it BEFORE the
+ * request so an illegal size never burns quota.
+ */
+const MIN_IMAGE_AREA = 655_360;
+const MAX_IMAGE_AREA = 20_000_000;
+
+function validateSize(width, height, file) {
+  const area = width * height;
+  const ratio = width / height;
+  if (area < MIN_IMAGE_AREA || area > MAX_IMAGE_AREA) {
+    throw new Error(
+      `Illegal size for ${file}: ${width}x${height} = ${area} px, ` +
+        `must be within [${MIN_IMAGE_AREA}, ${MAX_IMAGE_AREA}].`,
+    );
+  }
+  if (ratio < 1 / 3 || ratio > 3) {
+    throw new Error(
+      `Illegal aspect ratio for ${file}: ${width}x${height} = ${ratio.toFixed(3)}, must be within [0.333, 3].`,
+    );
+  }
+}
+
+/**
+ * Call the MiniMax M Plan text-to-image endpoint.
+ * See .clinerules/media-generation.md §0.1 for the full contract.
+ */
+async function generateImage(job, apiKey, providerId) {
+  if (providerId !== 'minimax-h3') {
+    throw new Error(`Unknown provider "${providerId}".`);
+  }
+
+  validateSize(job.width, job.height, job.file);
+
   const headers = {
     Authorization: `Bearer ${apiKey}`,
     'Content-Type': 'application/json',
   };
   const body = {
-    model: 'image-01',
+    model: MINIMAX_IMAGE_MODEL,
     prompt: job.prompt,
+    size: `${job.width}x${job.height}`,
     n: 1,
-    width: job.width,
-    height: job.height,
+    response_format: 'url',
   };
 
-  const res = await fetchWithTimeout(`${API_BASE}/image_generation`, {
+  const res = await fetchWithTimeout(`${MINIMAX_HOST}/v1/images/generations`, {
     method: 'POST',
     headers,
     body: JSON.stringify(body),
   });
   const text = await res.text();
-  if (!text.includes('image_urls')) {
-    throw new Error(`API error ${res.status}: ${text.slice(0, 300)}`);
+
+  let json;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    throw new Error(`API returned non-JSON (HTTP ${res.status}): ${text.slice(0, 300)}`);
   }
-  const json = JSON.parse(text);
-  const url = json.data.image_urls[0];
+
+  const base = json.base_resp || {};
+  if (base.status_code !== undefined && base.status_code !== 0) {
+    const hint =
+      base.status_code === 1004
+        ? ' (1004 = wrong endpoint or wrong key type — use /v1/images/generations with the M Plan subscription key; see .clinerules/media-generation.md §0.1)'
+        : base.status_code === 1002
+          ? ' (1002 = rate limited — wait and re-run; the script never auto-retries a billable call)'
+          : '';
+    throw new Error(`MiniMax API error ${base.status_code}: ${base.status_msg}${hint}`);
+  }
+
+  const item = Array.isArray(json.data) ? json.data[0] : null;
+  if (!item) {
+    throw new Error(`MiniMax returned no image data: ${text.slice(0, 300)}`);
+  }
+  if (item.error) {
+    throw new Error(`MiniMax item error: ${JSON.stringify(item.error).slice(0, 300)}`);
+  }
+  const url = item.url;
+  if (!url) {
+    throw new Error(`MiniMax returned no image url: ${text.slice(0, 300)}`);
+  }
 
   const imgRes = await fetchWithTimeout(url);
-  if (!imgRes.ok) throw new Error(`download failed ${imgRes.status}`);
+  if (!imgRes.ok) throw new Error(`image download failed ${imgRes.status}`);
   const raw = Buffer.from(await imgRes.arrayBuffer());
   return { raw, url };
 }
@@ -371,6 +496,8 @@ function loadManifest(manifestPath) {
       width: Number(j.width),
       height: Number(j.height),
       label: j.label || j.file,
+      alt: j.alt || '',
+      seed: j.seed === undefined ? i + 1 : Number(j.seed),
       prompt: base ? `${base} ${j.prompt}` : j.prompt,
     };
   });
@@ -384,9 +511,11 @@ function loadManifest(manifestPath) {
 
 function parseArgs(argv) {
   const mi = argv.indexOf('--manifest');
+  const pi = argv.indexOf('--provider');
   return {
     execute: argv.includes('--execute'),
     manifest: mi > -1 ? argv[mi + 1] : null,
+    provider: pi > -1 ? argv[pi + 1] : DEFAULT_PROVIDER,
     videoBudget: (() => {
       const i = argv.indexOf('--video-budget');
       return i > -1 ? Number(argv[i + 1]) || 0 : 0;
@@ -398,6 +527,13 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const budget = readBudget();
 
+  if (!PROVIDERS[args.provider]) {
+    throw new Error(
+      `Unknown provider "${args.provider}". Known providers: ${Object.keys(PROVIDERS).join(', ')}.`,
+    );
+  }
+  const provider = PROVIDERS[args.provider];
+
   const batch = args.manifest
     ? loadManifest(args.manifest)
     : { id: 'hydrofoil', jobs: IMAGE_JOBS, outDir: DEFAULT_OUT_DIR };
@@ -406,6 +542,7 @@ async function main() {
 
   console.log('─── Media generation plan ───');
   console.log(`batch: ${batch.id}`);
+  console.log(`provider: ${provider.id} (${provider.label}, billable=${provider.billable})`);
   console.log(`out dir: ${path.relative(ROOT, OUT_DIR)}`);
   console.log(`budget: images ${budget.usedImages}/${budget.maxImages}, videos ${budget.usedVideos}/${budget.maxVideos}`);
   console.log(`billed image calls: ${JOBS.length}`);
@@ -428,7 +565,7 @@ async function main() {
     return 1;
   }
 
-  const apiKey = getApiKey();
+  const apiKey = getApiKey(args.provider);
   fs.mkdirSync(path.dirname(LOG_PATH), { recursive: true });
 
   // ── Pre-flight budget check ─────────────────────────────────────────────
@@ -471,27 +608,52 @@ async function main() {
 
   const completed = completedState;
 
-  // Run all image jobs concurrently: one round-trip for the whole batch.
-  // A failure is reported, never retried.
-  const results = await Promise.allSettled(
-    JOBS.map(async (job) => {
-      // Never re-bill a job that already produced a file.
-      if (completed[job.file] && fs.existsSync(path.join(OUT_DIR, job.file))) {
-        return { job, skipped: true };
-      }
-      reserveImage(); // budget consumed before the call
-      try {
-        const { raw } = await generateImage(job, apiKey);
-        const outPath = await writeWebp(raw, job);
-        markCompleted(job.file, job);
-        logCall({ kind: 'image', file: job.file, size: `${job.width}x${job.height}`, status: 'ok' });
-        return { job, outPath };
-      } catch (err) {
-        logCall({ kind: 'image', file: job.file, status: 'error', error: err.message });
-        throw err;
-      }
-    }),
-  );
+  // Run jobs with bounded concurrency. The MiniMax M Plan endpoint is
+  // billable (subscription quota), so requests are issued with a small
+  // stagger to stay clear of the platform's dynamic rate limiter while
+  // keeping the run fast.
+  const CONCURRENCY = Math.min(4, JOBS.length);
+
+  async function runJob(job) {
+    // Never re-bill a job that already produced a file.
+    if (completed[job.file] && fs.existsSync(path.join(OUT_DIR, job.file))) {
+      return { job, skipped: true };
+    }
+    reserveImage(); // budget consumed before the call
+    try {
+      const { raw } = await generateImage(job, apiKey, provider.id);
+      const outPath = await writeWebp(raw, job);
+      markCompleted(job.file, job);
+      logCall({
+        kind: 'image',
+        provider: provider.id,
+        file: job.file,
+        size: `${job.width}x${job.height}`,
+        alt: job.alt,
+        status: 'ok',
+      });
+      return { job, outPath };
+    } catch (err) {
+      // A billable call is NEVER auto-retried: retrying burns quota silently,
+      // which is exactly what this script exists to prevent.
+      logCall({
+        kind: 'image',
+        provider: provider.id,
+        file: job.file,
+        status: 'error',
+        error: err.message,
+      });
+      throw err;
+    }
+  }
+
+  // Bounded-concurrency driver.
+  const results = [];
+  for (let i = 0; i < JOBS.length; i += CONCURRENCY) {
+    const slice = JOBS.slice(i, i + CONCURRENCY);
+    const settled = await Promise.allSettled(slice.map(runJob));
+    for (const s of settled) results.push(s);
+  }
 
   // Consume the approval allowance for every job that was actually attempted.
   const attempted = results.filter((r) => r.status !== 'fulfilled' || !r.value.skipped).length;

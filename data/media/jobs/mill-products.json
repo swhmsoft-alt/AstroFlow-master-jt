@@ -1,0 +1,277 @@
+{
+  "id": "mill-products-2026-12-03",
+  "outDir": "public/images/mill-products",
+  "note": "Prompt source of truth: docs/2026.12.03/mill-products-ai-image-plan.md. Human approved 31 images on 2026-12-03 ('31张，同意'). 26 jobs are actually generated and shipped (8 hub cards 1200x900 + 13 sub-page product images 1024x1024 + 5 hero backgrounds 1600x900). The 3 hero jobs for bars-rods, tubes-pipes and dental-disc (hero-bars-rods-processing / hero-tubes-pipes-forming / hero-dental-disc-machining) were deliberately DROPPED from this manifest on 2026-12-04: those three sub-pages keep their form-matched real product photography as the hero background (per the approval scope, 'existing form-matched real product photography ... are explicitly OUT OF SCOPE and must not be replaced'), so the AI scene variants are held as commented heroAltImage candidates in src/config/hero.ts and are not generated. Every prompt follows the four-part structure: specific business subject + material detail + lighting/composition + photorealistic/no-text-no-watermark constraints. AI images carry no numeric claims and no structural detail that would have to be dimensionally exact.",
+  "basePrompt": "Professional commercial industrial photograph, photorealistic, sharp focus, high detail, cool white lighting with soft rim light, no text, no lettering, no logo, no watermark, no people",
+  "jobs": [
+    {
+      "file": "mill-ingot.webp",
+      "width": 1200,
+      "height": 900,
+      "seed": 101,
+      "label": "B1.1 Hub card — titanium ingot",
+      "alt": "Cast titanium ingot billet ready for forging and rolling feedstock",
+      "prompt": "Three cylindrical titanium ingot billets of about 200 mm diameter lying horizontally on a plain light grey studio surface, their machined sides showing fine concentric turning marks and a bright silvery grey metallic sheen with faint heat-tint bands, one ingot cut end facing the camera, three-quarter elevated camera angle, even cool studio lighting with a soft rim light along the top edges, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mill-bars-rods.webp",
+      "width": 1200,
+      "height": 900,
+      "seed": 102,
+      "label": "B1.2 Hub card — titanium bar and rod",
+      "alt": "Titanium round bar and hex rod stock stacked for machining",
+      "prompt": "A neat bundle of titanium round bars and one hexagonal rod resting on a plain light grey studio surface, the bar ends facing the camera showing bright machined circular faces with a fine central drill mark, the bar surfaces smooth silvery grey with faint longitudinal grinding lines, low three-quarter camera angle, even cool studio lighting with a soft rim light, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mill-plates-sheets.webp",
+      "width": 1200,
+      "height": 900,
+      "seed": 103,
+      "label": "B1.3 Hub card — titanium plate and sheet",
+      "alt": "Rolled titanium plate and sheet stack in a mill finishing bay",
+      "prompt": "A stack of flat rolled titanium plates and thinner sheets on a plain light grey studio surface, the plate edges clearly visible showing a bright silvery grey metallic cross section, the flat top face carrying subtle rolling texture and soft reflected highlights, slightly elevated three-quarter camera angle, even cool studio lighting with a soft rim light, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mill-tubes-pipes.webp",
+      "width": 1200,
+      "height": 900,
+      "seed": 104,
+      "label": "B1.4 Hub card — titanium tubes and pipes",
+      "alt": "Seamless titanium tubes and pipes bundled for heat exchanger fabrication",
+      "prompt": "A bundle of seamless titanium tubes and larger pipes lying parallel on a plain light grey studio surface, the open tube ends facing the camera showing thin bright metallic wall thickness and clean circular bores, the outer surfaces smooth silvery grey with soft cylindrical highlights, low three-quarter camera angle, even cool studio lighting with a soft rim light, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mill-wire.webp",
+      "width": 1200,
+      "height": 900,
+      "seed": 105,
+      "label": "B1.5 Hub card — titanium wire",
+      "alt": "Bright drawn titanium wire coils on spools for welding and medical use",
+      "prompt": "Several coils of fine bright drawn titanium wire wound onto small metal spools, arranged on a plain light grey studio surface, the wire a clean mirror-like silvery grey catching crisp specular highlights along each turn, the coils seen from a slightly elevated three-quarter camera angle, even cool studio lighting with a soft rim light, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mill-foil-coils.webp",
+      "width": 1200,
+      "height": 900,
+      "seed": 106,
+      "label": "B1.6 Hub card — titanium foil and coil",
+      "alt": "Thin titanium foil and coil rolls for chemical and energy applications",
+      "prompt": "A wide coil of thin titanium foil partly unrolled on a plain light grey studio surface, the unrolled sheet showing a smooth bright silvery grey surface with soft flowing reflections and a crisp cut edge revealing its thinness, the coil body standing upright behind it, slightly elevated three-quarter camera angle, even cool studio lighting with a soft rim light, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mill-dental-disc.webp",
+      "width": 1200,
+      "height": 900,
+      "seed": 107,
+      "label": "B1.7 Hub card — dental titanium disc blank",
+      "alt": "Dental CAD/CAM titanium disc blanks for milling centres",
+      "prompt": "Two flat circular titanium disc blanks of about 98 mm diameter lying on a plain light grey studio surface, each a coin-thin machined disc with a concentric turned surface pattern and a small central register step, bright silvery grey metal with a soft sheen, slightly elevated three-quarter camera angle showing the thin edge profile, even cool studio lighting with a soft rim light, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mill-mesh.webp",
+      "width": 1200,
+      "height": 900,
+      "seed": 108,
+      "label": "B1.8 Hub card — titanium woven mesh",
+      "alt": "Woven titanium mesh sheets for filtration and electrochemical service",
+      "prompt": "A square sheet of woven titanium wire mesh lying flat on a plain light grey studio surface, the regular plain-weave grid clearly resolved with fine round silvery grey wires crossing each other, the mesh edges cut straight, slightly elevated three-quarter camera angle so the weave pattern stays legible, even cool studio lighting with a soft rim light, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "bar-medical-implant-blank.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 201,
+      "label": "B2.1 bars-rods — medical implant bar blank",
+      "alt": "Titanium Grade 23 ELI bar stock blanks for medical implant and surgical instrument machining",
+      "prompt": "A titanium Grade 23 ELI round bar blank standing upright on a plain light grey studio surface next to a shallow machined tray of surgical instrument blanks, the bar a bright matte silvery grey with fine centerless-grinding lines running along its length and a clean machined end face, soft cool studio lighting from the upper left with a gentle rim light separating the bar from the background, shallow depth of field, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "bar-aerospace-fastener-rod.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 202,
+      "label": "B2.2 bars-rods — aerospace fastener rod stock",
+      "alt": "Titanium Grade 5 Ti-6Al-4V bar and rod stock for aerospace fastener and structural component machining",
+      "prompt": "An array of titanium Grade 5 Ti-6Al-4V round and hex rod stock pieces laid out on a plain light grey studio surface, each showing bright silvery grey machined surfaces with a slight bluish metallic cast, one rod turned down to a shorter precision-cut length with a chamfered end, an overhead three-quarter camera angle, cool even studio lighting with a soft rim light, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "foil-coil-strip-slitting.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 203,
+      "label": "B2.3 foil-coils — foil coil ready for slitting",
+      "alt": "Titanium foil and strip coil ready for slitting, annealing and surface conditioning",
+      "prompt": "A tight coil of titanium foil strip standing on a plain light grey studio surface with its loose end unrolling forward into a flat shiny ribbon, the foil a brilliant silvery grey mirror surface with soft undulating reflections, the coil core clearly visible, three-quarter camera angle at coil height, cool even studio lighting with a soft rim light, plain very light grey seamless background, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "foil-rolling-mill-coil.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 204,
+      "label": "B2.4 foil-coils — foil on the rolling mill",
+      "alt": "Titanium coil and foil on a cold rolling mill for aerospace honeycomb and battery foil production",
+      "prompt": "A wide titanium coil feeding through the stands of an industrial cold rolling mill, the bright silvery grey strip running horizontally between the polished steel rolls, the coil body large in the foreground, the surrounding workshop softly out of focus in cool daylight, industrial documentary photography, three-quarter camera angle, photorealistic, sharp focus on the strip surface, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "ingot-vacuum-remelt.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 205,
+      "label": "B2.5 ingot — vacuum arc remelting",
+      "alt": "Titanium ingot cast under vacuum arc remelting with heat number marking",
+      "prompt": "A freshly cast cylindrical titanium ingot of about 250 mm diameter resting on a steel pallet inside a clean vacuum arc remelting chamber, the ingot surface a dull silvery grey with a faint heat-tint band around its circumference and a shallow central shrinkage depression on the cast top face, the polished stainless chamber walls softly reflecting behind it, cool industrial lighting with a soft rim light, three-quarter camera angle, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "ingot-heat-marking.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 206,
+      "label": "B2.6 ingot — heat number identification",
+      "alt": "Titanium ingot heat number stamping and identification for mill traceability",
+      "prompt": "Close three-quarter view of the end of a titanium ingot held on a steel inspection table, the machined end face showing a bright silvery grey surface with concentric turning marks while the side wall carries a row of small stamped identification marks, a caliper and a hardness test coupon lying beside it on the table, clean metrology workshop, cool even lighting with a soft rim light, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mesh-electrochemical-electrode.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 207,
+      "label": "B2.7 mesh — chlor-alkali electrode substrate",
+      "alt": "Titanium woven mesh installed as electrode substrate in a chlor-alkali membrane cell",
+      "prompt": "A panel of titanium woven wire mesh installed vertically as an electrode substrate inside a chlor-alkali membrane cell, the fine regular plain weave clearly resolved in silvery grey metal against the softly blurred industrial cell interior, cool diffuse plant lighting with a faint bluish industrial cast, straight-on camera angle, photorealistic, sharp focus on the mesh surface, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "mesh-filtration-disc.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 208,
+      "label": "B2.8 mesh — filtration mesh disc and roll",
+      "alt": "Titanium woven filtration mesh disc and roll for liquid and gas filtration",
+      "prompt": "A round disc cut from titanium woven filtration mesh lying next to a partially unrolled roll of the same mesh on a plain light grey studio surface, the fine twill weave pattern clearly visible across both pieces in silvery grey metal with a slight sheen, a folded stack of similar discs behind them, slightly elevated three-quarter camera angle, even cool studio lighting with a soft rim light, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "plate-pressure-hull.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 209,
+      "label": "B2.9 plates-sheets — pressure hull plate",
+      "alt": "Hot rolled titanium plate for pressure vessels and chemical processing equipment",
+      "prompt": "A heavy hot rolled titanium plate section lying on a fabrication shop floor beside a large cylindrical pressure vessel shell, the plate edge showing a bright silvery grey metallic cross section while the rolled surface carries a faint mill scale texture with subtle heat colouring, sparks-free clean industrial workshop softly blurred behind, cool industrial lighting with a rim light along the plate edge, low three-quarter camera angle, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "tube-heat-exchanger-bundle.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 210,
+      "label": "B2.10 tubes-pipes — heat exchanger tube bundle",
+      "alt": "Titanium Grade 2 seamless and welded tubes for shell-and-tube heat exchangers and condensers",
+      "prompt": "A bundle of long thin seamless titanium Grade 2 tubes arranged in a hexagonal pattern ready to be loaded into a shell-and-tube heat exchanger, the tube surfaces bright silvery grey with soft cylindrical highlights and clean open ends, the surrounding workshop softly out of focus in cool daylight, three-quarter camera angle looking along the tube bundle, photorealistic, sharp focus on the tube surfaces, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "pipe-desalination-process.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 211,
+      "label": "B2.11 tubes-pipes — desalination process pipe",
+      "alt": "Titanium Grade 12 process pipe for MSF desalination and hot brine service",
+      "prompt": "Large diameter titanium Grade 12 process pipe sections joined with welded flanges on an industrial pipe rack in a desalination plant, the pipe walls bright silvery grey with a faint heat-affected colouring band around the weld and clean bevelled ends, cool diffuse plant lighting with a soft rim light, three-quarter camera angle along the pipe run, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "wire-welding-spool.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 212,
+      "label": "B2.12 wire — TIG welding wire spool",
+      "alt": "Titanium welding wire on spool for TIG and plasma-arc welding",
+      "prompt": "A metal spool tightly wound with bright titanium welding wire standing on a clean workbench in a fabrication shop, the wire a bright silvery grey with crisp specular highlights along each turn and a fine wire end trailing onto the bench, a welding torch body softly blurred in the background, cool industrial lighting with a soft rim light, three-quarter camera angle at spool height, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "wire-medical-spool.webp",
+      "width": 1024,
+      "height": 1024,
+      "seed": 213,
+      "label": "B2.13 wire — vacuum packed medical wire",
+      "alt": "Titanium Grade 23 medical wire vacuum packed for surgical forming",
+      "prompt": "A titanium Grade 23 medical wire spool sealed inside a transparent vacuum barrier pouch resting on a clean stainless steel surface in a bright clean room, the fine silvery grey wire clearly visible through the transparent film with soft reflections on the packaging, the background softly blurred in cool white clean room lighting, three-quarter camera angle, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "hero-mill-products-hub.webp",
+      "width": 1600,
+      "height": 900,
+      "seed": 301,
+      "label": "B3.1 hero — mill products hub warehouse",
+      "alt": "Titanium mill products warehouse with ingot, bar, plate and coil stock",
+      "prompt": "Wide interior view of a clean industrial titanium stock warehouse, racking in the background holding stacked round bars and rolled coils, with a pallet of heavy cylindrical ingots and a stack of flat plates in the foreground, all in silvery grey titanium with soft highlights, cool daylight from high windows mixed with industrial lighting, deep perspective down the aisle, cinematic industrial photography, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "hero-foil-coils.webp",
+      "width": 1600,
+      "height": 900,
+      "seed": 302,
+      "label": "B3.2 hero — foil and coil rolling workshop",
+      "alt": "Titanium foil rolling workshop with bright coil stock",
+      "prompt": "Wide view inside a titanium cold rolling workshop, a large bright silvery grey coil on a mandrel dominating the foreground with the foil strip running to the mill stands behind it, cool industrial lighting with a bright rim light catching the foil edge, the machinery softly out of focus, cinematic industrial photography, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "hero-mesh.webp",
+      "width": 1600,
+      "height": 900,
+      "seed": 303,
+      "label": "B3.3 hero — mesh weaving and slitting workshop",
+      "alt": "Titanium woven mesh production and slitting workshop",
+      "prompt": "Wide view of a titanium woven mesh production workshop, a wide roll of fine silvery grey woven mesh unspooling across a slitting table in the foreground, the fine regular weave catching the light while the machine line recedes into soft focus behind, cool industrial lighting, cinematic industrial photography, photorealistic, sharp focus on the mesh surface, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "hero-wire.webp",
+      "width": 1600,
+      "height": 900,
+      "seed": 304,
+      "label": "B3.4 hero — wire drawing line",
+      "alt": "Titanium wire drawing and annealing line with bright spooled wire",
+      "prompt": "Wide view along a titanium wire drawing and annealing line, bright silvery grey wire running through a series of dies onto a large take-up spool in the foreground, the wire catching a continuous bright specular highlight, the machine line receding into soft focus under cool industrial lighting, cinematic industrial photography, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    },
+    {
+      "file": "hero-ingot.webp",
+      "width": 1600,
+      "height": 900,
+      "seed": 305,
+      "label": "B3.5 hero — vacuum arc remelting furnace",
+      "alt": "Titanium vacuum arc remelting furnace with cast ingot",
+      "prompt": "Wide interior view of a titanium vacuum arc remelting furnace chamber, a freshly cast silvery grey cylindrical ingot cooling on a steel pallet under the electrode head in the foreground, the polished stainless chamber reflecting the arc glow faintly, cool industrial lighting with a soft rim light on the ingot, cinematic industrial photography, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people"
+    }
+  ],
+  "droppedJobs": [
+    {
+      "file": "hero-bars-rods-processing.webp",
+      "width": 1600,
+      "height": 900,
+      "seed": 306,
+      "label": "B3.6 hero — centerless grinding line",
+      "alt": "Centerless grinding line producing finished titanium bar and rod stock",
+      "prompt": "Wide view of a centerless grinding line producing finished titanium bar and rod stock, bright silvery grey bars travelling through the grinding wheels with a fine coolant haze in the air, the machined bar surfaces showing a bright mirror-like sheen, cool industrial lighting, cinematic industrial photography, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people",
+      "status": "dropped-not-generated",
+      "reason": "Sub-page keeps its form-matched real product photography as hero background (approval scope: existing form-matched real product photography is OUT OF SCOPE and must not be replaced). Prompt retained for reference only; the image was never generated and the path is not referenced anywhere."
+    },
+    {
+      "file": "hero-tubes-pipes-forming.webp",
+      "width": 1600,
+      "height": 900,
+      "seed": 307,
+      "label": "B3.7 hero — tube forming and testing line",
+      "alt": "Titanium tube forming and eddy current testing line in a mill workshop",
+      "prompt": "Wide view of a titanium tube forming and testing line in a mill workshop, long bright silvery grey titanium tubes running through a forming mill and past an eddy current probe in the foreground, clean reflective tube surfaces under cool industrial lighting, the line receding into soft focus, cinematic industrial photography, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people",
+      "status": "dropped-not-generated",
+      "reason": "Sub-page keeps its form-matched real product photography as hero background (approval scope: existing form-matched real product photography is OUT OF SCOPE and must not be replaced). Prompt retained for reference only; the image was never generated and the path is not referenced anywhere."
+    },
+    {
+      "file": "hero-dental-disc-machining.webp",
+      "width": 1600,
+      "height": 900,
+      "seed": 308,
+      "label": "B3.8 hero — dental disc CAD/CAM machining",
+      "alt": "Dental titanium disc blanks machined on a five-axis CAD/CAM milling centre",
+      "prompt": "Wide view inside a five-axis dental CAD/CAM milling centre, a flat circular titanium disc blank about 98 mm across clamped on the machine table in the foreground with a vertical milling spindle poised above it, bright silvery grey machined metal, fine bright titanium chips scattered near the rim, cool white industrial lighting with a soft rim light, cinematic industrial photography, photorealistic, sharp focus, high detail, no text, no lettering, no logo, no watermark, no people",
+      "status": "dropped-not-generated",
+      "reason": "Sub-page keeps its form-matched real product photography as hero background (approval scope: existing form-matched real product photography is OUT OF SCOPE and must not be replaced). Prompt retained for reference only; the image was never generated and the path is not referenced anywhere."
+    }
+  ]
+}

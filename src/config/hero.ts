@@ -64,6 +64,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'Premium Industrial Titanium Mill Products',
     subtitle: 'Certified titanium ingot, bars, plates, tubes, wire, foil and mesh with documented material traceability and international specifications. Sourced through Baoji\'s titanium supply chain and prepared for aerospace, medical, semiconductor, chemical processing and industrial applications.',
     badge: 'Mill Products Hub | AS9100D Supply Chain',
+    // 2026-12-03 — AI 实景图（专用于 mill products 场景）
+    backgroundImage: '/images/mill-products/hero-mill-products-hub.webp',
     keyMetrics: [
       { value: '7', label: 'Product Forms' },
       { value: '5', label: 'CP / Alloy Grades' },
@@ -111,6 +113,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     // 2026-12-03 T6 — 形态匹配资产（螺纹棒 / 棒材形态），实测存在于
     // public/images/products/titanium-threaded-rod-1m.webp
     backgroundImage: '/images/products/titanium-threaded-rod-1m.webp',
+    // 2026-12-03 — AI 实景备选（棒材精整线场景，当前仍用形态匹配实拍）
+    // heroAltImage: '/images/mill-products/hero-bars-rods-processing.webp',
     keyMetrics: [
       { value: 'Ø3.0–300 mm', label: 'Diameter range' },
       { value: 'h7–h9', label: 'Tolerance grade' },
@@ -134,6 +138,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     // 2026-12-03 T6 — 形态匹配资产（管材形态），实测存在于
     // public/images/products/titanium-air-sparger-pipe.webp
     backgroundImage: '/images/products/titanium-air-sparger-pipe.webp',
+    // 2026-12-03 — AI 实景备选（管材成型/涡流检测线场景，当前仍用形态匹配实拍）
+    // heroAltImage: '/images/mill-products/hero-tubes-pipes-forming.webp',
     keyMetrics: [
       { value: 'Ø3–219 mm', label: 'OD range' },
       { value: '±10%', label: 'WT tolerance' },
@@ -154,6 +160,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'Titanium Foil & Coil — Thin Mill Stock for Chemical, Energy & Precision',
     subtitle: 'Titanium foil and coil stock in CP Gr1 / Gr2, with Pd-stabilized Gr7 for reducing-acid service. Thickness 0.025–0.5 mm (foil) and 0.5–3.0 mm (coil), width 50–610 mm, mill-annealed or hard-rolled temper. Supplied to ASTM B265 with EN 10204 3.1 MTR; standard stock ships in 5–7 days with non-standard dimensions and alloy in 4–6 weeks.',
     badge: 'Mill Products / Foil & Coil | AS9100D',
+    // 2026-12-03 — AI 实景图（专用于 foil & coil 轧制场景）
+    backgroundImage: '/images/mill-products/hero-foil-coils.webp',
     keyMetrics: [
       { value: '0.025–3.0 mm', label: 'Thickness range' },
       { value: '50–610 mm', label: 'Width range' },
@@ -174,6 +182,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'Titanium Woven Mesh — Electrochemical, Filtration & Cathodic-Protection Stock',
     subtitle: 'Titanium woven wire mesh in CP Gr1 / Gr2, with Pd-stabilized Gr7 for reducing-acid and chlor-alkali service. Opening 0.05–6.0 mm, wire Ø 0.025–2.0 mm, plain / twill / dutch weave. Supplied to ASTM E2016 with EN 10204 3.1 MTR; standard stock ships in 5–7 days with custom mesh-count in 4–6 weeks.',
     badge: 'Mill Products / Woven Mesh | AS9100D',
+    // 2026-12-03 — AI 实景图（专用于 mesh 编织/分切场景）
+    backgroundImage: '/images/mill-products/hero-mesh.webp',
     keyMetrics: [
       { value: '0.05–6.0 mm', label: 'Opening range' },
       { value: '0.025–2.0 mm', label: 'Wire Ø range' },
@@ -193,6 +203,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'Titanium Wire — Welding, Medical & Additive Stock',
     subtitle: 'Titanium wire in coil and straight lengths in CP Gr1/2, aerospace Gr5 (Ti-6Al-4V), medical Gr23 (Ti-6Al-4V ELI) and Gr9 (Ti-3Al-2.5V). Diameter Ø0.1–6.0 mm, coil and spooled, bright / matte / oxide-dark finishes. Supplied to ASTM B863 / AMS 4951 with EN 10204 3.1 MTR; standard stock ships in 5–7 days with non-standard alloys and small-diameter draws in 4–6 weeks.',
     badge: 'Mill Products / Wire | AS9100D',
+    // 2026-12-03 — AI 实景图（专用于 wire 拉拔/退火场景）
+    backgroundImage: '/images/mill-products/hero-wire.webp',
     keyMetrics: [
       { value: 'Ø0.1–6.0 mm', label: 'Diameter range' },
       { value: 'CP / ELI / α-β', label: 'Grade family' },
@@ -213,6 +225,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'Titanium Ingot — Melting Route, Weight Class & Billet Feedstock',
     subtitle: 'Titanium ingot to ASTM B977/B977M in CP Grade 1 / 2 / 3 / 4, aerospace Grade 5 (Ti-6Al-4V) and ELI Grade 23 (Ti-6Al-4V ELI). VAR single, double (EBM + VAR) or triple melt routing per AMS 2380, 5-60 kg weight class at Ø150-600 mm. Sourced against upstream Baoji melting campaigns with EN 10204 3.1 certification and heat-level traceability; MOQ and schedule are quotation-specific.',
     badge: 'Mill Products / Ingot | ASTM B977',
+    // 2026-12-03 — AI 实景图（专用于 VAR 熔炼场景）
+    backgroundImage: '/images/mill-products/hero-ingot.webp',
     keyMetrics: [
       { value: 'ASTM B977/B977M', label: 'Ingot specification' },
       { value: '5–60 kg', label: 'Ingot weight class' },
@@ -235,6 +249,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
       'Dental titanium CAD/CAM disc blanks in commercially pure Grade 2 and Grade 4 to ASTM F67 and ISO 5832-2, and Grade 23 Ti-6Al-4V ELI to ASTM F136 and ISO 5832-3. Open system Ø98 mm with central register step, Zirkonzahn Ø95 mm and Amann Girrbach Ø89 mm with side notch. Eight published thicknesses, vacuum annealed for residual stress relief, CMM verified, EN 10204 3.1 with heat-level batch traceability, manufactured under an ISO 13485:2016-certified authorised contract manufacturing partner. MOQ and schedule are quotation-specific.',
     badge: 'Mill Products / Dental Discs | ASTM F67 / F136',
     backgroundImage: '/images/products/titanium-dental-disc-98mm-01.webp',
+    // 2026-12-03 — AI 实景备选（牙盘五轴加工场景，当前仍用形态匹配实拍）
+    // heroAltImage: '/images/mill-products/hero-dental-disc-machining.webp',
     keyMetrics: [
       { value: 'Ø98 / 95 / 89 mm', label: 'Interface diameters' },
       { value: 'CP Gr2-4 / Gr23', label: 'Grade family' },

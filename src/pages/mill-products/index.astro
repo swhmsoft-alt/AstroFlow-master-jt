@@ -47,7 +47,8 @@ const productForms = [
     slug: 'ingot',
     name: 'Titanium Ingots',
     icon: '⬤',
-    image: '/images/placeholders/mill-ingot-placeholder.svg',
+    image: '/images/mill-products/mill-ingot.webp',
+    imageAlt: 'Cast titanium ingot billet ready for forging and rolling feedstock',
     summary: 'Cast titanium ingot as the forging, extrusion, rolling or re-melt feedstock, with melting route and heat traceability reviewed against the order basis.',
     forms: ['VAR Ingot', 'Double Melt', 'Triple Melt'],
     commonGrades: ['Grade 1', 'Grade 2', 'Grade 5', 'Grade 23'],
@@ -59,7 +60,8 @@ const productForms = [
     slug: 'bars-rods',
     name: 'Titanium Bars & Rods',
     icon: '⬢',
-    image: '/images/placeholders/mill-bars-rods-placeholder.svg',
+    image: '/images/mill-products/mill-bars-rods.webp',
+    imageAlt: 'Titanium round bar and hex rod stock stacked for machining',
     summary: 'Round, square and hexagonal bars / rods for CNC machining, fabrication and industrial component production.',
     forms: ['Round Bar', 'Square Bar', 'Hexagonal Bar', 'Rod'],
     commonGrades: ['Grade 2', 'Grade 5', 'Grade 9', 'Grade 23'],
@@ -71,7 +73,8 @@ const productForms = [
     slug: 'plates-sheets',
     name: 'Titanium Plates & Sheets',
     icon: '▭',
-    image: '/images/placeholders/mill-plates-sheets-placeholder.svg',
+    image: '/images/mill-products/mill-plates-sheets.webp',
+    imageAlt: 'Rolled titanium plate and sheet stack in a mill finishing bay',
     summary: 'Plate and sheet products for fabricated structures, chemical processing equipment and precision industrial applications.',
     forms: ['Plate', 'Sheet', 'Hot Rolled', 'Cold Rolled'],
     commonGrades: ['Grade 1', 'Grade 2', 'Grade 5', 'Grade 9', 'Grade 23'],
@@ -83,7 +86,8 @@ const productForms = [
     slug: 'tubes-pipes',
     name: 'Titanium Tubes & Pipes',
     icon: '◯',
-    image: '/images/placeholders/mill-tubes-pipes-placeholder.svg',
+    image: '/images/mill-products/mill-tubes-pipes.webp',
+    imageAlt: 'Seamless titanium tubes and pipes bundled for heat exchanger fabrication',
     summary: 'Seamless and welded tubes and pipes for heat exchangers, chemical processing, fluid handling and hydraulic systems.',
     forms: ['Seamless Tube', 'Welded Tube', 'Pipe'],
     commonGrades: ['Grade 2', 'Grade 9', 'Grade 12'],
@@ -95,7 +99,8 @@ const productForms = [
     slug: 'wire',
     name: 'Titanium Wire',
     icon: '∿',
-    image: '/images/placeholders/mill-wire-placeholder.svg',
+    image: '/images/mill-products/mill-wire.webp',
+    imageAlt: 'Bright drawn titanium wire coils on spools for welding and medical use',
     summary: 'Titanium wire in coil and straight lengths for medical-material, welding, additive manufacturing and industrial applications.',
     forms: ['Coil Wire', 'Straight Wire', 'Welding Wire'],
     commonGrades: ['Grade 1', 'Grade 2', 'Grade 5', 'Grade 23'],
@@ -107,7 +112,8 @@ const productForms = [
     slug: 'foil-coils',
     name: 'Titanium Foil & Coils',
     icon: '∽',
-    image: '/images/placeholders/mill-foil-coils-placeholder.svg',
+    image: '/images/mill-products/mill-foil-coils.webp',
+    imageAlt: 'Thin titanium foil and coil rolls for chemical and energy applications',
     summary: 'Thin titanium foil and coil material for specialized industrial, chemical and precision applications.',
     forms: ['Foil', 'Strip', 'Coil'],
     commonGrades: ['Grade 1', 'Grade 2'],
@@ -119,7 +125,8 @@ const productForms = [
     slug: 'dental-titanium-disc',
     name: 'Dental Titanium Discs',
     icon: '◉',
-    image: '/images/placeholders/mill-dental-titanium-disc-placeholder.svg',
+    image: '/images/mill-products/mill-dental-disc.webp',
+    imageAlt: 'Dental CAD/CAM titanium disc blanks for milling centres',
     summary: 'CAD/CAM disc blanks machined to dental milling-centre chuck interfaces, in CP Grade 1-4 and Grade 23 Ti-6Al-4V ELI, with chemistry control and heat-level traceability.',
     forms: ['Open System 98 mm', 'Zirkonzahn 95 mm', 'Amann Girrbach 89 mm'],
     commonGrades: ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 23'],
@@ -131,7 +138,8 @@ const productForms = [
     slug: 'mesh',
     name: 'Titanium Mesh',
     icon: '⧉',
-    image: '/images/placeholders/mill-mesh-placeholder.svg',
+    image: '/images/mill-products/mill-mesh.webp',
+    imageAlt: 'Woven titanium mesh sheets for filtration and electrochemical service',
     summary: 'Woven titanium mesh for corrosion-resistant, electrochemical and filtration applications.',
     forms: ['Woven Mesh'],
     commonGrades: ['Grade 1', 'Grade 2'],
@@ -444,7 +452,7 @@ const itemListEntries = productForms.map((p) => ({ name: p.name, url: `${canonic
           productForms.map((p) => (
             <article id={p.slug} class="flex flex-col overflow-hidden rounded-2xl border transition-all hover:-translate-y-0.5 hover:shadow-lg" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
               <div class="relative aspect-[4/3] overflow-hidden" style="background: var(--theme-bg);">
-                <img src={p.image} alt={`${p.name} — illustrative placeholder, to be replaced with a product photograph`} width="640" height="480" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <img src={p.image} alt={p.imageAlt} width="640" height="480" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
               <div class="flex flex-col flex-1 p-6 lg:p-8">
                 <h3 class="text-xl font-bold mb-3" style="color: var(--theme-text);">{p.name}</h3>

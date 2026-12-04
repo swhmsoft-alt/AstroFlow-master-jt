@@ -1,4 +1,44 @@
 # Active Context
+> **Last Updated:** 2026-12-03
+> **Current Focus:** **MINIMAX-IMG-CHANNEL — 生图通道回归正轨（MCP 工具直连）。**
+> 用户指出「问题的根源就是你自己编写了一套生图机制，其他项目都是直接调用，非常简单」——**这个批评是对的**。
+> 调查结论：**1004 的真正根因不是端点选错，而是 Cline MCP 配置里的 Key 被存成字面量 `<sk-cp-…>`（带尖括号）**，
+> 请求头变成 `Authorization: Bearer <sk-cp-…>`，MiniMax 一律返回 `base_resp 1004 "login fail"`。
+> 去掉首尾两个尖括号后，**同一把 Key** 在 `/v1/coding_plan/search` 正常返回，在 `/v1/images/generations`
+> 用假 model 探活得到 `400 "must be one of MiniMax-H3-Image, MiniMax-H3-Image-Highspeed"`（= 鉴权通过、端点正确）。
+> **我此前"订阅 Key 无生图权限"的结论是错的**，并据此自建了 provider 抽象层 + Pollinations 免费源兜底 + 复杂重试逻辑
+> → 图片质量不合格，且把真正的单字符级根因彻底掩盖。**教训：一次 1004 不等于任何权限结论。**
+>
+> **本次修复（3 处）：**
+> 1. **`~/.cline/data/settings/cline_mcp_settings.json`（仓库外，gitignored）**：Key 去掉尖括号（127→125 字符）；
+>    新增 MCP server **`MiniMax Image`** = 标准 `minimax-mcp`（PyPI 0.0.20），提供 `text_to_image` / `image_edit`；
+>    保留原 `MiniMax`（coding-plan → `web_search` / `understand_image`）。两者共用同一把订阅 Key、同一份额度。
+>    已实测 MCP 握手成功，`tools/list` 返回 9 个工具，含 `text_to_image`（schema: prompt / size / aspect_ratio / area / n / prompt_optimizer / output_directory）。
+> 2. **`.clinerules/media-generation.md`**：重写 §0 —— 首选「MCP 工具直连」，脚本降为备选；新增 §0.3「1004 的真正原因 = Key 被尖括号包住」
+>    + 零消耗排查三步；禁止「因 1004 断定无权限」（N1）与「自造生图框架」（N5）；教训台账新增教训 2 / 教训 3。
+> 3. **`memory-bank/ai-image-generation.md`**：新增 §0「当前有效通道」（MCP 首选 / 脚本备选 / 1004 根因 / 标准排查动作 / 尺寸规则）；
+>    标明旧 §1–§8 的 Cloudflare+Zhipu 凭据已失效、不要再用。
+> 另：**`data/media/approvals.json`** 中 mill-products 那条 note 里的错误结论已加 CORRECTION 更正。
+>
+> **新增/修改的脚本：**
+> - `scripts/media/generate-media.mjs`（modified）：删除 Pollinations provider 与免费源重试/节流分支；
+>   provider 改为唯一 `minimax-h3`；端点 `/v1/images/generations`；模型 `MiniMax-H3-Image`；
+>   body `{model, prompt, size:"W×H", n:1, response_format:"url"}`；解析 `data[0].url`；
+>   请求前 `validateSize()`（面积 [655360, 20000000]、宽高比 [1:3, 3:1]）拦截非法尺寸，避免烧额度；
+>   计费调用**永不自动重试**；并发降为 min(4, N)；超时 600s；Key 可从 MCP 配置回退读取（不写盘、不入 git）。
+> - `scripts/media/preflight-image.mjs`（new）：**零消耗**自检 —— Key 可达 / 端点存活（故意缺 prompt 的校验级回复即视为通过）/
+>   manifest 尺寸合法性 / 预算与审批额度 / pending 计数。**不发任何生图请求。**
+>
+> **自检结果（零消耗）：** preflight 通过 —— 端点与 Key ✅、29 张尺寸全部合法 ✅、预算 31 剩余 ✅；
+> 审批额度显示 2/29 不足 —— 这是**正常的闸门行为**（那 29 张上一轮已用免费源跑过，剩 2 个单位留作视觉复审重做），
+> 不是故障。**本轮未生成任何图片，未消耗任何额度。**
+>
+> **下一步（需用户确认）**：① 重启 Cline 使 `MiniMax Image` MCP 生效（当前会话看不到 `text_to_image` 工具）；
+> ② 决定 mill-products 那批图是否用 H3 通道重生成（需先扩充 `approvals.json` 的 grant 额度 —— 该文件是 tracked 的，人工授权可见）。
+
+---
+
+# Active Context
 # Active Context
 > **Last Updated:** 2026-11-04
 > **Current Focus:** **AI-IMG-P1 鈥?AI 鍥剧墖鐢熸垚绠＄嚎 Phase 1 MVP锛圕loudflare FLUX.1 Schnell 涓诲姏 + 鏅鸿氨 CogView-3-Flash 澶囩敤锛夈€?* 鐢ㄦ埛璇勪及鍚庣‘瀹氬厤璐归搴﹁矾绾匡細CF Workers AI 姣忔棩 10,000 Neurons 鍏嶈垂棰濆害锛圲TC 00:00 閲嶇疆锛寏43 Neurons/寮?鈫?~230 寮?澶╋級涓?*涓诲姏**锛屾櫤璋?`cogview-3-flash`锛堝畼鏂规ā鍨嬫瑙堥〉浠嶆爣娉?鍏嶈垂妯″瀷路澶氬垎杈ㄧ巼鏀寔"锛変负**澶囩敤**锛屼笉璐拱 FLUX.2/Gemini/OpenAI 浠樿垂棰濆害锛屼笉鍋氭湰鍦?ComfyUI 閮ㄧ讲锛?*绗竴闃舵涓嶅紑鍙戠嫭绔?MCP**锛圢ode 鑴氭湰鍗冲彲锛屽噺灏戝紑鍙戜笌缁存姢鎴愭湰锛夈€?*鏍稿疄瀹樻柟鏂囨。鍚庡彂鐜?3 澶勪笌鐢ㄦ埛鍘熸枃鐨勫亸宸苟宸叉牎姝?*锛?1) CF FLUX.1 Schnell 鐨?input schema 鍙湁 `prompt`/`steps`/`seed`锛?*娌℃湁 width/height** 鈫?杈撳嚭鎭掍负 512脳512锛岃€?catalog 鐩爣鏄?1200脳800锛?:2锛夛紝鏁呯敤 sharp `fit:'cover'`+`position:'centre'` 瑁佸垏缂╂斁锛屽苟鍦?manifest 璁板綍 `sourceSize`/`upscaled:true` 璇氬疄鏍囨敞鎻掑€兼潵婧愶紱(2) CF REST 鍝嶅簲鏄俊灏?`{result:{image:"<base64>"},success,errors}` 鑰岄潪鐩存帴 base64锛?3) `glm-image` 鏄?0.1鍏?娆★紙浠樿垂锛夛紝**鍏嶈垂鐨勬槸 `cogview-3-flash`**锛屾晠澶囩敤 provider 鐢ㄥ悗鑰呫€?*鏂板缓 3 鏂囦欢**锛歚src/lib/ai-image-provider.mjs`锛坧rovider 娉ㄥ唽琛?+ 瀵嗛挜瑙ｆ瀽 process.env鈫?env.production + 鏅鸿氨 JWT 绛惧悕鍣紝瀵归綈鏃㈡湁 `src/lib/ai-provider.mjs` 鑼冨紡锛?*缁濅笉鍐呰仈瀵嗛挜**锛壜?`scripts/generate-ai-images.mjs`锛圕LI + CF/鏅鸿氨鍙?provider + 鎸囨暟閫€閬块噸璇?+ fallback 闄嶇骇閾?+ sharp 鍚庡鐞?+ 閰嶉棰勬 + manifest 钀界洏锛壜?`memory-bank/ai-image-generation.md`锛堟祦绋嬫枃妗?+ **瑙嗚璐ㄩ噺绾㈢嚎**锛欰I 鏃犳硶鍙潬杩樺師瀛斾綅/榻垮舰/铻虹汗锛屼骇鍝佷欢杩戞櫙鍙厑璁?`--usage product` 涓旈渶浜哄伐澶嶆牳锛孉I 鍥剧粷涓嶅彲褰撲綔鐪熷疄浜у搧鐓х墖锛夈€?*鏂板缓 1 鏁版嵁鏂囦欢**锛歚data/ai-images/manifest.json`锛堢敓鎴愬彴璐︼細prompt/provider/model/灏哄/鏄惁鎻掑€硷級銆?*淇敼 2 鏂囦欢**锛歚package.json`锛堟柊澧?`generate:ai-images` + `generate:ai-images:dry`锛壜?`.env.production`锛堣拷鍔?**绌哄€煎崰浣?* `CLOUDFLARE_ACCOUNT_ID`/`CLOUDFLARE_API_TOKEN`/`ZHIPU_API_KEY`锛屽緟鐢ㄦ埛濉湡鍊硷紱鏂囦欢宸?gitignored锛夈€?*鍏抽敭璁捐鍐崇瓥**锛氶粯璁よ緭鍑虹洰褰?`public/images/ai/`锛?*鍒绘剰涓?`public/images/hubs/` 闅旂** 鈥斺€?hubs/ 璧?webp+png+**svg** 涓変欢濂楀绾︼紝AI 鏂囩敓鍥炬棤娉曡瘹瀹炰骇鍑?SVG锛屾贩鍏ヤ細鐮村潖濂戠害锛屼笖**涓嶆妸 catalog `status` 缈绘垚 `real`**锛夛紱prompt 鏂囨湰**鍙?*浠?`src/content/image-catalog.json` 璇诲彇锛堜笉澶嶅埗杩涜剼鏈紝閬垮厤鍙屾簮婕傜Щ锛夈€?*闂ㄧ**锛欸1 `node --check` 脳2 鈫?0 路 G2 dry-run锛坅dhoc + catalog-id 鍙岃矾锛夆啋 0锛岄浂缃戠粶闆跺啓鍏ワ紝catalog prompt/1200脳800 姝ｇ‘璇诲嚭 路 G3 閿欒璺緞 鈫?缂哄瘑閽ユ竻鏅版姤閿?exit 1銆侀潪娉?usage exit 1銆侀敊璇?catalog id 鍒楀嚭鍙敤 id 路 G5 `check-image-catalog.mjs` 淇濇寔**鍩虹嚎 exit 1 / 31 涓己澶辨枃浠?*锛堟棦鏈夌姸鎬侊紝闈炴湰娆″紩鍏ワ級锛屾棤鏂板鍥炲綊 路 G6 涓存椂鏂囦欢宸叉竻鐞嗐€?*G4 鐪熸満鐢熸垚寰呯敤鎴锋彁渚?CF 瀵嗛挜鍚庢墽琛?*锛堣剼鏈凡灏辩华锛屾湭鑱旂綉楠岃瘉鐪熷疄 API 鍝嶅簲锛夈€?*鏈儴缃?*锛坧er Buyer-Search-Intelligence-SOP 搂8 鈥斺€?閮ㄧ讲鏄敤鎴疯嚜宸辩殑 `npm run deploy:inc` 姝ラ锛夈€?

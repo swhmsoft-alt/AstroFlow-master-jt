@@ -1,7 +1,82 @@
 # AI Image Generation Workflow
 
 > Phase 1 MVP — text-to-image pipeline for the titanium site.
-> Primary provider: **Cloudflare Workers AI — FLUX.1 Schnell**. Fallback: **Zhipu CogView-3-Flash**.
+
+---
+
+## 0. ⚠️ 当前有效通道（2026-12-03 更新，先读这一节）
+
+> 下面 §1–§8 描述的是**旧的** Cloudflare / Zhipu 流程，其中
+> `.env.production` 的凭据**已失效**，FLUX.1 Schnell 恒定 512×512。
+> **不要再用那套。**
+
+### 0.1 首选：MCP 工具直连
+
+| 项 | 值 |
+|---|---|
+| MCP Server | `MiniMax Image`（`~/.cline/data/settings/cline_mcp_settings.json`） |
+| 包 | `minimax-mcp`（PyPI 标准版，0.0.20） |
+| 工具 | `text_to_image`（另有 `image_edit`） |
+| 模型 | `MiniMax-H3-Image` / `MiniMax-H3-Image-Highspeed` |
+| 底层 | `POST {host}/v1/images/generations` → `data[0].url` |
+
+用法与用户其他项目一致：
+
+```
+text_to_image(prompt="…", size="1200x900", n=1, output_directory="…")
+```
+
+### 0.2 备选：脚本通道（仅 MCP 不可用 / 需要批处理时）
+
+`scripts/media/generate-media.mjs --provider minimax-h3 --execute`
+（配套 `scripts/media/preflight-image.mjs` 为零消耗自检）
+
+### 0.3 🔑 1004 事故根因（2026-12-03，务必记住）
+
+**Cline MCP 配置里的 Key 被存成字面量 `<sk-cp-xxxx>`（带尖括号）。**
+请求头因此变成 `Authorization: Bearer <sk-cp-xxxx>`，
+MiniMax 一律返回 `base_resp 1004 "login fail"`。
+
+同一把 Key，仅去掉首尾两个尖括号后：
+
+| 端点 | 结果 |
+|---|---|
+| `/v1/coding_plan/search` | ✅ 正常返回 |
+| `/v1/images/generations`（假 model） | ✅ 400 `must be one of MiniMax-H3-Image, MiniMax-H3-Image-Highspeed` |
+
+**教训链：**
+
+1. `1004` **不等于**"该 Key 无生图权限"。第一嫌疑是 **Key 的形态**（尖括号 / 引号 /
+   换行 / 截断），其次才是 Key 类型与端点。
+2. 我据 1004 错误推断"订阅 Key 无生图权限"，于是**另建了一套自制生图机制**
+   （provider 抽象层、免费源兜底、复杂重试逻辑）+ 转投 Pollinations 免费源
+   → 图片质量不合格，且把真正的单字符级根因彻底掩盖。
+3. **有现成的 MCP 工具就别另写框架。** 多一层抽象 = 多一个会错的地方。
+
+### 0.4 排查 1004 的标准动作（零消耗）
+
+```js
+// 1) 只看长度和首尾 3 字符，绝不打印明文
+const k = cfg.mcpServers.MiniMax.env.MINIMAX_API_KEY;
+console.log(k.length, JSON.stringify(k.slice(0,3)), JSON.stringify(k.slice(-3)));
+// 期望：'sk-' 开头、无 '<' '>' 包裹
+```
+
+```bash
+# 2) 无效 model 探活（鉴权期即失败，不渲染、不烧额度）
+POST /v1/images/generations  {"model":"zzz-not-a-real-model"}
+# → 400 "must be one of MiniMax-H3-Image, MiniMax-H3-Image-Highspeed"
+#   看到这句 = 鉴权 OK、端点 OK、模型名 OK
+```
+
+3) 确认无误后，再决定是否发起真正的生图调用。
+
+### 0.5 尺寸规则
+
+- 面积 ∈ **[655,360 , 20,000,000]** px，宽高比 ∈ **[1:3 , 3:1]**
+- `size` 与 `aspect_ratio` / `area` **互斥**（同传 400）
+- 本站在用：`1200×900` ✅ `1024×1024` ✅ `1600×900` ✅
+- 接口**不幂等**，`n>1` 多次计费
 
 ---
 
