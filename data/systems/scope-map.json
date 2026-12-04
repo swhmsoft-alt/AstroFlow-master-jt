@@ -1,0 +1,38 @@
+{
+  "version": "1.0.0",
+  "note": "Path -> system ownership map. Used by scripts/check-system-belonging.mjs to detect cross-system edits. Prefix match, longest prefix wins. 'infra' and 'shared' are always allowed.",
+  "systems": {
+    "three-path": "Google / AI / B2B buyer decision-chain system — page structure, URL routing, internal links, JSON-LD schema",
+    "content-quality": "Webpage content quality system — BLOG BODY COPY ONLY",
+    "media": "Media generation pipeline — image/video assets, budgets, approvals",
+    "infra": "Build & validation toolchain — neutral, always allowed",
+    "shared": "Cross-system files (memory-bank, docs, .clinerules) — always allowed"
+  },
+  "rules": [
+    { "prefix": "src/content/blog/", "system": "content-quality" },
+    { "prefix": "src/content/image-catalog.json", "system": "media" },
+    { "prefix": "src/content/", "system": "shared" },
+    { "prefix": "data/media/", "system": "media" },
+    { "prefix": "scripts/media/", "system": "media" },
+    { "prefix": "public/images/", "system": "media" },
+    { "prefix": "src/pages/", "system": "three-path" },
+    { "prefix": "src/config/", "system": "three-path" },
+    { "prefix": "src/components/", "system": "three-path" },
+    { "prefix": "src/layouts/", "system": "three-path" },
+    { "prefix": "src/lib/", "system": "three-path" },
+    { "prefix": "src/data/", "system": "three-path" },
+    { "prefix": "data/keywords/", "system": "three-path" },
+    { "prefix": "data/entities/", "system": "three-path" },
+    { "prefix": "src/styles/", "system": "three-path" },
+    { "prefix": "astro.config.mjs", "system": "three-path" },
+    { "prefix": "memory-bank/", "system": "shared" },
+    { "prefix": "docs/", "system": "shared" },
+    { "prefix": ".clinerules/", "system": "shared" },
+    { "prefix": "data/systems/", "system": "infra" },
+    { "prefix": "scripts/", "system": "infra" },
+    { "prefix": "package.json", "system": "infra" },
+    { "prefix": ".gitignore", "system": "infra" },
+    { "prefix": "public/", "system": "infra" },
+    { "prefix": "src/", "system": "infra" }
+  ]
+}

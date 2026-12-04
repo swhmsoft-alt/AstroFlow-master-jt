@@ -45,8 +45,11 @@ _*.diff
 # Root-scoped only: keeps subdir assets like memory-bank/_maxlinks-sample.json
 /_*.json
 /_*.log
+build*.err
 # Local agent scratch memory (not part of the site)
 /.workbuddy/
+# Session bootstrap local state (machine-written, never commit)
+memory-bank/.session-context.json
 fixer*.cjs
 fixer.ps1
 fixer.py

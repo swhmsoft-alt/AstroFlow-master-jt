@@ -1,4 +1,30 @@
 # Active Context
+> **Last Updated:** 2026-12-04
+> **Current Focus:** **SESSION-BOOTSTRAP — 会话启动结构性强制（入口 + 状态真源 + 可执行门禁）。**
+> **事故复盘**：用户在未使用 `/newtask` 的情况下提问，AI 未读取任何状态即接管任务，**错把「网页内容质量系统」（blog 正文专用）当作通用页面审核系统**，
+> 又在「三路径系统」里错位执行（把内容质量的字面检查项当成建页与路由决策依据），并自造了一套未经授权的方法论，产出大量问题。
+> **根源诊断（三个结构性缺陷，非「规则太少」）**：
+> ① **规则集无入口** —— 现有规则几乎全是「任务触发式」（消费 Knowledge Package / 生图 / 建页时才生效），话题不落在任何已知场景时整份规则集是**静默的**；
+> ② **读取侧无对称约束** —— 写入侧有「记录到 activeContext」的纪律，读取侧却从没写过「下一会话必须先读 activeContext」，状态写得进、读不回来；
+> ③ **认知性规则零反馈** —— 「不得混用两套系统」这类规则是散文描述而非可执行检查点，违反时不触发任何信号，只会静默漂移到被人类发现。
+> **本次落地（3 项结构改造，不新增第 30 条散文规则）**：
+> 1. **入口**：`.clinerules/.clinerules.md` 顶部新增 §-1「SESSION BOOTSTRAP — 无条件首动作」（优先级高于该文件其余全部条款）+ 新建 `.clinerules/workflows/newtask.md`
+>    （4 步固定流程：读 `memory-bank/CURRENT_STATE.md` → 判定 system（四选一）→ 输出「会话上下文摘要」→ 写会话态；含 system 判定表与 4 条反面清单）。
+> 2. **状态真源**：新建 `memory-bank/CURRENT_STATE.md`（≤2KB 唯一快照：当前 Phase / 下一门禁 / system 判定提示 / 7 条已知坑 / 会话自检命令）。
+>    `activeContext.md` 降级为历史档案，`progress.md` 降级为任务清单。
+> 3. **可执行门禁**：新建 `scripts/check-session-context.mjs`（Gate 1：会话态存在性/合法性/时效性，max-age 12h）
+>    + `scripts/check-system-belonging.mjs`（Gate 2：跨系统串改检测，staged+unstaged+untracked 全覆盖）
+>    + `data/systems/scope-map.json`（26 条 prefix 归属规则，longest-prefix-wins）；
+>    `package.json` 挂 `check:session-context` / `check:system-belonging`；`.gitignore` 忽略本地态 `memory-bank/.session-context.json`。
+> **system 四分（不可混用）**：`three-path`（页面结构/路由/内链/Schema）· `content-quality`（**仅** blog 正文）· `media`（媒体生成）· `infra`（构建工具链）。
+> **门禁实测**：`check-system-belonging --ci` 在真实工作树 9 改动文件下 0 violation；
+> 干跑 CASE2（three-path 声明 + `src/content/blog/*.md`）→ **exit 1 并准确报出 `belongs to "content-quality"`**，即本次事故被成功拦截复现。
+> **下次会话启动第一步**：读 `memory-bank/CURRENT_STATE.md` → 判 system → 输出摘要 → `node scripts/check-session-context.mjs --write ...`。
+> **详细记录见** `memory-bank/progress.md`「SESSION-BOOTSTRAP」条目（2026-12-04）。
+
+---
+
+# Active Context
 > **Last Updated:** 2026-12-03
 > **Current Focus:** **MINIMAX-IMG-CHANNEL — 生图通道回归正轨（MCP 工具直连）。**
 > 用户指出「问题的根源就是你自己编写了一套生图机制，其他项目都是直接调用，非常简单」——**这个批评是对的**。
