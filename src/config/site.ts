@@ -301,6 +301,8 @@ export function getNavigation(lang: string): NavItem[] {
           { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/' },
           // 2026-12-04 — dedicated titanium RC parts vertical (English-only).
           { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/' },
+          // 2026-12-07 — dedicated titanium fishing parts vertical (English-only).
+          { name: 'Custom Titanium Fishing Parts', href: '/parts/custom-titanium-fishing-parts/' },
           { name: 'Titanium Solutions', href: '/products/' },
           { name: 'Titanium Standard Parts', href: '/standard-parts/' },
           { name: 'Titanium Mill Products', href: '/mill-products/' },

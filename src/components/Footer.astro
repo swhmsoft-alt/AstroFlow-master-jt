@@ -187,6 +187,21 @@ const siteDescription = SITE.description;
               </a>
             </li>
           )}
+          {/* 2026-12-07: dedicated titanium fishing parts vertical — explicit Quick Link (5-inbound #2).
+              EN-only route (/parts/ is denylisted in route-availability.mjs), so it is
+              rendered without a locale prefix and hidden in non-English locales. */}
+          {currentLang === 'en' && (
+            <li>
+              <a
+                href="/parts/custom-titanium-fishing-parts/"
+                class="text-sm inline-flex items-center group transition-colors"
+                style="color: var(--text-muted);"
+              >
+                <span class="w-0 group-hover:w-2 h-0.5 transition-all mr-0 group-hover:mr-2" style="background-color: var(--theme-primary);"></span>
+                Custom Titanium Fishing Parts
+              </a>
+            </li>
+          )}
         </ul>
       </div>
 

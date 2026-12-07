@@ -1,0 +1,446 @@
+---
+/**
+ * src/components/parts/FishingPartsLanding.astro
+ *
+ * Body of /parts/custom-titanium-fishing-parts/ — B2B OEM/ODM landing page:
+ *   1. Split hero (55/45) + dual CTA
+ *   2. Key facts strip
+ *   3. 2×2 product matrix (four fishing part families)
+ *   4. Quality & supply advantages
+ *   5. In-house surface treatment options
+ *   6. Procurement snapshot table
+ *   7. Drawing-to-shipment workflow
+ *   8. FAQ accordion (same array as the FAQPage JSON-LD)
+ *   9. Related manufacturing pages
+ *  10. #rfq-form B2B inquiry form (POST /submit-rfq.php)
+ *
+ * Style discipline: compact padding, theme CSS variables only (no parallel
+ * colour tokens), no retail pricing / "Buy Now" language, no unverified
+ * performance data.
+ */
+import {
+  FISHING_ADVANTAGES,
+  FISHING_FAQS,
+  FISHING_HERO,
+  FISHING_KEY_FACTS,
+  FISHING_PROCUREMENT,
+  FISHING_PRODUCT_FAMILIES,
+  FISHING_RELATED,
+  FISHING_SURFACE_OPTIONS,
+  FISHING_WORKFLOW,
+} from '../../data/fishing-parts';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+
+const inputStyle =
+  'w-full rounded-lg border px-3 py-2.5 text-sm outline-none transition focus:ring-2';
+const inputVars =
+  'background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: var(--theme-text);';
+const labelStyle = 'mb-1.5 block text-sm font-semibold uppercase tracking-wider';
+const labelVars = 'color: color-mix(in srgb, var(--theme-text) 78%, transparent);';
+const muted = 'color: color-mix(in srgb, var(--theme-text) 78%, transparent);';
+---
+
+<!-- Breadcrumb -->
+<nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 py-4 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/" itemprop="item" class="transition-colors" style={muted}>
+          <span itemprop="name">{t('nav.home')}</span>
+        </a>
+        <meta itemprop="position" content="1" />
+        <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={muted}><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/parts/" itemprop="item" class="transition-colors" style={muted}>
+          <span itemprop="name">{t('nav.parts')}</span>
+        </a>
+        <meta itemprop="position" content="2" />
+        <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={muted}><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span itemprop="name" class="font-semibold" style="color: var(--theme-text);">Custom Titanium Fishing Parts</span>
+        <meta itemprop="position" content="3" />
+      </li>
+    </ol>
+  </div>
+</nav>
+
+<!-- SECTION 1 — Split hero (55 / 45) -->
+<section class="border-b" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[55fr_45fr] gap-6 items-stretch min-h-[520px] py-8">
+      <div class="flex flex-col justify-center">
+        <p class="text-xs font-bold uppercase tracking-widest" style="color: var(--theme-primary);">{FISHING_HERO.eyebrow}</p>
+        <h1 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">{FISHING_HERO.h1}</h1>
+        <p class="mt-4 max-w-2xl text-sm md:text-base leading-relaxed" style={muted}>{FISHING_HERO.lead}</p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3">
+          <a href="#rfq-form" class="inline-flex items-center justify-center px-6 py-3 text-sm font-bold rounded-lg transition-all" style="background: var(--theme-primary); color: var(--theme-text);">
+            {FISHING_HERO.primaryCta}
+          </a>
+          <a href="#rfq-form" id="fishing-sample-cta" class="inline-flex items-center justify-center px-6 py-3 text-sm font-bold rounded-lg border transition-all" style="color: var(--theme-text); border-color: color-mix(in srgb, var(--theme-primary) 40%, transparent);">
+            {FISHING_HERO.secondaryCta}
+          </a>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed" style={muted}>
+          B2B OEM / ODM enquiries only — drawings, BOMs and samples handled under mutual NDA.
+        </p>
+      </div>
+      <figure class="overflow-hidden rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+        <img src={FISHING_HERO.image} alt={FISHING_HERO.imageAlt} class="h-full w-full object-cover" loading="eager" decoding="async" />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2 — Key facts strip -->
+<section aria-label="Key facts" class="border-b" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <dl class="grid grid-cols-2 md:grid-cols-5 gap-px" style="background: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+      {FISHING_KEY_FACTS.map((f) => (
+        <div class="p-4 text-center" style="background: var(--theme-surface);">
+          <dt class="text-sm font-bold leading-snug" style="color: var(--theme-primary);">{f.value}</dt>
+          <dd class="mt-1.5 text-xs leading-relaxed" style={muted}>{f.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<!-- SECTION 3 — 2×2 product matrix -->
+<section class="py-10" style="background: var(--theme-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Titanium Fishing Part Families We Machine to Drawing
+    </h2>
+    <p class="mt-2 mb-6 max-w-3xl text-sm leading-relaxed" style={muted}>
+      Four part families cover what a fishing-tool OEM program actually orders — from the plier pivot that decides how the tool
+      feels in the hand, down to the swivel barrel that carries the load on the rig. Every part is quoted from your drawing or sample.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {FISHING_PRODUCT_FAMILIES.map((f) => (
+        <article class="flex flex-col rounded-xl border overflow-hidden" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <div class="aspect-[16/9] overflow-hidden" style="background: color-mix(in srgb, var(--theme-primary) 4%, var(--theme-bg));">
+            <img src={f.image} alt={f.imageAlt} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h3 class="text-lg font-bold leading-snug" style="color: var(--theme-text);">{f.title}</h3>
+            <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5">
+              {f.parts.map((p) => (
+                <li class="flex gap-2 text-sm leading-relaxed" style={muted}>
+                  <span aria-hidden="true" class="shrink-0 font-bold" style="color: var(--theme-primary);">·</span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+            <dl class="mt-4 pt-4 border-t space-y-2 text-sm" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <div class="flex flex-wrap gap-x-2">
+                <dt class="font-semibold" style="color: var(--theme-primary);">Process:</dt>
+                <dd style={muted}>{f.process}</dd>
+              </div>
+              <div class="flex flex-wrap gap-x-2">
+                <dt class="font-semibold" style="color: var(--theme-primary);">Grade:</dt>
+                <dd style={muted}>{f.grade}</dd>
+              </div>
+              <div class="flex flex-wrap gap-x-2">
+                <dt class="font-semibold" style="color: var(--theme-primary);">Tolerance:</dt>
+                <dd style={muted}>{f.tolerance}</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="mt-4 text-xs leading-relaxed" style={muted}>
+      Photographs above are representative machined titanium components from our existing production photo library; dedicated
+      fishing-tool photography is pending. Part geometry, grade and tolerance are set by your drawing, not by the image.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 4 — Quality & supply advantages -->
+<section class="py-10" style="background: var(--theme-surface);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Why Fishing-Tool Buyers Source Titanium Parts From BOZE
+    </h2>
+    <p class="mt-2 mb-6 max-w-3xl text-sm leading-relaxed" style={muted}>
+      Each claim below names the document or process behind it, so your quality file can be built from the same evidence we work from.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {FISHING_ADVANTAGES.map((a) => (
+        <div class="rounded-xl border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <h3 class="text-base font-bold leading-snug" style="color: var(--theme-text);">{a.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed" style={muted}>{a.desc}</p>
+          <p class="mt-3 pt-3 border-t text-sm font-semibold" style="color: var(--theme-primary); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            {a.evidence}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5 — In-house surface treatment -->
+<section class="py-10" style="background: var(--theme-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Finishing Under the Same Roof
+    </h2>
+    <p class="mt-2 mb-6 max-w-3xl text-sm leading-relaxed" style={muted}>
+      Finishing is a separate process chain, so it is scheduled with the machining — not subcontracted out and added to the delivery date.
+      Process detail: <a href="/titanium-surface-treatment/" class="underline" style="color: var(--theme-primary);">titanium surface treatment</a>.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {FISHING_SURFACE_OPTIONS.map((s) => (
+        <article class="rounded-xl border overflow-hidden" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <div class="aspect-[16/9] overflow-hidden">
+            <img src={s.image} alt={s.imageAlt} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-4">
+            <h3 class="text-base font-bold leading-snug" style="color: var(--theme-text);">{s.finish}</h3>
+            <p class="mt-2 text-sm leading-relaxed" style={muted}>{s.detail}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6 — Procurement snapshot -->
+<section class="py-10" style="background: var(--theme-surface);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Procurement &amp; Supply-Chain Snapshot
+    </h2>
+    <p class="mt-2 mb-6 max-w-3xl text-sm leading-relaxed" style={muted}>
+      Indicative parameters for planning. Final terms are confirmed per RFQ after drawing review — price, delivery date and special
+      requirements are settled directly with our sales and engineering team.
+    </p>
+    <div class="overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+      <table class="w-full text-sm border-collapse">
+        <caption class="sr-only">Procurement parameters for custom titanium fishing parts</caption>
+        <thead>
+          <tr style="background: color-mix(in srgb, var(--theme-primary) 8%, var(--theme-bg));">
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">Parameter</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-primary);">BOZE position</th>
+            <th scope="col" class="px-4 py-3 text-left text-sm font-bold uppercase tracking-wider" style="color: var(--theme-text);">Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {FISHING_PROCUREMENT.map((row) => (
+            <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); background: var(--theme-bg);">
+              <th scope="row" class="px-4 py-3 text-left align-top text-sm font-semibold" style="color: var(--theme-text);">{row.parameter}</th>
+              <td class="px-4 py-3 align-top text-sm font-semibold" style="color: var(--theme-primary);">{row.value}</td>
+              <td class="px-4 py-3 align-top text-sm leading-relaxed" style={muted}>{row.note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-sm leading-relaxed" style={muted}>
+      Tier definitions and delivery factors are documented on our
+      <a href="/capabilities/lead-time/" class="underline" style="color: var(--theme-primary);">titanium lead time guide</a>.
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 7 — Workflow -->
+<section class="py-10" style="background: var(--theme-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      From Your Drawing to Shipment — Five Controlled Stages
+    </h2>
+    <p class="mt-2 mb-6 max-w-3xl text-sm leading-relaxed" style={muted}>
+      Each stage closes with a document you can file, so your quality file and ours stay in step.
+    </p>
+    <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      {FISHING_WORKFLOW.map((w) => (
+        <li class="rounded-xl border p-4" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <span class="font-mono text-sm font-bold" style="color: var(--theme-primary);">{w.step}</span>
+          <h3 class="mt-2 text-base font-bold leading-snug" style="color: var(--theme-text);">{w.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed" style={muted}>{w.desc}</p>
+          <p class="mt-3 pt-3 border-t text-xs font-semibold uppercase tracking-wider" style="color: var(--theme-primary); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            {w.deliverable}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<!-- SECTION 8 — FAQ (visible text identical to the FAQPage JSON-LD) -->
+<section class="py-10" style="background: var(--theme-surface);">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      OEM Titanium Fishing Parts — Sourcing &amp; Engineering FAQ
+    </h2>
+    <div class="mt-6 divide-y" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+      {FISHING_FAQS.map((f) => (
+        <details class="group py-3">
+          <summary class="cursor-pointer list-none flex items-start justify-between gap-4 text-sm font-semibold" style="color: var(--theme-text);">
+            <span>{f.question}</span>
+            <svg class="w-4 h-4 mt-0.5 shrink-0 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--theme-primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed" style={muted}>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9 — Related manufacturing pages -->
+<section class="py-8" style="background: var(--theme-bg);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav aria-label="Related titanium manufacturing pages">
+      <h2 class="text-sm font-bold uppercase tracking-widest" style="color: var(--theme-primary);">Related Manufacturing Pages</h2>
+      <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+        {FISHING_RELATED.map((r) => (
+          <li>
+            <a href={r.href} class="text-sm font-medium inline-flex items-center gap-1 transition-opacity hover:opacity-80" style={muted}>
+              {r.name}
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="color: var(--theme-primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<!-- SECTION 10 — #rfq-form B2B inquiry form -->
+<section id="rfq-form" class="py-10 scroll-mt-20" style="background: var(--theme-surface);">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl md:text-3xl font-bold" style="color: var(--theme-text);">
+      Request a Quote for Custom Titanium Fishing Parts
+    </h2>
+    <p class="mt-2 mb-6 max-w-3xl text-sm leading-relaxed" style={muted}>
+      B2B OEM / ODM enquiries only. Send your drawing, BOM or sample and our engineers reply with a DFM review and quotation within
+      24 hours. MOQ, lead time and price are confirmed per RFQ after drawing review.
+    </p>
+
+    <p id="fishing-form-error" role="status" aria-live="polite" class="mb-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
+
+    <form id="fishing-rfq-form" method="POST" action="/submit-rfq.php" enctype="multipart/form-data" class="rounded-2xl border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+      <!-- Honeypot anti-spam field (bots fill hidden inputs; humans don't) -->
+      <input type="hidden" name="bot-field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <!-- Same-origin return path so a server-side validation error comes back here -->
+      <input type="hidden" name="return_to" value="/parts/custom-titanium-fishing-parts/" />
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="fp-name" class={labelStyle} style={labelVars}>Name <span style="color: var(--theme-primary);">*</span></label>
+          <input id="fp-name" name="name" type="text" required autocomplete="name" placeholder="John Carter" class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="fp-email" class={labelStyle} style={labelVars}>Corporate Email <span style="color: var(--theme-primary);">*</span></label>
+          <input id="fp-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com" class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="fp-phone" class={labelStyle} style={labelVars}>Phone <span style="color: var(--theme-primary);">*</span></label>
+          <input id="fp-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 555 000 1234" class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="fp-company" class={labelStyle} style={labelVars}>Company</label>
+          <input id="fp-company" name="company" type="text" autocomplete="organization" placeholder="Fishing Tackle Co." class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="fp-business-type" class={labelStyle} style={labelVars}>Business Type</label>
+          <select id="fp-business-type" name="business_type" class={inputStyle} style={inputVars}>
+            <option value="">Select business type</option>
+            <option value="Fishing tackle brand / manufacturer">Fishing tackle brand / manufacturer</option>
+            <option value="Distributor / wholesaler">Distributor / wholesaler</option>
+            <option value="Importer / trading company">Importer / trading company</option>
+            <option value="E-commerce retailer (private label)">E-commerce retailer (private label)</option>
+            <option value="Other B2B">Other B2B</option>
+          </select>
+        </div>
+        <div>
+          <label for="fp-part-category" class={labelStyle} style={labelVars}>Part Category</label>
+          <select id="fp-part-category" name="part_category" class={inputStyle} style={inputVars}>
+            <option value="">Select part category</option>
+            <option value="Pliers &amp; cutter components">Pliers &amp; cutter components</option>
+            <option value="Reel components">Reel components</option>
+            <option value="Rod guides &amp; reel seats">Rod guides &amp; reel seats</option>
+            <option value="Terminal tackle &amp; rigging hardware">Terminal tackle &amp; rigging hardware</option>
+            <option value="OEM sample parts">OEM sample parts</option>
+            <option value="Mixed BOM">Mixed BOM</option>
+          </select>
+        </div>
+        <div>
+          <label for="fp-quantity" class={labelStyle} style={labelVars}>Estimated Quantity per SKU</label>
+          <input id="fp-quantity" name="quantity" type="text" placeholder="e.g. 200 pcs / 50 sets" class={inputStyle} style={inputVars} />
+        </div>
+        <div>
+          <label for="fp-material" class={labelStyle} style={labelVars}>Material / Finish</label>
+          <input id="fp-material" name="material" type="text" placeholder="Grade 5 Ti-6Al-4V, anodized blue" class={inputStyle} style={inputVars} />
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label for="fp-details" class={labelStyle} style={labelVars}>Project Details <span style="color: var(--theme-primary);">*</span></label>
+        <textarea id="fp-details" name="details" rows="5" required placeholder="Drawing or BOM references, tolerances, surface finish, packaging / private-label requirement, target delivery window…" class={`${inputStyle} resize-none`} style={inputVars}></textarea>
+      </div>
+
+      <div class="mt-4">
+        <label for="fp-drawing" class={labelStyle} style={labelVars}>Drawing / BOM Attachment</label>
+        <input id="fp-drawing" name="drawing_attachment" type="file" accept=".step,.stp,.igs,.iges,.pdf,.zip" class="w-full text-sm" style={muted} />
+        <p class="mt-1.5 text-sm leading-relaxed" style={muted}>
+          STEP, IGES, PDF or ZIP (max 25 MB). DWG / DXF files, or any drawing you prefer to keep out of the mail path? Send them to
+          <a href="mailto:info@bozemetal.com" class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">info@bozemetal.com</a> instead.
+        </p>
+      </div>
+
+      <button type="submit" class="mt-5 w-full rounded-xl px-8 py-3.5 text-base font-bold transition-all duration-200 hover:opacity-90 focus:outline-none" style="background: var(--theme-primary); color: var(--theme-text);">
+        Submit B2B Inquiry
+      </button>
+      <p class="mt-3 text-center text-sm leading-relaxed" style={muted}>
+        100% confidential · Drawings and BOMs handled under a mutual NDA · No retail orders accepted
+      </p>
+    </form>
+  </div>
+</section>
+
+<script>
+  // RFQ form client-side enhancement (vanilla JS, no React island).
+  // The form natively POSTs to /submit-rfq.php; JS only:
+  //   1. "Submitting…" state to prevent double submission
+  //   2. Error banner when the handler redirects back with ?rfq=error
+  //   3. Pre-selects "OEM sample parts" when the secondary hero CTA is used
+  (() => {
+    const form = document.getElementById('fishing-rfq-form');
+    const errBox = document.getElementById('fishing-form-error');
+    const submitBtn = form ? form.querySelector<HTMLButtonElement>('button[type="submit"]') : null;
+    let toastTimer = 0;
+
+    function showToast(msg: string) {
+      if (!errBox) return;
+      errBox.textContent = msg;
+      errBox.classList.remove('hidden');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => errBox.classList.add('hidden'), 10000);
+    }
+
+    if (new URLSearchParams(window.location.search).get('rfq') === 'error') {
+      showToast('Sorry, your inquiry could not be sent. Please check the required fields and try again, or email us directly at info@bozemetal.com.');
+    }
+
+    if (form && submitBtn) {
+      form.addEventListener('submit', () => {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting…';
+      });
+    }
+
+    const sampleCta = document.getElementById('fishing-sample-cta');
+    const categorySelect = document.getElementById('fp-part-category') as HTMLSelectElement | null;
+    if (sampleCta && categorySelect) {
+      sampleCta.addEventListener('click', () => {
+        categorySelect.value = 'OEM sample parts';
+      });
+    }
+  })();
+</script>

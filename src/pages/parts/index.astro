@@ -61,13 +61,15 @@ const supplementarySchema = {
   pageType="parts-hub"
   collectionName="Titanium Parts Manufacturing"
   collectionDescription={PARTS_LANDING.heroSubtitle}
-  itemCount={PART_PAGES.length + 2}
+  itemCount={PART_PAGES.length + 3}
   items={[
     ...PART_PAGES.map((p) => ({ name: p.navName, url: `${SITE}/parts/${p.slug}/` })),
     // 2026-11-27 — dedicated hydrofoil vertical (dedicated template, not PartsDetail).
     { name: 'Titanium Hydrofoil Parts', url: `${SITE}/parts/titanium-hydrofoil-fuselage-and-hardware/` },
     // 2026-12-04 — dedicated titanium RC parts vertical (dedicated template).
     { name: 'Custom Titanium RC Parts', url: `${SITE}/parts/custom-titanium-rc-parts/` },
+    // 2026-12-07 — dedicated titanium fishing parts vertical (dedicated template).
+    { name: 'Custom Titanium Fishing Parts', url: `${SITE}/parts/custom-titanium-fishing-parts/` },
   ]}
   alternateLinks={[{ lang: 'en', href: '/parts/' }]}
   mentions={hubMentionsForCategory('service')}

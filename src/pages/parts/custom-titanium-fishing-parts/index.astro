@@ -1,0 +1,58 @@
+---
+/**
+ * /parts/custom-titanium-fishing-parts/
+ *
+ * Dedicated B2B OEM/ODM landing page for custom titanium fishing parts:
+ * pliers & cutter components, reel components, rod guides & reel seats,
+ * terminal tackle & rigging hardware.
+ *
+ * Why a dedicated route rather than a PART_PAGES category:
+ *  - It is a campaign vertical with its own B2B filter mechanics (MOQ,
+ *    business-type gating, private-label workflow), not a generic
+ *    9-section category page.
+ *  - It still lives under the /parts/ hub so the procurement weight of
+ *    /parts/ flows to it, and it is cross-linked from the /parts/ hub.
+ *
+ * Schema:
+ *  - BaseLayout pageType="service-detail" emits Service + BreadcrumbList.
+ *    No Product / Offer entity: this is a made-to-order B2B service page,
+ *    not a retail SKU (GSC Merchant Listings safety).
+ *  - faqItems prop emits FAQPage inside the same @graph. The visible FAQ
+ *    accordion renders from the SAME FISHING_FAQS array, so visible text and
+ *    schema text are identical by construction.
+ *  - serviceOfferCatalog attaches the page-scoped OfferCatalog (4 core
+ *    capability lines) to the Service entity.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FishingPartsLanding from '../../../components/parts/FishingPartsLanding.astro';
+import { FISHING_FAQS, FISHING_OFFER_ITEMS, FISHING_SEO } from '../../../data/fishing-parts';
+
+const SITE = 'https://cnc.bozemetal.com';
+const SLUG = 'custom-titanium-fishing-parts';
+const canonicalUrl = `${SITE}/parts/${SLUG}/`;
+---
+<BaseLayout
+  title={FISHING_SEO.pageTitle}
+  description={FISHING_SEO.metaDescription}
+  pageType="service-detail"
+  serviceName="Custom Titanium Fishing Parts Manufacturer"
+  serviceDescription={FISHING_SEO.metaDescription}
+  serviceCategory="Custom Titanium Fishing Parts"
+  serviceType="Titanium Fishing Parts OEM/ODM Manufacturing"
+  serviceOfferCatalog={{
+    name: 'Core OEM Manufacturing Capabilities',
+    items: FISHING_OFFER_ITEMS,
+  }}
+  canonicalURL={canonicalUrl}
+  ogImage={`${SITE}${FISHING_SEO.ogImage}`}
+  alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
+  faqItems={FISHING_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
+  faqName="OEM Titanium Fishing Parts — Frequently Asked Questions"
+  breadcrumbItems={[
+    { position: 1, name: 'Home', item: `${SITE}/` },
+    { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
+    { position: 3, name: FISHING_SEO.breadcrumbName, item: canonicalUrl },
+  ]}
+>
+  <FishingPartsLanding />
+</BaseLayout>

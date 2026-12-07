@@ -1173,6 +1173,22 @@ export default defineConfig({
           "private label titanium RC hardware": {
             "href": "/parts/custom-titanium-rc-parts/"
           },
+          // 2026-12-07 — dedicated titanium fishing parts vertical (5-inbound #5 keywordMap).
+          "custom titanium fishing parts": {
+            "href": "/parts/custom-titanium-fishing-parts/"
+          },
+          "titanium fishing parts manufacturer": {
+            "href": "/parts/custom-titanium-fishing-parts/"
+          },
+          "OEM titanium fishing pliers": {
+            "href": "/parts/custom-titanium-fishing-parts/"
+          },
+          "titanium fishing reel components CNC": {
+            "href": "/parts/custom-titanium-fishing-parts/"
+          },
+          "private label titanium fishing tackle": {
+            "href": "/parts/custom-titanium-fishing-parts/"
+          },
           "titanium hydrofoil fuselage": {
             "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
           },

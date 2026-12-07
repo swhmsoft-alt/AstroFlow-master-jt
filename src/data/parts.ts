@@ -281,6 +281,18 @@ export const PARTS_LANDING: PartsLandingData = {
       reviewFactors: ['Cold heading + Swiss turning', 'MOQ 100 sets / 500 pcs per SKU', '24h DFM & BOM review', 'AS9100D · MTC · FAI'],
     },
     {
+      // 2026-12-07 — dedicated titanium fishing parts vertical. Grid card links to
+      // the real route /parts/custom-titanium-fishing-parts/ (5-inbound #3).
+      name: 'Custom Titanium Fishing Parts',
+      slug: 'custom-titanium-fishing-parts',
+      blurb:
+        'Factory-direct Grade 5 and CP titanium fishing parts for tackle brands and distributors: pliers and cutter components, reel spools and shafts, rod guides and reel seats, terminal tackle and rigging hardware.',
+      image: '/images/products/titanium-linkage-pivot-bolt.webp',
+      imageAlt:
+        'Grade 5 titanium linkage pivot bolt — the pivot-pin format used in titanium plier and cutter assemblies',
+      reviewFactors: ['3/4/5-axis + Swiss turning', '±0.005 mm to ±0.05 mm', '24h DFM review', 'AS9100D · ISO 9001 · MTC'],
+    },
+    {
       name: 'Titanium UAV Components',
       slug: 'titanium-uav-components',
       blurb: 'Lightweight, high-strength titanium precision parts for UAV and drone airframes.',
@@ -496,6 +508,8 @@ export const PARTS_LANDING: PartsLandingData = {
       { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'Industry' },
       // 2026-12-04 — dedicated titanium RC parts vertical (5-inbound #3 hub cross-link)
       { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'Industry' },
+      // 2026-12-07 — dedicated titanium fishing parts vertical (5-inbound #3 hub cross-link)
+      { name: 'Custom Titanium Fishing Parts', href: '/parts/custom-titanium-fishing-parts/', relation: 'Industry' },
       { name: 'Technical Capabilities', href: '/capabilities/', relation: 'Capability' },
       { name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },
       { name: 'Request a Quote (RFQ)', href: '/rfq/', relation: 'Commercial' },
