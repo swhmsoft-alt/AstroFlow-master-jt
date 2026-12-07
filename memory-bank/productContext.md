@@ -11,8 +11,8 @@ Precision titanium CNC machining buyers (aerospace, medical, energy) need a tech
 ## Key Differentiators
 - 120+ advanced CNC machining centers
 - AS9100D & ISO 9001:2015 certified
-- < 48h technical DFM & RFQ response
-- 5,000+ pcs monthly titanium output
+- 24h technical DFM & RFQ response
+- 50,000+ pcs monthly titanium output
 - 15+ facilities globally
 
 ## Content Strategy

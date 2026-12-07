@@ -4,27 +4,31 @@
 > 详细历史：`memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件由每次任务收尾更新；`needs:deep` 标记表示需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-04
+- **Last Updated:** 2026-12-07
 - **needs:deep:** no
 
 ---
 
 ## 当前 Phase
 
-**SESSION-BOOTSTRAP（会话启动结构性强制）已完成，等待用户验收。**
+**HOME-METRIC-COPY-UPDATE（首页核心指标文案）已完成，含 JapanTrust 面板口径同步。**
 
-- 新增：会话启动入口（`.clinerules/.clinerules.md` §-1 + `.clinerules/workflows/newtask.md`）、状态真源（本文件）、两道可执行门禁（`check-session-context` / `check-system-belonging`）+ 路径归属表（`data/systems/scope-map.json`）。
-- 纯规则层/工具链改动，**无站点代码变更，构建不受影响**。
+- 首页 hero 指标：`Technical DFM & RFQ Response` `< 48h` → `24h`；`Monthly Titanium Output` `5,000+ pcs` → `50,000+ pcs`。
+- 改动 4 文件：`src/pages/index.astro` L67-68 · `src/pages/[lang]/index.astro` L66-67 · `src/pages/[lang]/[...slug].astro` L413-414 · `src/components/react/AnimatedStats.tsx` L13-14。
+- 关键发现：这两组数值**不在** i18n JSON 内（`home.stats.rfq` / `home.stats.capacity` 只存 label），而是 3 处 `.astro` 硬编码 fallback 数组 + 1 个 React 组件数组；`src/content/pages/home.md` 的 `stats` 未被首页采用（产物中无 "Global Clients"）。
+- **JapanTrust 面板同步（经用户批准）**：`home.japanTrust.monthlyCapacityVal` 在 12 个语言文件（en/de/es/fr/it/ko/nl/pl/pt/ru/ar/ja）由 `5,000+ pcs` → `50,000+ pcs`（ja 为 `50,000+ 個`）；每文件仅 1 行改动，无重复键。
+- 构建 **Complete! / exit 0**；产物校验 12 语言首页 + 根首页均含 `24h` + `50,000+ pcs`（JapanTrust 面板与 hero 两处），无残留 `48h`。**未部署**。
+- 遗留（有意保留）：`home.japanTrust.minLotVal` = `1 pc (mass production: 500-5,000+ pcs)` 属 MOQ 量产区间，非月产能指标，未同步。
 
-**上一 Phase（已完成）：RC-PARTS**
-- `/parts/custom-titanium-rc-parts/` 已上线：7 条 FAQ，SEO meta（Title 66 / Description 158），6 张真实实拍图替换完成（`/images/rc-parts/`），借来资源残留引用 0。
-- 构建 **2389 页 / Complete! / exit 0**；门禁 G1–G8 全通过。**未部署** —— 部署属 Ops（`npm run deploy:inc`），不在 Cline 工作流内。
+**上一 Phase（已完成）：SESSION-BOOTSTRAP**
+- 会话启动入口 + 状态真源 + 两道可执行门禁 + `data/systems/scope-map.json`（纯规则层，无站点代码变更）。
 
 ## 下一门禁
 
-1. 用户确认后由用户执行 `npm run deploy:inc`（Cline 不碰 FTP 凭据）。
-2. 部署后 PSI mobile 复测：P ≥ 85 / LCP ≤ 2500ms / CLS ≤ 0.1。
-3. `memory-bank/progress.md` 「Pending」剩余项：`AXIS-NORM-2026-11-28` 口径规范化收尾（89 M 待提交）、`git push` 状态确认。
+1. **JapanTrust "Monthly Capacity" 已同步完成**（用户已批准），12 语言首页 + 根首页产物均验证通过。
+2. 用户执行 `npm run deploy:inc`（Cline 不碰 FTP 凭据）。
+3. 部署后 PSI mobile 复测：P ≥ 85 / LCP ≤ 2500ms / CLS ≤ 0.1。
+4. `memory-bank/progress.md` 「Pending」剩余项：`AXIS-NORM-2026-11-28` 口径规范化收尾（89 M 待提交）、`git push` 状态确认。
 
 ## 当前 system 判定提示
 

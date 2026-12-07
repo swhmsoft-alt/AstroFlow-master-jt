@@ -10,8 +10,8 @@ interface Stat {
 const stats: Stat[] = [
   { value: '120', label: 'Advanced CNC Machining Centers', suffix: '+' },
   { value: 'AS9100D', label: 'Aerospace-Grade Certified', suffix: '' },
-  { value: '< 48', label: 'Technical DFM & RFQ Response', suffix: 'h' },
-  { value: '5,000+', label: 'Monthly Titanium Output', suffix: ' pcs' },
+  { value: '24', label: 'Technical DFM & RFQ Response', suffix: 'h' },
+  { value: '50,000+', label: 'Monthly Titanium Output', suffix: ' pcs' },
 ];
 
 export default function AnimatedStats() {
