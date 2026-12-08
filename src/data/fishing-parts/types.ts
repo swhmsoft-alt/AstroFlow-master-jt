@@ -30,6 +30,12 @@ export interface FishingKeyFact {
   label: string;
 }
 
+/** One compact trust badge in the hero badge row. */
+export interface FishingHeroBadge {
+  value: string;
+  label: string;
+}
+
 /** Split hero: left copy column, right figure. */
 export interface FishingHero {
   eyebrow: string;

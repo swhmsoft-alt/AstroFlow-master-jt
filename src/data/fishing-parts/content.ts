@@ -13,6 +13,7 @@ import type {
   FishingAdvantage,
   FishingFaq,
   FishingHero,
+  FishingHeroBadge,
   FishingKeyFact,
   FishingOfferItem,
   FishingProcurementRow,
@@ -35,19 +36,30 @@ export const FISHING_HERO: FishingHero = {
   eyebrow: 'Titanium Fishing Parts · OEM / ODM Manufacturing',
   h1: 'Custom Titanium Fishing Parts, Machined to Your Drawing',
   lead:
-    'BOZE machines Grade 5 (Ti-6Al-4V) and commercially pure titanium components for fishing-tool brands, distributors and OEM programs — pliers and cutter pivots, reel spools and shafts, rod guide frames, swivels and rigging hardware. Factory-direct from our Baoji titanium manufacturing center, with a 24-hour DFM review on every enquiry.',
-  image: '/uploads/Golden Hour CNC Workshop.webp',
-  imageAlt: 'CNC machining workshop at the BOZE titanium manufacturing center',
+    'Factory-direct Grade 5 (Ti-6Al-4V) and CP titanium fishing-tool components for brands, distributors and OEM programs — pliers, reels, rod guides, rigging hardware. 24-hour DFM review from our Baoji titanium center.',
+  image: '/images/fishing-parts/hero-titanium-fishing-pliers-cnc.webp',
+  imageAlt: 'CNC machined titanium fishing pliers components produced at the BOZE titanium manufacturing center',
   primaryCta: 'Submit Drawing / BOM for Quote',
   secondaryCta: 'Request OEM Sample Parts',
 };
 
 export const FISHING_KEY_FACTS: FishingKeyFact[] = [
-  { value: 'Grade 5 / Grade 2 / Grade 9', label: 'Titanium grades machined to ASTM B348 & AMS 4928' },
-  { value: '35+ CNC centers', label: '3/4/5-axis milling, turn-mill and Swiss-type turning' },
-  { value: '±0.005–±0.05 mm', label: 'Dimensional tolerance, CMM-verified on critical features' },
-  { value: 'EN 10204 3.1', label: 'Mill test certificate per heat lot with every shipment' },
-  { value: '24 h DFM review', label: 'Engineering feedback and quotation on drawing submission' },
+  { value: 'Grade 5 / 2 / 9', label: 'ASTM B348 · AMS 4928' },
+  { value: '35+ CNC', label: '3/4/5-axis · turn-mill · Swiss' },
+  { value: '±0.005–0.05 mm', label: 'CMM-verified tolerance' },
+  { value: 'EN 10204 3.1', label: 'MTC per heat lot' },
+  { value: '24 h', label: 'DFM review & quote' },
+];
+
+/**
+ * Hero trust badges — condensed restatements of the FISHING_ADVANTAGES claims
+ * (same evidence, fewer words) so the badge row does not inflate the layout.
+ */
+export const FISHING_HERO_BADGES: FishingHeroBadge[] = [
+  { value: 'EN 10204 3.1 MTC', label: 'Certified stock, heat-lot traceable' },
+  { value: 'No coating required', label: 'Saltwater-resistant oxide film' },
+  { value: '±0.005–0.05 mm', label: 'CMM-verified · AS9102 FAI' },
+  { value: 'Factory-direct', label: 'Baoji titanium hub · no broker' },
 ];
 
 /** 2×2 product matrix — the four part families a fishing-tool OEM actually orders. */
@@ -59,8 +71,8 @@ export const FISHING_PRODUCT_FAMILIES: FishingProductFamily[] = [
     process: '5-axis milling + turn-mill, single-setup pivots',
     grade: 'Grade 5 Ti-6Al-4V (UNS R56400)',
     tolerance: '±0.01 mm on pivot bore and hinge fit',
-    image: '/images/products/titanium-linkage-pivot-bolt.webp',
-    imageAlt: 'Grade 5 titanium linkage pivot bolt — the pivot-pin format used in titanium plier and cutter assemblies',
+    image: '/images/fishing-parts/titanium-fishing-pliers-cutter-assemblies.webp',
+    imageAlt: 'CNC machined titanium plier jaw blanks, cutter insert carriers, pivot pins and hinge hardware',
   },
   {
     id: 'reel-components',
@@ -69,8 +81,8 @@ export const FISHING_PRODUCT_FAMILIES: FishingProductFamily[] = [
     process: 'CNC turning, turn-mill and light 4-axis milling',
     grade: 'Grade 5 Ti-6Al-4V / Grade 9 Ti-3Al-2.5V (UNS R56320)',
     tolerance: '±0.005 mm to ±0.02 mm on shaft fits and bearing seats',
-    image: '/images/products/ti-parts-cat-marine-prosthetic-shaft_min.webp',
-    imageAlt: 'Turned titanium shaft segment with diameter steps, threads and bearing seat',
+    image: '/images/fishing-parts/cnc-titanium-fishing-reel-components.webp',
+    imageAlt: 'CNC machined titanium fishing reel spool, main shaft, handle knob and drag hardware',
   },
   {
     id: 'guides-reel-seats',
@@ -79,8 +91,8 @@ export const FISHING_PRODUCT_FAMILIES: FishingProductFamily[] = [
     process: '3/4-axis milling, fine profiling, wire EDM for thin frames',
     grade: 'Grade 2 CP titanium (UNS R50400) / Grade 5',
     tolerance: '±0.02 mm on ring seat and thread features',
-    image: '/images/products/ti-parts-cat-cnc-machined-bracket_min.webp',
-    imageAlt: '3/4/5-axis CNC machined titanium bracket with pocketed cavities and precision-milled hole pattern',
+    image: '/images/fishing-parts/titanium-fishing-rod-guides-reel-seats.webp',
+    imageAlt: 'Titanium rod guide frames with rings and knurled reel seat hoods and locking nuts',
   },
   {
     id: 'terminal-tackle',
@@ -89,8 +101,8 @@ export const FISHING_PRODUCT_FAMILIES: FishingProductFamily[] = [
     process: 'Swiss-type turning, cold heading + secondary machining',
     grade: 'Grade 5 Ti-6Al-4V / Grade 23 Ti-6Al-4V ELI (UNS R56401)',
     tolerance: '±0.01 mm on barrel bore and ring wire diameter',
-    image: '/images/products/titanium-socket-head-cap-screw-iso-4762.webp',
-    imageAlt: 'Grade 5 titanium hex socket head cap screw — small-diameter turned titanium fastener hardware',
+    image: '/images/fishing-parts/titanium-terminal-tackle-rigging-hardware.webp',
+    imageAlt: 'Titanium swivel bodies, split rings, crimp sleeves, snaps and rigging hardware',
   },
 ];
 
