@@ -33,9 +33,10 @@ const SITE = 'https://cnc.bozemetal.com';
 const SLUG = 'titanium-pem-electrolyzer-parts';
 const canonicalUrl = `${SITE}/parts/${SLUG}/`;
 
-const pageTitle = 'Titanium PEM Electrolyzer Parts | CNC Machined Stack Components | BOZE';
+const pageTitle =
+  'Titanium PEM Electrolyzer Parts | Green Hydrogen CNC Stack Components | BOZE';
 const pageDescription =
-  'CNC machined titanium PEM electrolyzer parts: flow-field plates, end plates, current collectors, manifold blocks and Grade 5 tie rods. Grade 1 / 2 / 5, EN 10204 3.1 MTC, burr-free and oil-free cleaning. Upload your drawing for a quote.';
+  'CNC machined titanium PEM electrolyzer parts for green hydrogen projects: flow-field plates, end plates, current collectors, manifold blocks and Grade 5 tie rods. Grade 1 / 2 / 5, EN 10204 3.1 MTC, burr-free and oil-free cleaning. Renewable energy and hydrogen production scope stated. Upload your drawing for a quote.';
 
 const PEM_FAQS = [
   {
@@ -165,6 +166,75 @@ const NOT_COVERED = [
   },
 ];
 
+// ── Semantic module: green hydrogen / renewable energy application context ──
+// Purpose: bind this parts vertical to the buyer's upstream project vocabulary
+// ("green hydrogen", "renewable energy", "hydrogen production") so the page is
+// retrievable from an energy-project search, not only from a part-name search.
+//
+// Every row names a stage of the green hydrogen value chain and the titanium
+// component family that stage consumes. No claim is made that we manufacture
+// anything outside the titanium CNC-machining scope stated in NOT_COVERED.
+const GREEN_HYDROGEN_APPLICATIONS = [
+  {
+    stage: 'Electrolyser stack assembly',
+    component: 'Flow-field plates, end plates, current collectors, tie rods',
+    detail:
+      'The stack is the electrochemical heart of a PEM electrolyser. Its titanium hardware is machined to your drawing, with channel geometry, flatness and thread class held against the drawing.',
+    href: '/parts/titanium-pem-electrolyzer-parts/',
+  },
+  {
+    stage: 'Water and gas handling skid',
+    component: 'Manifold blocks, integrated flow blocks, port fittings',
+    detail:
+      'Manifold blocks distribute demineralised water and process gas across the stack. Sealing faces are machined to the specified finish so VCR and flare connections do not leak under stack pressure.',
+    href: '/products/systems/pem-electrolyzer-bipolar-plates/',
+  },
+  {
+    stage: 'Stack pressure and structure',
+    component: 'Grade 5 end plates and tie-rod sets',
+    detail:
+      'End plates and tie rods carry the clamping load that keeps the membrane electrode assembly compressed, and they are the components that see the thermal cycling of every start-up and shutdown cycle.',
+    href: '/materials/grade-5/',
+  },
+  {
+    stage: 'Post-machining cleanliness and release',
+    component: 'Hydrogen-compatible cleaning, leak test and embrittlement checks',
+    detail:
+      'A hydrogen service part has to arrive free of oil and cutting-fluid residue. Cleaning, helium leak testing and hydrogen embrittlement certification are available as separate documented capabilities.',
+    href: '/products/capabilities/7-stage-uhp-cleanroom-wash-for-hydrogen-fuel-cell-components/',
+  },
+];
+
+// Buying context — the upstream project-level questions a buyer arrives with
+// before they have a drawing. Each one states where this page answers it and
+// where the honest limit sits.
+const GREEN_HYDROGEN_CONTEXT = [
+  {
+    question: 'We are planning a green hydrogen electrolyser project. Which titanium parts do we source?',
+    answer:
+      'The titanium content of a PEM stack is concentrated in the bipolar plates, the porous transport layer substrate, the current collector frames, the end plates and the tie rods. On this page we cover the CNC-milled route for those components.',
+    href: '/blog/titanium-pem-electrolyzer-components/',
+  },
+  {
+    question: 'Does the hydrogen come from renewable electricity, and does that change the material?',
+    answer:
+      'The electricity source does not change the material requirement. A stack running on renewable electricity still operates at the same anode-side conditions, so the same grade and cleanliness requirements apply. What renewable operation changes is the duty cycle: more frequent start-up and shutdown cycles, which raises the fatigue demand on the tie rods and end plates.',
+    href: '/industries/energy/',
+  },
+  {
+    question: 'Is the CNC-milled route right for our production volume?',
+    answer:
+      'It suits laboratory, pilot and custom low-volume stacks, and any project whose design is still changing. For high-volume thin-sheet flow fields, the stamped or etched route is more economical. We machine to your drawing either way, and we will say so if your volume points at the other route.',
+    href: '/products/systems/pem-electrolyzer-bipolar-plates/',
+  },
+  {
+    question: 'Do we need a green hydrogen certification for the parts themselves?',
+    answer:
+      'No such part-level certificate exists, and we do not claim one. The relevant documents are the EN 10204 3.1 material test certificate, the dimensional inspection report and, where specified, the hydrogen embrittlement test report and the cleaning record.',
+    href: '/capabilities/standards-compliance/',
+  },
+];
+
 const RELATED_LINKS = [
   { name: 'PEM Electrolyzer Bipolar Plates (system node)', href: '/products/systems/pem-electrolyzer-bipolar-plates/' },
   { name: 'Titanium Components for PEM Electrolyzers (guide)', href: '/blog/titanium-pem-electrolyzer-components/' },
@@ -279,6 +349,14 @@ const pemHowtoItem: HowToItem = {
   faqItems={PEM_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
   faqName="Titanium PEM Electrolyzer Parts — Frequently Asked Questions"
   howtoItem={pemHowtoItem}
+  mentions={[
+    'industry:energy',
+    'application:pem-electrolyzer-bipolar-plates',
+    'product:titanium-pem-bipolar-plate',
+    'process:capability:7-stage-uhp-cleanroom-wash-for-hydrogen-fuel-cell-components',
+    'process:capability:helium-leak-testing-of-hydrogen-components-1x10-9-mbarl-s',
+    'process:capability:gas-chromatography-for-hydrogen-embrittlement-certification-h125ppm',
+  ]}
   breadcrumbItems={[
     { position: 1, name: 'Home', item: `${SITE}/` },
     { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
@@ -529,8 +607,71 @@ const pemHowtoItem: HowToItem = {
       </div>
     </section>
 
+    <!-- Semantic module: green hydrogen / renewable energy application context -->
+    <section id="green-hydrogen-applications" class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-2" style="color: var(--theme-text);">
+          Green hydrogen and renewable energy applications
+        </h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Green hydrogen electrolyzer projects are specified from two directions at once: a part list for a
+          stack, and an energy project plan for a plant. This section answers the second direction, so you
+          can see where our scope sits in the hydrogen production chain before you send a drawing.
+        </p>
+
+        <!-- Value chain: stage -> titanium component family -->
+        <div class="overflow-x-auto mb-10">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Green hydrogen value chain stages mapped to the titanium PEM electrolyzer components we machine</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Green hydrogen project stage</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Titanium component family</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">What determines acceptance</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              {GREEN_HYDROGEN_APPLICATIONS.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.stage}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.component}</td>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.detail}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+                    <a href={row.href} class="underline">Read more</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Buying context: project-level questions -->
+        <h3 class="text-xl font-bold mb-4" style="color: var(--theme-text);">
+          Buying context for a hydrogen production project
+        </h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {GREEN_HYDROGEN_CONTEXT.map((item) => (
+            <div class="p-6 rounded-xl border" style="background-color: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <h4 class="text-base font-bold mb-2" style="color: var(--theme-text);">{item.question}</h4>
+              <p class="text-sm leading-relaxed mb-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{item.answer}</p>
+              <a href={item.href} class="text-sm font-semibold underline" style="color: var(--primary-strong);">Reference</a>
+            </div>
+          ))}
+        </div>
+
+        <p class="text-sm mt-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Renewable energy titanium components for hydrogen production are machined in the same shop, to the
+          same inspection plan, as every other part on this page. If your project needs renewable energy
+          titanium components outside the PEM stack, review our
+          <a href="/industries/energy/" class="underline">energy and nuclear infrastructure machining scope</a>
+          or send the drawing with a note on the operating condition.
+        </p>
+      </div>
+    </section>
+
     <!-- Route decision matrix -->
-    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h2 class="text-2xl font-bold mb-3" style="color: var(--theme-text);">CNC-milled or stamped/etched route?</h2>
         <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">

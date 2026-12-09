@@ -1205,6 +1205,24 @@ export default defineConfig({
           "PEM stack titanium machining": {
             "href": "/parts/titanium-pem-electrolyzer-parts/"
           },
+          // 2026-12-09 — green hydrogen / renewable energy semantic cluster for the same
+          // vertical. These are the upstream project-vocabulary phrases a buyer uses
+          // before they have a drawing ("green hydrogen", "renewable energy",
+          // "hydrogen production"). Anchor text is written verbatim into
+          // src/content/blog/titanium-pem-electrolyzer-components.md and
+          // src/pages/industries/energy.astro so the mapping is not a dead word.
+          "green hydrogen electrolyzer parts": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
+          "green hydrogen titanium parts": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
+          "renewable energy titanium components": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
+          "hydrogen production titanium components": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
           "titanium hydrofoil fuselage": {
             "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
           },

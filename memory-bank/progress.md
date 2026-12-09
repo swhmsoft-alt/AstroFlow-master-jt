@@ -1,5 +1,33 @@
 # Progress & TODO
 
+## 2026-12-09 — PEM-PARTS-GREEN-HYDROGEN-KEYWORDS (system: three-path + content-quality 辅助)
+
+**Task**: 为 `/parts/titanium-pem-electrolyzer-parts/` 增加绿氢（green hydrogen）与新能源（renewable energy）关键词，并新增「语义模块」。**未新增任何 URL**（全部复用既有路由）。
+
+**Edits**
+- `src/pages/parts/titanium-pem-electrolyzer-parts/index.astro`（three-path）
+  - 新增语义模块 section `#green-hydrogen-applications`（位于「诚实定位」与「路线决策」之间）：① 绿氢价值链 4 阶段 → 钛件族映射表（`GREEN_HYDROGEN_APPLICATIONS`）；② 项目级采购语境 4 问（`GREEN_HYDROGEN_CONTEXT`，含「无零件级绿氢认证」诚实边界）。
+  - Schema：`BaseLayout` 新增 `mentions` 6 实体（`industry:energy` / `application:pem-electrolyzer-bipolar-plates` / `product:titanium-pem-bipolar-plate` / 3 项检测能力）→ `WebPage.mentions` 全部解析成功。
+  - `pageTitle` 改「… | Green Hydrogen CNC Stack Components | BOZE」；`pageDescription` 补绿氢/新能源语义。
+- `astro.config.mjs`（three-path）：`keywordMap` 新增 4 条 → `/parts/titanium-pem-electrolyzer-parts/`。
+- `data/keywords/main-db.json`（three-path）：新增 4 条 `status: mapped`（与 keywordMap 双写，沿用既有约定）。
+- `src/content/blog/titanium-pem-electrolyzer-components.md`（**content-quality 辅助**）：仅新增 2 段项目级表述，承载 4 个锚文本；未改原有结论与数据。
+- `src/pages/industries/energy.astro`（three-path）：EN-only PEM 模块内新增 1 段，手写 3 个锚文本 `<a>`（.astro 不走 rehype）。
+
+- **4 个新关键词锚文本**（全部真实命中，非死词）：
+  1. `green hydrogen electrolyzer parts` — blog rehype 自动加链 + `/industries/energy/` 手写 `<a>`
+  2. `green hydrogen titanium parts` — blog rehype 自动加链
+  3. `renewable energy titanium components` — blog rehype 自动加链 + `/industries/energy/` 手写 `<a>`
+  4. `hydrogen production titanium components` — `/industries/energy/` 手写 `<a>`
+**Verification**
+- build exit 0（2391 页，`Complete!`）；`check-keyword-map` keywordMap 562 / main-db 521 → **Broken 0**；`check-undefined-slugs` 0 issue；`check-session-context --check` OK。
+- **4 个锚文本全部真实命中**（非死词）：blog rehype 自动加链 3 条 + energy hub 手写 `<a>` 3 条。rehype 每文本节点只加 1 链且最长优先 → 4 个短语各自独占段落后才全部生效。
+- dist 校验：语义模块 section/表格/h3 均 PRESENT · title/meta 含 green hydrogen · `WebPage.mentions` = 6 · FAQ Question = 8（无空 name）· 138 个内链 **尾部斜杠 0 违规** · canonical/hreflang 正常。
+- 分组干跑 `check-system-belonging --ci --paths`：three-path 4 文件 0 violation · content-quality 1 文件 0 violation。
+
+**Status**: 改动已落地并通过全部门禁。**未部署**（部署属 Ops 范围，由用户执行 `npm run deploy:inc`）。
+
+
 ## 2026-12-09 — VCS-SYNC (system: infra / three-path)
 
 **Task**: 将工作区全部改动提交并同步到 GitHub `origin/main`。

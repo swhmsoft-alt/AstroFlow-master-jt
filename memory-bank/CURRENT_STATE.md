@@ -11,12 +11,12 @@
 
 ## 当前 Phase
 
-**PEM-PARTS-UI-LAYOUT-COMPACT — `/parts/titanium-pem-electrolyzer-parts/` 版式压缩已 CLOSED-LOOP**
+**PEM-PARTS-GREEN-HYDROGEN-KEYWORDS — `/parts/titanium-pem-electrolyzer-parts/` 绿氢/新能源关键词 + 语义模块已 CLOSED-LOOP**
 
-- Direct answer 改文左图右（`max-w-7xl` + `lg:grid-cols-2`，文案/图片/alt/尺寸/caption 原样未动）；FAQ 改一行两列（8 行 → 4 行，`lg:grid-cols-2` + `items-start`），`summary` 加 `list-none` + `+` 图标（`group-open:rotate-45`）与 `min-h-[40px]`。断点取 `lg` 非 `md`（768px 下每列仅 320px，长答案不可读）。
-- 实测（browser 模式 1440×900 / 390×844）：两处 grid 均为 2 列，图列 x=744 > 文列 x=112；FAQ 卡片 top 成对；summary 40px/48px；`overflowX=0/0`；正文图 3 张、broken=0、missingAlt=0。
-- Schema 未动：FAQPage 8 条 vs 可见 8 条、0 漂移；@type 含 Service/BreadcrumbList/HowTo；canonical 带尾斜杠。
-- 门禁：build exit 0（7/7）· belonging 0 交叉 · session-context OK · undefined-slugs 0。**未部署**（部署属 Ops 范围）。
+- 新增语义模块 `#green-hydrogen-applications`（绿氢价值链阶段 → 钛件族映射表 + 项目级采购语境 4 问，含「无零件级绿氢认证」诚实边界），置于「诚实定位」与「路线决策」之间。
+- Schema：`WebPage.mentions` 6 实体（industry:energy / application:pem-electrolyzer-bipolar-plates / product:titanium-pem-bipolar-plate / 3 项检测能力），全部回溯到 `data/entities/entity-registry.json`。
+- 关键词 4 条（green hydrogen electrolyzer parts / green hydrogen titanium parts / renewable energy titanium components / hydrogen production titanium components）双写 `keywordMap` + `main-db.json`，并在 blog md + `/industries/energy/` 真实落地 → **每条至少 2 处链接，非死词**。
+- 门禁：build 2391 页 exit 0 · keyword-map Broken 0 · undefined-slugs 0 · belonging 分组 0 violation · 尾部斜杠 0 违规。**未部署**。
 
 ## 下一门禁
 
@@ -37,6 +37,9 @@
 仅当任务涉及生图/素材台账时，才切到 `media`。
 
 ## 已知坑（命中即停，先查再动）
+
+- **rehype 自动内链每文本节点只加 1 条，且最长短语优先**（`rehype-auto-internal-links` 源码 `break;` + 按 keyword 长度降序）：同一段落里放多个新锚文本，只有最长的会生效 → 新关键词必须**各自独占段落**。
+- **`linkify()`（main-db → .astro）大小写敏感**；rehype（keywordMap → markdown）大小写不敏感但 `usedKeywords` 按小写去重。
 
 - **`CURRENT_STATE.md` 曾被 PowerShell 写入损坏**（中文全变 `?`）：本轮已由 HEAD 干净副本重建；后续改该文件一律用 Node `fs.writeFileSync`（utf8，无 BOM）。
 
