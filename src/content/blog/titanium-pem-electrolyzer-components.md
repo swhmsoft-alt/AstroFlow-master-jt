@@ -14,6 +14,12 @@ The PEM (Proton Exchange Membrane) electrolyzer is the workhorse technology for 
 
 This article works through the four procurement decisions that determine whether a titanium PEM electrolyzer component is correctly specified: material grade selection for the anode environment, the machining requirements for the bipolar plate flow field, the hydrogen embrittlement risk on the cathode side, and the procurement specifications for the stack supplier. It assumes the [chemical processing parts article](/blog/titanium-chemical-processing-components/) and the [grade selection guide](/blog/how-to-choose-titanium-grade/) as background — those cover the broader chemical processing and grade landscape; here we focus on the PEM electrolyzer application. For the general procurement process, the [RFQ checklist](/blog/titanium-cnc-machining-rfq-checklist/) is the cross-reference.
 
+For buyers who are still at the project stage rather than at the drawing stage, the same hardware appears in the supply chain of a green hydrogen plant. The demand for green hydrogen electrolyzer parts is driven by the electrolyser build rate rather than by the stack design itself. That distinction matters commercially: a buyer who has fixed the project scope but not the component drawings can still be given a defensible material and machining route, and can be told early whether the CNC-milled route or the stamped and etched route is the right one for the planned volume.
+
+The wider class of renewable energy titanium components that a hydrogen production facility draws on follows the same grade logic and the same documentation requirements.
+
+Where the volume and the design are settled, the machined green hydrogen titanium parts route covers laboratory, pilot and custom low-volume stacks, while high-volume thin-sheet production belongs to the stamped or etched route described in the bipolar plate system section below.
+
 - [Why titanium is the material of choice for PEM electrolyzers](#why-titanium-is-the-material-of-choice-for-pem-electrolyzers)
 - [The PEM stack components that are CNC machined](#the-pem-stack-components-that-are-cnc-machined)
 - [Grade selection for the anode and cathode environments](#grade-selection-for-the-anode-and-cathode-environments)
@@ -139,6 +145,10 @@ The PEM industry is moving toward tighter tolerance bands and higher power densi
 - Specify the channel Cpk target (≥ 1.33 for the BPP active area) and the reporting interval for the Cpk and the scrap rate.
 
 For a PEM electrolyzer components review against a specific stack design, send the STEP file, the operating conditions, the flow field drawing, and the surface treatment spec to the [RFQ intake](/rfq/); the engineering team returns a manufacturability feedback with grade, machining, and surface treatment recommendations. The [3/4/5-axis titanium machining services](/titanium-cnc-machining-services/) and [engineering review capability](/capabilities/) at Boze review every PEM electrolyzer RFQ against the checklist above before any tooling is ordered, and the typical outcome is a review that surfaces 1–2 specification gaps per program. For [CP Grade 2](/materials/grade-5/) BPPs in particular, the flow field machining and the surface treatment spec are what determine whether the stack meets the power density and efficiency targets — and that determination is what drives the buyer's levelized cost of hydrogen over the electrolyzer's service life.
+
+The same engineering review applies one level up, where the question is no longer a single stack but a hydrogen production facility. The relevant hydrogen production titanium components for a green hydrogen plant share the grade logic and the documentation requirements set out above.
+
+They also add the duty-cycle consequences of running on renewable electricity — frequent start-up and shutdown cycles that raise the fatigue demand on the end plates and the tie rods. Buyers evaluating that wider scope are usually better served by starting with the project-level questions than with a drawing, because the volume and the manufacturing route have to be settled before the component specification is worth writing.
 
 <!-- VISUAL CONTENT BRIEF (for content planning only — NOT rendered on page)
 Fig 1 — PEM stack architecture diagram: Cross-section of a single PEM cell showing the bipolar plate, PTL, membrane electrode assembly, and current collector, with the anode and cathode sides labeled and the typical materials (CP Grade 1/2) called out. Supports queries about PEM stack components and material selection.
