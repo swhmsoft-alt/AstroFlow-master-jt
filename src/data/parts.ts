@@ -293,6 +293,18 @@ export const PARTS_LANDING: PartsLandingData = {
       reviewFactors: ['3/4/5-axis + Swiss turning', '±0.005 mm to ±0.05 mm', '24h DFM review', 'AS9100D · ISO 9001 · MTC'],
     },
     {
+      // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical. Grid card links to
+      // the real route /parts/titanium-pem-electrolyzer-parts/ (5-inbound #3).
+      name: 'Titanium PEM Electrolyzer Parts',
+      slug: 'titanium-pem-electrolyzer-parts',
+      blurb:
+        'CNC machined titanium PEM electrolyzer stack components: flow-field plates, end plates, current collectors, manifold blocks and Grade 5 tie rods, burr-free and oil-free with EN 10204 3.1 MTC.',
+      image: '/images/products/titanium-socket-head-cap-screw-iso-4762.webp',
+      imageAlt:
+        'Grade 5 titanium hex socket head cap screw, the fastener format used in PEM electrolyzer stack tie-rod assemblies',
+      reviewFactors: ['3/5-axis milling + turning', 'End-plate flatness 0.02-0.05 mm', '24h DFM & BOM review', 'AS9100D · ISO 9001 · EN 10204 3.1'],
+    },
+    {
       name: 'Titanium UAV Components',
       slug: 'titanium-uav-components',
       blurb: 'Lightweight, high-strength titanium precision parts for UAV and drone airframes.',
@@ -510,6 +522,8 @@ export const PARTS_LANDING: PartsLandingData = {
       { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'Industry' },
       // 2026-12-07 — dedicated titanium fishing parts vertical (5-inbound #3 hub cross-link)
       { name: 'Custom Titanium Fishing Parts', href: '/parts/custom-titanium-fishing-parts/', relation: 'Industry' },
+      // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (5-inbound #3 hub cross-link)
+      { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/', relation: 'Industry' },
       { name: 'Technical Capabilities', href: '/capabilities/', relation: 'Capability' },
       { name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },
       { name: 'Request a Quote (RFQ)', href: '/rfq/', relation: 'Commercial' },
@@ -810,6 +824,8 @@ export const PART_PAGES: PartsCategory[] = [
         { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'industry-vertical' },
         // 2026-12-04 — dedicated titanium RC parts vertical (5-inbound #3 parent hub cross-link)
         { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'industry-vertical' },
+        // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (5-inbound #3 parent hub cross-link)
+        { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/', relation: 'industry-vertical' },
       ],
     },
   },
@@ -1138,6 +1154,8 @@ export const PART_PAGES: PartsCategory[] = [
         { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/', relation: 'industry-vertical' },
         // 2026-12-04 — dedicated titanium RC parts vertical (5-inbound #3 parent hub cross-link).
         { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'industry-vertical' },
+        // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (5-inbound #3 parent hub cross-link).
+        { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/', relation: 'industry-vertical' },
         { name: 'Grade 5 Titanium (Ti-6Al-4V)', href: '/materials/grade-5/', relation: 'material' },
         { name: 'Titanium CNC Parts', href: '/parts/titanium-cnc-parts/', relation: 'process' },
         { name: '5-Axis CNC Machining', href: '/titanium-cnc-machining-services/3-5-axis-cnc-machining/', relation: 'process' },

@@ -1270,6 +1270,8 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   '/parts/custom-titanium-rc-parts': 'Custom Titanium RC Parts',
   // 2026-12-07 — dedicated titanium fishing parts vertical (breadcrumb label).
   '/parts/custom-titanium-fishing-parts': 'Custom Titanium Fishing Parts',
+  // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (breadcrumb label).
+  '/parts/titanium-pem-electrolyzer-parts': 'Titanium PEM Electrolyzer Parts',
 };
 
 const humanizeSeg = (seg: string) =>

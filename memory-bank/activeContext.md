@@ -1674,3 +1674,27 @@ All four dead links replaced with `/rfq/` (canonical intake) 鈥?preserves conve
 
 **未部署。** 部署属 Ops 范围（`npm run deploy:inc`），不在 Cline 工作流内。
 
+
+
+## 2026-12-08 — PEM-PARTS-PAGE（/parts/titanium-pem-electrolyzer-parts/ 新建，CLOSED-LOOP）
+
+- 决策：行业维度已有 /industries/energy/ 与 /products/industries/energy/，部件维度 /parts/ 为唯一缺口 → 只新建 1 个部件页，slug 经用户授权为 titanium-pem-electrolyzer-parts。
+- 新建：src/pages/parts/titanium-pem-electrolyzer-parts/index.astro（6 模块 + 8 条 FAQ；复用 SubpageHero，无新建组件，无内联 JSON-LD）。
+- 诚实定位（用户选 ②）：明示不自营 Pt/Au 镀层，配合客户指定涂层厂；明示不承接 0.3-1mm 冲压/蚀刻薄板双极板（该路线归 /products/systems/pem-electrolyzer-bipolar-plates/）。
+- 5 处入站全部完成：site.ts Solutions 下拉 / Footer.astro EN-only Quick Link / src/data/parts.ts 网格卡 + 3 处 relatedEntities / parts/index.astro items + itemCount +4 / main-db.json 5 条 / astro.config.mjs keywordMap 5 条。另加 src/lib/schema.ts NAV_LABEL_MAP 面包屑标签。
+- 门禁：check-undefined-slugs 0 issue · npm run build:detached exit 0 · dist 校验 title/canonical/H1 唯一/ld+json 单块/FAQPage 无空 name+text · sitemap-en 收录 1 · DE 页 0 链接（EN-only 生效）· check-keyword-map 0 broken · check-system-belonging --ci 0 违规 · git status 无临时文件。未部署。
+- 遗留待授权：(1) /industries/energy/ 为全 i18n 页面，新增 PEM 模块需 12 语言 key，本轮未改；(2) /products/systems/pem-electrolyzer-bipolar-plates/ 反向入站未加（内容集合 JSON，改动有 schema 风险）；(3) /industries/energy/ 与 /products/industries/energy/ 权重分散未处理。
+
+---
+
+### 2026-12-08 — PEM-PARTS-PAGE-TRINITY-REMEDIATION (Closed-Loop)
+
+- `/parts/titanium-pem-electrolyzer-parts/` (existing route, no new URL) Trinity-audited and remediated.
+- **Score 71 → 95** (Buyer 92→100, EEAT 62→92, AI 58→92). Report: `audit-results/parts/titanium-pem-electrolyzer-parts.md`.
+- Added: route decision matrix, claim/basis/release evidence matrix, capacity + RFQ `<ol>` (4 steps),
+  `howtoItem` → `HowTo` + 4 `HowToStep` (same @graph as Service / FAQPage / BreadcrumbList),
+  `<caption>` + `scope` on 4 tables, `<details>` FAQ pattern.
+- Reverse inbound links added: `/products/systems/pem-electrolyzer-bipolar-plates/` (EN) and
+  `/industries/energy/` (EN only, guarded by `lang === 'en'`; DE/IT verified clean).
+- No fabricated capacity / lead time / case data; the "30 bar" claim was reframed as drawing-controlled.
+- Gates: build exit 0 · undefined-slugs 0 · keyword-map 0 broken · system-belonging 0 cross-system.

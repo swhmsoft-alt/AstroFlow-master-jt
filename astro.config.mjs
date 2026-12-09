@@ -1189,6 +1189,22 @@ export default defineConfig({
           "private label titanium fishing tackle": {
             "href": "/parts/custom-titanium-fishing-parts/"
           },
+          // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (5-inbound #5 keywordMap).
+          "titanium PEM electrolyzer parts": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
+          "PEM electrolyzer titanium parts": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
+          "CNC titanium flow field plate": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
+          "titanium electrolyzer end plate": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
+          "PEM stack titanium machining": {
+            "href": "/parts/titanium-pem-electrolyzer-parts/"
+          },
           "titanium hydrofoil fuselage": {
             "href": "/parts/titanium-hydrofoil-fuselage-and-hardware/"
           },

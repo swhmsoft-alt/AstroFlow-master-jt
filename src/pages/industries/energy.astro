@@ -74,6 +74,23 @@ const t = useTranslations(lang);
   <!-- Section 1: 3/4/5-Axis Impeller Machining + H₂ Compressors + Embrittlement Mitigation -->
   <EnergyHydrogenSection />
 
+  <!-- Section 1b: PEM electrolyzer stack parts (English-only /parts/ vertical) -->
+  {lang === 'en' && (
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3" style="color: var(--theme-text);">PEM electrolyzer stack parts</h2>
+        <p class="text-sm leading-relaxed mb-4" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Green hydrogen programmes also need the machined stack hardware itself. We CNC mill titanium
+          flow-field plates, end plates, current collectors, manifold blocks and Grade 5 tie rods for PEM
+          electrolyzer stacks, with burr-free and oil-free cleaning and EN 10204 3.1 material traceability.
+        </p>
+        <a href="/parts/titanium-pem-electrolyzer-parts/" class="inline-flex items-center px-6 py-3 rounded-lg font-semibold text-sm" style="background: var(--theme-primary); color: var(--theme-text);">
+          Titanium PEM Electrolyzer Parts →
+        </a>
+      </div>
+    </section>
+  )}
+
   <!-- Section 2: Multi-Axis CNC + CRDM + Nuclear SMR + Supercritical Sealing -->
   <EnergyNuclearSection />
 

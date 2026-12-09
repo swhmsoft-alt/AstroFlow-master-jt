@@ -1,5 +1,24 @@
 # Progress & TODO
 
+## 2026-12-09 — PEM-PARTS-UI-LAYOUT-COMPACT (system: three-path)
+
+**Task**: 版式压缩 `/parts/titanium-pem-electrolyzer-parts/` —— Direct answer 模块改文左图右，FAQ 改一行两列以减少页面空间。未新增 URL、未改文案、未改 Schema。
+
+**Edits** (`src/pages/parts/titanium-pem-electrolyzer-parts/index.astro`, 仅 2 处)
+- Direct answer：`max-w-4xl` → `max-w-7xl`；新增 `grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start`，左列正文 / 右列原 `<figure>`（图片与 caption 原样保留）。
+- FAQ：`space-y-3` → `grid grid-cols-1 lg:grid-cols-2 gap-4 items-start`；`summary` 加 `list-none` + `+` 图标（`group-open:rotate-45`）与 `min-h-[40px]`。
+- 断点选 `lg` 而非 `md`：768px 两列时每列约 320px，长答案不可读。
+
+**Verification** (browser 模式实测)
+- Direct answer `grid-template-columns = 584px 584px`；图列 x=744 > 文列 x=112 → 文左图右成立。
+- FAQ `600px 600px`，卡片 top 成对 → 8 行压到 4 行；summary 高 40px（桌面）/ 48px（移动）。
+- `overflowX=0/0`；`bodyImgsLoaded=3`；`brokenImgs=0`；`missingAlt=0`；`lazy=3`；H1/H2/H3=1/11/31。
+- Schema：FAQPage 8 条 vs 可见 8 条、**0 漂移**；@type 含 Service / BreadcrumbList / HowTo；canonical 带尾斜杠。
+- 门禁：build exit 0（7/7）· `check-system-belonging --ci` 0 · `check-session-context --check` OK · `check-undefined-slugs --ci` 0。
+
+**Notes**
+- 用户自有资产 `public/images/pem-electrolyzer/`（2 张 JPEG，1344×756）当前全站 0 处引用，未接入、未改动，留待用户授权。
+
 ## Completed
 # Progress & TODO
 - ✅ **FASTENERS-IMG — `/standard-parts/fasteners/` 8 个产品位图替换真实照片（2026-11-04）** — 用户手工投放 8 张产品图到 `public/images/products/`（7 新 + 1 复用既有真实照片 `titanium-water-bottle-cage-bolt.png` 2848×1600），替换该页原先的 SVG 线稿占位图。**新建 1 文件**：`scripts/normalize-product-images.mjs`（格式归一：修正「扩展名与真实格式不符」+ 生成 webp 伴生文件，q=82/effort=4 对齐 `optimize-images.js` 与 `postbuild-images.mjs`）。**修改 1 文件**：`src/pages/standard-parts/fasteners.astro`（**10 处引用 `.svg` → `.webp`**：8 处 `image:`（第 39/48/57/66/75/84/93/102 行）+ 2 处 `imageSrc=`（第 321/334 行，复用 #2 socket-head / #3 hex-nut）。**8 组资产终态**（png 真格式 + webp + svg 三件套，尺寸按方案 B **保持原始比例不缩放**，卡片容器 `aspect-[4/3]` + `object-cover` 自行裁切）：hex-bolt 740×560 · socket-head 740×560 · hex-nut 740×560 · flat-washer 740×560 · threaded-rod 740×560 · u-bolt 1408×768 · cryogenic-h2-flange-bolt 2848×1600 · water-bottle-cage-bolt 2848×1600。**图左上角烙有 "BOZE CNC-Ti" 品牌水印 —— 这是有意为之，不是瑕疵，任何流程都不得裁切/覆盖/去除它**（2026-11-04 用户确认）。**格式修正 3 个**：`socket-head-cap-screw` / `threaded-rod-1m` / `u-bolt` 的 `.png` 实为 **JPEG 字节**（浏览器按 `Content-Type: image/png` 渲染会拒显）→ 已重编码为真 PNG（像素不变，仅容器正确化），中间产物 `.jpg` 副本已删。**webp 体积**：10–108 KB（对比 PNG 91–2195 KB）。**`.svg` 全部保留**（`onerror` 兜底链 `s.replace(/\.\w+$/,'.svg')` 依赖它，且永不丢图）。**门禁全通过**：构建 exit 0 / **2474 页** · `dist/standard-parts/fasteners/index.html` 图片引用 **webp=10 png=0 svg=0** · dist 内 8 组 webp 全部就位且格式正确（png 已被 postbuild 按设计删除）· 全站 dist 扫描 **0 处残留 png 引用** · `check-undefined-slugs` 0 issue · `check-image-catalog.mjs` 保持**基线 exit 1 / 31 缺失**（既有状态）无新增回归。**未部署**。
@@ -115,3 +134,99 @@
 
 - ✅ **SESSION-BOOTSTRAP — 会话启动结构性强制（2026-12-04）** — 修复「规则集无入口 / 读取侧无对称约束 / 认知性规则零反馈」三个结构性缺陷。**触发事件**：用户在无 `/newtask` 的情况下提问，AI 未读状态即接管任务，**错用「网页内容质量系统」（blog 专用）处理三路径任务**，并自造了一套未经授权的方法论，产出大量问题。**新建 6 文件**：`.clinerules/workflows/newtask.md`（会话启动工作流：4 步固定流程 + system 四选一判定表 + 状态真源分工 + 4 条反面清单）· `memory-bank/CURRENT_STATE.md`（≤2KB 唯一状态快照：Phase / 下一门禁 / system 判定提示 / 7 条已知坑）· `data/systems/scope-map.json`（路径→system 归属表，26 条 prefix 规则 + longest-prefix-wins）· `scripts/check-session-context.mjs`（Gate 1：会话态存在性/合法性/时效性，max-age 默认 12h）· `scripts/check-system-belonging.mjs`（Gate 2：跨系统串改检测，staged+unstaged+untracked 全覆盖，含 `--paths` 干跑模式）· `memory-bank/.session-context.json`（本地态，gitignored）。**修改 3 文件**：`.clinerules/.clinerules.md`（顶部插入 §-1「SESSION BOOTSTRAP — 无条件首动作」，优先级高于其余全部条款）· `package.json`（+`check:session-context` / `check:system-belonging`）· `.gitignore`（+`memory-bank/.session-context.json` / `build*.err`）。**system 四分**：`three-path`（页面结构/路由/内链/Schema）· `content-quality`（**仅** blog 正文）· `media`（媒体生成）· `infra`（构建工具链）。**门禁验证**：`node --check` ×2 → 0 · JSON 解析 package.json + scope-map → OK · `check-session-context --write` → 写入成功 · `--check` → 4 项全绿 · `check-system-belonging --ci`（真实工作树，9 改动文件：infra 6 + shared 3）→ ✅ 0 violation · **CASE1 干跑**（three-path 声明 + `src/pages/`+`src/config/`+`astro.config.mjs`）→ exit 0 ✅ · **CASE2 干跑**（three-path 声明 + `src/content/blog/*.md`）→ **exit 1，正确报出 `belongs to "content-quality"`** —— 精准复现并拦截本次事故。**已知副作用**：Gate 2 默认读取工作树改动，若工作树残留上一次任务的未提交文件会产生误报，故提供 `--paths` 干跑模式与 `--system` 覆盖参数。**未部署**（纯工具链/规则层，无站点代码变更，构建不受影响）。
 
+
+- ✅ **PEM-PARTS-PAGE — /parts/titanium-pem-electrolyzer-parts/ 新建（2026-12-08）**：唯一新 URL，经用户授权。5 处入站齐全，构建 exit 0，check-keyword-map 0 broken，system-belonging 0 违规。未部署。遗留：energy 行业页 PEM 模块（需 12 语言 key）、systems 页反向入站、两个 energy 页权重分散，均待授权。
+
+## 2026-12-08 — PEM-PARTS-PAGE-TRINITY-REMEDIATION (system: three-path)
+
+**Task**: Trinity Audit + remediation of the existing page `/parts/titanium-pem-electrolyzer-parts/`.
+No new URLs were created; no capacity / lead-time / case-study data was fabricated.
+
+**Score**: `scripts/audit-trinity.mjs parts/titanium-pem-electrolyzer-parts --no-serp`
+71/100 (Buyer 92 | EEAT 62 | AI 58) → **95/100 (Buyer 100 | EEAT 92 | AI 92)**.
+
+**Edits**
+- `src/pages/parts/titanium-pem-electrolyzer-parts/index.astro`
+  - New data blocks: `ROUTE_MATRIX` (Ideal for / Not suitable for / Tooling / Procurement check),
+    `EVIDENCE_MATRIX` (requirement → basis → release evidence), `RFQ_STEPS` (4 numbered steps).
+  - New sections: route decision matrix (table + caption), "Claim, basis and release evidence"
+    (table + blockquote), "Capacity, schedule and production volume" + "RFQ process" (`<ol>`).
+  - `pemHowtoItem` → `BaseLayout howtoItem` prop → emits `HowTo` + 4 `HowToStep` in the same
+    @graph. Steps are derived from the same `RFQ_STEPS` array that renders the visible list, so
+    schema and visible content cannot drift. No `totalTime` is declared (no fixed lead time published).
+  - FAQ block: `<details>` now carries the semantic pattern (card styling moved to a wrapper div).
+  - Tables: `<caption>` + `scope="col"/"row"` on the part matrix, grade table, route matrix,
+    evidence matrix.
+  - Evidence paragraph added: supplier identity + "titanium machining since 2011" (matches
+    `src/lib/schema.ts` `foundingDate: '2011'`) + release acceptance based on our measurement records.
+  - Route matrix criteria renamed to "Ideal for" / "Not suitable for" (were "Best for" / "Not for",
+    which did not match the buyer-facing comparison phrasing).
+  - Softened unsupported claim: "Grade 5 for stacks at 30 bar and above" →
+    "Grade 5 when the design calculation requires its strength".
+- `src/pages/products/systems/[...slug].astro`: reverse inbound section (EN, guarded by
+  `data.title === 'PEM Electrolyzer Bipolar Plates'`) pointing at `/parts/titanium-pem-electrolyzer-parts/`.
+- `src/pages/industries/energy.astro`: reverse inbound section guarded by `lang === 'en'`
+  (the `/parts/` tree is EN-only; DE/IT verified NOT to render the link).
+
+**Gates (all green)**
+- `npm run build:detached` → exit 0
+- `node scripts/check-undefined-slugs.mjs` → 0 issues
+- `node scripts/check-keyword-map.mjs` → 0 broken (astro.config.mjs 558 / main-db.json 517)
+- `node scripts/check-system-belonging.mjs --ci` → 0 cross-system edits
+- dist artifact: H1=1, H2=11, `@type` = Service + FAQPage + HowTo(4 steps) + BreadcrumbList,
+  empty name/text = 0, `<details>`=9, `caption`=4, `id="rfq-process"`=1
+- `dist/sitemap-0.xml` and `dist/sitemap-en.xml` both contain the target URL
+
+**Known limits (documented, not defects of this page)**
+- `articleSchema` is not scored for `part` pages (excluded by `AI_CHECK_NOT_APPLICABLE`).
+- `quotedSpec` cannot pass: its negative regex `/"[a-z]+(-[a-z0-9]+){2,}"/` matches
+  `rel="apple-touch-icon"` in the shared `src/layouts/BaseLayout.astro` — a site-wide script
+  calibration issue. Not worked around by touching shared layout semantics.
+- Site copy elsewhere still says "since 2008"; `src/lib/schema.ts` `foundingDate: '2011'` is the
+  authority used here.
+
+## 2026-12-08 — PEM-PARTS-UI-AUDIT-REMEDIATION (system: three-path)
+
+**Task**: 页面 `/parts/titanium-pem-electrolyzer-parts/` 的 UI 表现独立审计（浏览器模式）+ P0/P1 修复。
+No new URLs; no content / schema / routing changes; **no image generation**（复用 `public/uploads/` 自有实拍图，未消耗媒体额度）。
+
+**Edits**
+- `src/pages/parts/titanium-pem-electrolyzer-parts/index.astro`
+  - 正文有效配图 0 → 3：`cnc-machining-parts.webp` / `titanium-fabrication-parts.webp` / `blog-titanium-surface-finish-achieving-ra-04um-cover.webp`（均 2848×1600，含 alt / width / height / `loading="lazy"` / `decoding="async"` / `<figcaption>`）。
+  - Hero 与底部 RFQ CTA：移除内联 `style` → `cta-primary` / `cta-secondary` + `bg-theme-primary text-theme-text hover-cta`；次级 CTA 悬停改用 `--primary-strong`（规避全局 `.hover-cta-secondary` 的 `var(--theme-primary)` 3.1:1 对比度不足）。
+  - Hero `entityChips` 由 `SubpageHero` prop 移入 CTA 之后的 slot，CTA 行 `mt-6 sm:mt-8` → 移动端主 CTA 首次进入 844px 折线内。
+  - 面包屑：分隔符移入 `li`、容器 `py-2 sm:py-4`、链接 `min-h-[40px]` → 分隔符不再孤行、热区达标。
+  - `PROCESS_LINKS` / `RELATED_LINKS` / 材质牌号表链接：内联 `var(--theme-primary)` → `text-[var(--primary-strong)]` + `min-h-[40px]`。
+  - 正文长段（直接答案 / 路由矩阵 / 证据 / FAQ 答案）加 `max-w-[70ch]`。
+- `scripts/audit-ui.mjs`（新建，手动抽检工具，**不接入 build / CI 阻断**）：launch 兜底（bundled Chromium → 系统 Chrome → Edge）；测量前整页滚动以触发懒加载（消除 lazy 图误判破图）；`smallTargetsCount` 改为上报真实总数而非 20 条采样上限。
+- `package.json` + `package-lock.json`：`playwright@^1.65.2`（devDep）。
+
+**Metrics**（browser 模式，桌面 1440×900 / 移动 390×844）
+
+| 指标 | 基线 | 终测 |
+|---|---|---|
+| overflowX | 0 / 0 | 0 / 0 |
+| aboveFoldPrimaryCtas | 1 / **0** | 3 / **2** |
+| bodyImgsLoadedCount | **0** | **3** |
+| brokenImgsCount | 0 | 0 |
+| missingAltCount | 0 | 0 |
+| imagesWithDimensions | 0 | 5 |
+| inlineStyledCtaCount（页面级） | 22 | **0**（余 4 = 全局 Header/Footer） |
+| maxParagraphLength | — | 74 |
+| textWallRuns | 0 | 0 |
+| focus-visible 规则 | 有 | 有 |
+| H1/H2/H3 | 1/11/31 | 1/11/31 |
+
+**Verification**
+- `npm run build` → exit 0（stderr 仅既有 `collection does not exist` 警告）。
+- `node scripts/check-system-belonging.mjs --ci` → ✅ 0 交叉（18 改动文件：three-path 10 / shared 4 / infra 4）。
+- `node scripts/check-session-context.mjs --check --system three-path` → Session context OK。
+- 终测报告：`.tmp/ui-audit/report.json` + 桌面/移动截图（gitignored）。
+- 产物清理：build.log / build.err.log / build.exitcode.txt / 临时脚本 / 旧截图 已删除。
+
+**未决（全局组件，超出本页范围，需授权后再改）**
+- Cookie 同意横幅（fixed 底部）首次访问时遮住 hero 主 CTA → 建议压缩为单行条或 hero 底部预留 padding。
+- `Header.astro` / `Footer.astro` / `BaseLayout.astro` 4 处内联 style CTA + 全局导航链接热区 < 40px。
+- 移动端 prose 内联链接触区 < 40px（符合 WCAG 2.5.8 的 inline 例外，但低于本项目 40px 建议值）。
+
+**未部署。**

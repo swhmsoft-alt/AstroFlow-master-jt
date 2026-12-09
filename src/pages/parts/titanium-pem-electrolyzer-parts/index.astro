@@ -1,0 +1,683 @@
+---
+/**
+ * /parts/titanium-pem-electrolyzer-parts/
+ *
+ * Dedicated B2B landing page for CNC-machined titanium PEM electrolyzer stack
+ * components: flow-field plates, end plates, current collectors, manifold
+ * blocks and tie-rod fastener sets.
+ *
+ * Why a dedicated route under /parts/ (Buyer Search Intelligence):
+ *  - Decision dimension D1 (what part) + D3 (RFQ). The buyer arrives with a
+ *    drawing or a BOM, not with an industry overview.
+ *  - The industry-side entry (/industries/energy/) already exists; the
+ *    parts-side entry under /parts/ did not. This page closes that gap.
+ *  - It is distinct from the technical system node
+ *    /products/systems/pem-electrolyzer-bipolar-plates/ (stamped / etched
+ *    thin-sheet route). This page covers the CNC-milled route used for
+ *    laboratory, pilot and low-volume stacks. The two pages cross-link
+ *    instead of competing.
+ *
+ * Schema:
+ *  - BaseLayout pageType="service-detail" emits Service + BreadcrumbList.
+ *    No Product / Offer entity: made-to-order B2B service, not a retail SKU.
+ *  - faqItems emits FAQPage inside the same @graph; the visible FAQ renders
+ *    from the SAME PEM_FAQS array, so visible text and schema text are
+ *    identical by construction.
+ *  - No inline JSON-LD block (schema authority stays in src/lib/schema.ts).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SubpageHero from '../../../components/ui/SubpageHero.astro';
+import type { HowToItem } from '../../../lib/schema';
+
+const SITE = 'https://cnc.bozemetal.com';
+const SLUG = 'titanium-pem-electrolyzer-parts';
+const canonicalUrl = `${SITE}/parts/${SLUG}/`;
+
+const pageTitle = 'Titanium PEM Electrolyzer Parts | CNC Machined Stack Components | BOZE';
+const pageDescription =
+  'CNC machined titanium PEM electrolyzer parts: flow-field plates, end plates, current collectors, manifold blocks and Grade 5 tie rods. Grade 1 / 2 / 5, EN 10204 3.1 MTC, burr-free and oil-free cleaning. Upload your drawing for a quote.';
+
+const PEM_FAQS = [
+  {
+    question: 'Which titanium grades do you machine for PEM electrolyzer stacks?',
+    answer:
+      'Grade 2 (CP-Ti) is the default for flow-field plates, current collectors and manifold blocks because of its corrosion resistance and machinability. Grade 1 is used where maximum formability or the lowest interstitial content is specified. Grade 5 (Ti-6Al-4V) is used for end plates on high-pressure stacks and for tie rods and fasteners, where tensile strength of 895 MPa or higher is required.',
+  },
+  {
+    question: 'Can you machine flow-field channels into a titanium plate?',
+    answer:
+      'Yes, for the CNC-milled route. We machine parallel, serpentine, interdigitated and lattice flow fields with channel widths typically between 0.5 mm and 2.0 mm and depths between 0.3 mm and 1.5 mm, plus O-ring grooves and dowel holes. This route suits laboratory, pilot and low-volume stacks. For mass production of thin stamped or etched sheet (0.3-1 mm), see our PEM electrolyzer bipolar plates system page.',
+  },
+  {
+    question: 'How do you control warpage on thin flow-field plates?',
+    answer:
+      'Plates between 1.5 mm and 5.0 mm are machined with vacuum fixture support and a symmetric material-removal and stress-relief sequence, so residual stress release does not bow the plate after the second side is cut. Flatness is verified on a CMM before the part leaves the machine shop.',
+  },
+  {
+    question: 'How do you handle burrs on micro-channels?',
+    answer:
+      'Every machined channel edge is deburred and inspected under magnification. A residual burr on a micro-channel can puncture a proton exchange membrane that is only tens of microns thick, which risks hydrogen and oxygen mixing. Parts are then ultrasonically cleaned and packed oil-free.',
+  },
+  {
+    question: 'Do you apply platinum or gold coatings?',
+    answer:
+      'No. We do not apply Pt or Au coatings in-house. We machine, deburr, clean and package the parts, and we work with the coating supplier you designate. We do not publish contact-resistance values for coated parts, because those depend on the coating vendor and process you specify.',
+  },
+  {
+    question: 'What flatness can you hold on end plates?',
+    answer:
+      'Large end plates are machined to a flatness of 0.02 mm to 0.05 mm, depending on plate size and thickness. End-plate deflection under clamping load causes uneven pressure on the membrane electrode assembly, which leads to edge leakage or local overheating.',
+  },
+  {
+    question: 'How do you prevent galling on titanium tie rods and nuts?',
+    answer:
+      'Threads are cut to 6g / 6H and, where the drawing allows, rolled instead of turned to improve fatigue life under thermal cycling. Anti-galling treatments are applied only as specified by the customer, and the treatment must be free of silicon and sulfur, which poison catalysts.',
+  },
+  {
+    question: 'What documentation ships with each lot?',
+    answer:
+      'Every shipment includes EN 10204 3.1 material test certificates with heat and lot traceability, plus dimensional inspection reports. Chemical composition is verified by OES and geometry by CMM.',
+  },
+];
+
+const PARTS_MATRIX = [
+  {
+    part: 'Flow-field plate (CNC milled)',
+    grade: 'Grade 2 (default), Grade 1',
+    spec: 'Plate thickness 1.5-5.0 mm; channel width 0.5-2.0 mm; channel depth 0.3-1.5 mm; O-ring grooves and dowel holes',
+    control: 'Warpage from residual stress release on the second side; burr-free channel edges',
+  },
+  {
+    part: 'End plate',
+    grade: 'Grade 5 when the design calculation requires its strength; Grade 2 thick plate where its mechanical design is sufficient',
+    spec: 'Thickness 15-50 mm; tie-rod through holes; NPT, BSPP or VCR ports; counterbores and sensor holes',
+    control: 'Flatness 0.02-0.05 mm; deep-hole drilling and internal threading without tool seizure',
+  },
+  {
+    part: 'Current collector',
+    grade: 'Grade 2 (higher conductivity than Grade 5, and accepts precious-metal coating)',
+    spec: 'Thick plate with dense port and fastener patterns',
+    control: 'Sealing-face roughness; thread quality in deep holes',
+  },
+  {
+    part: 'Manifold block / integrated flow block',
+    grade: 'Grade 2, Grade 5 for high-pressure bodies',
+    spec: 'Water and gas distribution, pressure-sensor ports and check valves integrated in one block',
+    control: 'Sealing cones (37 degree flare, VCR metal gasket faces) at Ra 0.4 micrometre or better, with no radial tool marks',
+  },
+  {
+    part: 'Tie rods, bolts and nuts',
+    grade: 'Grade 5 (tensile strength 895 MPa or higher)',
+    spec: 'Double-ended fully or partially threaded tie rods, hex flange nuts, socket head cap screws, disc spring washers',
+    control: 'Thread class 6g / 6H; titanium-on-titanium galling; fatigue life under thermal cycling',
+  },
+];
+
+const MATERIAL_TABLE = [
+  {
+    grade: 'Grade 1 (CP-Ti)',
+    href: '/materials/grade-1/',
+    use: 'Flow-field plates where the lowest interstitial content or maximum formability is specified',
+  },
+  {
+    grade: 'Grade 2 (CP-Ti)',
+    href: '/materials/grade-2/',
+    use: 'Flow-field plates, current collectors, manifold blocks and low to medium pressure end plates',
+  },
+  {
+    grade: 'Grade 5 (Ti-6Al-4V)',
+    href: '/materials/grade-5/',
+    use: 'High-pressure end plates, tie rods, bolts and nuts',
+  },
+];
+
+const PROCESS_LINKS = [
+  {
+    name: '7-stage UHP cleanroom wash for hydrogen and fuel-cell components',
+    href: '/products/capabilities/7-stage-uhp-cleanroom-wash-for-hydrogen-fuel-cell-components/',
+  },
+  {
+    name: 'Helium leak testing of hydrogen components',
+    href: '/products/capabilities/helium-leak-testing-of-hydrogen-components-1x10-9-mbarl-s/',
+  },
+  {
+    name: 'Gas chromatography for hydrogen embrittlement certification',
+    href: '/products/capabilities/gas-chromatography-for-hydrogen-embrittlement-certification-h125ppm/',
+  },
+];
+
+const NOT_COVERED = [
+  {
+    title: 'No in-house Pt or Au coating',
+    body: 'We machine, deburr, clean and package. Coating is applied by the supplier you designate, and we coordinate the hand-off so the parts arrive at the coater burr-free and oil-free.',
+  },
+  {
+    title: 'No stamped or etched thin-sheet bipolar plates',
+    body: 'For mass production of 0.3-1 mm sheet flow fields, stamping or chemical etching is the correct route. See the PEM electrolyzer bipolar plates system page for that technology.',
+  },
+  {
+    title: 'No stack, membrane or catalyst design',
+    body: 'We manufacture to your drawing. We do not design stacks, membrane electrode assemblies, membranes or catalyst layers.',
+  },
+  {
+    title: 'No contact-resistance guarantees on coated parts',
+    body: 'Contact resistance depends on the coating vendor, thickness and process. We do not quote a value we cannot measure on your finished part.',
+  },
+];
+
+const RELATED_LINKS = [
+  { name: 'PEM Electrolyzer Bipolar Plates (system node)', href: '/products/systems/pem-electrolyzer-bipolar-plates/' },
+  { name: 'Titanium Components for PEM Electrolyzers (guide)', href: '/blog/titanium-pem-electrolyzer-components/' },
+  { name: 'Energy & Nuclear Infrastructure Titanium Machining', href: '/industries/energy/' },
+  { name: 'Titanium Fuel Cell End Plate', href: '/products/product-entities/titanium-fuel-cell-end-plate/' },
+  { name: 'Titanium Plates & Sheets', href: '/mill-products/plates-sheets/' },
+  { name: 'Titanium Bars & Rods', href: '/mill-products/bars-rods/' },
+  { name: 'Titanium Woven Mesh', href: '/mill-products/mesh/' },
+];
+
+const ROUTE_MATRIX = [
+  {
+    criterion: 'Ideal for',
+    cnc: 'Laboratory, pilot and custom low-volume stacks; thick plates; frequent design revisions',
+    sheet: 'High-volume thin-sheet flow fields where stamping or etching tooling is justified',
+  },
+  {
+    criterion: 'Not suitable for',
+    cnc: 'Mass production of 0.3-1 mm sheet when a panel process is more economical',
+    sheet: 'Thick plates, integrated manifold blocks and structural tie-rod components',
+  },
+  {
+    criterion: 'Tooling',
+    cnc: 'No stamping die; CAM and fixture setup are repeated per revision',
+    sheet: 'Stamping die or etching artwork requires qualification and revision control',
+  },
+  {
+    criterion: 'Procurement check',
+    cnc: 'Confirm channel geometry, flatness, burr-free edges, cleanliness and inspection scope',
+    sheet: 'Confirm sheet specification, coating scope, leak test and panel yield',
+  },
+];
+
+const EVIDENCE_MATRIX = [
+  {
+    requirement: 'Material grade and traceability',
+    basis: 'ASTM B265 for plate/sheet or ASTM B348 for bar, as applicable to the ordered form',
+    release: 'EN 10204 3.1 material test certificate with heat and lot traceability',
+  },
+  {
+    requirement: 'Dimensions, flatness and sealing faces',
+    basis: 'Customer drawing, agreed tolerances and inspection plan',
+    release: 'Dimensional inspection report; CMM report where required by the drawing',
+  },
+  {
+    requirement: 'Thread tolerance class',
+    basis: 'ISO 965-1 where 6g / 6H is specified and applicable to the thread form',
+    release: 'Thread inspection record or dimensional report for the specified characteristics',
+  },
+  {
+    requirement: 'Cleanliness and coating hand-off',
+    basis: 'Customer cleanliness specification and designated coating supplier instructions',
+    release: 'Cleaning record and documented hand-off condition; coating remains outside our scope',
+  },
+];
+
+const RFQ_STEPS = [
+  {
+    title: 'Step 1: Upload the drawing or BOM',
+    body: 'Provide the part drawing, quantity, material grade, operating side and any cleaning, inspection or coating hand-off requirements.',
+  },
+  {
+    title: 'Step 2: Complete the DFM and specification review',
+    body: 'We review machinability, grade selection, tolerances, sealing faces, thread class, burr control and inspection scope against the drawing.',
+  },
+  {
+    title: 'Step 3: Confirm quotation, schedule and production volume',
+    body: 'The quotation confirms price, commercial terms, production volume, inspection scope and the schedule accepted for that RFQ.',
+  },
+  {
+    title: 'Step 4: Manufacture, inspect and release',
+    body: 'Parts are machined, deburred, cleaned and inspected to the agreed plan. The release package follows the requirements confirmed at quotation.',
+  },
+];
+
+// HowTo entity — derived from the same RFQ_STEPS array that renders the visible
+// ordered list, so the schema steps and the on-page steps cannot drift apart.
+// No totalTime is declared: this page does not publish a fixed lead time.
+const pemHowtoItem: HowToItem = {
+  name: 'How to Request a Titanium PEM Electrolyzer Parts Quotation',
+  description:
+    'Four-step B2B workflow for quoting titanium PEM electrolyzer stack components — drawing review, DFM and specification check, quotation confirmation, then manufacture, inspection and release.',
+  steps: RFQ_STEPS.map((step, index) => ({
+    name: step.title.replace(/^Step\s+\d+:\s*/, ''),
+    text: step.body,
+    position: index + 1,
+    url: `${canonicalUrl}#rfq-process`,
+  })),
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  pageType="service-detail"
+  serviceName="Titanium PEM Electrolyzer Parts Manufacturing"
+  serviceDescription={pageDescription}
+  serviceCategory="Custom Titanium PEM Electrolyzer Parts"
+  serviceType="CNC Machined Titanium PEM Stack Components"
+  serviceOfferCatalog={{
+    name: 'Core PEM Stack Machining Capabilities',
+    items: [
+      'CNC milled titanium flow-field plates (Grade 1 / Grade 2)',
+      'Titanium end plates and current collectors (Grade 2 / Grade 5)',
+      'Titanium manifold blocks and high-pressure fluid connections',
+      'Grade 5 tie rods, bolts and nuts to 6g / 6H',
+    ],
+  }}
+  canonicalURL={canonicalUrl}
+  ogImage={`${SITE}/uploads/titanium-cnc-machining-manufacturing-facility.webp`}
+  alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
+  faqItems={PEM_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
+  faqName="Titanium PEM Electrolyzer Parts — Frequently Asked Questions"
+  howtoItem={pemHowtoItem}
+  breadcrumbItems={[
+    { position: 1, name: 'Home', item: `${SITE}/` },
+    { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
+    { position: 3, name: 'Titanium PEM Electrolyzer Parts', item: canonicalUrl },
+  ]}
+>
+  <!-- Breadcrumb -->
+  <nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 py-2 sm:py-4 text-sm">
+        <li class="flex items-center gap-2">
+          <a href="/" class="inline-flex items-center min-h-[40px] text-[var(--text-muted)] transition-colors hover:text-[var(--primary-strong)]">Home</a>
+          <span aria-hidden="true">/</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <a href="/parts/" class="inline-flex items-center min-h-[40px] text-[var(--text-muted)] transition-colors hover:text-[var(--primary-strong)]">Titanium Parts</a>
+          <span aria-hidden="true">/</span>
+        </li>
+        <li>
+          <span class="font-semibold" style="color: var(--theme-text);">Titanium PEM Electrolyzer Parts</span>
+        </li>
+      </ol>
+    </div>
+  </nav>
+
+  <SubpageHero
+    h1="Titanium PEM Electrolyzer Parts — CNC Machined Stack Components"
+    badge="PEM Stack Components"
+    subtitle="We CNC machine titanium flow-field plates, end plates, current collectors, manifold blocks and Grade 5 tie rods for PEM electrolyzer stacks, to your drawing or BOM. Parts ship burr-free, oil-free and with EN 10204 3.1 material traceability."
+    badgeIcon="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"
+    keyMetrics={[
+      { value: 'Grade 1 / 2 / 5', label: 'Titanium grades machined' },
+      { value: '0.02-0.05 mm', label: 'End-plate flatness' },
+      { value: 'EN 10204 3.1', label: 'Material test certificate' },
+    ]}
+    entityChips={undefined}
+  >
+    <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="/rfq/" class="cta-primary flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg bg-theme-primary text-theme-text hover-cta">
+        Upload Drawing or BOM
+      </a>
+      <a href="/parts/" class="cta-secondary flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg border transition-all text-theme-text border-theme-primary/40 hover:border-[var(--primary-strong)] hover:text-[var(--primary-strong)]">
+        All Titanium Parts
+      </a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 mt-6">
+      {['Flow-field plates', 'End plates', 'Current collectors', 'Manifold blocks', 'Tie rods'].map((chip) => (
+        <span
+          class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full"
+          style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); color: var(--primary-strong); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);"
+        >
+          {chip}
+        </span>
+      ))}
+    </div>
+  </SubpageHero>
+
+  <article>
+    <!-- Direct answer -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">
+          Which titanium parts of a PEM electrolyzer are CNC machined?
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <div>
+            <p class="text-base leading-relaxed mb-4 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              In a PEM hydrogen generator, machined titanium parts sit in four places: the stack structure
+              (end plates and tie rods), the current path (current collectors), the flow field (CNC milled
+              flow-field plates), and the high-pressure fluid circuit (manifold blocks, fittings and tube
+              connections). Compared with standard industrial parts, these components are judged on flatness
+              and parallelism, surface roughness on sealing faces, cleanliness (no oil, no cutting-fluid
+              residue, no iron cross-contamination) and full material traceability.
+            </p>
+            <p class="text-base leading-relaxed max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              The CNC-milled flow-field route is the practical choice for laboratory, pilot and custom
+              low-volume stacks, where stamping or etching tooling cannot be justified. For high-volume thin
+              sheet, the stamped or etched route is correct — see
+              <a href="/products/systems/pem-electrolyzer-bipolar-plates/" class="underline">PEM electrolyzer bipolar plates</a>.
+            </p>
+          </div>
+          <figure>
+            <img
+              src="/uploads/cnc-machining-parts.webp"
+              alt="CNC-machined titanium component with an internal serpentine flow channel, drilled ports and a machined mounting face"
+              loading="lazy"
+              decoding="async"
+              width="2848"
+              height="1600"
+              class="w-full h-auto block rounded-xl border border-theme-primary/15"
+            />
+            <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+              Module context — a CNC-machined titanium component with internal flow channels and port
+              holes, representative of the milled flow-field and manifold geometry we machine.
+              Illustrative of capability, not a specific customer drawing.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parts matrix -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">Machined part matrix</h2>
+        <figure class="mb-8">
+          <img
+            src="/uploads/titanium-fabrication-parts.webp"
+            alt="Machined titanium brackets, flanges, spacers and mounting plates produced from plate and bar stock"
+            loading="lazy"
+            decoding="async"
+            width="2848"
+            height="1600"
+            class="w-full h-auto block rounded-xl border border-theme-primary/15"
+          />
+          <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+            Module context — the machined titanium component families this page covers: flow-field
+            plates and current collectors, manifold blocks, end plates and tie-rod sets.
+          </figcaption>
+        </figure>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Machined PEM electrolyzer part matrix by grade, geometry and control point</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Part</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Typical geometry</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Critical control point</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PARTS_MATRIX.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <td class="py-3 pr-4 font-semibold" style="color: var(--theme-text);">{row.part}</td>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.grade}</td>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.spec}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.control}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs mt-4" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          Values are typical ranges for this part family. Final tolerances, roughness and inspection scope
+          are set by your drawing and confirmed in the quotation.
+        </p>
+      </div>
+    </section>
+
+    <!-- Process & quality -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">PEM-specific process and quality control</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">Deburring and cleanliness</h3>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Micro-channel edges are deburred and inspected under magnification, then ultrasonically
+              cleaned. Parts are packed oil-free and free of cutting-fluid residue, with no iron
+              cross-contamination, because metal ions released into deionised water poison the catalyst.
+            </p>
+          </div>
+          <div class="p-6 rounded-xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">Dimensional and material verification</h3>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Geometry is verified on a CMM and chemical composition by OES. Every lot ships with an
+              EN 10204 3.1 material test certificate, so heat, lot and part stay traceable.
+            </p>
+          </div>
+        </div>
+        <figure class="mt-8">
+          <img
+            src="/uploads/blog-titanium-surface-finish-achieving-ra-04um-cover.webp"
+            alt="Contact surface profilometer measuring the roughness of a machined titanium sealing face"
+            loading="lazy"
+            decoding="async"
+            width="2848"
+            height="1600"
+            class="w-full h-auto block rounded-xl border border-theme-primary/15"
+          />
+          <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+            Module context — a contact profilometer check on a machined sealing face. The reading is
+            compared against the Ra limit written into the drawing, for example Ra 0.4 micrometre or
+            better on the manifold sealing cones listed in the part matrix above.
+          </figcaption>
+        </figure>
+        <h3 class="text-lg font-bold mt-8 mb-3" style="color: var(--theme-text);">Related hydrogen capability pages</h3>
+        <ul class="space-y-1">
+          {PROCESS_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="underline text-sm inline-flex items-center min-h-[40px] text-[var(--primary-strong)] hover:opacity-75 transition-opacity">{link.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Material selection -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">Material selection by part</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Titanium grade selection by PEM electrolyzer component</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Where it is used</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MATERIAL_TABLE.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <td class="py-3 pr-4 font-semibold">
+                    <a href={row.href} class="underline inline-flex items-center min-h-[40px] text-[var(--primary-strong)] hover:opacity-75 transition-opacity">{row.grade}</a>
+                  </td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm mt-4" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Stock forms for these grades are available from our mill products range:
+          <a href="/mill-products/plates-sheets/" class="underline">titanium plates and sheets</a>,
+          <a href="/mill-products/bars-rods/" class="underline">titanium bars and rods</a> and
+          <a href="/mill-products/mesh/" class="underline">titanium woven mesh</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Honest positioning -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-2" style="color: var(--theme-text);">What we do not cover</h2>
+        <p class="text-sm mb-6" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Stated plainly, so your sourcing team can qualify us quickly.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {NOT_COVERED.map((item) => (
+            <div class="p-6 rounded-xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">{item.title}</h3>
+              <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Route decision matrix -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3" style="color: var(--theme-text);">CNC-milled or stamped/etched route?</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Use this decision matrix to select the manufacturing route before requesting a quotation. The two routes are complementary rather than interchangeable.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Decision matrix comparing CNC-milled and stamped or etched PEM plate routes</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Criterion</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">CNC-milled titanium parts</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Stamped or etched thin sheet</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ROUTE_MATRIX.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.criterion}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.cnc}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.sheet}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm mt-4" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          For the thin-sheet route, review the
+          <a href="/products/systems/pem-electrolyzer-bipolar-plates/" class="underline">PEM electrolyzer bipolar plates system page</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Claim, basis and release evidence -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3" style="color: var(--theme-text);">Claim, basis and release evidence</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Source: the customer drawing or BOM and the inspection plan agreed at quotation. Reference: the ordered material specification and EN 10204 3.1 certificate format. According to the drawing, final tolerances, roughness, thread class, cleanliness and inspection scope control acceptance.
+        </p>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Supplier: Baoji Boze Metal Products Co., Ltd., titanium machining since 2011. Release acceptance is
+          based on our measurement records for the lot, not on nominal drawing values.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Evidence matrix for PEM titanium part requirements and release documents</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Requirement</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Basis</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Release evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {EVIDENCE_MATRIX.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.requirement}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.basis}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.release}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <blockquote class="mt-6 p-5 rounded-xl border" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            "Final tolerances, roughness and inspection scope are set by your drawing and confirmed in the quotation."
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Capacity and RFQ process -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <h2 class="text-2xl font-bold mb-3" style="color: var(--theme-text);">Capacity, schedule and production volume</h2>
+            <p class="text-sm leading-relaxed mb-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Production volume, machine capacity and schedule are confirmed after reviewing part geometry, quantity, inspection scope, cleaning requirements and any coating hand-off. We do not publish a fixed monthly capacity or lead time because these inputs change the accepted schedule.
+            </p>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Include the required quantity and target delivery window in the RFQ so the quotation can state the production volume and schedule accepted for that order.
+            </p>
+          </div>
+          <div id="rfq-process">
+            <h2 class="text-2xl font-bold mb-3" style="color: var(--theme-text);">RFQ process</h2>
+            <ol class="space-y-3">
+              {RFQ_STEPS.map((step) => (
+                <li class="p-4 rounded-xl border" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <h3 class="text-base font-bold mb-1" style="color: var(--theme-text);">{step.title}</h3>
+                  <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related resources + RFQ -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">Related resources</h2>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1">
+          {RELATED_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="underline text-sm inline-flex items-center min-h-[40px] text-[var(--primary-strong)] hover:opacity-75 transition-opacity">{link.name}</a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-10 p-6 rounded-xl border" style="background-color: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">Send your drawing or BOM</h3>
+          <p class="text-sm leading-relaxed mb-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            Upload the drawing or the part list and we return a DFM review and quotation. Grade, tolerance,
+            roughness, cleaning and certification requirements are confirmed before production starts.
+          </p>
+          <a href="/rfq/" class="cta-primary inline-flex items-center px-5 py-2.5 rounded-lg font-semibold text-sm bg-theme-primary text-theme-text hover-cta">
+            Request a Quote →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">Frequently asked questions</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          {PEM_FAQS.map((f) => (
+            <div class="p-4 rounded-lg border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <details class="group">
+                <summary class="font-semibold cursor-pointer list-none inline-flex items-center gap-2 min-h-[40px] text-[var(--theme-text)]">
+                  <span class="inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-full border text-xs" style="border-color: color-mix(in srgb, var(--theme-primary) 30%, transparent); color: var(--primary-strong);">
+                    <span class="transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  </span>
+                  <span>{f.question}</span>
+                </summary>
+                <p class="text-sm leading-relaxed mt-2 mb-1 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{f.answer}</p>
+              </details>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>
+
+

@@ -303,6 +303,8 @@ export function getNavigation(lang: string): NavItem[] {
           { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/' },
           // 2026-12-07 — dedicated titanium fishing parts vertical (English-only).
           { name: 'Custom Titanium Fishing Parts', href: '/parts/custom-titanium-fishing-parts/' },
+          // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (English-only).
+          { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/' },
           { name: 'Titanium Solutions', href: '/products/' },
           { name: 'Titanium Standard Parts', href: '/standard-parts/' },
           { name: 'Titanium Mill Products', href: '/mill-products/' },
