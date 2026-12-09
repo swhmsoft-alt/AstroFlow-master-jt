@@ -27,7 +27,7 @@
 4. `/industries/energy/` 的 PEM 模块仍为 EN-only；若要覆盖 12 语言，需先补 i18n `t()` key（未做）。
 5. `/products/systems/pem-electrolyzer-bipolar-plates/` 的 JSON-LD schema 现状需复核（本轮只加了反向入站）。
 6. `/industries/energy/` 与 `/products/industries/energy/` 的 canonical 归属需确认（不能靠 301 覆盖）。
-7. `memory-bank/progress.md` `pending` 剩余项：`AXIS-NORM-2026-11-28` 口径规范化收尾（89 M 待提交）、`git push` 状态确认。
+7. `memory-bank/progress.md` `pending` 剩余项：`AXIS-NORM-2026-11-28` 口径规范化收尾（89 M 待提交）。
 8. 部署后 PSI mobile 复测：P75 ≤ 85 / LCP ≤ 2500ms / CLS ≤ 0.1。
 
 ## 当前 system 判定提示

@@ -1,5 +1,24 @@
 # Progress & TODO
 
+## 2026-12-09 — VCS-SYNC (system: infra / three-path)
+
+**Task**: 将工作区全部改动提交并同步到 GitHub `origin/main`。
+
+**Commits**（按 system 边界拆分，避免跨系统串改）
+- `f590c871` feat(parts): add titanium PEM electrolyzer parts landing page —— **three-path**（13 文件）
+- `f2b6f444` chore(media): add PEM electrolyzer parts photography assets —— **media**（4 文件，用户自有资产，仅入库未接入页面）
+- `1d8153c4` chore(tooling): add UI audit script and rule set —— **infra/shared**（5 文件）
+
+**Verification**
+- 分组干跑 `check-system-belonging --ci --paths`：three-path 13 文件 0 violation · media 4 文件 0 violation（工作树整体扫描会因两组并存报 4 条，属预期）。
+- `check-undefined-slugs` 0 issue · `check-session-context --check` OK · `node --check scripts/audit-ui.mjs` OK · package-lock playwright 1.65.2 已锁定。
+- 待提交文件密钥扫描 0 命中（`.kilo/worktrees/` 下的历史硬编码 key 不在跟踪范围内）。
+- `dist/` 产物时间戳（09:49）晚于源码（09:27），构建覆盖当前版本。
+- 临时文件 `_secscan.mjs` / `_msg{1,2,3}.txt` 已删除，`git status --short` 干净。
+
+**Status**: 已 push 至 `origin/main`，`git status -sb` 显示 `main...origin/main` 无差异。**未部署**（部署属 Ops 范围，由用户执行 `npm run deploy:inc`）。
+
+
 ## 2026-12-09 — PEM-PARTS-UI-LAYOUT-COMPACT (system: three-path)
 
 **Task**: 版式压缩 `/parts/titanium-pem-electrolyzer-parts/` —— Direct answer 模块改文左图右，FAQ 改一行两列以减少页面空间。未新增 URL、未改文案、未改 Schema。
