@@ -16,7 +16,7 @@ import { useEffect } from 'react';
 
 interface Props {
   /** Ref to the search input element. May be null on SSR / before mount. */
-  searchInputRef: React.RefObject<HTMLInputElement>;
+  searchInputRef: React.RefObject<HTMLInputElement | null>;
 }
 
 function isTypingTarget(target: EventTarget | null): boolean {

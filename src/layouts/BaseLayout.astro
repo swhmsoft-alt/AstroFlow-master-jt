@@ -143,12 +143,38 @@ interface Props {
    */
   serviceAreaServed?: string | string[];
   /**
+   * Quantitative capability claims forwarded to
+   * `Service.additionalProperty` (PropertyValue rows). Replaces the inline
+   * JSON-LD blocks' NON-EXISTENT `Service.knowsAbout` property.
+   */
+  serviceAdditionalProperty?: { name: string; value: number | string; unitText?: string }[];
+  /**
    * Page-scoped OfferCatalog for the Service entity. Enumerates the core
    * capability lines of a vertical landing page (e.g. the titanium RC parts
    * vertical). The site-wide export catalog stays on the Organization —
    * this is the page-level subset.
    */
-  serviceOfferCatalog?: { name: string; items: { name: string; serviceType: string }[] };
+  serviceOfferCatalog?: { name: string; items: { name: string; serviceType?: string }[] };
+  /**
+   * 2026-12-10 — Schema.org Service.hasCertification.
+   *
+   * Replaces the inline JSON-LD blocks' NON-EXISTENT `hasCredential`
+   * property. schema.org V30.1: `hasCertification` rangeIncludes =
+   * `Certification` only (`EducationalOccupationalCredential` is out of
+   * range), and `Certification` requires `name`.
+   *
+   * No @id is minted for the emitted nodes (handoff D3): they are inline
+   * values on the Service node, not independently addressable entities.
+   */
+  serviceHasCertification?: { name: string; description?: string }[];
+  /**
+   * 2026-12-10 — explicit `WebPage.mainEntity` @id override.
+   *
+   * Used by the author page: blk0 emits the WebPage node, the page owns the
+   * `Person` node, and blk0's WebPage must point at it (the page-level
+   * inline WebPage was removed because it duplicated blk0's `#webpage`).
+   */
+  mainEntityId?: string;
   /**
    * Optional override for the auto-generated JSON-LD BreadcrumbList. When
    * provided, these items replace the auto-derived `breadcrumbRaw` produced
@@ -273,6 +299,8 @@ const {
   serviceAreaServed,
   serviceAdditionalProperty,
   serviceOfferCatalog,
+  serviceHasCertification,
+  mainEntityId,
   breadcrumbItems: breadcrumbItemsOverride,
   serviceHubKey,
   alternateLinks: explicitAlternateLinks,
@@ -311,6 +339,23 @@ const fontFamily = getCssFamily(fontConfig, fallbackFont);
 const gaId = import.meta.env.PUBLIC_GA_ID || '';
 const isProd = import.meta.env.PROD;
 const pageType = detectPageType(canonicalPath, explicitPageType);
+/**
+ * Page types whose graph contains a CollectionPage node. `collectionName` is
+ * auto-defaulted to the page title ONLY for these types; every other page type
+ * must pass `collectionName` explicitly to get a CollectionPage node.
+ * 2026-12-09 — see the schema.ts `industry-detail` branch (Product → Service
+ * migration, decision C3).
+ */
+const COLLECTION_PAGE_TYPES = new Set([
+  'services-hub',
+  'products-hub',
+  'parts-hub',
+  'tools-hub',
+  'blog-index',
+  'case-studies',
+  'standard-parts-hub',
+  'mill-products-hub',
+]);
 const homeLabel = t('blog.breadcrumb.home');
 const breadcrumbRaw = buildBreadcrumbItems(canonicalPath, SEO_CONFIG, siteUrl, currentLang, homeLabel);
 const breadcrumbItems = breadcrumbItemsOverride?.length
@@ -336,8 +381,15 @@ const schemaData = {
   articleDatePublished: pubDate ?? undefined, articleDateModified: articleDateModified ?? undefined, articleImage,
   articleAbout,
   serviceName: resolvedServiceName, serviceDescription: serviceDescription ?? (resolvedServiceName ? description : undefined),
-  serviceCategory, serviceType, serviceAreaServed, serviceAdditionalProperty, serviceOfferCatalog, productName, productDescription: productDescription ?? (productName ? description : undefined), productImage, productCategory,
-  productRfqUrl, productDatePublished: pubDate ?? null, collectionName: collectionName ?? title, collectionDescription, itemCount, items,
+  serviceCategory, serviceType, serviceAreaServed, serviceAdditionalProperty, serviceOfferCatalog, serviceHasCertification, mainEntityId, productName, productDescription: productDescription ?? (productName ? description : undefined), productImage, productCategory,
+  productRfqUrl, productDatePublished: pubDate ?? null,
+  // 2026-12-09 — `collectionName` is only defaulted to the page title for the
+  // hub page types that actually emit a CollectionPage node. Previously it was
+  // defaulted for EVERY page, which made it impossible for a non-hub page
+  // (e.g. the industry detail pages) to opt into a CollectionPage node
+  // without also getting one by accident. Only an explicit `collectionName`
+  // prop now enables the collection branch for other page types.
+  collectionName: collectionName ?? (COLLECTION_PAGE_TYPES.has(pageType) ? title : undefined), collectionDescription, itemCount, items,
   faqItems, faqName,
   howtoItem,
   mentions,

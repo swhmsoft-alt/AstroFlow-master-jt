@@ -24,57 +24,17 @@ const canonicalUrl = 'https://cnc.bozemetal.com/titanium-cnc-machining-manufactu
 // by BaseLayout via buildPageGraph() (pageType="service-detail"). This graph
 // strengthens the ManufacturingPlant (supplier) + capability signals for the
 // "titanium cnc machining manufacturer" entity.
-const supplierSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Service',
-      '@id': `${canonicalUrl}#service`,
-      name: 'Titanium CNC Machining Manufacturing',
-      serviceType: 'CNC Machining Manufacturer',
-      provider: {
-        '@type': 'ManufacturingPlant',
-        '@id': 'https://www.bozemetal.com/#organization',
-        name: 'Baoji Boze Metal Products Co., Ltd.',
-        url: 'https://www.bozemetal.com',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Baoji',
-          addressRegion: 'Shaanxi',
-          addressCountry: 'CN',
-        },
-      },
-      description:
-        'AS9100D-certified titanium CNC machining manufacturer producing precision aerospace and medical components from Grade 5 Ti-6Al-4V, Grade 2, and Grade 23 alloys with tolerances to ±0.005 mm to ±0.05 mm.',
-      areaServed: 'Worldwide',
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Titanium CNC Machining Capabilities',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: '3/4/5-Axis Titanium Milling & Turning',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Aerospace & Medical Titanium Components',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Wire EDM & Precision Inspection',
-            },
-          },
-        ],
-      },
-    },
+// F3 (2026-12-10) — the page-level inline JSON-LD block was REMOVED.
+// BaseLayout's blk0 (buildPageGraph → buildService) already emits the
+// `#service` node with the same @id, so the inline copy was a duplicate
+// definition. The page-scoped OfferCatalog now travels through
+// BaseLayout's `serviceOfferCatalog` prop.
+const offerCatalog = {
+  name: 'Titanium CNC Machining Capabilities',
+  items: [
+    { name: '3/4/5-Axis Titanium Milling & Turning' },
+    { name: 'Aerospace & Medical Titanium Components' },
+    { name: 'Wire EDM & Precision Inspection' },
   ],
 };
 
@@ -112,11 +72,12 @@ const materials = [
   canonicalURL={canonicalUrl}
   pageType="service-detail"
   serviceName="Titanium CNC Machining Manufacturing"
+  serviceDescription="AS9100D-certified titanium CNC machining manufacturer producing precision aerospace and medical components from Grade 5 Ti-6Al-4V, Grade 2, and Grade 23 alloys with tolerances to ±0.005 mm to ±0.05 mm."
   serviceCategory="CNC Machining Manufacturer"
+  serviceType="CNC Machining Manufacturer"
+  serviceOfferCatalog={offerCatalog}
   alternateLinks={[{ lang: 'en', href: '/titanium-cnc-machining-manufacturer/' }]}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(supplierSchema)} />
-
   <!-- ================= Hero ================= -->
   <SubpageHero
     h1="Titanium CNC Machining Manufacturer"

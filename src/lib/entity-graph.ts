@@ -54,7 +54,14 @@ export interface EntityRecord {
 }
 
 const CATEGORY_TYPE: Record<string, string> = {
-  product: 'Product',
+  // 2026-12-09 — Product → Service migration. The site is a B2B export +
+  // made-to-order machining business: there is no retail price, no stock SKU
+  // and no consumer review, so a schema.org `Product` entity is a semantic
+  // error and makes GSC run the retail product-enhancement check on every
+  // page that mentions the entity. The `product` category is therefore
+  // typed `Service` (the procurement / manufacturing service the entity
+  // stands for). No legacy `#product` fragment is kept.
+  product: 'Service',
   service: 'Service',
   process: 'Service',
   material: 'DefinedTerm',
@@ -87,7 +94,7 @@ function loadRegistry(): EntityRecord[] {
     console.warn(`[entity-graph] Failed to parse entity-registry.json: ${(err as Error).message}`);
     _cache = [];
   }
-  return _cache;
+  return _cache ?? [];
 }
 
 /** 瀵搫鍩楅梽鎰扳偓鐕傜窗閸?schema 濞撳弶鐓嬬仦鍌欑瑝鎼存柨寮芥径宥嗙缂傛挸鐡ㄩ妴鍌滄晸娴溠勭€鐑樻埂闂?registry 閺勵垰褰х拠鑽ゆ畱閵?*/

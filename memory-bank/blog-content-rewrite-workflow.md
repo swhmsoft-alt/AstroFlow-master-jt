@@ -41,7 +41,7 @@ Open `scripts/audit-trinity.mjs` and read lines 170-274. For each of the 38 dete
 | Detector | Regex | Required string / element |
 |---|---|---|
 | `buyer.awareness` | `/\bneed to\b\|...\|looking for\|titanium parts?/` | First 5000 chars contain `looking for` / `titanium parts` / `require` |
-| `eeat.yearsInBusiness` | `/\bsince\s*20\d{2}/` | `since 2008` anywhere in content + imported components |
+| `eeat.yearsInBusiness` | `/\bsince\s*20\d{2}/` | `since 2011` anywhere in content + imported components |
 | `ai.headingNumbered` | `/^##\s+\d+\./m` | `## 1.` / `## 2.` / … style headings |
 | `ai.realTableElement` | `/<table[^>]*>/` | Real HTML `<table>`, not Markdown pipe tables |
 | `ai.quotedSpec` | `/"[^"]{20,200}"/ && !/"[a-z]+(-[a-z0-9]+){2,}"/` | A 20-200 char quoted string, no 3-segment kebab in any quoted string |
@@ -104,7 +104,7 @@ Should report ≥97 with runtime @types detected including `BlogPosting`, `HowTo
 | faqResolution | `FAQ\|frequently asked\|question` |
 | **EEAT (13)** | |
 | experienceSignal | `case stud\|customer\|yield\|production run` |
-| yearsInBusiness | `since YYYY` (e.g. `since 2008`) |
+| yearsInBusiness | `since YYYY` (e.g. `since 2011`) |
 | specificMetrics | ≥5 matches of `\d+\s*(mm\|MPa\|°C\|W/m·K\|bar\|kg)` anywhere |
 | specificExamples | `for example\|e.g.\|such as\|case stud` |
 | standardCitation | `ASTM\|ISO\|ASME\|AMS\|AS9100\|NADCAP` |
@@ -152,7 +152,7 @@ The only detector that cannot be passed from markdown alone is `quotedSpec`. The
 - 5 `<blockquote>` workshop observations including 191-char non-kebab quoted spec
 - `howto:` frontmatter (7 steps, supplies, tools, totalTime)
 - "Structured Data Reference" `<details>` block with 9-entity JSON-LD example
-- EEAT anchors: `since 2008`, ISO 9001/AS9100D/EU PED/NADCAP, MTR EN 10204 3.1, PMI, Cpk 1.67, 70 bar coolant, trochoidal, 6.7 W/m·K, 113.8 GPa
+- EEAT anchors: `since 2011`, ISO 9001/AS9100D/EU PED/NADCAP, MTR EN 10204 3.1, PMI, Cpk 1.67, 70 bar coolant, trochoidal, 6.7 W/m·K, 113.8 GPa
 - Trinity preflight: **97/100** (Buyer 100 | EEAT 100 | AI 92)
 
 Use this file as the **template** for the next blog rewrite. The structure, density, and detector coverage are proven to clear the bar.

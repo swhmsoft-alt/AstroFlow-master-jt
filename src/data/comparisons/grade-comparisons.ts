@@ -11,8 +11,15 @@
 export interface ComparisonColumn {
   /** Visible column header (e.g. 'Grade 5 (Ti-6Al-4V)'). */
   name: string;
-  /** schema.org @id of the Product entity this column represents. */
-  productId: string;
+  /**
+   * schema.org @id of the entity this column represents.
+   *
+   * 2026-12-09 — renamed from `productId` to `entityId`: the compared
+   * entities are material grades modelled as registry entities
+   * (`DefinedTerm`), not schema.org `Product`. The old `#product` fragment
+   * pointed at a node no page emitted (dangling reference).
+   */
+  entityId: string;
   /** Canonical page URL (used for visible link in the header cell). */
   url: string;
   /** Visible clickable label shown in the header. */
@@ -46,13 +53,13 @@ export const GRADE_5_VS_23: ComparisonTableSeed = {
   columns: [
     {
       name: 'Grade 5 (Ti-6Al-4V)',
-      productId: `${SITEROOT}/materials/grade-5/#product`,
+      entityId: 'https://www.bozemetal.com/materials/grade-5/#entity',
       url: `${SITEROOT}/materials/grade-5/`,
       linkLabel: 'Grade 5 (Ti-6Al-4V)',
     },
     {
       name: 'Grade 23 (Ti-6Al-4V ELI)',
-      productId: `${SITEROOT}/materials/grade-23/#product`,
+      entityId: 'https://www.bozemetal.com/materials/grade-23/#entity',
       url: `${SITEROOT}/materials/grade-23/`,
       linkLabel: 'Grade 23 (Ti-6Al-4V ELI)',
     },
@@ -77,7 +84,7 @@ export function toComparisonList(seed: ComparisonTableSeed, pageUrl: string) {
     name: seed.name,
     description: seed.description,
     items: seed.columns.map((c) => ({
-      '@id': c.productId,
+      '@id': c.entityId,
       name: c.linkLabel,
     })),
     criteria: seed.rows.map((r) => ({

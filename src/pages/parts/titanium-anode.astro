@@ -19,19 +19,16 @@ const t = useTranslations(currentLang);
 const SITE = 'https://cnc.bozemetal.com';
 const canonicalUrl = `${SITE}/parts/${d.slug}/`;
 
+// F3 (2026-12-10) — the inline `Service` node was REMOVED: BaseLayout's blk0
+// (buildPageGraph → case 'part-detail' → buildService) already emits
+// `${canonicalUrl}#service`, so the inline copy was a duplicate definition.
+// The inline `provider` also pointed at the Manufacturing Center, which the
+// project explicitly forbids as the provider of products/services — blk0 uses
+// the Organization instead. The `#faq` node below is KEPT because blk0 does
+// not emit a FAQPage for this page (no `faqItems` prop is passed).
 const supplementarySchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Service',
-      '@id': `${canonicalUrl}#service`,
-      name: d.heroH1,
-      serviceType: 'Custom Titanium Anode Manufacturing',
-      description: d.metaDescription,
-      provider: { '@id': `${SITE}/#manufacturing-center` },
-      areaServed: 'Worldwide',
-      url: canonicalUrl,
-    },
     {
       '@type': 'FAQPage',
       '@id': `${canonicalUrl}#faq`,

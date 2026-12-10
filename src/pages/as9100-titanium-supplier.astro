@@ -23,38 +23,20 @@ const canonicalUrl = 'https://cnc.bozemetal.com/as9100-titanium-supplier/';
 // Organization / WebSite / WebPage / BreadcrumbList / Service are auto-generated
 // by BaseLayout via buildPageGraph() (pageType="service-detail"). This graph adds
 // the AS9100D Certification credential + supplier capability signals.
-const supplierSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Service',
-      '@id': `${canonicalUrl}#service`,
-      name: 'AS9100D Certified Titanium CNC Machining',
-      serviceType: 'Aerospace Titanium Machining',
-      provider: {
-        '@type': 'ManufacturingPlant',
-        '@id': 'https://www.bozemetal.com/#organization',
-        name: 'Baoji Boze Metal Products Co., Ltd.',
-        url: 'https://www.bozemetal.com',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Baoji',
-          addressRegion: 'Shaanxi',
-          addressCountry: 'CN',
-        },
-      },
-      description:
-        'AS9100D-certified titanium CNC machining supplier producing aerospace components with documented quality management, heat-level material traceability, CMM inspection, and first article documentation.',
-      areaServed: 'Worldwide',
-      hasCredential: {
-        '@type': 'EducationalOccupationalCredential',
-        name: 'AS9100D Aerospace Quality Management System Certification',
-        description:
-          'Quality management system certification covering design, development, production, and delivery of aerospace titanium components.',
-      },
-    },
-  ],
-};
+// F3 (2026-12-10) — the page-level inline JSON-LD block was REMOVED.
+// BaseLayout's blk0 (buildPageGraph → buildService) already emits the
+// `#service` node with the same @id, so the inline copy was a duplicate
+// definition. The inline block also used `hasCredential`, which is NOT a
+// schema.org `Service` property; it now travels as the legal
+// `hasCertification` (rangeIncludes = Certification) via
+// BaseLayout's `serviceHasCertification` prop.
+const certifications = [
+  {
+    name: 'AS9100D Aerospace Quality Management System Certification',
+    description:
+      'Quality management system certification covering design, development, production, and delivery of aerospace titanium components.',
+  },
+];
 
 // ── AS9100D scope points ──
 const as9100Scope = [
@@ -79,10 +61,12 @@ const evidenceDocs = [
   canonicalURL={canonicalUrl}
   pageType="service-detail"
   serviceName="AS9100D Certified Titanium CNC Machining"
+  serviceDescription="AS9100D-certified titanium CNC machining supplier producing aerospace components with documented quality management, heat-level material traceability, CMM inspection, and first article documentation."
   serviceCategory="Aerospace Titanium Machining"
+  serviceType="Aerospace Titanium Machining"
+  serviceHasCertification={certifications}
   alternateLinks={[{ lang: 'en', href: '/as9100-titanium-supplier/' }]}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(supplierSchema)} />
 
   <!-- ================= Hero ================= -->
   <SubpageHero

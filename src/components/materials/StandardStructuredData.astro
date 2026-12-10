@@ -8,18 +8,16 @@ export interface Props {
 }
 
 const { standard, lang, canonicalURL } = Astro.props;
-const brandId = 'https://www.bozemetal.com/#brand-boze-cnc-ti';
-const brandName = 'BOZE CNC Ti';
-const orgUrl = 'https://www.bozemetal.com';
-const imageUrl = 'https://cnc.bozemetal.com/uploads/boze-tmc-og-en.png';
+// D8 (schema audit 2026-12-10): publisher URLs must point at the domain that
+// actually serves these pages (cnc.bozemetal.com), not www.bozemetal.com -
+// the old values pointed at a different origin.
+const orgId = 'https://www.bozemetal.com/#organization';
+const imageUrl = 'https://cnc.bozemetal.com/uploads/boze-tmc-og-en.webp';
 const currentDate = new Date().toISOString().split('T')[0];
 
-// Build breadcrumb items
-const breadcrumbItems = [
-  { name: 'Home', url: orgUrl },
-  { name: 'Materials', url: `${orgUrl}/materials/` },
-  { name: standard.name, url: canonicalURL.href },
-];
+// F3 (2026-12-10) — the component-side BreadcrumbList was REMOVED (blk0 in
+// BaseLayout is the single breadcrumb authority), so the local breadcrumb item
+// list is no longer needed.
 
 // Build FAQ structured data
 const faqItems = standard.faqs.map((faq, i) => ({
@@ -41,23 +39,23 @@ const faqItems = standard.faqs.map((faq, i) => ({
       headline: standard.pageTitle,
       description: standard.metaDescription,
       name: `${standard.name} Titanium Precision CNC Machining Services`,
-      author: {
-        '@type': 'Organization',
-        '@id': brandId,
-        name: brandName,
-      },
-      publisher: {
-        '@type': 'Organization',
-        '@id': brandId,
-        name: brandName,
-        url: orgUrl,
-      },
+      // F4 (schema audit 2026-12-10): the author/publisher used to inline
+      // `'@type': 'Organization'` on the BOZE CNC Ti Brand @id, which made the
+      // same @id carry two conflicting types (Brand + Organization) on 406
+      // pages. Both now point at the canonical legal-entity node, whose type
+      // (Corporation) is set once in src/lib/schema.ts.
+      author: { '@id': orgId },
+      publisher: { '@id': orgId },
       image: imageUrl,
       datePublished: currentDate,
       dateModified: currentDate,
       mainEntityOfPage: {
         '@type': 'WebPage',
-        '@id': canonicalURL.href,
+        // F3 (2026-12-10) — must point at the WebPage node blk0 emits
+        // (`${pageUrl}#webpage`), NOT at the bare page URL (dangling ref).
+        // `canonicalURL` is the very same URL object the page passes to
+        // BaseLayout's canonicalURL prop, so both sides stay byte-identical.
+        '@id': canonicalURL.href + '#webpage',
       },
       about: {
         '@type': 'Thing',
@@ -66,16 +64,10 @@ const faqItems = standard.faqs.map((faq, i) => ({
       },
       keywords: standard.industries.join(', '),
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': canonicalURL.href + '#breadcrumb',
-      itemListElement: breadcrumbItems.map((item, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        name: item.name,
-        item: item.url,
-      })),
-    },
+    // F3 (2026-12-10) — the component-side BreadcrumbList was REMOVED.
+    // BaseLayout's blk0 (buildPageGraph → buildBreadcrumbList) already emits
+    // `${pageUrl}#breadcrumb` for every page, so the component's own node
+    // produced a DUPLICATE @id on all materials standard pages.
     // Phase 2C (2026-09-12) — Product entity removed from materials standard pages.
     // Same rationale as GradeStructuredData.astro: materials standards are
     // technical specifications, not retail products. The TechArticle above is

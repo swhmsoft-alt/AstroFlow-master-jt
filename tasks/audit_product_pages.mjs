@@ -2,22 +2,24 @@
  * tasks/audit_product_pages.mjs — Phase 0 audit
  *
  * Scans all dist/index.html files and reports every page that declares
- * the schema.org Product type. Output: tasks/audit-report.json plus
- * a stdout summary.
+ * the schema.org Product type (or any Product-family type).
+ * Output: tasks/audit-report.json plus a stdout summary.
+ *
+ * 2026-12-09 — Product → Service migration:
+ *   The site is a B2B export / made-to-order machining business with no
+ *   public price, no SKU and no consumer reviews. schema.org `Product` is
+ *   therefore semantically wrong and triggers the GSC retail product
+ *   enhancement check. All product-like entities were migrated to `Service`.
+ *   This script is now a REGRESSION GATE: it must report ZERO Product
+ *   entities across the whole build. Any hit = migration residue.
  *
  * Purpose:
- *   1. Inventory all pages that emit Product structured data. We expect:
- *      services hub, products/titanium-cnc-parts legacy detail, and
- *      the 260 product-entity pages.
- *   2. For each Product entity, capture:
- *        - url, id, name, category, manufacturer id, brand id
- *        - offers availability, url, price, priceCurrency, seller id
- *        - presence of review and aggregateRating
- *   3. Flag B2B-RFQ signals vs retail signals so we can decide per-page:
- *        - KEEP_AS_IS_B2B   — legit B2B product detail
- *        - KEEP_WITH_GUARDS — needs businessModel anchor
- *        - REMOVE_ENTITY    — wrong page type (should be Service)
- *        - NEEDS_REVIEW     — ambiguous
+ *   1. Assert no page emits Product / ProductGroup / IndividualProduct /
+ *      ProductModel any more (expected count: 0).
+ *   2. Inventory the `Service` entities that replaced them, capturing:
+ *        - url, id, name, category, serviceType
+ *        - presence of offers / aggregateRating / review (must all be absent)
+ *   3. Report the residual-P offenders so they can be fixed immediately.
  */
 
 import fs from 'fs';
@@ -62,35 +64,26 @@ function classifyPage(relPath) {
   return 'other';
 }
 
-function analyzeProduct(product) {
-  const offers = Array.isArray(product.offers)
-    ? product.offers[0]
-    : product.offers;
+const PRODUCT_FAMILY = new Set(['Product', 'ProductGroup', 'IndividualProduct', 'ProductModel']);
+
+function analyzeService(entity) {
+  const offers = Array.isArray(entity.offers) ? entity.offers[0] : entity.offers;
   const signals = {
     hasOffer: Boolean(offers),
-    hasPrice: offers ? (offers.price != null || (offers.priceSpecification && offers.priceSpecification.price != null)) : false,
-    hasCurrency: offers ? (offers.priceCurrency != null || (offers.priceSpecification && offers.priceSpecification.priceCurrency != null)) : false,
     availability: offers ? offers.availability : null,
-    hasRfqUrl: offers ? /\/(rfq|quote|request-quote|contact)\/?/i.test(offers.url || '') : false,
-    hasReview: Array.isArray(product.review) ? product.review.length > 0 : Boolean(product.review),
-    hasAggregateRating: Boolean(product.aggregateRating),
-    category: product.category || null,
-    manufacturerId: product.manufacturer ? product.manufacturer['@id'] : null,
-    brandId: product.brand ? product.brand['@id'] : null,
+    hasReview: Array.isArray(entity.review) ? entity.review.length > 0 : Boolean(entity.review),
+    hasAggregateRating: Boolean(entity.aggregateRating),
+    serviceType: entity.serviceType || entity['@type'] || null,
+    category: entity.category || null,
+    manufacturerId: entity.manufacturer ? entity.manufacturer['@id'] : null,
+    brandId: entity.brand ? entity.brand['@id'] : null,
   };
-
+  // B2B make-to-order: a Service must never carry retail-only fields.
   let verdict;
-  if (signals.hasRfqUrl && !signals.hasPrice && signals.availability && signals.availability.endsWith('MadeToOrder')) {
-    verdict = 'KEEP_AS_IS_B2B';
-  } else if (signals.hasRfqUrl) {
-    verdict = 'KEEP_WITH_GUARDS';
-  } else if (signals.hasPrice && signals.hasCurrency) {
-    verdict = 'KEEP_RETAIL';
-  } else if (!signals.hasOffer) {
-    verdict = 'REMOVE_OFFER_OR_KEEP';
-  } else {
-    verdict = 'NEEDS_REVIEW';
-  }
+  if (signals.hasOffer) verdict = 'FAIL_OFFERS_ON_SERVICE';
+  else if (signals.hasAggregateRating) verdict = 'FAIL_AGGREGATE_RATING';
+  else if (signals.hasReview) verdict = 'FAIL_REVIEW';
+  else verdict = 'OK_SERVICE';
   return Object.assign({}, signals, { verdict });
 }
 
@@ -99,41 +92,56 @@ const report = {
   generatedAt: new Date().toISOString(),
   totalHtmlPages: files.length,
   pagesWithProduct: 0,
-  byVerdict: { KEEP_AS_IS_B2B: 0, KEEP_WITH_GUARDS: 0, KEEP_RETAIL: 0, REMOVE_OFFER_OR_KEEP: 0, NEEDS_REVIEW: 0 },
+  serviceEntities: 0,
+  byVerdict: { OK_SERVICE: 0, FAIL_OFFERS_ON_SERVICE: 0, FAIL_AGGREGATE_RATING: 0, FAIL_REVIEW: 0 },
   byPageType: {},
   details: [],
+  residualProduct: [],
 };
 
 for (const f of files) {
   const html = fs.readFileSync(f, 'utf8');
   const graph = parseAllLdJson(html);
-  const products = graph.filter(function (e) { return e['@type'] === 'Product'; });
-  if (products.length === 0) continue;
-
   const rel = path.relative(DIST, f).replace(/\\/g, '/');
   const pageUrl = 'https://cnc.bozemetal.com/' + (rel === 'index.html' ? '' : rel.replace('index.html', ''));
   const pageType = classifyPage(rel);
 
-  for (const product of products) {
-    report.pagesWithProduct++;
-    const analysis = analyzeProduct(product);
+  // 残留 Product 检测（迁移门禁）
+  for (const e of graph) {
+    const t = e['@type'];
+    const types = Array.isArray(t) ? t : [t];
+    for (const one of types) {
+      if (PRODUCT_FAMILY.has(String(one))) {
+        report.pagesWithProduct++;
+        report.residualProduct.push({ page: rel, pageType: pageType, '@type': one, '@id': e['@id'] || null, name: e.name || null });
+      }
+    }
+  }
+
+  const services = graph.filter(function (e) { return e['@type'] === 'Service'; });
+  if (services.length === 0) continue;
+
+  for (const svc of services) {
+    report.serviceEntities++;
+    const analysis = analyzeService(svc);
     report.byVerdict[analysis.verdict] = (report.byVerdict[analysis.verdict] || 0) + 1;
     report.byPageType[pageType] = (report.byPageType[pageType] || 0) + 1;
     report.details.push(Object.assign({
       page: rel,
       pageType: pageType,
       pageUrl: pageUrl,
-      productId: product['@id'] || null,
-      productName: product.name || null,
+      entityId: svc['@id'] || null,
+      entityName: svc.name || null,
     }, analysis));
   }
 }
 
 fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2));
 
-console.log('=== Phase 0 Audit: Product Schema Coverage ===');
+console.log('=== Product → Service Migration Audit ===');
 console.log('Total HTML pages scanned: ' + report.totalHtmlPages);
-console.log('Pages with Product:       ' + report.pagesWithProduct);
+console.log('Service entities:         ' + report.serviceEntities);
+console.log('Residual Product nodes:   ' + report.pagesWithProduct + (report.pagesWithProduct === 0 ? '  ✓ PASS' : '  ✗ FAIL'));
 console.log('');
 console.log('By page type:');
 const byPageTypeSorted = Object.entries(report.byPageType).sort(function (a, b) { return b[1] - a[1]; });
@@ -149,16 +157,30 @@ for (const entry of byVerdictSorted) {
 console.log('');
 console.log('Detailed report written to: ' + REPORT_PATH);
 
-const suspicious = report.details.filter(function (d) {
-  return d.pageType === 'services-hub'
-    || d.pageType === 'products-hub'
-    || d.verdict === 'NEEDS_REVIEW'
-    || d.verdict === 'REMOVE_OFFER_OR_KEEP';
-});
-if (suspicious.length) {
+const failing = report.details.filter(function (d) { return d.verdict !== 'OK_SERVICE'; });
+if (failing.length) {
   console.log('');
-  console.log('=== Suspicious cases (require manual decision) ===');
-  for (const s of suspicious) {
-    console.log('  [' + s.pageType + '] ' + s.page + ' -> ' + s.productName + ' (verdict: ' + s.verdict + ')');
+  console.log('=== Service nodes carrying retail-only fields (FAIL) ===');
+  for (const s of failing) {
+    console.log('  [' + s.pageType + '] ' + s.page + ' -> ' + s.entityName + ' (verdict: ' + s.verdict + ')');
   }
 }
+
+if (report.pagesWithProduct > 0) {
+  console.log('');
+  console.log('=== Residual Product entities (must be 0) ===');
+  for (const r of report.residualProduct.slice(0, 50)) {
+    console.log('  [' + r['@type'] + '] ' + r.page + ' -> ' + (r.name || r['@id']));
+  }
+  if (report.residualProduct.length > 50) console.log('  ... and ' + (report.residualProduct.length - 50) + ' more');
+  console.log('');
+  console.log('FAIL: Product → Service migration residue found.');
+  process.exit(1);
+}
+if (failing.length) {
+  console.log('');
+  console.log('FAIL: Service nodes carry retail-only fields.');
+  process.exit(1);
+}
+console.log('');
+console.log('PASS: zero residual Product entities; all Service nodes are B2B-clean.');

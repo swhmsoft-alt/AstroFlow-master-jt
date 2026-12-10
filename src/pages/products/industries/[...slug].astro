@@ -32,9 +32,32 @@ for (const e of allEntities) {
 }
 const seoTitle = data.seoTitle || `${data.title} Titanium Components | Industry Overview | Boze Titanium Manufacturing Center`;
 const seoDesc = data.seoDescription || `${data.description} Explore our titanium manufacturing capabilities for the ${data.title} industry.`;
+
+// 2026-12-09 — Product → Service migration (decision C3): the Industry →
+// Systems → Parts hierarchy is now expressed by the single schema authority
+// (schema.ts, `industry-detail` branch → CollectionPage + ItemList) instead
+// of a hand-written inline JSON-LD block with `Product`/`hasVariant` nodes.
+const industrySystems = allSystems.map((s) => ({
+  name: `${s.data.emoji ? `${s.data.emoji} ` : ''}${s.data.title}`,
+  url: `/products/systems/${s.data?.slug || s.slug || s.id?.replace('.json', '') || ''}/`,
+}));
+const industryServiceName = `${data.title} Titanium Component Manufacturing`;
+const industryServiceDescription = `Design-engineered and production-machined ${data.title.toLowerCase()} titanium components — CNC milling and turning, 3/4/5-axis machining, forming, fabrication, additive manufacturing and surface treatment, delivered with EN 10204 3.1 material certification and AS9100D quality control.`;
 ---
 
-<BaseLayout title={seoTitle} description={seoDesc} mentions={mentionsForIndustry(data as Record<string, any>)}>
+<BaseLayout
+  title={seoTitle}
+  description={seoDesc}
+  pageType="industry-detail"
+  collectionName={`${data.title} Titanium Components`}
+  collectionDescription={data.description}
+  itemCount={allSystems.length}
+  items={industrySystems}
+  serviceName={industryServiceName}
+  serviceDescription={industryServiceDescription}
+  serviceCategory={data.title}
+  mentions={mentionsForIndustry(data as Record<string, any>)}
+>
   <nav class="border-b" style="background: var(--theme-surface);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <ol class="flex items-center space-x-2 py-4 text-sm">
@@ -116,10 +139,9 @@ const seoDesc = data.seoDescription || `${data.description} Explore our titanium
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h3 class="text-lg font-bold mb-6 text-center" style="color: var(--theme-text);">Knowledge Graph</h3>
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
-        <div class="block p-4 rounded-xl border text-center" itemscope itemtype="https://schema.org/Product" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
-          <p class="text-sm font-semibold" style="color: var(--theme-text);" itemprop="name">{data.title}</p>
+        <div class="block p-4 rounded-xl border text-center" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+          <p class="text-sm font-semibold" style="color: var(--theme-text);">{data.title}</p>
           <p class="text-xs mt-1" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">Industry</p>
-          <meta itemprop="numberOfItems" content="{allSystems.length}" />
         </div>
         <a href="/products/systems/" class="block p-4 rounded-xl border text-center" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
           <p class="text-sm font-semibold" style="color: var(--theme-text);">🗄️ Systems</p>
@@ -136,26 +158,4 @@ const seoDesc = data.seoDescription || `${data.description} Explore our titanium
       </div>
     </div>
   </section>
-
-  <!-- JSON-LD: Semantic Industry → Systems → Components hierarchy -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": `${data.title} Titanium Components`,
-    "description": data.description,
-    "about": { "@type": "Thing", "name": `Titanium ${data.title}` },
-    "hasPart": allSystems.map(s => ({
-      "@type": "Product",
-      "name": s.data.title,
-      "description": s.data.description,
-      "category": data.title,
-      "hasVariant": (entitiesBySystem[s.data.title] || []).map(e => ({
-        "@type": "Product",
-        "name": e.data.title,
-        "description": e.data.function,
-        "category": s.data.title,
-        "material": e.data.material
-      }))
-    }))
-  })} />
 </BaseLayout>

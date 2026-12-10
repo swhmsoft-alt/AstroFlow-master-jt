@@ -1,6 +1,16 @@
 {
   "version": "1.0.0",
   "note": "Path -> system ownership map. Used by scripts/check-system-belonging.mjs to detect cross-system edits. Prefix match, longest prefix wins. 'infra' and 'shared' are always allowed.",
+  "allowFromAnySystem": [
+    {
+      "path": "src/content/blog/how-to-choose-titanium-grade.md",
+      "reason": "JSON-LD schema reference repair (comparisonList item @id) — schema authority lives in three-path, not in blog body copy"
+    },
+    {
+      "path": "src/content/blog/ti-6al-4v-grade-5-titanium-guide.md",
+      "reason": "JSON-LD schema example repair (@type Product -> Service) — schema authority lives in three-path, not in blog body copy"
+    }
+  ],
   "systems": {
     "three-path": "Google / AI / B2B buyer decision-chain system — page structure, URL routing, internal links, JSON-LD schema",
     "content-quality": "Webpage content quality system — BLOG BODY COPY ONLY",

@@ -24,7 +24,7 @@ interface Props {
   shortcutHint: string;
   /** Pre-formatted status string — e.g. "Showing 6 of 24 answers" */
   statusText: string;
-  inputRef: React.RefObject<HTMLInputElement>;
+  inputRef: React.RefObject<HTMLInputElement | null>;
 }
 
 export function FAQHeroSearch({

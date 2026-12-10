@@ -97,6 +97,11 @@ for (const p of PAGES) {
     const page = graph.find(e => e['@type'] === 'WebPage');
     const breadcrumb = graph.find(e => e['@type'] === 'BreadcrumbList');
     const product = graph.find(e => e['@type'] === 'Product');
+    // 2026-12-09 — Product → Service migration. The site-level entity for a
+    // part / equipment / capability page is now a `Service` (part-supply or
+    // machining-capability service), never a schema.org `Product`.
+    const service = graph.find(e => e['@type'] === 'Service');
+    const partService = graph.find(e => String(e['@id'] || '').endsWith('#part'));
     const howto = graph.find(e => e['@type'] === 'HowTo');
 
     console.log(`\n=== ${p.name} ===`);
@@ -122,6 +127,25 @@ for (const p of PAGES) {
     //     2. IF an Offer ever appears (real numeric price published later),
     //        it must be complete — price AND priceCurrency together, plus a
     //        schema.org availability enum — otherwise it is a FAIL.
+    // 2026-12-09 — 全站 Product → Service 迁移后，任何页面上出现
+    // schema.org `Product` 都是迁移残留 → 直接 FAIL。
+    if (product) {
+      console.log(`  FAIL: 页面仍存在 "Product" 实体（Product → Service 迁移残留）`);
+      pageOk = false;
+    }
+    // Service 节点必须保持 B2B 语义：不得有 offers / aggregateRating / review
+    // （无公开标价、无真实评分数据，补齐即伪造）。
+    for (const svc of graph.filter(e => e['@type'] === 'Service')) {
+      if (svc['offers'] != null) { console.log(`  FAIL: Service 节点携带 offers`); pageOk = false; }
+      if (svc['aggregateRating'] != null) { console.log(`  FAIL: Service 节点携带 aggregateRating`); pageOk = false; }
+      if (svc['review'] != null) { console.log(`  FAIL: Service 节点携带 review`); pageOk = false; }
+    }
+    if (service) {
+      console.log(`  Service: ${service['@id'] || '(no @id)'} · offers=${service['offers'] ?? 'absent'}`);
+    }
+    if (partService) {
+      console.log(`  Part node: ${partService['@id']}`);
+    }
     if (product) {
       const offers = product['offers'];
       if (offers == null) {

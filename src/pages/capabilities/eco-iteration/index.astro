@@ -33,19 +33,12 @@ const landingSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'ManufacturingService',
+      '@type': 'Service',
       '@id': `${canonicalUrl}#manufacturing-service`,
       name: 'ECO-Controlled Iterative CNC Machining with DFM Review & Locked Pricing',
       serviceType: 'Iterative CNC Manufacturing with Engineering Change Order (ECO) Version Control',
       provider: {
-        '@type': 'Manufacturer',
         '@id': 'https://cnc.bozemetal.com/#manufacturing-center',
-        name: 'Boze Titanium Manufacturing Center',
-        parentOrganization: {
-          '@type': 'Organization',
-          '@id': 'https://www.bozemetal.com/#organization',
-          name: 'Baoji Boze Metal Products Co., Ltd.',
-        },
       },
       description:
         'Engineer-reviewed DFM feedback, strict ECO drawing version control, and locked-price quotations for hardware design teams. Prototype-to-low-volume production from 5 to 500 pieces per batch, with anodizing tolerance reserved up-front and no arbitrary MOQ.',
@@ -101,7 +94,7 @@ const ecoSteps: EcoStep[] = [
 
 interface SiblingCapability { name: string; href: string; desc: string; }
 const siblingCapabilities: SiblingCapability[] = [
-  { name: 'Compliance', href: '/capabilities/compliance/', desc: 'AS9100D  / ASTM / DFARS scope' },
+  { name: 'Compliance', href: '/capabilities/compliance/', desc: 'AS9100D / ISO 13485 / ASTM / DFARS scope' },
   { name: 'Supplier Evaluation', href: '/capabilities/supplier-evaluation/', desc: '7-dim framework + 25-point scorecard' },
   { name: 'Lead Time', href: '/capabilities/lead-time/', desc: 'Sample → production tier breakdowns' },
   { name: 'Logistics & Shipping', href: '/capabilities/logistics/', desc: 'Incoterms + packaging + freight routing' },

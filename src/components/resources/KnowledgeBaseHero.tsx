@@ -31,7 +31,7 @@ interface Props {
   value: string;
   onChange: (next: string) => void;
   statusText: string;
-  inputRef: RefObject<HTMLInputElement>;
+  inputRef: RefObject<HTMLInputElement | null>;
   strings: KnowledgeBaseHeroStrings;
   popularTopics: readonly PopularTopic[];
   onPopularTopic: (topic: PopularTopic) => void;

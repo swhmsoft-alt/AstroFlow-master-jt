@@ -1068,9 +1068,6 @@ export default defineConfig({
           "Titanium Fabrication Services": {
             "href": "/titanium-fabrication-services/"
           },
-          "titanium fasteners": {
-            "href": "/products/capabilities/cnc-turning-of-bolt-heads-and-threads/"
-          },
           "titanium flanges": {
             "href": "/standard-parts/flanges/"
           },

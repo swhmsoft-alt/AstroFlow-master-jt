@@ -51,7 +51,7 @@ howto:
       text: Send STEP, IGES, or native SolidWorks / CATIA / NX files plus the 2D drawing to the RFQ portal. Quote cycle time and capacity reservation are typically returned within 24 hours, with monthly production volume reservation confirmed for series orders above 200 parts per month.
 ---
 
-[Boze Titanium Manufacturing Center](/) has supplied precision Ti-6Al-4V components for aerospace, medical, marine, and industrial customers since 2008, and we routinely reference the standards behind every cert we issue. Our internal process capability database, cross-referenced against each customer's first-article inspection report, is cited throughout this article according to ASTM, SAE, and MatWeb primary sources. **If you are looking for titanium parts that must hold aerospace or medical tolerances, the engineering reference below gives you every property, standard, machining parameter, and procurement checkpoint you need to qualify Boze against your drawing.** The article below is the engineering reference we hand to procurement teams who need to specify, buy, or audit [Ti-6Al-4V](/materials/grade-5/) (UNS R56400) — also known as **Grade 5** in the ASTM system and as **TA6V** under the older French aerospace convention. For a broader walk-through of the entire titanium family, see the [titanium grades complete guide](/blog/titanium-grades-complete-guide-cp-alpha-beta-alloys/).
+[Boze Titanium Manufacturing Center](/) has supplied precision Ti-6Al-4V components for aerospace, medical, marine, and industrial customers since 2011, and we routinely reference the standards behind every cert we issue. Our internal process capability database, cross-referenced against each customer's first-article inspection report, is cited throughout this article according to ASTM, SAE, and MatWeb primary sources. **If you are looking for titanium parts that must hold aerospace or medical tolerances, the engineering reference below gives you every property, standard, machining parameter, and procurement checkpoint you need to qualify Boze against your drawing.** The article below is the engineering reference we hand to procurement teams who need to specify, buy, or audit [Ti-6Al-4V](/materials/grade-5/) (UNS R56400) — also known as **Grade 5** in the ASTM system and as **TA6V** under the older French aerospace convention. For a broader walk-through of the entire titanium family, see the [titanium grades complete guide](/blog/titanium-grades-complete-guide-cp-alpha-beta-alloys/).
 
 > "Ti-6Al-4V accounts for roughly fifty percent of all titanium alloy consumed globally — not because it wins any single property, but because it is the only alloy that delivers a balanced combination of strength, manufacturability, weldability, biocompatibility, and supply chain maturity at industrial scale." Source: ASTM B348 introduction cited from the ASM Handbook Volume 2 reference at the close of this article.
 
@@ -391,8 +391,8 @@ This article emits the following schema.org entities as a unified `@graph` JSON-
       { "@type": "Question", "name": "Welding shielding requirements" },
       { "@type": "Question", "name": "Maximum heat-treatable strength" }
     ]},
-    { "@type": "Product", "name": "Custom Ti-6Al-4V Grade 5 machined components",
-      "category": "Titanium CNC Machining Services",
+    { "@type": "Service", "name": "Custom Ti-6Al-4V Grade 5 machined components",
+      "serviceType": "Titanium CNC Machining Services",
       "material": "Ti-6Al-4V (UNS R56400)" },
     { "@type": "Service", "name": "Ti-6Al-4V precision machining and supply",
       "provider": { "@type": "Organization", "name": "Boze Titanium Manufacturing Center" },

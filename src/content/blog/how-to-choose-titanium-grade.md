@@ -53,10 +53,10 @@ comparisonList:
   name: "Grade 5 vs Grade 23 — Ti-6Al-4V vs Ti-6Al-4V ELI"
   description: "Side-by-side comparison of Grade 5 (Ti-6Al-4V) and Grade 23 (Ti-6Al-4V ELI) titanium alloys across chemistry, mechanical properties, governing standards and primary applications. Sourced from the Boze Titanium material registry."
   items:
-    - "@id": https://cnc.bozemetal.com/materials/grade-5/#product
+    - "@id": https://www.bozemetal.com/materials/grade-5/#entity
       name: "Grade 5 (Ti-6Al-4V)"
       description: "Workhorse alpha-beta titanium alloy for aerospace structural, chemical process, marine, automotive and defense applications."
-    - "@id": https://cnc.bozemetal.com/materials/grade-23/#product
+    - "@id": https://www.bozemetal.com/materials/grade-23/#entity
       name: "Grade 23 (Ti-6Al-4V ELI)"
       description: "Extra-low-interstitial variant of Ti-6Al-4V for surgical implants and fracture-critical aerospace."
   criteria:

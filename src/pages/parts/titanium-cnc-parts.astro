@@ -13,27 +13,26 @@ const canonicalUrl = `${SITE}/parts/${data.slug}/`;
 // BaseLayout already emits the canonical Organization / Brand / ManufacturingCenter.
 import { MANUFACTURING_CENTER_ID } from '../../lib/schema';
 
-// Reference the canonical Manufacturing Center for the Service provider (no inline
-// Organization redeclaration). The Service's provider entity must carry an @id only.
+// Reference the canonical Manufacturing Center for the TechArticle author
+// (no inline Organization redeclaration). The Service's provider entity must
+// carry an @id only.
+//
+// F3 (2026-12-10) — the inline `Service` node was REMOVED: BaseLayout's blk0
+// (buildPageGraph → case 'part-detail' → buildService) already emits
+// `${canonicalUrl}#service`, so the inline copy was a duplicate definition.
+// The inline `provider` also pointed at the Manufacturing Center, which the
+// project explicitly forbids as the provider of products/services — blk0 uses
+// the Organization instead. The `#article` + `#faq` nodes below are KEPT
+// because blk0 emits neither for this page (no article / faqItems props).
 const supplementarySchema = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Service',
-      '@id': `${canonicalUrl}#service`,
-      name: data.heroH1,
-      serviceType: 'Custom Titanium CNC Machining',
-      description: data.metaDescription,
-      provider: { '@id': MANUFACTURING_CENTER_ID },
-      areaServed: 'Global',
-      url: canonicalUrl,
-    },
     {
       '@type': 'TechArticle',
       '@id': `${canonicalUrl}#article`,
       headline: data.pageTitle,
       description: data.metaDescription,
-      about: { '@type': 'Service', name: 'Custom Titanium CNC Machining' },
+      about: { '@id': `${canonicalUrl}#service` },
       proficiencyLevel: 'Expert',
       inLanguage: 'en',
       author: { '@id': MANUFACTURING_CENTER_ID },

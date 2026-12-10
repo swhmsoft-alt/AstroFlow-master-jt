@@ -25,9 +25,16 @@ process.chdir(PROJECT_ROOT);
 
 const CORE_TYPES = {
   'case-studies':              ['Article'],
-  'equipment':                 ['Product'],
-  'blog':                      ['BlogPosting'],
-  'products/product-entities': ['Product'],
+  // 2026-12-09 — Product → Service migration: equipment pages express the
+  // machining capability the machine backs, so the entity is a `Service`.
+  'equipment':                 ['Service'],
+  // Blog directory contains BOTH article pages (BlogPosting) and cluster /
+  // category landing pages (CollectionPage + ItemList). Both are valid core
+  // types, so a page passes if it emits either one.
+  'blog':                      ['BlogPosting', 'CollectionPage'],
+  // 2026-12-09 — product-entity pages are B2B made-to-order parts: the
+  // entity is a `Service` (part-supply service), never a schema.org Product.
+  'products/product-entities': ['Service'],
   'industries/aerospace':      ['Service'],
   'industries/medical':        ['Service'],
   'industries/chemical':       ['Service'],
@@ -80,9 +87,22 @@ for (const dir of dirs) {
     total++;
     let html;
     try { html = fs.readFileSync(idx, 'utf8'); }
-    catch { missing.push(`${idx.padEnd(72)}  HTML MISSING`); continue; }
+    catch {
+      // Container directories (e.g. dist/blog/category/, dist/blog/page/ which
+      // holds pagination sub-pages) have no index.html of their own — they
+      // are not detail pages, so skip them instead of reporting a false miss.
+      const hasSubdirs = fs.readdirSync(`${dir}/${e.name}`, { withFileTypes: true })
+        .some((d) => d.isDirectory());
+      if (!hasSubdirs) missing.push(`${idx.padEnd(72)}  HTML MISSING`);
+      continue;
+    }
     const types = extractTypes(html);
-    const lacks = expectedCore.filter(t => !types.has(t));
+    // "lacks" = expected core types NONE of which are present. Single-entry
+    // expectations behave exactly as before; multi-entry entries are
+    // alternatives (any one satisfies the requirement).
+    const lacks = expectedCore.length && !expectedCore.some(t => types.has(t))
+      ? expectedCore
+      : [];
     const aux = [...types].filter(t => AUX_TYPES.has(t)).sort();
     const core = [...types].filter(t => !AUX_TYPES.has(t)).sort();
     if (lacks.length) missing.push(`${idx.padEnd(72)}  ❌ lacks ${lacks.join(',')} | core=[${core.join(',')}] aux=[${aux.length}]`);

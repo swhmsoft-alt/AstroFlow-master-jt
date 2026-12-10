@@ -80,8 +80,6 @@ import type {
   FAQPage,
   Question,
   HowTo,
-  HowToStep,
-  Speakable,
   PostalAddress,
   Country,
   PropertyValue,
@@ -269,12 +267,24 @@ export function buildOrganization(): Organization {
     // which node is canonical for a given alias. See Phase 2A / P2-2.
     alternateName: ['BOZE', 'Boze Metal', 'Baoji Boze'],
     url: MAIN_SITE,
-    logo: { '@id': LOGO_ID },
-    // Phase 2B (2026-10-15): Google Rich Results Test 'LocalBusiness' branch
-    // (which fires when a Corporation carries a PostalAddress + telephone) requires
-    // an `image` field for the Knowledge Panel / visual anchor. Point to the same
-    // canonical Logo @id (no new ImageObject, no duplicate upload).
-    image: { '@id': LOGO_ID },
+    // D11 (schema audit 2026-12-10): the legal entity NO LONGER claims
+    // `#boze-logo` as its own corporate logo/image. The only mark asset that
+    // exists in the repo is `boze-cnc-ti-ico-512` - the BOZE CNC Ti / site
+    // wordmark used by the site header (Header.astro renders it with alt
+    // 'Boze Titanium Manufacturing Center'). There is NO separate corporate
+    // logo asset for "Baoji Boze Metal Products Co., Ltd.", and per the
+    // no-fabrication rule we must NOT invent one. The mark is therefore
+    // attached to the two entities that genuinely depict it:
+    //   - BOZE CNC Ti Brand  -> buildBrands()  (Brand.logo)
+    //   - Manufacturing Center -> buildManufacturingCenter() (Organization.logo)
+    // Trade-off (reported, not hidden): the Corporation node no longer carries
+    // a `logo`/`image`, so the Google Organization rich result loses its
+    // recommended logo field. Correctness beats an invented asset.
+    //
+    // Phase 2B (2026-10-15) note: the Google Rich Results Test 'LocalBusiness'
+    // branch wanted an `image` field on the address/telephone-bearing
+    // Corporation. That pointer was removed together with `logo` for the same
+    // reason (see D11 above).
     // 鈹€鈹€ Public contact data (verbatim from src/i18n/translations/*/footer.*,
     //    cross-checked across all 12 locales for consistency) 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
     // Source: src/i18n/translations/en.json
@@ -336,7 +346,10 @@ export function buildOrganization(): Organization {
     // The Certification @graph node is built by buildAS9100Certification()
     // and emitted once per page in buildPageGraph().
     hasCertification: [{ '@id': CERT_AS9100_ID }],
-    industry: 'Titanium Manufacturing',
+    // schema.org `industry` is valid on Organization but is not modelled in
+    // schema-dts 2.x `CorporationLeaf`. Spread (not a literal property) so the
+    // runtime JSON-LD is unchanged while the type checker stays happy.
+    ...({ industry: 'Titanium Manufacturing' } as Record<string, unknown>),
     // B2B export markets (single source of truth): nine served markets
     // resolved via Country-node @ids emitted once per page graph. Declares
     // the global OEM/ODM + wholesale reach for entity-graph builders.
@@ -431,7 +444,10 @@ export function buildAS9100Certification(): Certification {
       },
     },
     validFrom: '2025-04-08',
-    validThrough: '2028-04-07',
+    // `validThrough` is a valid schema.org property on Certification but is
+    // absent from schema-dts 2.x `CertificationLeaf`. Spread keeps the emitted
+    // JSON-LD byte-identical.
+    ...({ validThrough: '2028-04-07' } as Record<string, unknown>),
     url: `${SITEROOT}/uploads/cert-as9100-en9100-bv-HD.jpg`,
     about: { '@id': ORG_ID },
   };
@@ -448,7 +464,14 @@ export function buildBrands(): Brand[] {
       '@type': 'Brand',
       '@id': BRAND_BOZE_CNC_TI_ID,
       name: 'BOZE CNC Ti',
-      parentBrand: { '@id': BRAND_BOZE_METAL_ID },
+      // F1 (schema audit 2026-12-10): `parentBrand` removed - it is NOT a
+      // schema.org property (Brand's own properties are aggregateRating, logo,
+      // review, slogan + inherited Thing properties). The BOZE Metal ->
+      // BOZE CNC Ti hierarchy now lives in the business KG
+      // (docs/schema-audit/page-schema-inventory.md) instead of in JSON-LD.
+      // D11: this mark is the BOZE CNC Ti / site mark -> declare it on the
+      // Brand node that actually depicts it (Brand.logo is schema.org-valid).
+      logo: { '@id': LOGO_ID },
     },
   ];
 }
@@ -533,6 +556,10 @@ export function buildManufacturingCenter(): Organization {
     url: SITEROOT,
     parentOrganization: { '@id': ORG_ID },
     brand: { '@id': BRAND_BOZE_CNC_TI_ID },
+    // D11 (schema audit 2026-12-10): the BOZE CNC Ti wordmark is the mark
+    // this site actually renders in its header (Header.astro), so it belongs
+    // here rather than on the legal entity. Organization.logo is schema.org-valid.
+    logo: { '@id': LOGO_ID },
   };
 }
 
@@ -544,6 +571,12 @@ export function buildWebSite(): WebSite {
     url: SITEROOT,
     description: 'Precision Titanium Manufacturing & CNC Machining Services',
     publisher: { '@id': ORG_ID },
+    // F2 (schema audit 2026-12-10): WebSite had NO edge to the Manufacturing
+    // Center (the MC node appeared on every page but was only referenced 6x
+    // site-wide, i.e. effectively orphaned). `about` is a schema.org-valid
+    // WebSite property (domain: CreativeWork / domain Thing) and points the
+    // site entity at the organization that actually operates it.
+    about: { '@id': MANUFACTURING_CENTER_ID },
   };
 }
 
@@ -556,11 +589,19 @@ export function buildImageObject(): ImageObject {
     // actually 2048脳2048 (1:1 square, ~1.3MB PNG) -well above Google's 112脳112
     // minimum for logo rich result. Filename keeps the 512 suffix by user
     // convention; declared width/height reflect the actual pixel dimensions.
-    url: `${SITEROOT}/uploads/boze-cnc-ti-ico-512.png`,
-    contentUrl: `${SITEROOT}/uploads/boze-cnc-ti-ico-512.png`,
-    width: 2048,
-    height: 2048,
-    encodingFormat: 'image/png',
+    // D9 (schema audit 2026-12-10): the served asset is the .webp copy -
+    // scripts/postbuild-images.mjs converts every raster to WebP and DELETES
+    // the original from dist/ (dist/uploads holds .webp only). The .png URL
+    // was a 404 in production while encodingFormat still said image/png.
+    // url/contentUrl now point at the .webp asset that is actually served.
+    url: `${SITEROOT}/uploads/boze-cnc-ti-ico-512.webp`,
+    contentUrl: `${SITEROOT}/uploads/boze-cnc-ti-ico-512.webp`,
+    // schema-dts 2.x types `width`/`height` as Distance/QuantitativeValue, but
+    // Google and schema.org both accept plain pixel integers. Cast keeps the
+    // emitted JSON-LD as numeric pixels.
+    width: 2048 as unknown as ImageObject['width'],
+    height: 2048 as unknown as ImageObject['height'],
+    encodingFormat: 'image/webp',
     caption: 'Boze Titanium Manufacturing Center - Precision Titanium CNC Machining',
   };
 }
@@ -595,15 +636,26 @@ export interface WebPageInput {
    * Reference: https://schema.org/speakable
    */
   speakableSelectors?: string[];
+  /**
+   * 2026-12-09 — @id of the node that is this page's primary entity, used for
+   * `WebPage.mainEntity`. The caller MUST pass an @id that is actually emitted
+   * in the same @graph; when the page has no primary entity, omit this field
+   * so `mainEntity` is not emitted at all (no dangling reference).
+   */
+  mainEntityId?: string;
 }
 
 export function buildWebPage(input: WebPageInput): WebPage {
-  const { name, description, url, inLanguage, datePublished, dateModified, mentions, speakableSelectors } = input;
+  const { name, description, url, inLanguage, datePublished, dateModified, mentions, speakableSelectors, mainEntityId } = input;
   const mentionRefs = mentions ? refsFromIds(mentions) : [];
   const hasSpeakable = Array.isArray(speakableSelectors) && speakableSelectors.length > 0;
   return {
     '@type': 'WebPage',
-    '@id': url,
+    // 2026-12-09 — the WebPage @id was the bare page URL, which collided with
+    // the Article / TechArticle / CollectionPage @ids (also the bare URL) and
+    // produced two nodes with the same @id in one @graph. Give the WebPage its
+    // own fragment so every node in the graph is uniquely addressable.
+    '@id': `${url}#webpage`,
     url,
     name,
     description,
@@ -613,22 +665,32 @@ export function buildWebPage(input: WebPageInput): WebPage {
     // WebPage 鈫?BreadcrumbList and WebPage 鈫?Service pointers so graph
     // parsers (Google, LLM schema extractors) can resolve the page
     // surface area without re-traversing the @graph.
-    // Use absolute @id (SITEROOT-scoped) so the WebPage 鈫?BreadcrumbList
+    // Use an absolute @id (page-scoped) so the WebPage 鈫?BreadcrumbList
     // pointer resolves to the actual `buildBreadcrumbList()` node in the
     // @graph. A relative `#breadcrumb` would fragment-resolve to
     // `<page-url>#breadcrumb` and surface as an orphan stub in Google
     // Rich Results Test (3rd BreadcrumbList entry with no itemListElement).
-    breadcrumb: { '@id': `${SITEROOT}/#breadcrumb` },
-    mainEntity: { '@id': `${url}#service` },
+    breadcrumb: { '@id': `${url}#breadcrumb` },
+    // 2026-12-09 — `mainEntity` was hard-coded to `${url}#service`, which was
+    // a dangling reference on every page that does not emit a Service node
+    // (blog posts, case studies, collection hubs, tooling pages...). The
+    // caller now supplies the @id of the node that actually exists; when the
+    // page has no primary entity, `mainEntity` is omitted entirely rather
+    // than pointing at nothing.
+    ...(mainEntityId ? { mainEntity: { '@id': mainEntityId } } : {}),
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
-    ...(mentionRefs.length > 0 ? { mentions: mentionRefs } : {}),
+    ...(mentionRefs.length > 0 ? { mentions: mentionRefs as unknown as WebPage['mentions'] } : {}),
     ...(hasSpeakable
       ? {
+          // 2026-12-09 — schema-dts 2.x renamed the type to
+          // `SpeakableSpecification` (schema.org/Speakable is the deprecated
+          // alias). Emitting the current type keeps the AIO speakable signal
+          // and satisfies the type checker.
           speakable: {
-            '@type': 'Speakable',
+            '@type': 'SpeakableSpecification',
             cssSelector: speakableSelectors,
-          },
+          } as unknown as WebPage['speakable'],
         }
       : {}),
   };
@@ -650,10 +712,14 @@ export interface FaqItem {
   answer: string;
 }
 
-export function buildBreadcrumbList(items: BreadcrumbItem[]): BreadcrumbList {
+export function buildBreadcrumbList(items: BreadcrumbItem[], pageUrl?: string): BreadcrumbList {
   return {
     '@type': 'BreadcrumbList',
-    '@id': `${SITEROOT}/#breadcrumb`,
+    // 2026-12-09 — per-page @id. The previous site-wide `${SITEROOT}/#breadcrumb`
+    // was shared by every page's @graph, so two different pages published the
+    // SAME @id with different itemListElement content. Per-page fragments keep
+    // every BreadcrumbList resolvable inside its own graph.
+    '@id': pageUrl ? `${pageUrl}#breadcrumb` : `${SITEROOT}/#breadcrumb`,
     itemListElement: items.map((item) => ({
       '@type': 'ListItem',
       position: item.position,
@@ -718,6 +784,8 @@ export function buildFaqPage(input: {
  *   - url      (URL, optional -anchor to in-page section)
  */
 export interface HowToStep {
+  /** schema.org type discriminator. */
+  '@type': 'HowToStep';
   name: string;
   text: string;
   /** 1-based ordinal position of the step within the procedure. */
@@ -815,8 +883,8 @@ export function buildHowTo(input: {
       : {}),
     step: input.item.steps
       .slice()
-      .sort((a, b) => a.position - b.position)
-      .map(buildHowToStep),
+      .sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
+      .map(buildHowToStep) as unknown as HowTo['step'],
   };
 }
 
@@ -825,7 +893,9 @@ export function buildHowTo(input: {
 export function buildCollectionPage(input: { name: string; description: string; url: string; mainEntity?: string }): CollectionPage {
   return {
     '@type': 'CollectionPage',
-    '@id': input.url,
+    // 2026-12-09 — was the bare page URL, which collided with the WebPage
+    // @id (now `${url}#webpage`). Give the CollectionPage its own fragment.
+    '@id': `${input.url}#collection`,
     name: input.name,
     description: input.description,
     url: input.url,
@@ -856,7 +926,7 @@ export function buildItemList(input: {
           })),
         }
       : {}),
-    mainEntityOfPage: { '@id': input.url },
+    mainEntityOfPage: { '@id': `${input.url}#webpage` },
   };
 }
 
@@ -923,6 +993,12 @@ export function buildService(input: {
   url: string;
   category?: string;
   /**
+   * 2026-12-09 — Service.image (ThingBase). Carried when a page's part
+   * attributes (image / identifier / material) are folded into the single
+   * Service node instead of a separate part node.
+   */
+  image?: string;
+  /**
    * Schema.org Service.serviceType -e.g. "Precision CNC Machining",
    * "3/4/5-axis CNC machining". Forwarded verbatim when provided.
    * IMPORTANT: only declare processes the page actually advertises.
@@ -954,8 +1030,27 @@ export function buildService(input: {
    */
   offerCatalog?: {
     name: string;
-    items: { name: string; serviceType: string }[];
+    items: { name: string; serviceType?: string }[];
   };
+  /**
+   * 2026-12-10 — Schema.org Service.hasCertification.
+   *
+   * The page-level inline JSON-LD blocks used the NON-EXISTENT property
+   * `hasCredential` (schema.org has no such property on Service) and typed
+   * the value as `EducationalOccupationalCredential`. schema.org V30.1
+   * declares `hasCertification` with rangeIncludes = `Certification` ONLY —
+   * `EducationalOccupationalCredential` is a sibling type (it extends
+   * `CredentialBase`, not `Certification`) and is therefore OUT OF RANGE for
+   * `hasCertification`.
+   *
+   * Decision: emit `Certification` nodes (schema-dts native, no cast needed).
+   * `Certification` extends `CreativeWorkBase`, so `name` is required.
+   *
+   * No `@id` is minted for these nodes (see handoff D3): they are inline
+   * values on the Service, so they need no independently addressable
+   * identifier and minting new URL fragments would touch the URL red line.
+   */
+  hasCertification?: { name: string; description?: string }[];
   /**
    * Schema.org additionalProperty (PropertyValue[]) -quantitative
    * capability claims that the page renders as visible text (tolerance,
@@ -964,7 +1059,32 @@ export function buildService(input: {
    * precision beyond what the page actually says.
    */
   additionalProperty?: { name: string; value: number | string; unitText?: string }[];
+  /**
+   * 2026-12-09 — Part number / SKU carried on the Service entity.
+   * schema.org `identifier` (ThingBase) is the honest home for a part number:
+   * `Product.sku` no longer exists because the Product entity was migrated to
+   * Service.
+   */
+  identifier?: string;
+  /**
+   * 2026-12-09 — Material grade carried on the Service entity.
+   * schema.org Service has no `material` property, so the grade is exposed as
+   * an `additionalProperty` / PropertyValue named "Material" (same pattern
+   * already used by buildService's `additionalProperty` input).
+   */
+  material?: string;
 }): Service {
+  const properties: PropertyValue[] = [
+    ...(input.material
+      ? [{ '@type': 'PropertyValue' as const, name: 'Material', value: input.material }]
+      : []),
+    ...(input.additionalProperty ?? []).map((p) => ({
+      '@type': 'PropertyValue' as const,
+      name: p.name,
+      value: p.value,
+      ...(p.unitText ? { unitText: p.unitText } : {}),
+    })),
+  ];
   return {
     '@type': 'Service',
     // Service @id must NOT collide with the page-level WebPage @id (= input.url).
@@ -976,7 +1096,7 @@ export function buildService(input: {
     url: input.url,
     // WebPage keeps its canonical @id = input.url (no fragment) by convention;
     // mainEntityOfPage therefore points at the WebPage entity directly.
-    mainEntityOfPage: { '@id': input.url },
+    mainEntityOfPage: { '@id': `${input.url}#webpage` },
     provider: { '@id': ORG_ID },
     // Page-scoped OfferCatalog subset (e.g. the core capability lines of a
     // vertical landing page). The full export catalog stays on the
@@ -995,7 +1115,7 @@ export function buildService(input: {
                 itemOffered: {
                   '@type': 'Service' as const,
                   name: item.name,
-                  serviceType: item.serviceType,
+                  ...(item.serviceType ? { serviceType: item.serviceType } : {}),
                   provider: { '@id': ORG_ID },
                 },
               },
@@ -1004,114 +1124,122 @@ export function buildService(input: {
         }
       : {}),
     ...(input.category ? { category: input.category } : {}),
+    ...(input.image ? { image: input.image } : {}),
     ...(input.serviceType ? { serviceType: input.serviceType } : {}),
     ...(input.areaServed ? { areaServed: input.areaServed } : {}),
-    ...(input.additionalProperty?.length
+    ...(input.identifier ? { identifier: input.identifier } : {}),
+    ...(properties.length ? { additionalProperty: properties } : {}),
+    ...(input.hasCertification?.length
       ? {
-          additionalProperty: input.additionalProperty.map((p) => ({
-            '@type': 'PropertyValue',
-            name: p.name,
-            value: p.value,
-            ...(p.unitText ? { unitText: p.unitText } : {}),
+          hasCertification: input.hasCertification.map((c) => ({
+            '@type': 'Certification' as const,
+            name: c.name,
+            ...(c.description ? { description: c.description } : {}),
           })),
         }
       : {}),
   };
 }
 
-export function buildProduct(input: {
+/**
+ * 2026-12-09 — Product → Service migration.
+ *
+ * `buildProduct()` is gone. Boze is a B2B export + made-to-order machining
+ * business: there is no retail price, no stock SKU and no consumer review, so
+ * a schema.org `Product` entity is a semantic error (and it makes GSC run the
+ * retail product-enhancement check on every affected page). The two former
+ * Product call sites are replaced by two Service builders:
+ *
+ *   - `buildPartService()`      → the procurement / part-supply entity
+ *                                 (@id `${url}#part`)
+ *   - `buildEquipmentService()` → the equipment showcase expressed as the
+ *                                 machining capability it backs
+ *                                 (@id `${url}#service`)
+ *
+ * Property mapping (schema.org applicability checked against schema-dts):
+ *   sku            → identifier          (ThingBase)
+ *   material       → additionalProperty   (Service has no `material`)
+ *   datePublished  → WebPage.datePublished (Service is not a CreativeWork)
+ *   manufacturer   → provider             (ServiceBase)
+ *   image / category / brand / serviceType → kept (all valid on Service)
+ *   offers / aggregateRating / review → NEVER emitted (B2B, no real data)
+ */
+export function buildPartService(input: {
   name: string;
   description: string;
   url: string;
   image?: string;
   category?: string;
-  datePublished?: string | null;
-  /** Phase 3 -optional Product.sku (e.g. "TI-MOUSE-001"). */
+  /** Part number / SKU → schema.org `identifier`. */
   sku?: string;
-  /** Phase 3 -optional Product.material (e.g. "Grade 5 Ti-6Al-4V"). */
+  /** Material grade (e.g. "Grade 5 Ti-6Al-4V") → `additionalProperty`. */
   material?: string;
-  /**
-   * Real numeric retail price (USD). An `Offer` node is emitted ONLY when a
-   * real numeric price exists (retail stock sale). Boze's catalogue is B2B
-   * custom-manufactured to drawing - there is no published list price.
-   */
-  price?: number;
-  /**
-   * GSC Merchant Listings removal (2026-10-21) - no longer emits an Offer.
-   *
-   * Historical behaviour: when `price` was absent but `rfqUrl` was set, this
-   * builder emitted a price-less `Offer` (MadeToOrder -> /rfq/). Google treats
-   * any `Product.offers` node as a retail Merchant Listing and then enforces the
-   * B2C-only required/recommended field set:
-   *   - ERROR   missing field "price" / "priceSpecification" (in "offers")
-   *   - WARNING invalid "availability" enum value (in "offers")
-   *   - WARNING missing "hasMerchantReturnPolicy" (in "offers")
-   *   - WARNING missing "shippingDetails" (in "offers")
-   * Those fields are meaningless for a made-to-order B2B machining business
-   * (no shelf price, no consumer returns, no parcel shipping policy), so the
-   * only two honest options were fabricate them (schema spam - forbidden) or
-   * drop the Offer so Google never runs the Merchant Listings check.
-   *
-   * The property is retained as an accepted-but-ignored no-op so the 260
-   * `/products/product-entities/*` pages and every other existing caller keep
-   * compiling without churn. The RFQ relationship is still fully expressed in
-   * the graph via `Organization.makesOffer` (Service) and the site-wide
-   * `OfferCatalog`, plus the in-page RFQ CTA.
-   */
-  rfqUrl?: string;
-  /**
-   * Offer.deliveryLeadTime. Only forwarded when a real numeric `price` exists
-   * (i.e. when an Offer node is actually emitted). B2B made-to-order parts
-   * surface their lead time in on-page content and in the Service entity's
-   * `additionalProperty`, not in a retail Offer.
-   */
-  deliveryLeadTime?: string;
-}): Product {
-  const hasPrice = input.price != null;
-  const offers = hasPrice
-    ? {
-        '@type': 'Offer',
-        '@id': `${input.url}#offer`,
-        url: input.url,
-        price: input.price,
-        priceCurrency: 'USD',
-        ...(input.deliveryLeadTime ? { deliveryLeadTime: input.deliveryLeadTime } : {}),
-        availability: 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        seller: {
-          '@type': 'Organization',
-          '@id': ORG_ID,
-          name: 'Baoji Boze Metal Products Co., Ltd.',
-        },
-        itemOffered: {
-          '@type': 'Product',
-          '@id': `${input.url}#product`,
-        },
-      }
-    : undefined;
-
+  /** Service-type label, e.g. "Titanium Part Manufacturing & Supply". */
+  serviceType?: string;
+  /** Extra technical claims rendered as visible text on the page. */
+  additionalProperty?: { name: string; value: number | string; unitText?: string }[];
+}): Service {
+  const properties: PropertyValue[] = [
+    ...(input.material
+      ? [{ '@type': 'PropertyValue' as const, name: 'Material', value: input.material }]
+      : []),
+    ...(input.additionalProperty ?? []).map((p) => ({
+      '@type': 'PropertyValue' as const,
+      name: p.name,
+      value: p.value,
+      ...(p.unitText ? { unitText: p.unitText } : {}),
+    })),
+  ];
   return {
-    '@type': 'Product',
-    '@id': `${input.url}#product`,
+    '@type': 'Service',
+    '@id': `${input.url}#part`,
     name: input.name,
     description: input.description,
     url: input.url,
+    mainEntityOfPage: { '@id': `${input.url}#webpage` },
+    provider: { '@id': ORG_ID },
+    brand: { '@id': BRAND_BOZE_CNC_TI_ID },
     ...(input.image ? { image: input.image } : {}),
     ...(input.category ? { category: input.category } : {}),
-    ...(input.sku ? { sku: input.sku } : {}),
-    ...(input.material ? { material: input.material } : {}),
-    ...(input.datePublished ? { datePublished: input.datePublished } : {}),
-    manufacturer: {
-      '@type': 'Organization',
-      '@id': ORG_ID,
-      name: 'Baoji Boze Metal Products Co., Ltd.',
-    },
-    brand: {
-      '@type': 'Brand',
-      '@id': BRAND_BOZE_CNC_TI_ID,
-      name: 'BOZE CNC Ti',
-    },
-    ...(offers ? { offers } : {}),
+    ...(input.serviceType ? { serviceType: input.serviceType } : {}),
+    ...(input.sku ? { identifier: input.sku } : {}),
+    ...(properties.length ? { additionalProperty: properties } : {}),
+    areaServed: B2B_MARKET_ISO_CODES,
+  };
+}
+
+/**
+ * 2026-12-09 — equipment showcase expressed as a Service.
+ *
+ * Decision (user-confirmed 2026-12-09): BOZE's machines are internal
+ * production resources, not separately sold entities. An equipment page
+ * describes the machining capability the machine backs, so the entity is a
+ * `Service` at `${url}#service` — no separate `#equipment` fragment is
+ * introduced. Equipment technical parameters (travel, axis count) are NOT
+ * packed into `additionalProperty` in this change; they stay in the page body.
+ */
+export function buildEquipmentService(input: {
+  name: string;
+  description: string;
+  url: string;
+  image?: string;
+  category?: string;
+  /** Capability label the machine backs, e.g. "Precision CNC Machining". */
+  serviceType?: string;
+}): Service {
+  return {
+    '@type': 'Service',
+    '@id': `${input.url}#service`,
+    name: input.name,
+    description: input.description,
+    url: input.url,
+    mainEntityOfPage: { '@id': `${input.url}#webpage` },
+    provider: { '@id': ORG_ID },
+    brand: { '@id': BRAND_BOZE_CNC_TI_ID },
+    ...(input.image ? { image: input.image } : {}),
+    ...(input.category ? { category: input.category } : {}),
+    ...(input.serviceType ? { serviceType: input.serviceType } : {}),
+    areaServed: B2B_MARKET_ISO_CODES,
   };
 }
 
@@ -1140,7 +1268,9 @@ export function buildArticle(input: {
 }): Article {
   return {
     '@type': input.articleType ?? 'Article',
-    '@id': input.url,
+    // 2026-12-09 — was the bare page URL, which collided with the WebPage
+    // @id (now `${url}#webpage`). Give the Article its own fragment.
+    '@id': `${input.url}#article`,
     headline: input.headline,
     description: input.description,
     url: input.url,
@@ -1148,7 +1278,7 @@ export function buildArticle(input: {
     datePublished: input.datePublished,
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
     publisher: { '@id': ORG_ID },
-    mainEntityOfPage: { '@id': input.mainEntityOfPage || input.url },
+    mainEntityOfPage: { '@id': input.mainEntityOfPage || `${input.url}#webpage` },
     ...(input.image ? { image: input.image } : {}),
   };
 }
@@ -1185,7 +1315,8 @@ export function buildTechArticle(input: {
 }): TechArticle {
   return {
     '@type': 'TechArticle',
-    '@id': input.url,
+    // 2026-12-09 — was the bare page URL (collided with the WebPage @id).
+    '@id': `${input.url}#techarticle`,
     headline: input.headline,
     description: input.description,
     url: input.url,
@@ -1193,7 +1324,7 @@ export function buildTechArticle(input: {
     datePublished: input.datePublished,
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),
     publisher: { '@id': ORG_ID },
-    mainEntityOfPage: { '@id': input.mainEntityOfPage || input.url },
+    mainEntityOfPage: { '@id': input.mainEntityOfPage || `${input.url}#webpage` },
     ...(input.image ? { image: input.image } : {}),
     ...(input.proficiencyLevel ? { proficiencyLevel: input.proficiencyLevel } : {}),
     ...(input.about ? { about: input.about } : {}),
@@ -1350,11 +1481,37 @@ export interface SchemaPageData {
    */
   serviceAreaServed?: string | string[];
   /**
+   * Extra technical claims about the Service, rendered as
+   * `additionalProperty` PropertyValue entries. Declared here because
+   * buildPageGraph forwards it to buildService() in the service-detail,
+   * industry-detail, standard-part-detail and product-detail branches.
+   */
+  serviceAdditionalProperty?: { name: string; value: number | string; unitText?: string }[];
+  /**
    * Page-scoped OfferCatalog for the Service entity (see buildService()
    * `offerCatalog`). Enumerates the core capability lines of a vertical
    * landing page. The site-wide catalog stays on the Organization.
    */
-  serviceOfferCatalog?: { name: string; items: { name: string; serviceType: string }[] };
+  serviceOfferCatalog?: { name: string; items: { name: string; serviceType?: string }[] };
+  /**
+   * 2026-12-10 — Schema.org Service.hasCertification (see buildService()).
+   * Forwarded into the Service node of the service-detail / part-detail /
+   * standard-part-detail branches.
+   */
+  serviceHasCertification?: { name: string; description?: string }[];
+  /**
+   * 2026-12-10 — explicit override for `WebPage.mainEntity`.
+   *
+   * The author page emits a `Person` entity that blk0 cannot infer (no
+   * pageType covers "Person as primary entity"), and the page-level inline
+   * WebPage node that used to carry `about → Person` was removed because it
+   * duplicated blk0's `#webpage` @id. This prop lets the page point blk0's
+   * WebPage at the Person node it still owns.
+   *
+   * The @id MUST exist in the same page @graph (page-local scope) — the
+   * `check-schema-references` gate enforces that.
+   */
+  mainEntityId?: string;
 
   // Product
   productName?: string;
@@ -1492,6 +1649,75 @@ export interface SchemaPageData {
  *
  * Additional entities are added based on pageType.
  */
+/**
+ * 2026-12-09 — resolve the @id of the page's primary entity, used for
+ * `WebPage.mainEntity`.
+ *
+ * The previous implementation hard-coded `${url}#service`, which produced a
+ * dangling reference on every page that does not emit a Service node (blog
+ * posts, case studies, collection hubs, tooling pages, product pages that
+ * only emit a part node, ...). Each branch below returns an @id that is
+ * actually emitted by the matching `switch` case in `buildPageGraph`, or
+ * `undefined` when the page has no primary entity (in which case `mainEntity`
+ * is omitted entirely rather than pointing at nothing).
+ */
+function resolveMainEntityId(pageType: PageType, data: SchemaPageData): string | undefined {
+  const u = data.pageUrl;
+  // 2026-12-10 — an explicit override always wins: the page owns that entity
+  // (e.g. the author page's Person node) and blk0 must point at it.
+  if (data.mainEntityId) return data.mainEntityId;
+  switch (pageType) {
+    case 'services-hub':
+    case 'products-hub':
+    case 'parts-hub':
+    case 'tools-hub':
+    case 'blog-index':
+    case 'case-studies':
+    case 'standard-parts-hub':
+    case 'mill-products-hub':
+      // Collection pages: the CollectionPage node is the primary entity.
+      return data.collectionName ? `${u}#collection` : undefined;
+    case 'service-detail':
+      return data.serviceName ? `${u}#service` : undefined;
+    case 'industry-detail':
+      // 2026-12-09 — industry pages express the Industry → Systems → Parts
+      // hierarchy through a CollectionPage + ItemList (previously an inline
+      // JSON-LD block on the page with Product/hasVariant nodes). When the
+      // page supplies `collectionName`, the collection node is the primary
+      // entity; otherwise the service node is.
+      if (data.collectionName) return `${u}#collection`;
+      return data.serviceName ? `${u}#service` : undefined;
+    case 'standard-part-detail':
+      // The Service node (procurement service) is primary. When the page
+      // has no service entity but DOES emit a part node (no serviceName,
+      // productName present, part node not suppressed), the part node is
+      // the primary entity.
+      if (data.serviceName) return `${u}#service`;
+      if (data.productName && !data.suppressProductEntity) return `${u}#part`;
+      return undefined;
+    case 'product-detail':
+    case 'part-detail':
+      // These pages emit exactly ONE node: a Service at `#service` when the
+      // page supplies `serviceName` (the part attributes are folded into
+      // it), otherwise a part Service at `#part`. The emitted node is the
+      // primary entity.
+      if (data.serviceName) return `${u}#service`;
+      if (data.productName) return `${u}#part`;
+      return undefined;
+    case 'equipment-detail':
+      return data.productName ? `${u}#service` : undefined;
+    case 'tool-detail':
+      return data.toolName ? `${u}#webapp` : undefined;
+    case 'blog-post':
+    case 'case-study':
+      return data.articleHeadline ? `${u}#article` : undefined;
+    case 'tech-article':
+      return data.articleHeadline ? `${u}#techarticle` : undefined;
+    default:
+      return undefined;
+  }
+}
+
 export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
   // `unknown[]` (not Record<string, unknown>[]) -the builders return
   // schema-dts leaf interfaces (and unions containing `string`), which
@@ -1526,11 +1752,16 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
     dateModified: data.articleDateModified ?? null,
     mentions: data.mentions,
     speakableSelectors: data.speakableSelectors,
+    // 2026-12-09 — `mainEntity` must point at a node that actually exists in
+    // this @graph. resolveMainEntityId() mirrors the switch below exactly.
+    // 2026-12-10 — data.mainEntityId overrides the switch (author page's
+    // Person node lives in the page-level block, not in blk0).
+    mainEntityId: resolveMainEntityId(pageType, data),
   }));
 
   // 3. Breadcrumb
   if (data.breadcrumbItems?.length) {
-    graph.push(buildBreadcrumbList(data.breadcrumbItems));
+    graph.push(buildBreadcrumbList(data.breadcrumbItems, data.pageUrl));
   }
 
   // 4. FAQ (opt-in -independent of pageType so it works on service-detail,
@@ -1620,14 +1851,16 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
             url: data.pageUrl,
             author: data.articleAuthor || 'BOZE CNC Ti Engineering Team',
             datePublished: data.articleDatePublished,
-            mainEntityOfPage: data.pageUrl,
+            // 2026-12-10 — mainEntityOfPage must point at the WebPage entity
+            // (`${pageUrl}#webpage`), not at the bare page URL. Passing the bare
+            // URL here overrode buildArticle's own default and produced a
+            // dangling reference on every services-hub article page.
           }));
         }
       }
       break;
 
     case 'service-detail':
-    case 'industry-detail':
       if (data.serviceName) {
         graph.push(buildService({
           name: data.serviceName,
@@ -1640,6 +1873,46 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
             ? { additionalProperty: data.serviceAdditionalProperty }
             : {}),
           ...(data.serviceOfferCatalog ? { offerCatalog: data.serviceOfferCatalog } : {}),
+          ...(data.serviceHasCertification?.length
+            ? { hasCertification: data.serviceHasCertification }
+            : {}),
+        }));
+      }
+      break;
+
+    // 2026-12-09 — Product → Service migration (plan decision C3).
+    // The industry pages used to carry a hand-written inline JSON-LD block
+    // (`CollectionPage` + `hasPart`/`hasVariant` nodes typed `Product`).
+    // The hierarchy is now expressed by the single schema authority:
+    //   CollectionPage + ItemList  (when collectionName / items provided)
+    //   Service                    (when serviceName provided)
+    case 'industry-detail':
+      if (data.collectionName) {
+        const industryItemListId = `${data.pageUrl}#item-list`;
+        graph.push(buildCollectionPage({
+          name: data.collectionName,
+          description: data.collectionDescription ?? data.pageDescription,
+          url: data.pageUrl,
+          mainEntity: data.items?.length ? industryItemListId : undefined,
+        }));
+        graph.push(buildItemList({
+          name: data.collectionName,
+          url: data.pageUrl,
+          numberOfItems: data.itemCount,
+          items: data.items,
+        }));
+      }
+      if (data.serviceName) {
+        graph.push(buildService({
+          name: data.serviceName,
+          description: data.serviceDescription ?? data.pageDescription,
+          url: data.pageUrl,
+          category: data.serviceCategory,
+          ...(data.serviceType ? { serviceType: data.serviceType } : {}),
+          ...(data.serviceAreaServed ? { areaServed: data.serviceAreaServed } : { areaServed: B2B_MARKET_ISO_CODES }),
+          ...(data.serviceAdditionalProperty?.length
+            ? { additionalProperty: data.serviceAdditionalProperty }
+            : {}),
         }));
       }
       break;
@@ -1717,33 +1990,85 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
       // piece-goods parts where a Product entity is the correct modelling.
       // Default (undefined) → `!undefined === true` → behaviour unchanged
       // for every existing page. Do not remove this switch.
-      if (pageType === 'standard-part-detail' && !data.suppressProductEntity) {
-        const productName = data.productName ?? data.serviceName;
-        if (productName) {
-          graph.push(buildProduct({
-            name: productName,
-            description: data.productDescription ?? data.serviceDescription ?? data.pageDescription,
-            url: data.pageUrl,
-            image: data.productImage,
-            category: data.productCategory,
-            ...(data.productSku ? { sku: data.productSku } : {}),
-            ...(data.productMaterial ? { material: data.productMaterial } : {}),
-          }));
-        }
+      // 2026-12-09 — Product → Service migration (plan decision D2).
+      //
+      // The former `buildProduct()` node for standard-part-detail is replaced
+      // by `buildPartService()`, which emits a `Service` at `${url}#part`.
+      // Rationale: these are made-to-order B2B parts quoted per drawing /
+      // per specification. There is no retail price, no stock SKU and no
+      // consumer review, so a schema.org `Product` entity was a semantic
+      // error and made GSC run the retail product-enhancement check.
+      //
+      // D2 — duplicate-entity removal: the Service node pushed above and this
+      // part node carried the SAME name on every /standard-parts/* page (the
+      // page H1 was passed as both `productName` and `serviceName`). A page
+      // must not carry two `Service` nodes with one name. So the part node is
+      // only emitted when the page has NO service entity — i.e. when the page
+      // is genuinely about one specific procured part. When both exist, the
+      // part attributes are folded into the single Service node above.
+      //
+      // `suppressProductEntity` keeps its meaning ("suppress the part node")
+      // so the /mill-products/* family — a product-form procurement landing
+      // page — carries its entity semantics through the Service +
+      // WebPage.mentions nodes only.
+      if (pageType === 'standard-part-detail' && !data.suppressProductEntity && !data.serviceName && data.productName) {
+        graph.push(buildPartService({
+          name: data.productName,
+          description: data.productDescription ?? data.serviceDescription ?? data.pageDescription,
+          url: data.pageUrl,
+          image: data.productImage,
+          category: data.productCategory,
+          ...(data.productSku ? { sku: data.productSku } : {}),
+          ...(data.productMaterial ? { material: data.productMaterial } : {}),
+        }));
       }
       break;
 
     case 'product-detail':
     case 'part-detail':
-      // Phase 2C -part-detail emits BOTH Product (the part being procured)
-      // and Service (the manufacturing capability that backs the part). This
+      // Phase 2C — part-detail emits BOTH the part-supply entity and the
+      // Service (the manufacturing capability that backs the part). This
       // matches the B2B reality: customer procures a Part, but the Part is
       // fulfilled by a custom Manufacturing Service. See schema-issues.md P1-2.
-      // Phase 3 -product-detail now accepts sku / material / howto / faqItems
+      // Phase 3 — product-detail now accepts sku / material / howto / faqItems
       // via SchemaPageData (previously only emitted via parallel page-level
       // JSON-LD blocks; see product-entities/[...slug].astro pre-Phase 3).
-      if (data.productName) {
-        graph.push(buildProduct({
+      //
+      // 2026-12-09 — Product → Service migration: the part node is now a
+      // `Service` at `${url}#part` (see buildPartService for the property
+      // mapping). `datePublished` moved to WebPage.datePublished because
+      // Service is not a schema.org CreativeWork.
+      //
+      // 2026-12-09 — duplicate-entity removal (plan decision D2): a page must
+      // not carry two `Service` nodes with the same name. The /parts/* pages
+      // pass the SAME string as `productName` and `serviceName` (the page H1),
+      // so emitting both a part node and a service node produced two
+      // identically-named entities. Now:
+      //   - serviceName present  → ONE Service node at `${url}#service`; the
+      //     part attributes (image / identifier / material) are folded into it.
+      //   - no serviceName       → ONE Service node at `${url}#part` (the page
+      //     is about a specific procured part, e.g. /products/product-entities/*).
+      const hasService = !!data.serviceName;
+      if (hasService) {
+        graph.push(buildService({
+          name: data.serviceName as string,
+          description: data.serviceDescription ?? data.productDescription ?? data.pageDescription,
+          url: data.pageUrl,
+          category: data.serviceCategory ?? data.productCategory,
+          ...(data.serviceType ? { serviceType: data.serviceType } : {}),
+          ...(data.serviceAreaServed ? { areaServed: data.serviceAreaServed } : { areaServed: B2B_MARKET_ISO_CODES }),
+          ...(data.serviceAdditionalProperty?.length
+            ? { additionalProperty: data.serviceAdditionalProperty }
+            : {}),
+          ...(data.productImage ? { image: data.productImage } : {}),
+          ...(data.productSku ? { identifier: data.productSku } : {}),
+          ...(data.productMaterial ? { material: data.productMaterial } : {}),
+          ...(data.serviceHasCertification?.length
+            ? { hasCertification: data.serviceHasCertification }
+            : {}),
+        }));
+      } else if (data.productName) {
+        graph.push(buildPartService({
           name: data.productName,
           description: data.productDescription ?? data.pageDescription,
           url: data.pageUrl,
@@ -1751,13 +2076,6 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
           category: data.productCategory,
           ...(data.productSku ? { sku: data.productSku } : {}),
           ...(data.productMaterial ? { material: data.productMaterial } : {}),
-          datePublished: data.productDatePublished,
-          // No rfqUrl — GSC Merchant Listings fix (2026-10-21). A price-less
-          // Offer on a B2B made-to-order part triggers the retail Merchant
-          // Listings check (price/priceSpecification error + availability /
-          // hasMerchantReturnPolicy / shippingDetails warnings). No Offer is
-          // emitted; the RFQ path is carried by the Service entity below and
-          // by Organization.makesOffer / the site-wide OfferCatalog.
         }));
       }
       // Phase 3 -product-detail page-level HowTo (manufacturing_process) is
@@ -1781,36 +2099,30 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
           items: data.productFaqItems,
         }));
       }
-      if (data.serviceName) {
-        graph.push(buildService({
-          name: data.serviceName,
-          description: data.serviceDescription ?? data.pageDescription,
-          url: data.pageUrl,
-          category: data.serviceCategory,
-          ...(data.serviceType ? { serviceType: data.serviceType } : {}),
-          ...(data.serviceAreaServed ? { areaServed: data.serviceAreaServed } : { areaServed: B2B_MARKET_ISO_CODES }),
-          ...(data.serviceAdditionalProperty?.length
-            ? { additionalProperty: data.serviceAdditionalProperty }
-            : {}),
-        }));
-      }
       break;
 
-    // Phase 2C -equipment-detail emits a Product entity WITHOUT an Offer
+    // Phase 2C — equipment-detail emits an entity WITHOUT an Offer
     // (equipment pages are showcase, not retail sale). Mirrors part-detail
     // structure for consistency. See docs/schema-audit/schema-issues.md P1-5.
+    //
+    // 2026-12-09 — Product → Service migration (user-confirmed decision):
+    // BOZE's machines are internal production resources, not separately sold
+    // entities. An equipment page describes the machining capability the
+    // machine backs, so the entity is a `Service` at `${url}#service` — no
+    // separate `#equipment` fragment is introduced. The capability label is
+    // taken verbatim from the page's own equipment category (e.g.
+    // "CNC Machining", "Metrology & Tooling"), so nothing is synthesised.
+    // Machine travel / axis count stay in the page body — they are NOT
+    // packed into `additionalProperty` in this change.
     case 'equipment-detail':
       if (data.productName) {
-        graph.push(buildProduct({
+        graph.push(buildEquipmentService({
           name: data.productName,
           description: data.productDescription ?? data.pageDescription,
           url: data.pageUrl,
           image: data.productImage,
           category: data.productCategory,
-          datePublished: data.productDatePublished,
-          // No rfqUrl / no price — buildProduct skips the Offer block entirely,
-          // so Google never runs the B2C Merchant Listings check on equipment
-          // showcase pages. See docs/schema-audit/schema-issues.md P1-5.
+          ...(data.productCategory ? { serviceType: data.productCategory } : {}),
         }));
       }
       break;
@@ -1851,7 +2163,9 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
           author: data.articleAuthor ?? 'Boze Titanium Manufacturing Center',
           datePublished: data.articleDatePublished ?? new Date().toISOString(),
           image: data.articleImage,
-          mainEntityOfPage: data.pageUrl,
+          // 2026-12-10 — no explicit mainEntityOfPage: buildArticle's default
+          // (`${url}#webpage`) resolves to the WebPage node in this same graph.
+          // The previous bare `data.pageUrl` produced a dangling reference.
           // Generic Article (not BlogPosting) -case studies are procurement
           // evidence, not blog content.
           articleType: 'Article',
@@ -1871,7 +2185,8 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
           // a fabricated value that would mislead search engines.
           ...(data.articleDateModified ? { dateModified: data.articleDateModified } : {}),
           image: data.articleImage,
-          mainEntityOfPage: data.pageUrl,
+          // 2026-12-10 — no explicit mainEntityOfPage: buildArticle's default
+          // (`${url}#webpage`) resolves to the WebPage node in this same graph.
           // schema.org Article subtype: BlogPosting is the precise match for
           // blog content per Google's structured-data documentation. The
           // generic 'Article' fallback would also be valid but less specific.
@@ -1895,7 +2210,8 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
           datePublished: data.articleDatePublished ?? new Date().toISOString(),
           ...(data.articleDateModified ? { dateModified: data.articleDateModified } : {}),
           image: data.articleImage,
-          mainEntityOfPage: data.pageUrl,
+          // 2026-12-10 — no explicit mainEntityOfPage: buildTechArticle's default
+          // (`${url}#webpage`) resolves to the WebPage node in this same graph.
           proficiencyLevel: 'Expert',
           about: data.articleAbout ?? 'Titanium CNC Machining, ASTM/AMS Standards, Grade 5 / Grade 23 Selection',
         }));

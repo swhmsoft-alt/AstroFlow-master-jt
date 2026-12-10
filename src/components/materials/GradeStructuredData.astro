@@ -16,9 +16,19 @@ export interface Props {
 }
 
 const { grade, gradeKey, lang, entityId } = Astro.props;
-const siteUrl = 'https://cnc.bozemetal.com';
-const brandId = 'https://www.bozemetal.com/#brand-boze-cnc-ti';
-const canonicalURL = `${siteUrl}/materials/${gradeKey}/`;
+// F3 (2026-12-10) — locale-aware canonical. The canonical used to be
+// hardcoded to the EN path (`/materials/<gradeKey>/`), so all 12 localized
+// variants of a grade page emitted the SAME `#article` / `#faq` /
+// `#webpage` @ids as the EN page (cross-page @id collision) and their
+// `mainEntityOfPage` pointed at a bare URL that resolves to no node in
+// the page @graph (dangling reference).
+// Deriving the canonical from the actual request path keeps every locale
+// on its own @id namespace and makes it byte-identical to the canonical
+// BaseLayout uses for this page (`${canonical}#webpage`).
+const requestPath = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonicalURL = new URL(requestPath, Astro.site || 'https://cnc.bozemetal.com').href;
 const currentDate = new Date().toISOString().split('T')[0];
 
 // F3 — Resolve entity @id reference. Mirrors entity-graph.ts ::entitySchemaId():
@@ -54,11 +64,20 @@ const faqItems = (grade.faqs || []).map((faq) => ({
       headline: grade.pageTitle,
       description: grade.metaDescription,
       name: `${grade.name} Titanium Precision CNC Machining`,
-      author: { '@type': 'Organization', '@id': brandId, name: 'BOZE CNC Ti' },
-      publisher: { '@type': 'Organization', '@id': brandId, name: 'BOZE CNC Ti', url: 'https://www.bozemetal.com' },
+      // F4 (schema audit 2026-12-10): author/publisher no longer inline
+      // `'@type': 'Organization'` on the BOZE CNC Ti Brand @id - that made one
+      // @id carry two conflicting types (Brand + Organization) on 406 pages.
+      // They now reference the canonical legal-entity node, whose type
+      // (Corporation) is declared once in src/lib/schema.ts.
+      author: { '@id': 'https://www.bozemetal.com/#organization' },
+      publisher: { '@id': 'https://www.bozemetal.com/#organization' },
       datePublished: currentDate,
       dateModified: currentDate,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL },
+      // 2026-12-10 (F3) — `mainEntityOfPage` must point at the WebPage entity
+      // (`${canonical}#webpage`) that BaseLayout emits, NOT at the bare page
+      // URL. The bare URL resolves to no node inside this @graph, which is
+      // what the reference gate flagged as a dangling reference.
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL + '#webpage' },
       // F3 — when entityId is provided, swap the anonymous Thing for a
       // canonical @id reference defined in @graph (see entityRef below).
       // Falls back to the previous anonymous Thing for callers that don't
@@ -67,15 +86,11 @@ const faqItems = (grade.faqs || []).map((faq) => ({
         ? { '@id': entityRef['@id'] }
         : { '@type': 'Thing', name: grade.name, description: grade.tagline },
     },
-    {
-      '@type': 'BreadcrumbList',
-      '@id': canonicalURL + '#breadcrumb',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl },
-        { '@type': 'ListItem', position: 2, name: 'Materials', item: siteUrl + '/materials/' },
-        { '@type': 'ListItem', position: 3, name: grade.name, item: canonicalURL },
-      ],
-    },
+    // F3 (2026-12-10) — the component-side BreadcrumbList was REMOVED.
+    // BaseLayout's blk0 (buildPageGraph → buildBreadcrumbList) already emits
+    // `${pageUrl}#breadcrumb` for every page, so the component's own node
+    // produced a DUPLICATE @id on all 230 materials pages. blk0 is the single
+    // schema authority for the breadcrumb.
     // Phase 2C (2026-09-12) — Product entity removed from materials grade pages.
     // Per the Page Type → Entity Type governance matrix, materials pages describe
     // a *technical specification / standard* (TechArticle + DefinedTerm), not a

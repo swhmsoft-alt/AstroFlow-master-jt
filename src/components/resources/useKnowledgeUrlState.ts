@@ -47,7 +47,7 @@ export interface UseKnowledgeUrlStateReturn {
 
 const DEBOUNCE_MS = 200;
 
-function parseList<T>(
+function parseList<T extends string>(
   raw: string | null,
   guard: (v: string) => v is T,
 ): readonly T[] {

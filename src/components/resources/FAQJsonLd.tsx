@@ -19,7 +19,7 @@
  * Adding inline JSON-LD here would violate SOP §F4 ("Inline JSON-LD blocks
  * instead of BaseLayout props — schema authority lives in src/lib/schema.ts").
  */
-import type { FaqItem } from '../lib/schema';
+import type { FaqItem } from '../../lib/schema';
 import type { FaqEntry } from './faq-data';
 import { stripHtml } from '../../utils/strip-html';
 

@@ -23,10 +23,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SubpageHero from '../../components/ui/SubpageHero.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '@config/site';
+// F3 (2026-12-10) — use the canonical @id constants from src/lib/schema.ts
+// instead of hand-built strings. The previous literals were missing the
+// trailing slash (`${SITE.url}author/...` / `${SITE.url}#website`), which
+// produced @ids that resolve to no node anywhere in the site graph.
+import { MANUFACTURING_CENTER_ID } from '../../lib/schema';
 
 const siteUrl = Astro.site || new URL(SITE.url);
 const canonicalUrl = new URL('/author/garrett-liu/', siteUrl).toString();
-const personId = `${SITE.url}author/garrett-liu/#person`;
+const personId = `${SITE.url}/author/garrett-liu/#person`;
 
 const pageTitle = 'Garrett Liu — Lead Production Engineer | Boze Titanium Manufacturing Center';
 const pageDescription =
@@ -58,10 +63,15 @@ const recentArticles = blog.slice(0, 10).map((entry) => ({
   category: entry.data.category || '',
 }));
 
-// Person + WebPage supplementary JSON-LD.
+// Person supplementary JSON-LD.
 // Person.worksFor references the existing global ManufacturingCenter @id so
 // the author is bound to the same canonical organization node as everything
 // else in the site graph.
+//
+// F3 (2026-12-10) — the inline `WebPage` node was REMOVED: BaseLayout's blk0
+// already emits `${canonicalUrl}#webpage` (same @id → duplicate definition).
+// blk0's WebPage now points at the Person node through the `mainEntityId`
+// prop, and `isPartOf` uses the canonical WEBSITE_ID constant.
 const personGraph = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -75,7 +85,7 @@ const personGraph = {
       description:
         'Specialist in the metallurgy and mechanical behavior of reactive metals, with a focus on Ti-6Al-4V (Grade 5) and commercially pure titanium. Oversees the technical integrity of CNC machining processes and ensures conformance to ASTM/AMS standards across the Boze engineering blog corpus.',
       worksFor: {
-        '@id': 'https://cnc.bozemetal.com/#manufacturing-center',
+        '@id': MANUFACTURING_CENTER_ID,
         '@type': 'Organization',
         name: 'Boze Titanium Manufacturing Center',
       },
@@ -93,16 +103,7 @@ const personGraph = {
         'CMM measurement and Cpk reporting',
       ],
       url: canonicalUrl,
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${canonicalUrl}#webpage`,
-      url: canonicalUrl,
-      name: pageTitle,
-      description: pageDescription,
-      isPartOf: { '@id': `${SITE.url}#website` },
-      about: { '@id': personId },
-      inLanguage: 'en',
+      mainEntityOfPage: { '@id': `${canonicalUrl}#webpage` },
     },
   ],
 };
@@ -112,6 +113,7 @@ const personGraph = {
   title={pageTitle}
   description={pageDescription}
   canonicalURL={canonicalUrl}
+  mainEntityId={personId}
 >
   <!-- Breadcrumb -->
   <nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">

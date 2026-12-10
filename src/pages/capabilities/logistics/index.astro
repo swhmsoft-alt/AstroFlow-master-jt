@@ -38,10 +38,22 @@ const logisticsFaqs = [
 ];
 
 const siblingCapabilities = [
-  { name: 'Compliance', href: '/capabilities/compliance/', desc: 'AS9100D  / ASTM / DFARS scope' },
+  { name: 'Compliance', href: '/capabilities/compliance/', desc: 'AS9100D / ISO 13485 / ASTM / DFARS scope' },
   { name: 'Supplier Evaluation', href: '/capabilities/supplier-evaluation/', desc: '7-dim framework + 25-point scorecard' },
   { name: 'Lead Time', href: '/capabilities/lead-time/', desc: 'Sample / prototype / production tier breakdown' },
   { name: 'Parent Hub', href: '/capabilities/', desc: 'All 6 capability dimensions at a glance' },
+];
+
+// F3 (2026-12-10) — the page-level inline JSON-LD block was REMOVED (blk0
+// already emits the same `#service` @id → duplicate definition). The inline
+// `knowsAbout` property is NOT a schema.org `Service` property; the topics
+// now travel as `Service.additionalProperty` / PropertyValue rows.
+const logisticsTopics = [
+  { name: 'Logistics Topic', value: 'Incoterms 2020' },
+  { name: 'Logistics Topic', value: 'ISPM-15 Wood Crating for Sea Freight' },
+  { name: 'Logistics Topic', value: 'VCI Anti-Rust Packaging' },
+  { name: 'Logistics Topic', value: 'DFARS Customs Clearance Documents' },
+  { name: 'Logistics Topic', value: 'REACH SVHC Declaration' },
 ];
 ---
 
@@ -53,28 +65,11 @@ const siblingCapabilities = [
   serviceName="Titanium Logistics & Shipping Services"
   serviceDescription="Titanium CNC machined part logistics: Incoterms, packaging, freight routing, customs documentation."
   serviceCategory="International Logistics & Shipping for Titanium Parts"
+  serviceType="International Freight Forwarding for Titanium Parts"
+  serviceAdditionalProperty={logisticsTopics}
   faqItems={logisticsFaqs}
   faqName="Titanium Logistics & Shipping — Frequently Asked Questions"
 >
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [{
-      '@type': 'Service',
-      '@id': `${canonicalUrl}#service`,
-      name: 'Titanium Logistics & Shipping Services',
-      serviceType: 'International Freight Forwarding for Titanium Parts',
-      provider: { '@type': 'ManufacturingPlant', '@id': 'https://www.bozemetal.com/#organization', name: 'Baoji Boze Metal Products Co., Ltd.', url: 'https://www.bozemetal.com', address: { '@type': 'PostalAddress', addressLocality: 'Baoji', addressRegion: 'Shaanxi', addressCountry: 'CN' } },
-      description: 'International logistics for titanium CNC parts: Incoterms 2020 (EXW / FCA / FOB / CIF / DAP / DDP), packaging (VCI / wooden crate / vacuum), freight (sea / air / courier), customs documentation, tariff handling.',
-      areaServed: 'Worldwide',
-      knowsAbout: [
-        { '@type': 'Thing', name: 'Incoterms 2020' },
-        { '@type': 'Thing', name: 'ISPM-15 Wood Crating for Sea Freight' },
-        { '@type': 'Thing', name: 'VCI Anti-Rust Packaging' },
-        { '@type': 'Thing', name: 'DFARS Customs Clearance Documents' },
-        { '@type': 'Thing', name: 'REACH SVHC Declaration' },
-      ],
-    }],
-  })} />
 
   <nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

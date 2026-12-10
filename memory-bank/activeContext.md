@@ -1,4 +1,17 @@
 # Active Context
+> **Last Updated:** 2026-12-10
+> **Current Focus:** **SCHEMA-AUDIT-REMEDIATION — 实体审计整改已落地并全门禁通过。**
+> **本轮范围**：`memory-bank/schema-audit-remediation-plan.md` 批准的最小必要修复集 = F1 / F2 / F4 / F5 / D8 / D9 / D10 / D11；F3（全站重复 @id）/ D12 / D1 明确 deferred。
+> **落地要点**：① `Brand.parentBrand` 移除（schema.org 无此属性）→ 品牌层级走 `Organization.brand` + 业务 KG；② 补 `WebSite.about → #manufacturing-center`（原本零边）；③ `#brand-boze-cnc-ti` 收敛为单一 `Brand`，两个 materials 组件的 author/publisher 改指 `#organization`（406 页「同 @id 双 @type」清零）；④ 11 处非法类型清零（`ManufacturingPlant`×9 / `Manufacturer`×1 / `ManufacturingService`×1）；⑤ materials 面包屑与 publisher 域名纠正到 `cnc.bozemetal.com`；⑥ `encodingFormat` → `image/webp`（旧 `.png` 生产 404）；⑦ 成立年份 2008 → **2011**；⑧ 法律实体不再冒认 CNC Ti 图标（**未伪造 logo 资产**）。
+> **硬约束**：4 核心 `@id` 常量 / `MANUFACTURING_CENTER_ID` / WebSite.name / publisher / BOZE CNC Ti Brand name 全部未改；未造 URL；无无关重构。
+> **门禁实测**：tsc 0 error · build 2391 页（2478 HTML）· `check-schema-references` 8060 @id / 0 悬空 · `check-no-product-schema` 0 Product · `check-mill-products-schema` 9 页通过 · undefined slug 0 · keyword map 0 broken · 跨系统 0 串改 · dist 自扫：非法类型 0 / 同 @id 多 @type 0 / 残留 2008 0。
+> **未做**：commit / push / deploy（需用户授权）。
+> **详细记录见** `memory-bank/progress.md`「2026-12-10 SCHEMA-AUDIT-REMEDIATION」条目 + `memory-bank/schema-audit-remediation-plan.md` 末尾 EXECUTION RESULT 表。
+> **范围外登记**：`memory-bank/blog-content-rewrite-workflow.md` 3 处 EEAT 锚点 2008→2011 超出 plan 字面范围（理由：会被下一轮 blog 改写直接复制进正文），已回退可单点还原。
+> **上一个 Current Focus（2026-12-04）**：SESSION-BOOTSTRAP — 会话启动结构性强制，保留于下方档案段落。
+
+---
+
 > **Last Updated:** 2026-12-04
 > **Current Focus:** **SESSION-BOOTSTRAP — 会话启动结构性强制（入口 + 状态真源 + 可执行门禁）。**
 > **事故复盘**：用户在未使用 `/newtask` 的情况下提问，AI 未读取任何状态即接管任务，**错把「网页内容质量系统」（blog 正文专用）当作通用页面审核系统**，
@@ -21,6 +34,7 @@
 > 干跑 CASE2（three-path 声明 + `src/content/blog/*.md`）→ **exit 1 并准确报出 `belongs to "content-quality"`**，即本次事故被成功拦截复现。
 > **下次会话启动第一步**：读 `memory-bank/CURRENT_STATE.md` → 判 system → 输出摘要 → `node scripts/check-session-context.mjs --write ...`。
 > **详细记录见** `memory-bank/progress.md`「SESSION-BOOTSTRAP」条目（2026-12-04）。
+
 
 ---
 
@@ -1698,3 +1712,26 @@ All four dead links replaced with `/rfq/` (canonical intake) 鈥?preserves conve
   `/industries/energy/` (EN only, guarded by `lang === 'en'`; DE/IT verified clean).
 - No fabricated capacity / lead time / case data; the "30 bar" claim was reframed as drawing-controlled.
 - Gates: build exit 0 · undefined-slugs 0 · keyword-map 0 broken · system-belonging 0 cross-system.
+
+---
+
+## 2026-12-09 — SCHEMA-PRODUCT→SERVICE 迁移完成（Closed-Loop）
+
+**system**: `three-path`（Schema 权威层，非 content-quality / media）
+
+### 变更
+- `src/lib/schema.ts`: `buildProduct()` 删除 → `buildPartService()`（`${url}#part`）/ `buildEquipmentService()`（`${url}#service`）；`WebPage/Article/TechArticle/CollectionPage/BreadcrumbList` 的 `@id` 片段规范化（`#webpage/#article/#techarticle/#collection/#breadcrumb`）；`mainEntity` 改为动态派生 + 悬空时省略；`mainEntityOfPage` → `#webpage`；`datePublished` 移到 WebPage；`manufacturer` → `provider`。
+- `src/lib/entity-graph.ts`: `CATEGORY_TYPE.product` `Product` → `Service`。
+- `src/pages/products/industries/[...slug].astro`: 删除内联 JSON-LD（Product 节点 + hasPart/hasVariant）与 microdata `itemtype=".../Product"`。
+- `src/pages/titanium-cnc-machining-services/3-5-axis-cnc-machining.astro`: 删除页面级 Service 的伪造 `offers`（InStock + priceCurrency + priceRange '$$'）。
+- `src/data/comparisons/grade-comparisons.ts` + 2 篇 blog + `src/pages/mill-products/dental-titanium-disc.astro`: `productId` → `entityId`，`#product` → 真实实体 `@id`。
+- 新增闸门：`scripts/check-no-product-schema.mjs`、`scripts/check-schema-references.mjs`。
+- 5 个既有校验脚本的 Product 预期更新：`audit-schema-by-page-type.mjs` / `audit-trinity.mjs` / `check-mill-products-schema.mjs` / `tasks/audit_product_pages.mjs` / `tasks/validate_schema.mjs`。
+
+### 验证（G1–G10 全绿）
+- G1 `tsc --noEmit` 0 error · G2 build 2391 页 Complete · G3 2478 页 0 Product · G4 分类型审计通过 · G5 trinity 通过 · G6 引用完整性 0 悬空 · G7 undefined slug 0 · G8 keyword map 0 broken · G9 跨系统 0 violation · G10 清洁度收尾。
+- `tasks/audit_product_pages.mjs`: Service 469 个，残余 Product 0，`FAIL_OFFERS_ON_SERVICE` 0，`FAIL_AGGREGATE_RATING` 0，`FAIL_REVIEW` 0。
+
+### 诚实说明
+- B2B 无公开标价 → Service 不再输出 `offers` / `aggregateRating` / `review`；价格语义统一由 `/rfq/` 路径承载。
+- Google Product 富媒体提示的判定核心是 price/review，类型修正后仍可能提示，但其语义依据已从"错误的 Product"变为"正确的 Service + RFQ"。

@@ -11,7 +11,6 @@ import TrustBadges from '../components/landing/TrustBadges.astro';
 import Capabilities from '../components/landing/Capabilities.astro';
 import QualityControl from '../components/landing/QualityControl.astro';
 import Applications from '../components/landing/Applications.astro';
-import { refsFromIds } from '../lib/entity-graph';
 
 // ── SEO: page title & meta description (5-axis differentiation intent) ──
 const pageTitle =
@@ -22,81 +21,27 @@ const canonicalUrl = 'https://cnc.bozemetal.com/5-axis-titanium-machining/';
 
 // F3 — Entity graph bridge (mirrors data/entities/entity-registry.json).
 // Declared as a literal array so audit-entity-coverage.mjs can detect the
-// source-file reference; @id URLs are resolved at runtime via refsFromIds().
+// source-file reference; @id URLs are resolved at runtime by BaseLayout's
+// `mentions` prop (src/lib/schema.ts :: buildWebPage → refsFromIds).
 const MENTIONED_ENTITY_IDS = [
   'material:grade:grade-5',
   'material:grade:grade-23',
   'process:equipment:cmm',
   'process:capability:cmm-inspection',
 ];
-const mentionRefs = refsFromIds([...MENTIONED_ENTITY_IDS]);
 
-// ── Supplementary JSON-LD: Service + ManufacturingPlant + OfferCatalog + WebPage ──
-const supplierSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Service',
-      '@id': `${canonicalUrl}#service`,
-      name: '5-Axis Titanium Machining',
-      serviceType: '5-Axis CNC Machining',
-      provider: {
-        '@type': 'ManufacturingPlant',
-        '@id': 'https://www.bozemetal.com/#organization',
-        name: 'Baoji Boze Metal Products Co., Ltd.',
-        url: 'https://www.bozemetal.com',
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: 'Baoji',
-          addressRegion: 'Shaanxi',
-          addressCountry: 'CN',
-        },
-      },
-      description:
-        '5-axis titanium CNC machining of complex aerospace and medical components in a single setup, with tolerances to ±0.005 mm to ±0.05 mm, in-process probing, and CMM verification.',
-      areaServed: 'Worldwide',
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: '5-Axis Titanium Machining Capabilities',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Simultaneous 5-Axis Milling of Contoured Titanium Components',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Thin-Wall Titanium Structural Components',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: '5-Axis Machining RFQ & Process Study',
-            },
-          },
-        ],
-      },
-    },
-    // F3 — WebPage entry carrying WebPage.mentions so LLM crawlers can
-    // resolve the canonical material/process entities this service touches.
-    // @id URLs come from data/entities/entity-registry.json via refsFromIds().
-    ...(mentionRefs.length > 0
-      ? [{
-          '@type': 'WebPage',
-          '@id': canonicalUrl,
-          url: canonicalUrl,
-          name: pageTitle,
-          isPartOf: { '@id': 'https://cnc.bozemetal.com/#website' },
-          inLanguage: 'en-US',
-          mentions: mentionRefs,
-        }]
-      : []),
+// F3 (2026-12-10) — the page-level inline JSON-LD block was REMOVED.
+// BaseLayout's blk0 (buildPageGraph → buildService) already emits the
+// `#service` node with the same @id, so the inline copy was a duplicate
+// definition (F3 audit: 10 pages, `#service` x10). The differential data
+// (OfferCatalog / mentions / description) now travels through BaseLayout
+// props, keeping blk0 as the single schema authority.
+const offerCatalog = {
+  name: '5-Axis Titanium Machining Capabilities',
+  items: [
+    { name: 'Simultaneous 5-Axis Milling of Contoured Titanium Components' },
+    { name: 'Thin-Wall Titanium Structural Components' },
+    { name: '5-Axis Machining RFQ & Process Study' },
   ],
 };
 
@@ -144,10 +89,13 @@ const rfqPrepItems = [
   canonicalURL={canonicalUrl}
   pageType="service-detail"
   serviceName="5-Axis Titanium Machining"
+  serviceDescription="5-axis titanium CNC machining of complex aerospace and medical components in a single setup, with tolerances to ±0.005 mm to ±0.05 mm, in-process probing, and CMM verification."
   serviceCategory="5-Axis CNC Machining"
+  serviceType="5-Axis CNC Machining"
+  serviceOfferCatalog={offerCatalog}
+  mentions={MENTIONED_ENTITY_IDS}
   alternateLinks={[{ lang: 'en', href: '/5-axis-titanium-machining/' }]}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(supplierSchema)} />
 
   <!-- ================= Hero ================= -->
   <SubpageHero

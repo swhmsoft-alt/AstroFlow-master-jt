@@ -191,10 +191,18 @@ Same Status applies to all language variants.
 |---|---|---|---|---|
 | Legal Org | `https://www.bozemetal.com/#organization` | Organization | `buildOrganization()` | "Baoji Boze Metal Products Co., Ltd." |
 | Corporate Brand | `https://www.bozemetal.com/#brand-boze-metal` | Brand | `buildBrands()` | "BOZE Metal" |
-| Commercial Brand | `https://www.bozemetal.com/#brand-boze-cnc-ti` | Brand | `buildBrands()` | "BOZE CNC Ti", `parentBrand: #brand-boze-metal` |
-| Manufacturing Center | `https://cnc.bozemetal.com/#manufacturing-center` | Organization | `buildManufacturingCenter()` | "Boze Titanium Manufacturing Center", `parentOrganization: #organization`, `brand: #brand-boze-cnc-ti` |
-| WebSite | `https://cnc.bozemetal.com/#website` | WebSite | `buildWebSite()` | publisher → #organization |
-| Logo | `https://cnc.bozemetal.com/#boze-logo` | ImageObject | `buildImageObject()` | |
+| Commercial Brand | `https://www.bozemetal.com/#brand-boze-cnc-ti` | Brand | `buildBrands()` | "BOZE CNC Ti", `logo: #boze-logo`; parent brand "BOZE Metal" is a **business-KG** relation only (see note below) |
+| Manufacturing Center | `https://cnc.bozemetal.com/#manufacturing-center` | Organization | `buildManufacturingCenter()` | "Boze Titanium Manufacturing Center", `parentOrganization: #organization`, `brand: #brand-boze-cnc-ti`, `logo: #boze-logo` |
+| WebSite | `https://cnc.bozemetal.com/#website` | WebSite | `buildWebSite()` | publisher → #organization, `about: #manufacturing-center` |
+| Logo | `https://cnc.bozemetal.com/#boze-logo` | ImageObject | `buildImageObject()` | BOZE CNC Ti wordmark; served as `boze-cnc-ti-ico-512.webp` (`encodingFormat: image/webp`) |
+
+**Brand hierarchy is a business-KG relation, not schema.org markup (2026-12-10).**
+"BOZE CNC Ti" is the commercial brand of the corporate brand "BOZE Metal", which
+belongs to the legal entity "Baoji Boze Metal Products Co., Ltd.". schema.org
+`Brand` has **no** `parentBrand` property (its own properties are
+`aggregateRating`, `logo`, `review`, `slogan` plus inherited `Thing` ones), so
+this hierarchy is expressed in the business Knowledge Graph and in the
+`Organization.brand` array — never as a schema.org property.
 
 **Note (schema.ts:33):** `cnc.bozemetal.com/#organization` is **deliberately not defined** —
 the manufacturing center is not a separate legal entity.

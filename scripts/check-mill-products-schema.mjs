@@ -101,9 +101,21 @@ for (const file of pages) {
   const nodes = extractGraph(html);
   const types = typeSet(nodes);
 
-  // 断言 1 — 无 Product
-  if (types.has('Product')) {
-    errors.push(`${rel} — 出现 "Product" 实体（GSC 零售商品校验假阳性）`);
+  // 断言 1 — 无 Product（含 ProductGroup / IndividualProduct / ProductModel）
+  // 2026-12-09 — 全站 Product → Service 迁移后加严：任何 Product 家族类型
+  // 都不得出现在产物中（GSC 零售商品校验假阳性来源）。
+  for (const t of ['Product', 'ProductGroup', 'IndividualProduct', 'ProductModel']) {
+    if (types.has(t)) {
+      errors.push(`${rel} — 出现 "${t}" 实体（GSC 零售商品校验假阳性）`);
+    }
+  }
+  // 断言 1b — Service 节点不得携带 offers / aggregateRating / review
+  // （B2B 询盘模式无公开标价、无真实评分，补齐即等于伪造数据）。
+  for (const node of nodes) {
+    if (String(node['@type']) !== 'Service') continue;
+    if (node['offers'] != null) errors.push(`${rel} — Service 节点携带了 offers（B2B 无公开标价）`);
+    if (node['aggregateRating'] != null) errors.push(`${rel} — Service 节点携带了 aggregateRating（无真实评分数据）`);
+    if (node['review'] != null) errors.push(`${rel} — Service 节点携带了 review（无真实评价数据）`);
   }
 
   // 断言 2 — 必含 4 类

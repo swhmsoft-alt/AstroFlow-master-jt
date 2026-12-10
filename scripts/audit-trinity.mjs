@@ -221,11 +221,13 @@ function auditOne(rawSlug) {
   const CORE_TYPES_BY_PAGE = {
     'blog-post':  ['BlogPosting'],
     'case-study': ['Article'],
-    'product':    ['Product'],
+    // 2026-12-09 — Product → Service migration: `product` / `equipment`
+    // page types now emit a `Service` entity (B2B made-to-order / capability).
+    'product':    ['Service'],
     'service':    ['Service'],
     'industry':   ['Service'],
-    'equipment':  ['Product'],
-    'equipment-detail': ['Product'],
+    'equipment':  ['Service'],
+    'equipment-detail': ['Service'],
     'part':       ['Service'],
     'material':   [],          // no industry-standard core type for material page
     'capability': [],

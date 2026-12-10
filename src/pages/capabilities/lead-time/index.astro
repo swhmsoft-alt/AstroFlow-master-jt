@@ -22,8 +22,8 @@ const leadTimeTiers = [
 const leadTimeFactors = [
   { factor: 'Material stock & mill lead time', impact: 'High', note: 'Specialty alloys (Grade 23, Grade 12) may require 4-8 weeks from mill; standard Grade 5 is often stocked.' },
   { factor: 'Tolerance class', impact: 'High', note: 'Tighter than ±0.01 mm requires multi-pass machining + CMM verification loops.' },
-  { factor: 'Heat treatment subcontracting', impact: 'Medium', note: ' heat treat adds 5-10 BD; solution + aging adds another 3-5 BD.' },
-  { factor: 'CMM / NDT inspection', impact: 'Medium', note: 'Standard CMM 1-2 BD;-accredited NDT (penetrant/ultrasonic) 5-7 BD.' },
+  { factor: 'Heat treatment subcontracting', impact: 'Medium', note: 'NADCAP-accredited heat treat adds 5-10 BD; solution + aging adds another 3-5 BD.' },
+  { factor: 'CMM / NDT inspection', impact: 'Medium', note: 'Standard CMM 1-2 BD; NADCAP-accredited NDT (penetrant/ultrasonic) 5-7 BD.' },
   { factor: 'Surface treatment chain', impact: 'Medium', note: 'Passivation (ASTM F86) 2-3 BD; anodizing Type II/III 3-5 BD; specialty coatings longer.' },
   { factor: 'DFARS / REACH documentation', impact: 'Low', note: 'Specialty-metal compliance letter + SVHC declaration: 1-2 BD once requested.' },
 ];
@@ -38,10 +38,21 @@ const leadTimeFaqs = [
 ];
 
 const siblingCapabilities = [
-  { name: 'Compliance', href: '/capabilities/compliance/', desc: 'AS9100D  / ASTM / DFARS scope' },
+  { name: 'Compliance', href: '/capabilities/compliance/', desc: 'AS9100D / ISO 13485 / ASTM / DFARS scope' },
   { name: 'Supplier Evaluation', href: '/capabilities/supplier-evaluation/', desc: '7-dim framework + 25-point scorecard' },
   { name: 'Logistics & Shipping', href: '/capabilities/logistics/', desc: 'Incoterms + packaging + freight routing' },
   { name: 'Parent Hub', href: '/capabilities/', desc: 'All 6 capability dimensions at a glance' },
+];
+
+// F3 (2026-12-10) — the page-level inline JSON-LD block was REMOVED (blk0
+// already emits the same `#service` @id → duplicate definition). The inline
+// `knowsAbout` property is NOT a schema.org `Service` property; the topics
+// now travel as `Service.additionalProperty` / PropertyValue rows.
+const leadTimeTopics = [
+  { name: 'Lead Time Topic', value: 'Titanium CNC Machining Lead Time' },
+  { name: 'Lead Time Topic', value: 'Aerospace Capacity Reservation' },
+  { name: 'Lead Time Topic', value: 'NADCAP Heat Treatment Subcontracting' },
+  { name: 'Lead Time Topic', value: 'Express Manufacturing 48-hour Turnaround' },
 ];
 ---
 
@@ -53,27 +64,11 @@ const siblingCapabilities = [
   serviceName="Titanium Lead Time & Delivery Planning"
   serviceDescription="Titanium CNC machining lead time breakdown across sample, prototype, small-batch, and production tiers — with influence factors and timeline compression options."
   serviceCategory="Delivery Time Planning & Capacity Reservation"
+  serviceType="B2B Lead Time Planning for Titanium CNC Machining"
+  serviceAdditionalProperty={leadTimeTopics}
   faqItems={leadTimeFaqs}
   faqName="Titanium Lead Time — Frequently Asked Questions"
 >
-  <script type="application/ld+json" set:html={JSON.stringify({
-    '@context': 'https://schema.org',
-    '@graph': [{
-      '@type': 'Service',
-      '@id': `${canonicalUrl}#service`,
-      name: 'Titanium Lead Time & Delivery Planning',
-      serviceType: 'B2B Lead Time Planning for Titanium CNC Machining',
-      provider: { '@type': 'ManufacturingPlant', '@id': 'https://www.bozemetal.com/#organization', name: 'Baoji Boze Metal Products Co., Ltd.', url: 'https://www.bozemetal.com', address: { '@type': 'PostalAddress', addressLocality: 'Baoji', addressRegion: 'Shaanxi', addressCountry: 'CN' } },
-      description: 'Titanium machining lead time breakdown across 4 production tiers: sample (3-5 BD), prototype (10-15 BD), small-batch (15-25 BD), production (25-45 BD).',
-      areaServed: 'Worldwide',
-      knowsAbout: [
-        { '@type': 'Thing', name: 'Titanium CNC Machining Lead Time' },
-        { '@type': 'Thing', name: 'Aerospace Capacity Reservation' },
-        { '@type': 'Thing', name: 'NADCAP Heat Treatment Subcontracting' },
-        { '@type': 'Thing', name: 'Express Manufacturing 48-hour Turnaround' },
-      ],
-    }],
-  })} />
 
   <nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

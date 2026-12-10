@@ -201,13 +201,13 @@ function idsFromSlugs(
  */
 export function mentionsForProduct(
   data: ProductData,
-  currentProductId?: string,
+  currentEntityId?: string,
   cap = 12,
 ): string[] {
   if (!data || typeof data !== 'object') return [];
   const ids: string[] = [];
   const seen = new Set<string>();
-  if (currentProductId) seen.add(currentProductId);
+  if (currentEntityId) seen.add(currentEntityId);
 
   const push = (id: string | null | undefined): void => {
     if (id && !seen.has(id)) {

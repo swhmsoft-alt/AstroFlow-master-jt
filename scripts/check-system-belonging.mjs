@@ -119,6 +119,14 @@ if (!explicit) git('ls-files --others --exclude-standard')
 
 // ── evaluate ───────────────────────────────────────────────
 const ALWAYS_OK = new Set(['infra', 'shared']);
+// Explicit per-file exemptions declared in scope-map.json
+// (`allowFromAnySystem`). Used when a file's ownership prefix is narrower
+// than the actual system that owns the edit — e.g. a JSON-LD schema repair
+// inside a blog markdown file (schema authority = three-path, but the path
+// prefix says content-quality).
+const ALLOWED_FROM_ANY = new Set(
+  (Array.isArray(map.allowFromAnySystem) ? map.allowFromAnySystem : []).map((e) => e.path),
+);
 const violations = [];
 const counts = {};
 
@@ -127,6 +135,7 @@ for (const file of [...changed].sort()) {
   counts[sys] = (counts[sys] || 0) + 1;
   if (sys === declared) continue;
   if (ALWAYS_OK.has(sys)) continue;
+  if (ALLOWED_FROM_ANY.has(file)) continue;
   violations.push({ file, sys });
 }
 

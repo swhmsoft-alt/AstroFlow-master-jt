@@ -1,5 +1,83 @@
 # Progress & TODO
 
+# Progress & TODO
+
+## 2026-12-10 — F3-DUPLICATE-ID-EVALUATION (system: three-path)
+
+**Task**: 单独评估 F3（约 230 页重复 `@id` 及其派生的 232 条 page-level 悬空引用）。**只读评估，未改任何业务代码**。
+
+**Deliverable**: `docs/schema-audit/f3-duplicate-id-assessment.md`
+
+**Measured on `dist/` (2478 HTML, build 2026-12-10T01:19)**
+- 同页重复 `@id` 定义 **241 页**（`#breadcrumb` 230 / `#service` 10 / `#webpage` 1）→ 与 2026-12-09 实体审计的 241 页**完全一致**，无新增、无恶化。
+- 派生 page-local 悬空引用 **176 条**（全部 `mainEntityOfPage`），受影响 176 页（全为 materials 页）。
+- 全站不可解析引用（含 fragment）**1193 条**，均为 `www.bozemetal.com` 命名空间的 registry 实体引用。
+
+**Root cause（关键发现，非历史记录所述）**
+- 全站存在**两套 JSON-LD 发射通道**：blk0 = `src/lib/schema.ts` → `buildPageGraph()`（经 BaseLayout）；blk1 = 页面级组件 / 页面内联块。同页对同一实体各发一次且用**相同 `@id`** → 重复定义。
+- `mainEntityOfPage` 悬空成因：materials 两组件写 `'@id': canonicalURL`（**裸 URL**），而 blk0 的 WebPage 节点是 `${pageUrl}#webpage`（**带片段**）→ 指针在同页 `@graph` 中无对应节点。
+- **门禁盲区**：`scripts/check-schema-references.mjs:131` 的 `if (!id.includes('#')) continue;` 把这 176 条全部跳过 → 官方门禁长期报 "0 dangling"。这是"232/176 条一直 0 悬空"的根因。
+- **口径修正**：历史 "232" 与本轮 "176" 差异源于统计口径不同（当时含 `breadcrumb` 键下 bare URL、未排除已构建页面 URL 命中），**非缺陷减少**，两者同源。
+
+**Adjacent defects found (未修)**: `author/garrett-liu.astro:29,103` 两处 `@id` 缺斜杠；语言版 materials 页 `#article`/`#breadcrumb` 指向 EN 路径（组件内 `canonicalURL` 硬编码无语言前缀）；entity-registry 870 实体中仅 63 个 `page_url` 已构建；`grade-comparisons.ts:56,61` 用 `www` 域而非常站 `cnc` 域。
+
+**Severity reassessed**: **P1（非 P0）** —— 不触发 GSC 报错、不影响排名；真实代价是实体图谱边断裂 + 跨语言 `@id` 错指。历史记录把它与 P0 并列属高估。
+
+**Status**: 评估完成，报告已交付。**未改业务代码、未 commit、未 push、未部署**。§6 给出方案 A（收敛到单一 schema 权威，推荐）/ B（命名空间隔离）/ C（反向收敛，不推荐）+ 门禁补强，**全部待用户授权**。
+
+---
+
+## 2026-12-10 — SCHEMA-AUDIT-REMEDIATION (system: three-path)
+
+## 2026-12-10 — SCHEMA-AUDIT-REMEDIATION (system: three-path)
+
+**Task**: 按 `memory-bank/schema-audit-remediation-plan.md`（2026-12-10 用户批准的**最小必要修复集**）落地实体审计发现的 schema.org 合规问题。范围 = F1 / F2 / F4 / F5 / D8 / D9 / D10 / D11；**F3 全站重复 @id 清扫、D12、D1 明确 deferred**。
+
+**Edits**（src/lib/schema.ts 主体 + 11 个页面/组件 + 2 处文案 + 2 处文档）
+- **F1** `buildBrands()` 删除 `parentBrand`（schema.org `Brand` 无此属性）→ 品牌层级改由 `Organization.brand` + 业务 KG 承载；`docs/schema-audit/page-schema-inventory.md` 口径同步改为「业务 KG 关系，非 schema.org 属性」。
+- **F2** `buildWebSite()` 补 `about → #manufacturing-center`（WebSite↔MC 原本零条边）。
+- **F4** `#brand-boze-cnc-ti` 收敛为**单一 `Brand`**；`GradeStructuredData.astro` / `StandardStructuredData.astro` 的 author/publisher 由内联 `'@type':'Organization'` 改为 `{ '@id': '#organization' }`（该节点类型由 schema.ts 唯一声明为 `Corporation`）→ **406 页「同 @id 双 @type」清零**。
+- **F5** 3 个非 schema.org 类型全部替换（`ManufacturingPlant`×9 → `Organization` 指针；`Manufacturer`×1 → `Organization` 指针；`ManufacturingService`×1 → `Service`）→ **11 个非法类型点清零**。
+- **D8** materials 两组件面包屑/publisher 域名由 `www.bozemetal.com`（异源）纠正为 `cnc.bozemetal.com`（本站实际服务域）；OG 图由 1.1MB `.png` 改指实际服务的 `.webp`（37KB）。
+- **D9** `buildImageObject()` `encodingFormat` image/png → **image/webp**，url/contentUrl 对齐 `.webp` 资产（此前 `.png` 在生产是 404）。
+- **D10** "since/founded 2008" → **2011**（权威源 = `schema.ts foundingDate:'2011'` + `en.json about.story.paragraph1`）：`en.json` 2 处、`ti-6al-4v-grade-5-titanium-guide.md` 1 处、**外加** `blog-content-rewrite-workflow.md` 3 处 EEAT 锚点（⚠️ 超出 plan 原文「memory-bank 提及不处理」的范围 —— 理由：这三处是**下一轮 blog 改写会直接复制的文案锚点**，留着就会把 2008 重新写回线上正文。已在下方「范围外说明」登记）。
+- **D11** 法律实体**不再冒认** CNC Ti 图标为自有 corporate logo（该图标实际描绘的是 BOZE CNC Ti 品牌）；图标归位到真正对应它的节点。**未伪造任何 logo 资产**（`public/uploads` 只有 `boze-cnc-ti-ico-512` 与 `boze-tmc-og-en`）。
+
+**硬约束（全部守住）**：4 个核心 `@id` 常量未改 · `MANUFACTURING_CENTER_ID` 未改 · WebSite.name / publisher / BOZE CNC Ti Brand name 未改 · 未造 URL · 未造 logo · 无无关重构 · Manufacturing Center 未被设为 product/service 的 provider。
+
+**Verification**（全部基于 `dist/` 实测产物）
+- `npx tsc --noEmit` → **0 error**；`npx astro build` → **2391 页 / 2478 HTML**，`[build] Complete!`
+- `node scripts/check-schema-references.mjs` → 扫描 2478 页 / 8060 个 @id → **dangling references: 0**
+- `node scripts/check-no-product-schema.mjs` → 2478 页 → **0 个 Product**
+- `node scripts/check-mill-products-schema.mjs` → **9 页通过**；`check-undefined-slugs.mjs` → **0 issues**；`check-keyword-map.mjs` → **0 broken**；`check-system-belonging.mjs --ci` → **0 跨系统串改**
+- 自写 dist 扫描器：非法类型 **0** · 同 @id 多 @type **0** · 残留 "2008" **0** · `#organization` / `#brand-boze-cnc-ti` / `#manufacturing-center` / `#boze-logo` 悬空引用 **0** · 本轮 5 个能力页悬空 **0**
+- 剩余 232 条 page-level 悬空全部落在 `cnc.bozemetal.com/...` 的**页面 URL** 上（blog 归档 / ar 资源页），属 **F3 同页重复 @id** 家族 —— 计划内 deferred，非本轮引入。
+
+**Status**: 修复已落地并全门禁通过。**未 commit、未 push、未部署**（需用户授权）。
+
+**范围外说明（登记待裁决）**
+- `memory-bank/blog-content-rewrite-workflow.md` 3 处 EEAT 锚点由 2008 → 2011：超出 plan 原文「memory-bank 提及不处理」的字面范围。判断依据是这 3 处是**会被下一轮 blog 改写流程直接复制进正文的锚点**，若不改，2008 会重新上线。若用户认为越界，回滚这 3 行即可，不影响 F1–F5/D8–D11 任何一项。
+
+
+## 2026-12-09 — SCHEMA-ENTITY-AUDIT (system: three-path)
+
+**Task**: 对 `cnc.bozemetal.com` 既有 JSON-LD 做**只读**实体身份审计，对照固定 4 实体模型（Legal Corp / BOZE Metal / BOZE CNC Ti / Manufacturing Center），输出实体关系图、差异、必须修复项、需保持不变项。**未改任何业务代码，未新增/删除/改写任何 `@id`。**
+
+**Verification**（全部基于 `dist/` 产物 + schema.org 官方文档）
+- 扫描 `dist/**` 2477 个 HTML 页；1476 页含 >1 个 `ld+json` 块。
+- 词表双向核验：schema-dts v2.1.0（1539 个属性名）+ schema.org 官方类型页逐个确认。
+- **必须修复 5 项**：
+  1. `Brand.parentBrand` **不是** schema.org 属性（Brand 合法属性仅 aggregateRating/logo/review/slogan + Thing 属性）→ 品牌层级改用 `Organization.brand`。
+  2. WebSite ↔ Manufacturing Center **零条边**；MC 全站仅 6 次入站引用 → 实体悬空。
+  3. 241 页同页重复 `@id`：`#breadcrumb` 230 / `#service` 10 / `#webpage` 1（`src/components/materials/StandardStructuredData.astro`、`GradeStructuredData.astro` 与 BaseLayout `buildPageGraph` 双发；页面级块还用了 `www.bozemetal.com` 而非 `cnc` 的面包屑 URL）。
+  4. 3 个 `@id` 携带冲突 `@type`：`#brand-boze-cnc-ti` → Brand(2344) + Organization(406)；`#organization` → Corporation(2344) + ManufacturingPlant(9) + Organization(1)；`#manufacturing-center` → Organization(2344) + Manufacturer(1)。
+  5. 3 个非 schema.org 类型：`Manufacturer` / `ManufacturingService` / `ManufacturingPlant`（schema.org 均 404，schema-dts 无声明）。
+- **需保持不变**：4 个核心 `@id` 常量 · Legal Corp `legalName` + `alternateName`（不得加 'BOZE CNC Ti'）· `#certification-as9100` · `#boze-logo` · WebSite `name`。
+- **遗留待确认（需业务口径）**：`foundingDate: '2011'` vs `en.json` 中 "founded in 2008"；`encodingFormat: 'image/png'` vs 实际 `.webp` 资产。
+- **越界澄清**：同级目录 `AstroFlow-master` 的 `SITE.url` 同为 `https://cnc.bozemetal.com`（是本站的另一份副本，非 www 站），全仓**未发现任何 www.bozemetal.com 的实体声明源** → 跨域重复声明风险本轮无法本地证伪。
+
+**Status**: 只读审计完成，报告已交付。**未提交、未 push**（提交与 push 需用户授权）。
+
 ## 2026-12-09 — PEM-PARTS-GREEN-HYDROGEN-KEYWORDS (system: three-path + content-quality 辅助)
 
 **Task**: 为 `/parts/titanium-pem-electrolyzer-parts/` 增加绿氢（green hydrogen）与新能源（renewable energy）关键词，并新增「语义模块」。**未新增任何 URL**（全部复用既有路由）。
@@ -277,3 +355,29 @@ No new URLs; no content / schema / routing changes; **no image generation**（�
 - 移动端 prose 内联链接触区 < 40px（符合 WCAG 2.5.8 的 inline 例外，但低于本项目 40px 建议值）。
 
 **未部署。**
+
+- [x] 2026-12-09 SCHEMA-PRODUCT→SERVICE 迁移完成 · G1–G10 全绿 · 0 残余 Product / 0 悬空 @id / 0 offers-on-Service · 详见 `memory-bank/plan-product-to-service-migration.md`
+
+- ✅ **F3-DUPLICATE-ID 交接单落盘 + P0 文案空洞新发现（2026-12-10）** — 切换 `/newtask` 前的上下文交接。**未改任何业务代码**。
+  **产出**：新建 `docs/schema-audit/f3-fix-handoff.md`（唯一交接入口，10 节：§1 会话摘要 · §2 缺陷家族与 blk0 锚点行号 + 10 页差异化字段表 · §3 门禁盲区 · §4 P0 文案空洞清单 · §5 待授权决策 D1–D4 · §6 逐文件实施规格 Step1–7 · §7 已知坑 · §8 工作区状态 · §9 产物与清理 · §10 已做/未做）；更新 `memory-bank/CURRENT_STATE.md`（Phase → `F3-DUPLICATE-ID-FIX`，下一门禁 → F3 修复 + `check-duplicate-schema-ids`）；写 session context（system=three-path）。
+  **F3 复核结论（只读）**：10 个 `#service` 重复页逐页确认差异化字段 —— 5-axis(`hasOfferCatalog` + 独立 WebPage 节点) · as9100(`hasCredential`) · manufacturer(`hasOfferCatalog`) · titanium-machining(`hasOfferCatalog`) · compliance(`hasCredential` ×6) · lead-time(`knowsAbout` ×4) · logistics(`knowsAbout`) · supplier-evaluation(`knowsAbout` ×7) · parts/titanium-anode(`#faq` + `#service`) · parts/titanium-cnc-parts(`#faq` + `#article` + `#service`)。**parts 两页的 `#faq`/`#article` 必须保留**（blk0 part-detail 不发这两类）。锚点：`schema.ts:1074`(`@id: ${url}#service`) · `:1080`(Service 已有 `mainEntityOfPage` → `#webpage`) · `:1081`(`provider: ORG_ID`) · `:1099`(`offerCatalog` item 必填 `serviceType`) · `:1204`(`buildEquipmentService` 潜在撞车) · `:1811-1826`(service-detail) · `:1996-2011`(part-detail)。
+  **⚠️ P0 新发现（独立于 F3）**：`ISO 13485` / `AMS 2774` / `AMS 2759` 等标准号在 commit `2ccc4ac5` 中被**整段删空**，留下语法空洞（`and  (medical device QMS)` · `Do you hold  certification` · `per  §7.5.1` · `Active  certificate` · ` heat treat adds` · `ISO 9001:2015 general QMS:2016 medical device QMS`）与**空值徽章**（`value: ''` / `code: ''`）。**HEAD 与工作区同样存在**（非本轮改动引入），且**已 live 在 `dist/`**（`dist/capabilities/compliance/index.html` + `dist/capabilities/supplier-evaluation/index.html` 实测命中）。全站扫描 src/ + data/ 1875 文件 → 仅 **3 文件**受影响（`capabilities/compliance/index.astro` 6 行 · `capabilities/supplier-evaluation/index.astro` 1 行 · `capabilities/lead-time/index.astro` 1 行 · `data/industry-applications-data.ts` 1 行）。**修复须逐处核对原标准号**，不可盲目回填。
+  **门禁盲区确认**：`scripts/check-schema-references.mjs:131` `if (!id.includes('#')) continue;` → 176 条裸 URL `mainEntity`/`mainEntityOfPage` 悬空**永久不可见**；`:104-112` 已有「裸 URL → 页面存在性」逻辑可复用。需新增 `scripts/check-duplicate-schema-ids.mjs`。
+  **待授权**：D1 `hasCredential` → `hasCertification` · D2 `knowsAbout` → `additionalProperty` 行 · D3 是否新铸页级 `#certification` 片段（碰 URL 红线）· D4 相邻缺陷 A/B/C/D/E 同批范围（E 建议延后）· commit + push（工作区现有 **44 modified + 7 untracked** 未提交）。
+  **门禁**：`check-session-context.mjs --write` ✅（three-path / F3-DUPLICATE-ID-FIX）· `check-system-belonging.mjs --ci` ✅ **0 串改**（51 changed：three-path 27 / infra 12 / shared 10 / content-quality 2）。
+
+- ✅ **F3 两个门禁缺口已补（2026-12-10）** — 未改任何业务代码，仅新增/修复门禁脚本。
+  **新增** `scripts/check-duplicate-schema-ids.mjs`（§1 同页**顶层节点**重复 `@id` 定义 · §2 `mainEntity`/`mainEntityOfPage` 裸 URL 未落到本页定义节点）。**修复** `scripts/check-schema-references.mjs:131` 盲区：裸 URL 不再无条件跳过 —— 仅对 `mainEntity`/`mainEntityOfPage` 且值为绝对 URL 时生效，并要求命中本页**顶层定义** `@id`（原 `ids` 集合递归收集嵌套 `@id`，会把自己算成"已定义"，故另建 `defIds` 集合）。`about` 等键下的普通文本（如 `"ISO 9001:2015"`）不视为引用，不受影响。
+  **实测基线**（`dist/` 2478 页 / 4467 ld+json 块 / 49248 顶层节点）：检查1 = **241** issue（breadcrumb 230 / service 10 / webpage 1，**与 assessment 记录完全一致**）· 检查2 = **406** 条裸 URL 悬空 · `check-schema-references` 同步报 **406** 条 `[bare-url]` → **两套独立实现交叉验证一致**。（assessment 记 176，差异源于其后 materials 页数量增长 + `StandardStructuredData.astro` 仍为裸 URL。）
+  **npm 脚本**：`check:schema-duplicate-ids` / `check:schema-references` 已接入 `package.json`。
+  **发现（供 Step D）**：`GradeStructuredData.astro` **工作区已修**（canonical 由 `Astro.url.pathname` 本地化 + `mainEntityOfPage` → `canonicalURL + '#webpage'`）；`StandardStructuredData.astro:56-59` **未修**，仍为裸 `canonicalURL.href` → 重建后 Grade 类悬空消失，Standard 类仍在。
+  **门禁**：`check-session-context.mjs --check` ✅ · `check-system-belonging.mjs --ci` ✅ **0 串改**（64 changed：three-path 37 / infra 14 / shared 11 / content-quality 2）· 临时文件已清理，`git status` 无本会话遗留。
+  **未做**：Step A–D（tsc/build 验证、10 个内联 Service 页迁移、author 页、材料组件 canonical）· commit + push（需授权）。
+
+### 2026-12-10 · F3-DUPLICATE-ID-FIX — 实施完成（全部门禁通过）
+
+  **实施**：① `GradeStructuredData.astro` / `StandardStructuredData.astro` 删除组件侧重复 `BreadcrumbList`，`mainEntityOfPage` 统一指向 `${canonical}#webpage`；② 10 个页面的内联 `Service` 全部迁到 `BaseLayout` props（`hasOfferCatalog`→`serviceOfferCatalog`、`hasCredential`→`serviceHasCertification`、`knowsAbout`→`serviceAdditionalProperty`、实体引用→`mentions`），parts 两页保留独立 `#faq`/`#article`；③ `author/garrett-liu.astro` 删除内联 `WebPage`，改用 `mainEntityId={personId}`，`personId` 斜杠修正并复用 `MANUFACTURING_CENTER_ID`；④ 材料组件 canonical 由请求路径推导（12 语言各自 @id 分区）。
+
+  **验证**：`npx tsc --noEmit` 0 error；`npm run build`（Task Scheduler `F3Build`）exit 0；`check-duplicate-schema-ids` 重复 `@id` **241→0** / 裸 URL 悬空 **406→0**；`check-schema-references` dangling **0**（7943 unique @id）；`check-no-product-schema` 0 残留；`check-undefined-slugs` 0；`check-keyword-map` broken 0；`check-system-belonging --ci` 无跨系统串改；`check-mill-products-schema` 9 页通过；`tasks/validate_schema` 全 PASS；`tasks/audit_product_pages` 0 残留 Product / 460 Service 全 OK；`check-session-context --check` OK。EN/DE/FR 三语言材料页 `mainEntityOfPage === #webpage` 抽样全部为 true。
+
+  **待授权**：commit + push（部署属 Ops 范畴）。

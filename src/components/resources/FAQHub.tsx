@@ -358,7 +358,7 @@ export function FAQHub({ categories, entries, strings, ctaHref = '/rfq/' }: FAQH
             entries={filteredEntries}
             categoryLabels={categoryLabels}
             openIds={openIds}
-            onOpenChange={setOpenIds}
+            onOpenChange={(ids) => setOpenIds([...ids])}
             query={trimmedQuery}
             feedbackMap={feedbackMap}
             onFeedback={handleFeedback}
