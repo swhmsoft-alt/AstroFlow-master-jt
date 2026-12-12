@@ -389,3 +389,27 @@ No new URLs; no content / schema / routing changes; **no image generation**（�
   **验证**：`npx tsc --noEmit` 0 error；`npm run build`（Task Scheduler `F3Build`）exit 0；`check-duplicate-schema-ids` 重复 `@id` **241→0** / 裸 URL 悬空 **406→0**；`check-schema-references` dangling **0**（7943 unique @id）；`check-no-product-schema` 0 残留；`check-undefined-slugs` 0；`check-keyword-map` broken 0；`check-system-belonging --ci` 无跨系统串改；`check-mill-products-schema` 9 页通过；`tasks/validate_schema` 全 PASS；`tasks/audit_product_pages` 0 残留 Product / 460 Service 全 OK；`check-session-context --check` OK。EN/DE/FR 三语言材料页 `mainEntityOfPage === #webpage` 抽样全部为 true。
 
   **待授权**：commit + push（部署属 Ops 范畴）。
+
+### 2026-12-12 · PARTS-TUBE-SHEETS-CAD-SVG — 正文配图改为 CAD 蓝图矢量 SVG（实施完成）
+
+  **新建（3）**：`public/images/titanium-tube-sheets/titanium-tube-sheet-hole-pattern.svg`（584×440，管板俯视 + A-A 剖面）· `titanium-sparger-pipe-section.svg`（1216×560，曝气管纵剖 + 详图 A）· `titanium-reactor-impeller-blade.svg`（1216×620，叶轮俯视 + 叶片剖面）。三图按 `.clinerules/cad-svg-visuals.md` 制作：网格底 / 45° 剖面线 / 中心线 / 尺寸箭头 + 数字药丸 / 等宽标注 / 单一橙色强调（Ra 粗糙度、焊缝）/ `role="img"` + `<title>/<desc>` + `aria-labelledby` / 仅写 `viewBox` 不写死宽高。
+
+  **修改（2）**：`src/pages/parts/titanium-tube-sheets/index.astro`（3 处正文 `<img>` 换源 + `alt` 同步）· `data/systems/scope-map.json`（`allowFromAnySystem` 登记 3 个资产路径，页级插画归属 three-path）。
+
+  **关键约束（本次教训）**：矢量图必须按**页面实际显示尺寸**设计——FIG 1 在 `lg:grid-cols-2` 分栏槽内显示宽约 584px，FIG 2/3 为整栏约 1216px，各自 `viewBox` 与显示宽 1:1，否则缩放后标注不可读；**不得为迁就图片改动页面版面**（曾一度把 FIG 1 改成整幅，已回滚）。
+
+  **门禁**：`check-session-context --check` ✅ · `check-undefined-slugs` 0 · `check-keyword-map` 0 broken · `npm run build` ✅ · `audit-ui` 正文图 3 张 / 破图 0 · `check-system-belonging --ci` 0 串改。
+
+  **未做**：commit + push、部署（Ops 范围）；Hero 真实工厂照与 ogImage 位图保持不变（规约允许真实照片例外 + 社媒需位图）；全站共享的 `/images/products/titanium-*.svg` 未改动。
+
+### 2026-12-12 · PARTS-THERMOWELLS-CAD-SVG — 正文配图改为 CAD 蓝图矢量 SVG（实施完成）
+
+  **新建（3）**：`public/images/titanium-thermowells/titanium-thermowell-body-section.svg`（584×440，热电偶管体剖视：安装法兰 / 1/2-14 NPT 螺纹连接 / Ø14 深插孔 / 锥形浸液端）· `titanium-chlorine-impeller-section.svg`（1216×560，氯气工况带罩叶轮平面图 + 叶片/前盖剖面详图）· `titanium-reactor-vessel-internals.svg`（1216×620，反应器内构件剖视：封头 + 搅拌轴 + 三片斜叶 + 焊接热电偶接口）。三图按 `.clinerules/cad-svg-visuals.md` 制作（网格底 / 45° 剖面线 / 链点中心线 / 断裂符号 / 尺寸箭头 + 数字药丸 / 等宽标注 / 单一橙色强调 / `role="img"` + `<title>/<desc>` + `aria-labelledby` / 只写 `viewBox`）。
+
+  **修改（2）**：`src/pages/parts/titanium-thermowells/index.astro`（3 处正文 `<figure>`：FIG 1 由 `/images/products/titanium-thermowell.svg` 换为页面级 CAD 图；FIG 2 由 `/images/products/titanium-chlorine-compressor-impeller.webp` 位图换为 CAD 图；FIG 3 由 `/images/products/titanium-reactor-impeller-blade.svg` 换为反应器内构件剖视图，`alt` 与图注同步）· `data/systems/scope-map.json`（3 个资产路径登记 `allowFromAnySystem`）。
+
+  **关键约束（延续管板页教训）**：矢量图按**页面实际显示尺寸**设计——FIG 1 落在 `lg:grid-cols-2` 分栏槽（~584px），FIG 2/FIG 3 为整栏（~1216px），各自 `viewBox` 与显示宽 1:1；**未改动页面版面**（网格、图注、按钮位置均保持原样）。
+
+  **门禁**：`check-session-context --check` ✅ · `check-undefined-slugs` 0 ✅ · `check-keyword-map` 0 broken ✅ · `npm run build` exit 0 / 0 ERROR ✅ · `audit-ui`（thermowells 页）正文 `<img>`=3 / 破图=0 / 横向溢出=0px / 移动首屏 CTA=9 ✅ · `check-system-belonging --ci` 0 串改 ✅。
+
+  **未做**：commit + push、部署（Ops 范围）；原共享资产 `/images/products/titanium-thermowell.svg`、`titanium-chlorine-compressor-impeller.webp`、`titanium-reactor-impeller-blade.svg` **保留未删**（仍可能被其它页面引用）；Hero 工厂照与 ogImage 位图不变；未发起任何计费生图。

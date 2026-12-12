@@ -1776,3 +1776,19 @@ All four dead links replaced with `/rfq/` (canonical intake) 鈥?preserves conve
 - 任务书指定的 3 张摄影图（`/images/parts/custom-titanium-thermowell-*.webp` 等）在仓库中不存在，**未引用**（避免破图），改用 `public/images/products/` 下已存在的真实资产；专属摄影图列入「待批准」清单，**未发起任何计费生图**（media-generation 规约）。
 - `custom titanium flanges` / `titanium parts for chemical and battery recycling` / `titanium CNC parts for chemical processing and battery recycling` 三条**禁用**锚文本（dev-plan §5.1）：仅作正文纯文本使用，**不进** keywordMap / main-db，避免与既有锚 `titanium flanges` / `titanium parts` / `titanium CNC parts` 嵌套。
 - 未做：commit + push、部署（属 Ops 范围）。
+
+### 2026-12-12 · PARTS-TUBE-SHEETS-CAD-SVG（正文配图 → CAD 蓝图 SVG）
+- **新建**：`public/images/titanium-tube-sheets/` 下 3 个 CAD 蓝图矢量 SVG——管板孔位（584×440）· 曝气管纵剖（1216×560）· 反应器叶轮（1216×620）。风格：浅色工程底 + 网格、45° 剖面线、链点中心线、尺寸线箭头 + 数字药丸、等宽字体标注、单一橙色强调（Ra 粗糙度 / 焊缝）、`role="img"` + `<title>/<desc>` + `aria-labelledby`、只给 `viewBox`。
+- **页面**：`src/pages/parts/titanium-tube-sheets/index.astro` 3 处正文 `<figure>` 的 `src` / `alt` 换为新资产；**版面结构未改**（FIG 1 仍在 `lg:grid-cols-2` 分栏槽内）。
+- **尺寸原则（教训）**：矢量图按页面**实际显示宽度**设计（分栏槽 ~584px / 整栏 ~1216px，viewBox 与显示宽 1:1），否则缩放后标注不可读；不得为迁就图片而改页面版面。
+- **归属**：`data/systems/scope-map.json` 登记 3 个资产路径 `allowFromAnySystem`（页级插画属 three-path）。
+- **门禁**：build ✅ · audit-ui 正文图 3 张 / 破图 0 · check-system-belonging --ci 0 串改 · undefined-slugs 0 · keyword-map 0 broken。
+- **未做**：commit + push、部署（Ops 范围）；Hero 工厂照与 ogImage 位图保持不变。
+
+### 2026-12-12 · PARTS-THERMOWELLS-CAD-SVG（正文配图 → CAD 蓝图 SVG）
+- **新建**：`public/images/titanium-thermowells/` 下 3 个 CAD 蓝图矢量 SVG——热电偶管体剖视（584×440）· 氯气工况带罩叶轮（1216×560）· 反应器内构件剖视（1216×620）。风格沿用管板页：浅色工程底 + 网格、45° 剖面线、链点中心线、断裂符号、尺寸线箭头 + 数字药丸、等宽字体标注、单一橙色强调（Ra 粗糙度 / 焊缝）、`role="img"` + `<title>/<desc>` + `aria-labelledby`、只给 `viewBox`。
+- **页面**：`src/pages/parts/titanium-thermowells/index.astro` 3 处正文 `<figure>` 的 `src` / `alt` / 图注换为新资产；**版面结构未改**（FIG 1 仍在 `lg:grid-cols-2` 分栏槽内）。原共享资产 `/images/products/*` 三个文件保留未删。
+- **尺寸原则（延续）**：矢量图按页面**实际显示宽度**设计（分栏槽 ~584px / 整栏 ~1216px，viewBox 与显示宽 1:1）；不得为迁就图片而改页面版面。
+- **归属**：`data/systems/scope-map.json` 登记 3 个资产路径 `allowFromAnySystem`（页级插画属 three-path）。
+- **门禁**：build exit 0 / 0 ERROR · audit-ui 正文图 3 张 / 破图 0 / 溢出 0px · check-system-belonging --ci 0 串改 · undefined-slugs 0 · keyword-map 0 broken · session-context OK。
+- **未做**：commit + push、部署（Ops 范围）；Hero 工厂照与 ogImage 位图不变；无计费生图。
