@@ -61,7 +61,7 @@ const supplementarySchema = {
   pageType="parts-hub"
   collectionName="Titanium Parts Manufacturing"
   collectionDescription={PARTS_LANDING.heroSubtitle}
-  itemCount={PART_PAGES.length + 4}
+  itemCount={PART_PAGES.length + 6}
   items={[
     ...PART_PAGES.map((p) => ({ name: p.navName, url: `${SITE}/parts/${p.slug}/` })),
     // 2026-11-27 — dedicated hydrofoil vertical (dedicated template, not PartsDetail).
@@ -72,6 +72,10 @@ const supplementarySchema = {
     { name: 'Custom Titanium Fishing Parts', url: `${SITE}/parts/custom-titanium-fishing-parts/` },
     // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (dedicated page).
     { name: 'Titanium PEM Electrolyzer Parts', url: `${SITE}/parts/titanium-pem-electrolyzer-parts/` },
+    // 2026-12-10 — dedicated titanium thermowell and tube sheet verticals for the
+    // chemical & battery recycling cluster (dedicated template).
+    { name: 'Titanium Thermowells', url: `${SITE}/parts/titanium-thermowells/` },
+    { name: 'Titanium Tube Sheets', url: `${SITE}/parts/titanium-tube-sheets/` },
   ]}
   alternateLinks={[{ lang: 'en', href: '/parts/' }]}
   mentions={hubMentionsForCategory('service')}

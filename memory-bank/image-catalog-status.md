@@ -1,6 +1,6 @@
 # Image Catalog Diagnostic Report
 
-**Generated**: 2026-11-04T06:44:23.808Z
+**Generated**: 2026-12-10T12:50:41.836Z
 **Catalog**: `src\content\image-catalog.json` v1.0.0
 
 ## Summary
@@ -89,34 +89,34 @@ These entries in `image-catalog.json` reference files that do not exist.  Market
 
 These should be replaced with a single `catalogId` reference.
 
-- `src\pages\mill-products\bars-rods.astro` — imageSrc = `/images/products/titanium-bone-screw.svg`
-- `src\pages\mill-products\bars-rods.astro` — imageSrc = `/images/products/titanium-bell-crank-rocker-arm.svg`
+- `src\pages\mill-products\bars-rods.astro` — imageSrc = `/images/mill-products/bar-medical-implant-blank.webp`
+- `src\pages\mill-products\bars-rods.astro` — imageSrc = `/images/mill-products/bar-aerospace-fastener-rod.webp`
 - `src\pages\mill-products\bars-rods.astro` — imageAlt = `Titanium Grade 23 ELI bar stock for medical implant and surgical instrument manufacturing`
 - `src\pages\mill-products\bars-rods.astro` — imageAlt = `Titanium Grade 5 Ti-6Al-4V bar for aerospace fastener and structural component machining`
-- `src\pages\mill-products\dental-titanium-disc.astro` — imageSrc = `/images/products/titanium-dental-disc-blank.svg`
-- `src\pages\mill-products\dental-titanium-disc.astro` — imageAlt = `Machined dental titanium CAD/CAM disc blank with central register step on the polished face`
-- `src\pages\mill-products\foil-coils.astro` — imageSrc = `/images/products/titanium-foil-coil-strip.svg`
-- `src\pages\mill-products\foil-coils.astro` — imageSrc = `/images/products/titanium-foil-rolling-mill.svg`
+- `src\pages\mill-products\dental-titanium-disc.astro` — imageSrc = `/images/products/titanium-dental-disc-98mm-02.webp`
+- `src\pages\mill-products\dental-titanium-disc.astro` — imageAlt = `Single Ø98 mm titanium dental CAD/CAM disc blank with polished rim and machined face`
+- `src\pages\mill-products\foil-coils.astro` — imageSrc = `/images/mill-products/foil-coil-strip-slitting.webp`
+- `src\pages\mill-products\foil-coils.astro` — imageSrc = `/images/mill-products/foil-rolling-mill-coil.webp`
 - `src\pages\mill-products\foil-coils.astro` — imageAlt = `Titanium foil coil ready for slitting, annealing, and surface conditioning`
 - `src\pages\mill-products\foil-coils.astro` — imageAlt = `Titanium aerospace honeycomb and battery-foil coil on rolling mill`
-- `src\pages\mill-products\ingot.astro` — imageSrc = `/images/products/titanium-ingot-cast.svg`
-- `src\pages\mill-products\ingot.astro` — imageSrc = `/images/products/titanium-ingot-cast.svg`
+- `src\pages\mill-products\ingot.astro` — imageSrc = `/images/mill-products/ingot-vacuum-remelt.webp`
+- `src\pages\mill-products\ingot.astro` — imageSrc = `/images/mill-products/ingot-heat-marking.webp`
 - `src\pages\mill-products\ingot.astro` — imageAlt = `Titanium ingot cast under vacuum arc remelting with heat-number marking`
 - `src\pages\mill-products\ingot.astro` — imageAlt = `Titanium ingot heat marking and identification for mill traceability`
-- `src\pages\mill-products\mesh.astro` — imageSrc = `/images/products/titanium-electrochemical-mesh.svg`
-- `src\pages\mill-products\mesh.astro` — imageSrc = `/images/products/titanium-filtration-mesh.svg`
+- `src\pages\mill-products\mesh.astro` — imageSrc = `/images/mill-products/mesh-electrochemical-electrode.webp`
+- `src\pages\mill-products\mesh.astro` — imageSrc = `/images/mill-products/mesh-filtration-disc.webp`
 - `src\pages\mill-products\mesh.astro` — imageAlt = `Titanium woven mesh installed as electrode substrate in chlor-alkali membrane cell`
 - `src\pages\mill-products\mesh.astro` — imageAlt = `Titanium woven filtration mesh disc and roll for liquid and gas filtration`
 - `src\pages\mill-products\plates-sheets.astro` — imageSrc = `/uploads/titanium-cnc-machining-manufacturing-facility.jpg`
-- `src\pages\mill-products\plates-sheets.astro` — imageSrc = `/images/products/titanium-submersible-pressure-hull.svg`
+- `src\pages\mill-products\plates-sheets.astro` — imageSrc = `/images/mill-products/plate-pressure-hull.webp`
 - `src\pages\mill-products\plates-sheets.astro` — imageAlt = `Titanium plate and sheet stock in a precision rolling and processing facility`
 - `src\pages\mill-products\plates-sheets.astro` — imageAlt = `Hot-rolled titanium plate for pressure vessels and chemical processing equipment`
-- `src\pages\mill-products\tubes-pipes.astro` — imageSrc = `/images/products/titanium-heat-exchanger-tube-bundle.svg`
-- `src\pages\mill-products\tubes-pipes.astro` — imageSrc = `/images/products/titanium-process-pipe-fabrication.svg`
+- `src\pages\mill-products\tubes-pipes.astro` — imageSrc = `/images/mill-products/tube-heat-exchanger-bundle.webp`
+- `src\pages\mill-products\tubes-pipes.astro` — imageSrc = `/images/mill-products/pipe-desalination-process.webp`
 - `src\pages\mill-products\tubes-pipes.astro` — imageAlt = `Titanium Grade 2 seamless and welded tubes for shell-and-tube heat exchangers and condensers`
 - `src\pages\mill-products\tubes-pipes.astro` — imageAlt = `Titanium Grade 12 process pipe for MSF desalination and hot brine service`
-- `src\pages\mill-products\wire.astro` — imageSrc = `/images/products/titanium-welding-wire-coil.svg`
-- `src\pages\mill-products\wire.astro` — imageSrc = `/images/products/titanium-medical-wire-spool.svg`
+- `src\pages\mill-products\wire.astro` — imageSrc = `/images/mill-products/wire-welding-spool.webp`
+- `src\pages\mill-products\wire.astro` — imageSrc = `/images/mill-products/wire-medical-spool.webp`
 - `src\pages\mill-products\wire.astro` — imageAlt = `Titanium welding wire on spool for TIG and plasma-arc welding`
 - `src\pages\mill-products\wire.astro` — imageAlt = `Titanium Grade 23 medical wire vacuum-packed for surgical forming`
 - `src\pages\standard-parts\fasteners.astro` — imageSrc = `/images/products/titanium-socket-head-cap-screw-iso-4762.webp`

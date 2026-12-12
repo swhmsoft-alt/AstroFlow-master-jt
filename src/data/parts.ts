@@ -305,6 +305,32 @@ export const PARTS_LANDING: PartsLandingData = {
       reviewFactors: ['3/5-axis milling + turning', 'End-plate flatness 0.02-0.05 mm', '24h DFM & BOM review', 'AS9100D · ISO 9001 · EN 10204 3.1'],
     },
     {
+      // 2026-12-10 — dedicated titanium thermowell vertical for the chemical &
+      // battery recycling cluster. Grid card links to the real route
+      // /parts/titanium-thermowells/ (5-inbound #3).
+      name: 'Titanium Thermowells',
+      slug: 'titanium-thermowells',
+      blurb:
+        'CNC drilled titanium thermowells for chemical processing and hydrometallurgical battery recycling: insertion and protective thermowells, thermowell flanges, flange adapters and weld ferrules in Grade 2 / 5 / 7.',
+      image: '/images/products/titanium-thermowell.svg',
+      imageAlt:
+        'Technical drawing of a titanium thermowell with a threaded process connection, an insertion bore and a mounting flange',
+      reviewFactors: ['Deep-bore drilling + turning', '±0.05 mm standard tolerance', 'EN 10204 3.1 MTC', 'Burr-free · oil-free'],
+    },
+    {
+      // 2026-12-10 — dedicated titanium tube sheet vertical for the chemical &
+      // battery recycling cluster. Grid card links to the real route
+      // /parts/titanium-tube-sheets/ (5-inbound #3).
+      name: 'Titanium Tube Sheets',
+      slug: 'titanium-tube-sheets',
+      blurb:
+        'CNC drilled titanium tube sheets for shell-and-tube heat exchangers in chemical processing and battery recycling: drilled tube sheets, channel covers, baffle plates and passivation equipment in Grade 2 / 5 / 7.',
+      image: '/images/products/titanium-heat-exchanger-tube-sheet.svg',
+      imageAlt:
+        'Technical drawing of a titanium heat exchanger tube sheet with a drilled hole pattern, passivation channel and sealing lands',
+      reviewFactors: ['CNC hole-pattern drilling', 'CMM sealing-land flatness', 'EN 10204 3.1 MTC', 'Triangle · staggered · aligned'],
+    },
+    {
       name: 'Titanium UAV Components',
       slug: 'titanium-uav-components',
       blurb: 'Lightweight, high-strength titanium precision parts for UAV and drone airframes.',
@@ -524,6 +550,10 @@ export const PARTS_LANDING: PartsLandingData = {
       { name: 'Custom Titanium Fishing Parts', href: '/parts/custom-titanium-fishing-parts/', relation: 'Industry' },
       // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (5-inbound #3 hub cross-link)
       { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/', relation: 'Industry' },
+      // 2026-12-10 — dedicated titanium thermowell and tube sheet verticals for the
+      // chemical & battery recycling cluster (5-inbound #3 hub cross-link)
+      { name: 'Titanium Thermowells', href: '/parts/titanium-thermowells/', relation: 'Industry' },
+      { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/', relation: 'Industry' },
       { name: 'Technical Capabilities', href: '/capabilities/', relation: 'Capability' },
       { name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },
       { name: 'Request a Quote (RFQ)', href: '/rfq/', relation: 'Commercial' },
@@ -826,6 +856,10 @@ export const PART_PAGES: PartsCategory[] = [
         { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'industry-vertical' },
         // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (5-inbound #3 parent hub cross-link)
         { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/', relation: 'industry-vertical' },
+        // 2026-12-10 — dedicated titanium thermowell and tube sheet verticals for the
+        // chemical & battery recycling cluster (5-inbound #3 parent hub cross-link)
+        { name: 'Titanium Thermowells', href: '/parts/titanium-thermowells/', relation: 'industry-vertical' },
+        { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/', relation: 'industry-vertical' },
       ],
     },
   },

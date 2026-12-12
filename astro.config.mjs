@@ -1202,6 +1202,38 @@ export default defineConfig({
           "PEM stack titanium machining": {
             "href": "/parts/titanium-pem-electrolyzer-parts/"
           },
+          // 2026-12-10 — dedicated titanium thermowell vertical for the chemical &
+          // battery recycling cluster (5-inbound #5 keywordMap).
+          // Anchor texts are deliberately short and non-nesting: the linkify pass
+          // replaces the longest anchor first and does not protect an already
+          // generated <a>, so an anchor containing an existing anchor would
+          // produce nested <a> tags. Verified against all existing keywordMap keys.
+          "titanium thermowell": {
+            "href": "/parts/titanium-thermowells/"
+          },
+          "bar-stock drilled titanium thermowells": {
+            "href": "/parts/titanium-thermowells/"
+          },
+          "custom titanium tube fittings": {
+            "href": "/parts/titanium-thermowells/"
+          },
+          "titanium instrument thermowell": {
+            "href": "/parts/titanium-thermowells/"
+          },
+          // 2026-12-10 — dedicated titanium tube sheet vertical for the chemical &
+          // battery recycling cluster (5-inbound #5 keywordMap).
+          "titanium tube sheet": {
+            "href": "/parts/titanium-tube-sheets/"
+          },
+          "titanium tubesheet": {
+            "href": "/parts/titanium-tube-sheets/"
+          },
+          "custom CNC machined titanium tube sheets": {
+            "href": "/parts/titanium-tube-sheets/"
+          },
+          "titanium baffle plates": {
+            "href": "/parts/titanium-tube-sheets/"
+          },
           // 2026-12-09 — green hydrogen / renewable energy semantic cluster for the same
           // vertical. These are the upstream project-vocabulary phrases a buyer uses
           // before they have a drawing ("green hydrogen", "renewable energy",

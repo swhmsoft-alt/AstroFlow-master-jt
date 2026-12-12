@@ -1,0 +1,707 @@
+---
+/**
+ * /parts/titanium-thermowells/
+ *
+ * Dedicated B2B landing page for CNC-machined titanium thermowells used in
+ * chemical processing equipment and in hydrometallurgical / lithium-ion
+ * battery recycling lines: insertion thermowells, protective thermowells,
+ * thermowell flanges and flange adapters for reactor and piping service.
+ *
+ * Why a dedicated route under /parts/ (Buyer Search Intelligence):
+ *  - Decision dimension D1 (what part) + D3 (RFQ). The buyer arrives with a
+ *    drawing or a BOM for a welded thermowell, not with an industry overview.
+ *  - The industry-side entry (/industries/chemical/) already exists; the
+ *    parts-side entry under /parts/ did not. This page closes that gap.
+ *  - It is distinct from the entity page
+ *    /products/product-entities/titanium-thermowell/ (what the part is).
+ *    This page covers the machining and procurement scope. The two pages
+ *    cross-link instead of competing.
+ *
+ * Schema:
+ *  - BaseLayout pageType="service-detail" emits Service + BreadcrumbList.
+ *    No Product / Offer entity: made-to-order B2B service, not a retail SKU.
+ *  - faqItems emits FAQPage inside the same @graph; the visible FAQ renders
+ *    from the SAME THERMOWELL_FAQS array, so visible text and schema text are
+ *    identical by construction.
+ *  - No inline JSON-LD block (schema authority stays in src/lib/schema.ts).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SubpageHero from '../../../components/ui/SubpageHero.astro';
+import type { HowToItem } from '../../../lib/schema';
+
+const SITE = 'https://cnc.bozemetal.com';
+const SLUG = 'titanium-thermowells';
+const canonicalUrl = `${SITE}/parts/${SLUG}/`;
+
+const pageTitle =
+  'Titanium Thermowells for Chemical Processing & Battery Recycling | BOZE';
+const pageDescription =
+  'CNC machined titanium thermowells for chemical processing and hydrometallurgical battery recycling: insertion and protective thermowells, thermowell flanges and flange adapters. Grade 2 / 5 / 7, drilled from bar stock, EN 10204 3.1 MTC, burr-free and oil-free. Upload your drawing for a quote.';
+
+const THERMOWELL_FAQS = [
+  {
+    question: 'Which titanium grades do you machine thermowells from?',
+    answer:
+      'Grade 2 (CP-Ti) is the default, because the part spends its life in the process stream and needs corrosion resistance with good weldability. Grade 5 (Ti-6Al-4V) is used where the thermowell carries mechanical load or sits at elevated temperature, for example in a reactor agitator shaft housing. Grade 7 (Ti-6Al-4V ELI, UNS R56403) is used where the part is in contact with a corrosive acid and the drawing calls for ELI cleanliness. The grade is confirmed against your drawing and our DFM review.',
+  },
+  {
+    question: 'Can you machine a thermowell with a deep, drilled bore?',
+    answer:
+      'Yes. Bar-stock drilled titanium thermowells are normally machined from solid bar or forged stock with a deep axial bore, which is the route that gives the best corrosion barrier and the tightest concentricity between the bore and the process connection. The bore diameter, depth and the step between bore sizes determine the tooling and the cycle time, so both are quoted from the drawing. If your design calls for a thin-walled welded thermowell instead of a solid drilled one, tell us in the RFQ and we will state the route we can support.',
+  },
+  {
+    question: 'How is the thermowell joined to the vessel or piping?',
+    answer:
+      'The common forms are a buttweld ferrule, a socket-weld or NPT process connection, a flange adapter with a raised face, and a clamp or compression fitting for tubular installations. The custom titanium tube fittings and sampling adapters that connect to these bodies are machined from the same stock and released against the same inspection plan. We machine the connection to the standard your drawing calls out and cut the thread to the specified class. We do not fabricate the vessel, the pipe spool or the thermowell element itself.',
+  },
+  {
+    question: 'How do you prevent titanium NPT threads from galling on installation?',
+    answer:
+      'Thread galling is a titanium-on-titanium problem, and it happens when two titanium surfaces are tightened together under load, because the two surfaces cold-weld and tear on the thread crest. We cut the thread to the class your drawing calls out, in a single pass with a sharp tool and the correct cutting speed for titanium, and we control the pitch diameter rather than only the major diameter. We ship each thermowell with the thread clean, oil-free and burr-free. On installation, use an anti-seize compound rated for titanium and tighten to the torque the standard specifies, not to the point of crushing the gasket. If your drawing calls for a dry or lubricated thread, we state it on the drawing and the inspection report.',
+  },
+  {
+    question: 'Are thermowells suitable for hydrochloric acid and slurry service?',
+    answer:
+      'Titanium is the standard choice for wet chlorine, hydrochloric acid, sulphuric acid and oxidising media because it forms a stable passive oxide film. For hydrometallurgical leaching circuits the more aggressive limit is the presence of fluoride ions or free chlorine above the grade limit, so we ask for the actual medium, concentration and temperature rather than a general service description. If the medium is outside the titanium envelope, we will say so before you commit the order.',
+  },
+  {
+    question: 'How do you choose Grade 7 for a fluoride-bearing leaching duty?',
+    answer:
+      'Grade 7 (Ti-0.15Pd, UNS R56403) is the grade to specify when the circuit carries fluoride, because residual LiPF6 electrolyte in shredded black mass hydrolyses into trace hydrofluoric acid, and free-fluoride solutions attack Grade 2 quickly. Grade 7 is not a universal upgrade: it is stronger but less available and more expensive, so we select it only where the medium justifies it. Give us the fluoride concentration, the free chlorine level, the temperature and the pressure on both the process and the service side, and we will confirm the grade, or tell you plainly that Grade 2 is sufficient.',
+  },
+  {
+    question: 'What documentation ships with each lot?',
+    answer:
+      'Every shipment includes EN 10204 3.1 material test certificates with heat and lot traceability, plus dimensional inspection reports. Chemical composition is verified by OES and geometry by CMM. Where the drawing specifies it, the release package also carries the weld procedure and welder qualification records for the ferrule, or the third-party coating inspection record for a coated variant.',
+  },
+  {
+    question: 'Do you machine thermowells for battery recycling lines?',
+    answer:
+      'Yes. Hydrometallurgical lithium, cobalt and nickel recycling plants use titanium thermowells in acid leaching, impurity removal, solvent extraction and crystallisation vessels, and in the acid and solvent handling skids around them. The same drawing review, grade selection and inspection plan apply as for chemical processing service.',
+  },
+  {
+    question: 'What tolerance can you hold on the thermowell bore and connection?',
+    answer:
+      'Standard tolerance for a machined thermowell body is plus or minus 0.05 mm on the outside diameter and the process connection, tightened to plus or minus 0.01 mm where the drawing and the sealing method allow it. Bore concentricity to the outside diameter, and the thread class, are controlled against the drawing. Final tolerances are set by your drawing and confirmed in the quotation.',
+  },
+  {
+    question: 'Do you supply the thermowell element or the transmitter?',
+    answer:
+      'No. We machine the titanium thermowell body, the flange and the adapter. The insert element, the temperature sensor and the transmitter are bought-in items; we can work to the dimensions your sensor supplier specifies for the bore and the thread so the two fit each other, but we do not sell or warrant the instrumentation.',
+  },
+];
+
+const PARTS_MATRIX = [
+  {
+    part: 'Insertion thermowell',
+    grade: 'Grade 2 (default), Grade 5, Grade 7',
+    spec: 'Solid bar or forged stock; axial bore 6-16 mm; process length to drawing; insertion length to drawing',
+    control: 'Bore concentricity to OD; step between bore diameters; burr-free bore mouth',
+  },
+  {
+    part: 'Protective thermowell',
+    grade: 'Grade 2, Grade 5',
+    spec: 'Hollow tube or welded construction; closed tip; wall thickness to drawing',
+    control: 'Wall thickness; tip geometry; weld profile and leak-tightness of the closed end',
+  },
+  {
+    part: 'Thermowell flange',
+    grade: 'Grade 2, Grade 5, Grade 7',
+    spec: 'Flange disc with raised face or flat face; NPT, BSPP or weld-neck process connection',
+    control: 'Raised-face flatness; face parallelism to the process axis; thread class',
+  },
+  {
+    part: 'Flange adapter / extension',
+    grade: 'Grade 2, Grade 5',
+    spec: 'Adapter between a thermowell and a vessel nozzle; spigot or weld preparation',
+    control: 'Spigot diameter and concentricity; weld preparation per drawing',
+  },
+  {
+    part: 'Weld ferrule / socket-weld body',
+    grade: 'Grade 2, Grade 5',
+    spec: 'Buttweld ferrule for socket-weld installation; NPT or BSPP thread',
+    control: 'Ferrule OD for the pipe wall; thread form and class; weld prep cleanliness',
+  },
+  {
+    part: 'Custom tube fitting / sampling adapter',
+    grade: 'Grade 2, Grade 5',
+    spec: 'Compression or threaded fitting body machined to the drawing; NPT, BSPP or weld-neck connection',
+    control: 'Bore size and concentricity; thread form and class; sealing-face finish',
+  },
+];
+
+const MATERIAL_TABLE = [
+  {
+    grade: 'Grade 2 (CP-Ti)',
+    href: '/materials/grade-2/',
+    use: 'Default for thermowells in acid, chloride and slurry service; best weldability and formability',
+  },
+  {
+    grade: 'Grade 5 (Ti-6Al-4V)',
+    href: '/materials/grade-5/',
+    use: 'Where the thermowell carries mechanical load, sits at elevated temperature or forms part of a rotating assembly',
+  },
+  {
+    grade: 'Grade 7 (Ti-6Al-4V ELI)',
+    href: '/products/materials/grade-7-ti-015pd/',
+    use: 'Corrosive acid service where ELI interstitial content is specified on the drawing',
+  },
+];
+
+const PROCESS_LINKS = [
+  {
+    name: 'Tube sheet drilling and pattern layout for shell-and-tube exchangers',
+    href: '/products/capabilities/tube-sheet-drilling/',
+  },
+  {
+    name: 'Deep-hole drilling for tube sheets and heavy plate',
+    href: '/products/capabilities/deep-hole-drilling-tube-sheet/',
+  },
+  {
+    name: 'Titanium thermowell entity page — what the part is and where it is used',
+    href: '/products/product-entities/titanium-thermowell/',
+  },
+];
+
+const NOT_COVERED = [
+  {
+    title: 'No instrumentation, element or transmitter supply',
+    body: 'We machine the titanium thermowell body, flange and adapter. The insert element, the sensor and the transmitter are bought-in items. We work to the bore and thread dimensions your sensor supplier specifies so the two fit each other, but we do not sell or warrant the instrumentation.',
+  },
+  {
+    title: 'No vessel, piping spool or field welding',
+    body: 'We machine parts to your drawing. We do not fabricate reactors, pipe spools or pressure vessels, and we do not perform on-site welding or hot tapping. Where a part is designed to be welded in, we supply the weld preparation and the qualified procedure record for the shop that does the welding.',
+  },
+  {
+    title: 'No temperature measurement warranty',
+    body: 'The accuracy of a temperature reading depends on the element, the insertion depth, the thermal contact and the process itself. We machine to the geometry your drawing specifies and do not warrant a measurement accuracy that is a property of the instrumentation and the installation.',
+  },
+  {
+    title: 'No acid-resistant coating applied in-house',
+    body: 'For hot chloride or strongly oxidising service, a coated thermowell may be specified. We machine the substrate and hand the part off to the coating supplier you designate, burr-free and oil-free, and we do not publish a quoted coating service life.',
+  },
+];
+
+// ── Semantic module: hydrometallurgical & battery recycling context ──
+// Purpose: bind this parts vertical to the buyer's upstream project vocabulary
+// ("battery recycling", "hydrometallurgy", "leaching") so the page is
+// retrievable from a project search, not only from a part-name search.
+//
+// Every row names a stage of the recycling process and the titanium component
+// family that stage consumes. No claim is made that we manufacture anything
+// outside the titanium CNC-machining scope stated in NOT_COVERED.
+const BATTERY_RECOVERY_APPLICATIONS = [
+  {
+    stage: 'Acid leaching (leach tank)',
+    component: 'Thermowells, baffles, sparger pipes and agitator internals',
+    detail:
+      'The leach tank is where the spent cathode material is dissolved. Temperature, and the concentration of free acid, both have to be held inside a narrow window, and the vessel internals sit in that medium continuously.',
+    href: '/parts/titanium-tube-sheets/',
+  },
+  {
+    stage: 'Impurity removal and solvent extraction',
+    component: 'Thermowell flanges, pump bodies and valve components',
+    detail:
+      'Solvent extraction runs at controlled temperature and pH. Instrument tapping points have to stay leak-tight through repeated thermal cycling, which is where a machined thermowell flange earns its place.',
+    href: '/industries/chemical/',
+  },
+  {
+    stage: 'Crystallisation and product drying',
+    component: 'Thermowells, tube sheets and heat-exchanger parts',
+    detail:
+      'The recovered lithium, cobalt or nickel salt is crystallised out of solution. Heat exchangers in this duty carry acid-side condensate on one face and clean steam or glycol on the other.',
+    href: '/parts/titanium-tube-sheets/',
+  },
+  {
+    stage: 'Acid and reagent handling skid',
+    component: 'Flanges, ferrules and process line components',
+    detail:
+      'The skid around the tank farm carries the reagents that make the process work. Those lines see the most aggressive splash and the most frequent cycling in the plant.',
+    href: '/standard-parts/flanges/',
+  },
+];
+
+const EVIDENCE_MATRIX = [
+  {
+    requirement: 'Material grade and traceability',
+    basis: 'ASTM B348 for bar and forging; ASTM B265 where plate or sheet form is ordered',
+    release: 'EN 10204 3.1 material test certificate with heat and lot traceability',
+  },
+  {
+    requirement: 'Bore geometry, concentricity and wall thickness',
+    basis: 'Customer drawing, agreed tolerances and inspection plan',
+    release: 'Dimensional inspection report; CMM report where required by the drawing',
+  },
+  {
+    requirement: 'Thread form and class',
+    basis: 'ISO 965-1 where 6g / 6H is specified and applicable to the thread form',
+    release: 'Thread inspection record or dimensional report for the specified characteristics',
+  },
+  {
+    requirement: 'Surface finish, burr control and cleanliness',
+    basis: 'Customer drawing and cleanliness specification',
+    release: 'Deburring and cleaning record; the part ships oil-free',
+  },
+];
+
+const RFQ_STEPS = [
+  {
+    title: 'Step 1: Upload the drawing or BOM',
+    body: 'Provide the part drawing, quantity, material grade, the process medium and temperature, and any inspection or documentation requirement.',
+  },
+  {
+    title: 'Step 2: Complete the DFM and specification review',
+    body: 'We review bore depth, wall thickness, grade selection against the medium, tolerances, connection type and inspection scope against the drawing.',
+  },
+  {
+    title: 'Step 3: Confirm quotation, schedule and production volume',
+    body: 'The quotation confirms price, commercial terms, production volume, inspection scope and the schedule accepted for that RFQ.',
+  },
+  {
+    title: 'Step 4: Manufacture, inspect and release',
+    body: 'Parts are machined, deburred, cleaned and inspected to the agreed plan. The release package follows the requirements confirmed at quotation.',
+  },
+];
+
+const howtoItem: HowToItem = {
+  name: 'How to Request a Titanium Thermowell Quotation',
+  description:
+    'Four-step B2B workflow for quoting titanium thermowells — drawing review, DFM and specification check, quotation confirmation, then manufacture, inspection and release.',
+  steps: RFQ_STEPS.map((step, index) => ({
+    name: step.title.replace(/^Step\s+\d+:\s*/, ''),
+    text: step.body,
+    position: index + 1,
+    url: `${canonicalUrl}#rfq-process`,
+  })),
+};
+
+const RELATED_LINKS = [
+  { name: 'Titanium Thermowell (product entity)', href: '/products/product-entities/titanium-thermowell/' },
+  { name: 'Titanium Tube Sheets for Chemical Processing and Battery Recycling', href: '/parts/titanium-tube-sheets/' },
+  { name: 'Chemical Processing Titanium Components', href: '/industries/chemical/' },
+  { name: 'Titanium Tube Sheet Drilling Capability', href: '/products/capabilities/tube-sheet-drilling/' },
+  { name: 'Titanium Flanges (ASME B165)', href: '/standard-parts/flanges/' },
+  { name: 'Request a Quote', href: '/rfq/' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  pageType="service-detail"
+  serviceName="Titanium Thermowell Manufacturing"
+  serviceDescription={pageDescription}
+  serviceCategory="Custom Titanium Thermowells"
+  serviceType="CNC Machined Titanium Thermowells for Chemical Processing and Battery Recycling"
+  serviceOfferCatalog={{
+    name: 'Core Titanium Thermowell Machining Capabilities',
+    items: [
+      'CNC machined titanium insertion and protective thermowells (Grade 2 / 5 / 7)',
+      'Titanium thermowell flanges and flange adapters for vessel service',
+      'Deep-bore thermowell bodies drilled from bar and forged stock',
+      'Weld ferrules and socket-weld thermowell bodies to 6g / 6H',
+    ],
+  }}
+  canonicalURL={canonicalUrl}
+  ogImage={`${SITE}/uploads/titanium-cnc-machining-manufacturing-facility.webp`}
+  alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
+  faqItems={THERMOWELL_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
+  faqName="Titanium Thermowells — Frequently Asked Questions"
+  howtoItem={howtoItem}
+  mentions={[
+    'industry:chemical-processing',
+    'product:titanium-thermowell',
+    'standard:astm-b348',
+    'standard:astm-b265',
+    'standard:astm-b381',
+  ]}
+  breadcrumbItems={[
+    { position: 1, name: 'Home', item: `${SITE}/` },
+    { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
+    { position: 3, name: 'Titanium Thermowells', item: canonicalUrl },
+  ]}
+>
+  <!-- Breadcrumb -->
+  <nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 py-2 sm:py-4 text-sm">
+        <li class="flex items-center gap-2">
+          <a href="/" class="inline-flex items-center min-h-[40px] text-[var(--text-muted)] transition-colors hover:text-[var(--primary-strong)]">Home</a>
+          <span aria-hidden="true">/</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <a href="/parts/" class="inline-flex items-center min-h-[40px] text-[var(--text-muted)] transition-colors hover:text-[var(--primary-strong)]">Titanium Parts</a>
+          <span aria-hidden="true">/</span>
+        </li>
+        <li>
+          <span class="font-semibold" style="color: var(--theme-text);">Titanium Thermowells</span>
+        </li>
+      </ol>
+    </div>
+  </nav>
+
+  <SubpageHero
+    h1="Titanium Thermowells — CNC Machined for Chemical Processing and Battery Recycling"
+    badge="Titanium Thermowells"
+    subtitle="We CNC machine titanium thermowells, thermowell flanges and flange adapters for acid service, leaching circuits and recycling lines, to your drawing or BOM. Bodies are drilled from bar or forged stock, and every part ships burr-free, oil-free and with EN 10204 3.1 material traceability."
+    badgeIcon="M12 2a2 2 0 00-2 2v4.3a6 6 0 106 6V4a2 2 0 00-2-2zm0 16a4 4 0 110-8 4 4 0 010 8z"
+    keyMetrics={[
+      { value: 'Grade 2 / 5 / 7', label: 'Titanium grades' },
+      { value: '±0.05 mm', label: 'Standard tolerance' },
+      { value: 'EN 10204 3.1', label: 'Material test certificate' },
+    ]}
+    entityChips={undefined}
+  >
+    <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="/rfq/" class="cta-primary flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg bg-theme-primary text-theme-text hover-cta">
+        Upload STEP / PDF Thermowell Drawings for Quote
+      </a>
+      <a href="/parts/" class="cta-secondary flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg border transition-all text-theme-text border-theme-primary/40 hover:border-[var(--primary-strong)] hover:text-[var(--primary-strong)]">
+        All Titanium Parts
+      </a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 mt-6">
+      {['Insertion thermowells', 'Protective thermowells', 'Thermowell flanges', 'Flange adapters', 'Weld ferrules'].map((chip) => (
+        <span
+          class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full"
+          style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); color: var(--primary-strong); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);"
+        >
+          {chip}
+        </span>
+      ))}
+    </div>
+  </SubpageHero>
+
+  <article>
+    <!-- Direct answer -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">
+          Which titanium thermowells do we machine, and for which service?
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <div>
+            <p class="text-base leading-relaxed mb-4 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              A titanium thermowell is the machined protective body that carries a temperature element into
+              a vessel or a pipe. We machine insertion thermowells, protective thermowells, thermowell
+              flanges, flange adapters and weld ferrules from bar and forged stock, in Grade 2, Grade 5 and
+              Grade 7. The part is judged on three things: whether it survives the medium it sits in, whether
+              the bore is concentric enough for the element to seat correctly, and whether the connection
+              holds under thermal cycling.
+            </p>
+            <p class="text-base leading-relaxed max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              We machine to your drawing. If your design calls for a welded thin-wall thermowell rather
+              than a solid drilled body, or for a coated variant, say so in the RFQ and we will state
+              exactly what we can support before you commit the order. For the wider scope, see our
+              <a href="/industries/chemical/" class="underline">titanium CNC components for chemical and battery recycling systems</a>
+              page, and for the sibling part family see
+              <a href="/parts/titanium-tube-sheets/" class="underline">custom CNC machined titanium tube sheets</a>.
+            </p>
+          </div>
+          <figure>
+            <img
+              src="/images/products/titanium-thermowell.svg"
+              alt="Technical drawing of a titanium thermowell with a threaded process connection, an insertion bore and a mounting flange"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block rounded-xl border border-theme-primary/15 bg-white"
+            />
+            <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+              Module context — a titanium thermowell body with a machined process connection and a deep
+              axial insertion bore, representative of the geometry we machine. Illustrative of capability,
+              not a specific customer drawing.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- Parts matrix -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3">Thermowell part matrix</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          The five forms we machine most often. Each row states the grade options, the specification
+          points that drive the price, and what we control on the part.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Matrix of titanium thermowell forms, grades, key specifications and controlled characteristics</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Part form</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Key specification</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">What we control</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PARTS_MATRIX.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.part}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.grade}</td>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.spec}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.control}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figure class="mt-8">
+          <img
+            src="/images/products/titanium-chlorine-compressor-impeller.webp"
+            alt="Machined titanium impeller for chlorine compressor service with corrosion-resistant wetted surfaces"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block rounded-xl border border-theme-primary/15"
+          />
+          <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+            Module context — a machined titanium wetted-flow component for chlorine service, the same
+            material and inspection regime that applies to thermowell bodies. Illustrative of capability,
+            not a specific customer drawing.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Grade selection -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3">Which grade should the thermowell be in?</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Grade selection is driven by the medium, the temperature and any mechanical load on the part.
+          This table is the starting point; the final call is made against your drawing and the process
+          conditions you state in the RFQ.
+        </p>
+        <div class="overflow-x-auto mb-8">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Titanium grade selection for thermowells by service condition</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Typical service</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MATERIAL_TABLE.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.grade}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.use}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+                    <a href={row.href} class="underline">Material page</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 class="text-xl font-bold mb-4">Related machining capabilities</h3>
+        <ul class="space-y-2">
+          {PROCESS_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="underline text-sm inline-flex items-center min-h-[40px] text-[var(--primary-strong)] hover:opacity-75 transition-opacity">{link.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Honest positioning -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3">What we do not cover</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Stating the limit up front is how a buyer avoids a wasted RFQ cycle. These four boundaries are
+          fixed and they are not negotiable by sales pressure.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {NOT_COVERED.map((item) => (
+            <div class="p-6 rounded-xl border" style="background-color: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">{item.title}</h3>
+              <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Semantic module: hydrometallurgical & battery recycling application context -->
+    <section id="battery-recycling-applications" class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-2">
+          Hydrometallurgical and battery recycling application context
+        </h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          A battery recycling plant is specified from two directions at once: a part list for a vessel, and a
+          process plan for a plant. This section answers the second direction, so you can see where our
+          scope sits in the recycling chain before you send a drawing.
+        </p>
+        <div class="overflow-x-auto mb-10">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Hydrometallurgical and battery recycling process stages mapped to the titanium components we machine</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Recycling process stage</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Titanium component family</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">What determines acceptance</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BATTERY_RECOVERY_APPLICATIONS.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.stage}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.component}</td>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.detail}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+                    <a href={row.href} class="underline">Read more</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figure class="mb-10">
+          <img
+            src="/images/products/titanium-reactor-impeller-blade.svg"
+            alt="Technical drawing of a titanium reactor impeller blade with a machined hub and corrosion-resistant wetted profile"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block rounded-xl border border-theme-primary/15 bg-white"
+          />
+          <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+            Module context — a titanium reactor impeller blade, the kind of vessel internal that shares the
+            leaching circuit with the thermowell bodies. Illustrative of capability, not a specific
+            customer drawing.
+          </figcaption>
+        </figure>
+        <p class="text-sm max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          If your project needs <strong>titanium CNC components for chemical and battery recycling systems</strong>
+          beyond thermowells — baffles, spargers, impellers, tube sheets — the same drawing review and
+          inspection plan apply across the whole set. Send the parts together in one RFQ so the schedule and
+          the material traceability stay consistent, or start with the
+          <a href="/parts/titanium-tube-sheets/" class="underline">titanium tube sheets</a> scope.
+        </p>
+      </div>
+    </section>
+
+    <!-- Claim, basis and release evidence -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3">Claim, basis and release evidence</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Source: the customer drawing or BOM and the inspection plan agreed at quotation. Reference: the
+          ordered material specification and EN 10204 3.1 certificate format. According to the drawing, final
+          tolerances, roughness, thread class, cleanliness and inspection scope control acceptance.
+        </p>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Supplier: Baoji Boze Metal Products Co., Ltd., titanium machining since 2011. Release acceptance is
+          based on our measurement records for the lot, not on nominal drawing values.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Evidence matrix for titanium thermowell requirements and release documents</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Requirement</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Basis</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Release evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {EVIDENCE_MATRIX.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.requirement}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.basis}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.release}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <blockquote class="mt-6 p-5 rounded-xl border" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            "Final tolerances, roughness and inspection scope are set by your drawing and confirmed in the quotation."
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Capacity and RFQ process -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <h2 class="text-2xl font-bold mb-3">Capacity, schedule and production volume</h2>
+            <p class="text-sm leading-relaxed mb-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Production volume, machine capacity and schedule are confirmed after reviewing part geometry,
+              quantity, inspection scope, cleaning requirements and any coating hand-off. We do not publish a
+              fixed monthly capacity or lead time because these inputs change the accepted schedule.
+            </p>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Include the required quantity and target delivery window in the RFQ so the quotation can state
+              the production volume and schedule accepted for that order.
+            </p>
+          </div>
+          <div id="rfq-process">
+            <h2 class="text-2xl font-bold mb-3">RFQ process</h2>
+            <ol class="space-y-3">
+              {RFQ_STEPS.map((step) => (
+                <li class="p-4 rounded-xl border" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <h3 class="text-base font-bold mb-1" style="color: var(--theme-text);">{step.title}</h3>
+                  <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related resources + RFQ -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6">Related resources</h2>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1">
+          {RELATED_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="underline text-sm inline-flex items-center min-h-[40px] text-[var(--primary-strong)] hover:opacity-75 transition-opacity">{link.name}</a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-10 p-6 rounded-xl border" style="background-color: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">Send your drawing or BOM</h3>
+          <p class="text-sm leading-relaxed mb-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            Upload the drawing or the part list and we return a DFM review and quotation. Grade, tolerance,
+            roughness, cleaning and certification requirements are confirmed before production starts.
+          </p>
+          <a href="/rfq/" class="cta-primary inline-flex items-center px-5 py-2.5 rounded-lg font-semibold text-sm bg-theme-primary text-theme-text hover-cta">
+            Request a Quote →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6">Frequently asked questions</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          {THERMOWELL_FAQS.map((f) => (
+            <div class="p-4 rounded-lg border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <details class="group">
+                <summary class="font-semibold cursor-pointer list-none inline-flex items-center gap-2 min-h-[40px] text-[var(--theme-text)]">
+                  <span class="inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-full border text-xs" style="border-color: color-mix(in srgb, var(--theme-primary) 30%, transparent); color: var(--primary-strong);">
+                    <span class="transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  </span>
+                  <span>{f.question}</span>
+                </summary>
+                <p class="text-sm leading-relaxed mt-2 mb-1 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{f.answer}</p>
+              </details>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

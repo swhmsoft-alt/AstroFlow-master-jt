@@ -1,0 +1,721 @@
+---
+/**
+ * /parts/titanium-tube-sheets/
+ *
+ * Dedicated B2B landing page for CNC-machined titanium tube sheets used in
+ * shell-and-tube heat exchangers for chemical processing and in
+ * hydrometallurgical / lithium-ion battery recycling lines, plus the baffle
+ * plates, channel segments and passivation equipment that go with them.
+ *
+ * Why a dedicated route under /parts/ (Buyer Search Intelligence):
+ *  - Decision dimension D1 (what part) + D3 (RFQ). The buyer arrives with a
+ *    tube sheet drawing, a hole pattern and a hole count, not with an
+ *    industry overview.
+ *  - The industry-side entry (/industries/chemical/) already exists; the
+ *    parts-side entry under /parts/ did not. This page closes that gap.
+ *  - It is distinct from the entity page
+ *    /products/product-entities/titanium-heat-exchanger-tube-sheet/ and from
+ *    the process capability page /products/capabilities/tube-sheet-drilling/.
+ *    This page is the parts and procurement scope; those two pages explain
+ *    the product and the drilling process respectively.
+ *
+ * Schema:
+ *  - BaseLayout pageType="service-detail" emits Service + BreadcrumbList.
+ *    No Product / Offer entity: made-to-order B2B service, not a retail SKU.
+ *  - faqItems emits FAQPage inside the same @graph; the visible FAQ renders
+ *    from the SAME TUBE_SHEET_FAQS array, so visible text and schema text are
+ *    identical by construction.
+ *  - No inline JSON-LD block (schema authority stays in src/lib/schema.ts).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SubpageHero from '../../../components/ui/SubpageHero.astro';
+import type { HowToItem } from '../../../lib/schema';
+
+const SITE = 'https://cnc.bozemetal.com';
+const SLUG = 'titanium-tube-sheets';
+const canonicalUrl = `${SITE}/parts/${SLUG}/`;
+
+const pageTitle =
+  'Titanium Tube Sheets for Chemical Processing & Battery Recycling | BOZE';
+const pageDescription =
+  'CNC machined titanium tube sheets for shell-and-tube heat exchangers in chemical processing and hydrometallurgical battery recycling: drilled tube sheets, baffle plates, channel segments and passivation equipment. Grade 2 / 5 / 7, EN 10204 3.1 MTC, flatness verified on CMM. Upload your drawing for a quote.';
+
+const TUBE_SHEET_FAQS = [
+  {
+    question: 'Which titanium grades do you machine tube sheets from?',
+    answer:
+      'Grade 2 (CP-Ti) is the default for tube sheets, because the sheet face carries the process fluid and needs corrosion resistance with good formability and weldability. Grade 5 (Ti-6Al-4V) is used where the tube sheet carries a high-pressure differential or a mechanical load. Grade 7 (Ti-6Al-4V ELI, UNS R56403) is used where ELI interstitial content is specified for acid service. The grade is confirmed against your drawing and the process conditions you state in the RFQ.',
+  },
+  {
+    question: 'How do you drill the tube holes?',
+    answer:
+      'With CNC drilling on a radial or fixed-spindle machine, with the hole pattern set from the drawing rather than by a template. The three layouts you will see quoted are triangular, staggered and aligned. Position tolerance, hole diameter, burr condition and the passage-side finish are the four points that decide whether a sheet is accepted, and all four are stated in the inspection plan agreed at quotation.',
+  },
+  {
+    question: 'Can you machine the channel-side passage and grooves?',
+    answer:
+      'Yes. We machine the channel-side cover plate, including the passivation channel, the sealing-land groove and the tube-hole chamfers, as separate machined features on the same drawing where they are supplied as one part. Groove depth and seal-land flatness control the gasket compression, so both are held to the drawing rather than to a nominal value.',
+  },
+  {
+    question: 'How do you control flatness on a large drilled titanium plate?',
+    answer:
+      'A drilled plate loses material twice: once when the holes are cut, and again through residual stress release as the plate is machined. We use a symmetric machining sequence and vacuum fixture support where the plate size requires it, and we verify flatness on a CMM after the last machining pass. The flatness value that matters is the one across the gasket sealing lands, and it is stated in the drawing and in the inspection report.',
+  },
+  {
+    question: 'What does a tube sheet (tubesheet) drawing need to state for a quotation?',
+    answer:
+      'Four items drive the quotation: hole diameter, the pitch layout (Triangular or Square), plate thickness, and the material grade. Send the drawing with the hole count and the layout marked, and we return the DFM review with the drilling route, the fixture plan and the inspection scope. The same drawing also carries the channel-side cover plate, the titanium baffle plates and any custom titanium flanges, so they can be released on one material lot.',
+  },
+  {
+    question: 'How do you control the hole wall finish for tube expansion sealing?',
+    answer:
+      'The hole wall is where a rolled seal either holds or leaks. We drill with a defined feed and speed for titanium rather than a carbon-steel program, then ream or bore to the hole diameter on the drawing, and we deburr every hole mouth so the tube is not damaged on entry. If your exchanger rolls the tube into the sheet, tell us the expansion method and the required hole tolerance, and we state the wall finish and the bore tolerance in the inspection plan.',
+  },
+  {
+    question: 'For an MVR evaporator duty, should the tube sheet be Grade 2 or Grade 7?',
+    answer:
+      'Grade 2 is the default for MVR evaporation because the vapour side is clean condensate and the duty is thermal rather than chemical. Grade 7 (Ti-0.15Pd, UNS R56403) is specified when the same circuit carries a fluoride-bearing stream, or when the drawing calls for ELI interstitial content. State the medium, the concentration and the temperature on both sides of the sheet and we will confirm the grade against it.',
+  },
+  {
+    question: 'Do you supply the tubes, the gasket and the exchanger shell?',
+    answer:
+      'No. We machine the titanium parts: the tube sheet, the baffle plates, the channel cover, the passivation equipment and the tube-hole drills. Tubes, gaskets, bolting and the exchanger shell are either bought-in items or the customer scope. We machine the holes and the sealing features to the dimensions your tube and gasket suppliers specify so the assembly fits.',
+  },
+  {
+    question: 'Are titanium tube sheets suitable for acid service in recycling lines?',
+    answer:
+      'Yes, and they are one of the main reasons titanium is specified for hydrometallurgical leaching and crystallisation duties. Titanium resists the chloride, sulphate and oxidising acid media that destroy stainless steel tube sheets. The limit is the same as for any titanium part: fluoride-containing media and conditions that exceed the temperature envelope of the grade. State the medium, concentration and temperature in the RFQ and we will confirm the grade against it.',
+  },
+  {
+    question: 'What documentation ships with each lot?',
+    answer:
+      'Every shipment includes EN 10204 3.1 material test certificates with heat and lot traceability, plus dimensional inspection reports and the flatness report. Chemical composition is verified by OES, geometry by CMM, and the hole pattern is checked against the drawing. Where the drawing specifies it, the release package also carries the passivation cleaning record and the third-party coating inspection record.',
+  },
+  {
+    question: 'How long does a tube sheet take to quote and to make?',
+    answer:
+      'We do not publish a fixed lead time, because a tube sheet quotation is dominated by hole count, plate size, thickness and the inspection scope, and a change in any of them changes the schedule. Send the drawing with the hole count and the quantity, and the quotation states the production volume and the schedule accepted for that order.',
+  },
+];
+
+const PARTS_MATRIX = [
+  {
+    part: 'Drilled tube sheet',
+    grade: 'Grade 2 (default), Grade 5, Grade 7',
+    spec: 'Plate thickness to drawing; hole diameter and layout to drawing; passivation channel and sealing lands',
+    control: 'Hole position tolerance; flatness across the sealing lands; burr-free hole mouths',
+  },
+  {
+    part: 'Channel-side cover plate',
+    grade: 'Grade 2, Grade 5',
+    spec: 'Cover plate with the tube-hole chamfers, seal groove and passivation channel outline',
+    control: 'Groove depth and width; seal-land flatness; chamfer angle and land width',
+  },
+  {
+    part: 'Baffle plate / segmental baffle',
+    grade: 'Grade 2, Grade 5',
+    spec: 'Segmental or disc baffle with segment cut-outs and tube-hole clearance',
+    control: 'Segment geometry; clearance to tube OD; edge finish for low-pressure-drop flow',
+  },
+  {
+    part: 'Custom titanium flanges and blind end caps',
+    grade: 'Grade 2, Grade 5',
+    spec: 'Non-standard large-diameter end cover, channel flange or blind cap machined from plate or forging',
+    control: 'Gasket sealing-face flatness; face parallelism; bolt-circle position to drawing',
+  },
+  {
+    part: 'Channel-segment or flow-distribution part',
+    grade: 'Grade 2',
+    spec: 'Channel segment, distributor or weir machined for a defined flow area',
+    control: 'Flow-area dimension; smooth transition surfaces to limit pressure drop',
+  },
+  {
+    part: 'Passivation / cleaning equipment',
+    grade: 'Grade 2, Grade 5',
+    spec: 'Nozzle, header or tank fitting used for the cleaning or passivation circuit',
+    control: 'Port geometry; thread class; weld preparation and surface cleanliness',
+  },
+];
+
+const MATERIAL_TABLE = [
+  {
+    grade: 'Grade 2 (CP-Ti)',
+    href: '/materials/grade-2/',
+    use: 'Default for tube sheets and baffle plates in acid, chloride and slurry service',
+  },
+  {
+    grade: 'Grade 5 (Ti-6Al-4V)',
+    href: '/materials/grade-5/',
+    use: 'High-pressure differential duties or where the sheet carries mechanical load',
+  },
+  {
+    grade: 'Grade 7 (Ti-6Al-4V ELI)',
+    href: '/products/materials/grade-7-ti-015pd/',
+    use: 'Acid service where ELI interstitial content is specified on the drawing',
+  },
+];
+
+const PROCESS_LINKS = [
+  {
+    name: 'Tube sheet drilling and pattern layout — the drilling capability',
+    href: '/products/capabilities/tube-sheet-drilling/',
+  },
+  {
+    name: 'Deep-hole drilling for tube sheets and heavy plate',
+    href: '/products/capabilities/deep-hole-drilling-tube-sheet/',
+  },
+  {
+    name: 'Titanium heat exchanger tube sheet entity page — what the part is',
+    href: '/products/product-entities/titanium-heat-exchanger-tube-sheet/',
+  },
+];
+
+const NOT_COVERED = [
+  {
+    title: 'No tubes, gaskets, bolting or exchanger shell',
+    body: 'We machine the titanium parts of the exchanger: tube sheet, channel cover, baffle plates, channel segments and passivation equipment. Tubes, gaskets, bolting and the shell are bought-in items or customer scope. We machine the hole pattern and the sealing features to the dimensions your suppliers specify.',
+  },
+  {
+    title: 'No exchanger design, thermal rating or pressure-vessel certification',
+    body: 'We do not design shell-and-tube exchangers, run the thermal calculation or certify the exchanger as a pressure vessel. We machine the parts to your drawing, and we will tell you when a feature of the drawing is outside what can be reliably held in titanium plate.',
+  },
+  {
+    title: 'No in-house coating or pickling of the finished sheet',
+    body: 'Where a coated or pickled surface is specified, we machine the substrate and hand the part off to the supplier you designate, with the cleaning and passivation records for the sheet. We do not publish a quoted coating or passivation service life.',
+  },
+  {
+    title: 'No guarantee of exchanger performance',
+    body: 'Heat-transfer performance is a property of the whole exchanger — the tube bundle, the layout, the fouling rate and the operating conditions. We machine the parts to the drawing and verify the geometry; we do not warrant a heat-transfer coefficient or a design pressure for the assembled unit.',
+  },
+];
+
+// ── Semantic module: hydrometallurgical & battery recycling context ──
+// Purpose: bind this parts vertical to the buyer's upstream project vocabulary
+// ("battery recycling", "hydrometallurgy", "leaching") so the page is
+// retrievable from a project search, not only from a part-name search.
+//
+// Every row names a stage of the recycling process and the titanium component
+// family that stage consumes. No claim is made that we manufacture anything
+// outside the titanium CNC-machining scope stated in NOT_COVERED.
+const BATTERY_RECOVERY_APPLICATIONS = [
+  {
+    stage: 'Acid leaching (leach tank)',
+    component: 'Tube sheets, baffle plates, channel covers and agitator internals',
+    detail:
+      'The leach tank holds the dissolving stage of the process. The heat exchanger on this duty works with acid condensate on one face, and the titanium baffle plates control the flow pattern inside the vessel.',
+    href: '/parts/titanium-thermowells/',
+  },
+  {
+    stage: 'Solvent extraction and stripping',
+    component: 'Tube sheets, passivation equipment and nozzle assemblies',
+    detail:
+      'These duties run at controlled temperature with organic and acid phases in contact with the titanium surface. Cleanliness of the machined surface matters here, because the phase separation depends on it.',
+    href: '/industries/chemical/',
+  },
+  {
+    stage: 'Crystallisation and product drying',
+    component: 'Titanium tube sheets, baffle plates and channel segments',
+    detail:
+      'The recovered lithium, cobalt or nickel salt is crystallised out of solution and dried. These exchangers carry the mother liquor on one face and clean steam or glycol on the other, so the sheet face and the gasket land both have to be flat.',
+    href: '/mill-products/plates-sheets/',
+  },
+  {
+    stage: 'Acid and reagent handling skid',
+    component: 'Flanges, ferrules and process line components',
+    detail:
+      'The skid around the tank farm carries the reagents that make the process work. Those lines see the most aggressive splash and the most frequent cycling in the plant.',
+    href: '/standard-parts/flanges/',
+  },
+];
+
+const EVIDENCE_MATRIX = [
+  {
+    requirement: 'Material grade and traceability',
+    basis: 'ASTM B265 for plate; ASTM B381 for forgings where a forged part is ordered',
+    release: 'EN 10204 3.1 material test certificate with heat and lot traceability',
+  },
+  {
+    requirement: 'Hole pattern, hole diameter and position',
+    basis: 'Customer drawing, hole count and layout, agreed tolerance table',
+    release: 'Dimensional inspection report and hole-pattern check record',
+  },
+  {
+    requirement: 'Flatness across the sealing lands',
+    basis: 'Customer drawing flatness callout and the agreed inspection plan',
+    release: 'CMM flatness report captured after the final machining pass',
+  },
+  {
+    requirement: 'Surface finish, burr control and cleanliness',
+    basis: 'Customer drawing, seal-land finish callout and cleanliness specification',
+    release: 'Deburring and cleaning record; the part ships oil-free',
+  },
+];
+
+const RFQ_STEPS = [
+  {
+    title: 'Step 1: Upload the drawing or BOM',
+    body: 'Provide the tube sheet drawing with the hole count and layout, plate size and thickness, quantity, grade, the process medium and temperature, and any inspection or documentation requirement.',
+  },
+  {
+    title: 'Step 2: Complete the DFM and specification review',
+    body: 'We review hole layout and spacing, plate thickness against hole diameter, grade selection against the medium, flatness feasibility, seal-land width and inspection scope.',
+  },
+  {
+    title: 'Step 3: Confirm quotation, schedule and production volume',
+    body: 'The quotation confirms price, commercial terms, production volume, inspection scope and the schedule accepted for that RFQ.',
+  },
+  {
+    title: 'Step 4: Manufacture, inspect and release',
+    body: 'Parts are machined, drilled, deburred, cleaned and inspected to the agreed plan. The release package follows the requirements confirmed at quotation.',
+  },
+];
+
+const howtoItem: HowToItem = {
+  name: 'How to Request a Titanium Tube Sheet Quotation',
+  description:
+    'Four-step B2B workflow for quoting titanium tube sheets — drawing review with hole count and layout, DFM and specification check, quotation confirmation, then manufacture, inspection and release.',
+  steps: RFQ_STEPS.map((step, index) => ({
+    name: step.title.replace(/^Step\s+\d+:\s*/, ''),
+    text: step.body,
+    position: index + 1,
+    url: `${canonicalUrl}#rfq-process`,
+  })),
+};
+
+const RELATED_LINKS = [
+  { name: 'Titanium Heat Exchanger Tube Sheet (product entity)', href: '/products/product-entities/titanium-heat-exchanger-tube-sheet/' },
+  { name: 'Titanium Thermowells for Chemical Processing and Battery Recycling', href: '/parts/titanium-thermowells/' },
+  { name: 'Chemical Processing Titanium Components', href: '/industries/chemical/' },
+  { name: 'Tube Sheet Drilling Capability', href: '/products/capabilities/tube-sheet-drilling/' },
+  { name: 'Titanium Plates and Sheets', href: '/mill-products/plates-sheets/' },
+  { name: 'Request a Quote', href: '/rfq/' },
+];
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  pageType="service-detail"
+  serviceName="Titanium Tube Sheet Manufacturing"
+  serviceDescription={pageDescription}
+  serviceCategory="Custom Titanium Tube Sheets"
+  serviceType="CNC Drilled Titanium Tube Sheets for Chemical Processing and Battery Recycling"
+  serviceOfferCatalog={{
+    name: 'Core Titanium Tube Sheet Machining Capabilities',
+    items: [
+      'CNC drilled titanium tube sheets with triangular, staggered or aligned hole layout',
+      'Titanium channel-side cover plates with seal grooves and chamfers',
+      'Titanium baffle plates and channel segments for shell-and-tube exchangers',
+      'Titanium passivation and cleaning equipment for acid service',
+    ],
+  }}
+  canonicalURL={canonicalUrl}
+  ogImage={`${SITE}/uploads/titanium-cnc-machining-manufacturing-facility.webp`}
+  alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
+  faqItems={TUBE_SHEET_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
+  faqName="Titanium Tube Sheets — Frequently Asked Questions"
+  howtoItem={howtoItem}
+  mentions={[
+    'industry:chemical-processing',
+    'product:titanium-heat-exchanger-tube-sheet',
+    'process:capability:tube-sheet-drilling',
+    'process:capability:deep-hole-drilling-tube-sheet',
+    'standard:astm-b265',
+    'standard:astm-b381',
+  ]}
+  breadcrumbItems={[
+    { position: 1, name: 'Home', item: `${SITE}/` },
+    { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
+    { position: 3, name: 'Titanium Tube Sheets', item: canonicalUrl },
+  ]}
+>
+  <!-- Breadcrumb -->
+  <nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 py-2 sm:py-4 text-sm">
+        <li class="flex items-center gap-2">
+          <a href="/" class="inline-flex items-center min-h-[40px] text-[var(--text-muted)] transition-colors hover:text-[var(--primary-strong)]">Home</a>
+          <span aria-hidden="true">/</span>
+        </li>
+        <li class="flex items-center gap-2">
+          <a href="/parts/" class="inline-flex items-center min-h-[40px] text-[var(--text-muted)] transition-colors hover:text-[var(--primary-strong)]">Titanium Parts</a>
+          <span aria-hidden="true">/</span>
+        </li>
+        <li>
+          <span class="font-semibold" style="color: var(--theme-text);">Titanium Tube Sheets</span>
+        </li>
+      </ol>
+    </div>
+  </nav>
+
+  <SubpageHero
+    h1="Titanium Tube Sheets — CNC Drilled for Chemical Processing and Battery Recycling"
+    badge="Titanium Tube Sheets"
+    subtitle="We CNC machine and drill titanium tube sheets, channel covers, baffle plates and passivation equipment for shell-and-tube heat exchangers in acid service and hydrometallurgical recycling lines, to your drawing. Hole pattern, sealing-land flatness and material traceability are verified before release."
+    badgeIcon="M3 5h18v14H3V5zm2 2v10h14V7H5zm2 2h4v2H7V9zm0 4h10v2H7v-2zm0 4h7v2H7v-2z"
+    keyMetrics={[
+      { value: 'Grade 2 / 5 / 7', label: 'Titanium grades' },
+      { value: 'CMM', label: 'Flatness verified' },
+      { value: 'EN 10204 3.1', label: 'Material test certificate' },
+    ]}
+    entityChips={undefined}
+  >
+    <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="/rfq/" class="cta-primary flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg bg-theme-primary text-theme-text hover-cta">
+        Upload Tubesheet &amp; Flange Drawings for OEM Quote
+      </a>
+      <a href="/parts/" class="cta-secondary flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg border transition-all text-theme-text border-theme-primary/40 hover:border-[var(--primary-strong)] hover:text-[var(--primary-strong)]">
+        All Titanium Parts
+      </a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2 mt-6">
+      {['Drilled tube sheets', 'Channel covers', 'Baffle plates', 'Channel segments', 'Passivation equipment'].map((chip) => (
+        <span
+          class="inline-flex items-center px-3 py-1 text-xs font-medium rounded-full"
+          style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); color: var(--primary-strong); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);"
+        >
+          {chip}
+        </span>
+      ))}
+    </div>
+  </SubpageHero>
+
+  <article>
+    <!-- Direct answer -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">
+          Which titanium tube sheets do we machine, and what governs acceptance?
+        </h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <div>
+            <p class="text-base leading-relaxed mb-4 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              A titanium tube sheet is the drilled plate that seals one end of a shell-and-tube heat
+              exchanger and separates the process fluid from the service fluid. We machine drilled tube
+              sheets, channel-side cover plates, baffle plates, channel segments and passivation
+              equipment from Grade 2, Grade 5 and Grade 7 titanium plate and forgings, to your drawing.
+              The tubesheet is normally supplied with the titanium baffle plates and the custom titanium
+              flanges that close the same exchanger, so the whole set comes from one material lot. Every
+              tubesheet is released with the hole pattern drawing and the flatness report against the same
+              inspection checklist.
+            </p>
+            <p class="text-base leading-relaxed max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Acceptance rests on four things, and they are the four things we measure: the hole pattern
+              against your drawing, the flatness across the gasket sealing lands, the condition of the hole
+              mouths and the passivation groove, and full material traceability. The drilling route itself
+              is documented on our
+              <a href="/products/capabilities/tube-sheet-drilling/" class="underline">tube sheet drilling capability page</a>.
+              For the sibling instrument part in the same service, see
+              <a href="/parts/titanium-thermowells/" class="underline">bar-stock drilled titanium thermowells</a>,
+              and for the wider scope see
+              <a href="/industries/chemical/" class="underline">titanium CNC components for chemical and battery recycling systems</a>.
+            </p>
+          </div>
+          <figure>
+            <img
+              src="/images/products/titanium-heat-exchanger-tube-sheet.svg"
+              alt="Technical drawing of a titanium heat exchanger tube sheet with a drilled hole pattern, passivation channel and sealing lands"
+              loading="lazy"
+              decoding="async"
+              class="w-full h-auto block rounded-xl border border-theme-primary/15 bg-white"
+            />
+            <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+              Module context — a drilled titanium tube sheet with a hole pattern, sealing lands and a
+              passivation channel, representative of the geometry we machine. Illustrative of capability,
+              not a specific customer drawing.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- Parts matrix -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3">Tube sheet part matrix</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          The five forms we machine most often. Each row states the grade options, the specification
+          points that drive the price, and what we control on the part.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Matrix of titanium tube sheet and exchanger part forms, grades, key specifications and controlled characteristics</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Part form</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Key specification</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">What we control</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PARTS_MATRIX.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.part}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.grade}</td>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.spec}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.control}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figure class="mt-8">
+          <img
+            src="/images/products/titanium-air-sparger-pipe.webp"
+            alt="Machined titanium sparger pipe and process components for chemical reactor service"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block rounded-xl border border-theme-primary/15"
+          />
+          <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+            Module context — a machined titanium process pipe and sparger assembly, the kind of wetted
+            component that shares the same duty as a tube sheet. Illustrative of capability, not a
+            specific customer drawing.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Grade selection -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3">Which grade should the tube sheet be in?</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Grade selection is driven by the process medium, the temperature and the differential pressure
+          across the sheet. This table is the starting point; the final call is made against your drawing
+          and the process conditions you state in the RFQ.
+        </p>
+        <div class="overflow-x-auto mb-8">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Titanium grade selection for tube sheets by service condition</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Typical service</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              {MATERIAL_TABLE.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.grade}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.use}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+                    <a href={row.href} class="underline">Material page</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3 class="text-xl font-bold mb-4">Related machining capabilities</h3>
+        <ul class="space-y-2">
+          {PROCESS_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="underline text-sm inline-flex items-center min-h-[40px] text-[var(--primary-strong)] hover:opacity-75 transition-opacity">{link.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Honest positioning -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3">What we do not cover</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Stating the limit up front is how a buyer avoids a wasted RFQ cycle. These four boundaries are
+          fixed and they are not negotiable by sales pressure.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {NOT_COVERED.map((item) => (
+            <div class="p-6 rounded-xl border" style="background-color: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">{item.title}</h3>
+              <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{item.body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Semantic module: hydrometallurgical & battery recycling application context -->
+    <section id="battery-recycling-applications" class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-2">
+          Hydrometallurgical and battery recycling application context
+        </h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          A battery recycling plant is specified from two directions at once: a part list for a vessel, and a
+          process plan for a plant. This section answers the second direction, so you can see where our
+          scope sits in the recycling chain before you send a drawing.
+        </p>
+        <div class="overflow-x-auto mb-10">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Hydrometallurgical and battery recycling process stages mapped to the titanium tube sheet components we machine</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Recycling process stage</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Titanium component family</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">What determines acceptance</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Reference</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BATTERY_RECOVERY_APPLICATIONS.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.stage}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.component}</td>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.detail}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+                    <a href={row.href} class="underline">Read more</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figure class="mb-10">
+          <img
+            src="/images/products/titanium-reactor-impeller-blade.svg"
+            alt="Technical drawing of a titanium reactor impeller blade with a machined hub and corrosion-resistant wetted profile"
+            loading="lazy"
+            decoding="async"
+            class="w-full h-auto block rounded-xl border border-theme-primary/15 bg-white"
+          />
+          <figcaption class="mt-3 text-sm" style="color: var(--text-muted);">
+            Module context — a titanium reactor impeller blade, the kind of vessel internal that shares the
+            leaching circuit with the tube sheets. Illustrative of capability, not a specific customer
+            drawing.
+          </figcaption>
+        </figure>
+        <p class="text-sm max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          If your project needs <a href="/industries/chemical/" class="underline">titanium CNC components for chemical and battery recycling systems</a>
+          beyond tube sheets — baffles, spargers, thermowells, impellers — the same drawing review and
+          inspection plan apply across the whole set. Send the parts together in one RFQ so the schedule and
+          the material traceability stay consistent, or start with the
+          <a href="/parts/titanium-thermowells/" class="underline">bar-stock drilled titanium thermowells</a> scope.
+        </p>
+      </div>
+    </section>
+
+    <!-- Claim, basis and release evidence -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-3">Claim, basis and release evidence</h2>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Source: the customer drawing or BOM and the inspection plan agreed at quotation. Reference: the
+          ordered material specification and EN 10204 3.1 certificate format. According to the drawing, final
+          tolerances, roughness, thread class, cleanliness and inspection scope control acceptance.
+        </p>
+        <p class="text-sm leading-relaxed mb-6 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Supplier: Baoji Boze Metal Products Co., Ltd., titanium machining since 2011. Release acceptance is
+          based on our measurement records for the lot, not on nominal drawing values.
+        </p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse">
+            <caption class="sr-only">Evidence matrix for titanium tube sheet requirements and release documents</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid color-mix(in srgb, var(--theme-primary) 25%, transparent);">
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Requirement</th>
+                <th scope="col" class="text-left py-3 pr-4 font-semibold" style="color: var(--theme-text);">Basis</th>
+                <th scope="col" class="text-left py-3 font-semibold" style="color: var(--theme-text);">Release evidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              {EVIDENCE_MATRIX.map((row) => (
+                <tr style="border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <th scope="row" class="py-3 pr-4 text-left font-semibold" style="color: var(--theme-text);">{row.requirement}</th>
+                  <td class="py-3 pr-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.basis}</td>
+                  <td class="py-3" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.release}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <blockquote class="mt-6 p-5 rounded-xl border" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            "Final tolerances, roughness and inspection scope are set by your drawing and confirmed in the quotation."
+          </p>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Capacity and RFQ process -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div>
+            <h2 class="text-2xl font-bold mb-3">Capacity, schedule and production volume</h2>
+            <p class="text-sm leading-relaxed mb-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              A tube sheet quotation is dominated by hole count, plate size, thickness and inspection scope.
+              We confirm production volume, machine capacity and schedule after reviewing those inputs, so we
+              do not publish a fixed monthly capacity or lead time.
+            </p>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Include the hole count, the required quantity and the target delivery window in the RFQ so the
+              quotation can state the production volume and schedule accepted for that order.
+            </p>
+          </div>
+          <div id="rfq-process">
+            <h2 class="text-2xl font-bold mb-3">RFQ process</h2>
+            <ol class="space-y-3">
+              {RFQ_STEPS.map((step) => (
+                <li class="p-4 rounded-xl border" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                  <h3 class="text-base font-bold mb-1" style="color: var(--theme-text);">{step.title}</h3>
+                  <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Related resources + RFQ -->
+    <section class="border-t" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6">Related resources</h2>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1">
+          {RELATED_LINKS.map((link) => (
+            <li>
+              <a href={link.href} class="underline text-sm inline-flex items-center min-h-[40px] text-[var(--primary-strong)] hover:opacity-75 transition-opacity">{link.name}</a>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-10 p-6 rounded-xl border" style="background-color: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <h3 class="text-lg font-bold mb-2" style="color: var(--theme-text);">Send your drawing or BOM</h3>
+          <p class="text-sm leading-relaxed mb-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            Upload the drawing with the hole count and layout and we return a DFM review and quotation.
+            Grade, tolerance, flatness, cleaning and certification requirements are confirmed before
+            production starts.
+          </p>
+          <a href="/rfq/" class="cta-primary inline-flex items-center px-5 py-2.5 rounded-lg font-semibold text-sm bg-theme-primary text-theme-text hover-cta">
+            Request a Quote →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="border-t" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h2 class="text-2xl font-bold mb-6">Frequently asked questions</h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+          {TUBE_SHEET_FAQS.map((f) => (
+            <div class="p-4 rounded-lg border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <details class="group">
+                <summary class="font-semibold cursor-pointer list-none inline-flex items-center gap-2 min-h-[40px] text-[var(--theme-text)]">
+                  <span class="inline-flex items-center justify-center w-5 h-5 shrink-0 rounded-full border text-xs" style="border-color: color-mix(in srgb, var(--theme-primary) 30%, transparent); color: var(--primary-strong);">
+                    <span class="transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                  </span>
+                  <span>{f.question}</span>
+                </summary>
+                <p class="text-sm leading-relaxed mt-2 mb-1 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{f.answer}</p>
+              </details>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

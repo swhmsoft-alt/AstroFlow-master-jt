@@ -305,6 +305,10 @@ export function getNavigation(lang: string): NavItem[] {
           { name: 'Custom Titanium Fishing Parts', href: '/parts/custom-titanium-fishing-parts/' },
           // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (English-only).
           { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/' },
+          // 2026-12-10 — dedicated titanium thermowell and tube sheet verticals for
+          // the chemical & battery recycling cluster (English-only).
+          { name: 'Titanium Thermowells', href: '/parts/titanium-thermowells/' },
+          { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/' },
           { name: 'Titanium Solutions', href: '/products/' },
           { name: 'Titanium Standard Parts', href: '/standard-parts/' },
           { name: 'Titanium Mill Products', href: '/mill-products/' },

@@ -1735,3 +1735,44 @@ All four dead links replaced with `/rfq/` (canonical intake) 鈥?preserves conve
 ### 诚实说明
 - B2B 无公开标价 → Service 不再输出 `offers` / `aggregateRating` / `review`；价格语义统一由 `/rfq/` 路径承载。
 - Google Product 富媒体提示的判定核心是 price/review，类型修正后仍可能提示，但其语义依据已从"错误的 Product"变为"正确的 Service + RFQ"。
+
+---
+
+## 2026-12-10 — 化工与电池回收主题集群 Phase 1 落地完成（Closed-Loop）
+
+**system**: `three-path`（页面结构 / 路由 / 内链 / Schema；非 content-quality，非 media）
+
+### 任务来源
+- 任务书：`docs/2026.12.10/化工与电池回收主题集群.md`
+- 开发计划：`docs/2026.12.10/chemical-battery-recycling-cluster-dev-plan.md`
+
+### 决策链归属
+- D1（What）→ 部件级垂直页挂既有 `/parts/` hub 之下，**未新建根级页**。
+- D5（How to start）→ 转化终点统一 `/rfq/`（偏离任务书 `/contact`，理由见 dev-plan D2：`/contact` 非站内既定转化入口，不新造）。
+- 排除路由：`/parts/titanium-chemical-recycling-parts/`、`/industries/battery-recycling/`、`/industries/chemical/battery-recycling/`。
+
+### 新建（2）
+- `src/pages/parts/titanium-thermowells/index.astro` → `/parts/titanium-thermowells/`
+- `src/pages/parts/titanium-tube-sheets/index.astro` → `/parts/titanium-tube-sheets/`
+
+### 修改（8 + 2 页内补强）
+- `src/pages/industries/chemical.astro`：插入「Hydrometallurgical & Lithium-Ion Battery Recycling Equipment」增量模块（3 卡 + HF 工程提示框 + 回链），手写 `<a>` 使用任务书锚文本。
+- `src/components/audience/AudienceHub.astro`：`CONFIG.chemical.faqs` 追加增量 Q&A（FAQ 单一真源：可见 + 内联 JSON-LD 同源；未另传 `faqItems`，避免第二个 FAQPage）。
+- `src/config/site.ts`（NAVIGATION +2）· `src/components/Footer.astro`（Quick Links +2）· `src/data/parts.ts`（categories / relatedEntities +2）· `src/pages/parts/index.astro`（ItemList +2）· `src/lib/schema.ts`（BREADCRUMB_LABELS +2）· `astro.config.mjs`（keywordMap +8）· `data/keywords/main-db.json`（+8 条 `lang:"en"` / `status:"mapped"`）。
+- 本轮收尾补强：两个新页 CTA 锚文本改为任务书原文（`Upload STEP / PDF Thermowell Drawings for Quote` / `Upload Tubesheet & Flange Drawings for OEM Quote`）；回链锚文本统一为 `titanium CNC components for chemical and battery recycling systems`（**不用**任务书 `titanium CNC parts for chemical processing and battery recycling`——该长锚包含既有锚 `titanium CNC parts` / `Chemical Processing`，按 dev-plan §5.1 禁用，会产生嵌套 `<a>`）；正文补 `custom titanium tube fittings` / `bar-stock drilled titanium thermowells` / `custom titanium flanges` / `titanium baffle plates` / 连写 `tubesheet`；管板页补 3 条 FAQ（图纸报价参数 / 胀管密封孔壁粗糙度 / MVR 选 Grade 2 还是 Grade 7）+「Custom titanium flanges and blind end caps」矩阵行；热偶套管页补 2 条 FAQ（NPT 螺纹咬死 Thread Galling / 含氟酸浸如何选 Grade 7）+「Custom tube fitting / sampling adapter」矩阵行。
+
+### 验证（dev-plan §9 门禁 G1–G8 全绿）
+- G1 `check-undefined-slugs.mjs` → 0 issues（15 个 `[...slug].astro`）
+- G2 `npx astro build` → 2393 页 `[build] Complete!`，0 `[ERROR]`
+- G3 两页 `@type` → `Service` + `FAQPage` + `BreadcrumbList` + `Organization`；`Product` 0 / `price` 0 / `aggregateRating` 0（SCHEMA_RULES 红线）
+- G4 `check-keyword-map.mjs` → keywordMap 569 条 0 broken；main-db mapped 529 条 0 broken
+- G5 5 条入链 → NAV / Footer / parts hub + `parts.ts` / main-db 8 条 / keywordMap 8 短语 全部到位
+- G6 `check-system-belonging.mjs --ci` → 0 跨系统串改（16 changed：three-path 11 / shared 4 / infra 1）
+- G7 `dist/sitemap*.xml` → `/parts/titanium-thermowells/` 与 `/parts/titanium-tube-sheets/` 各命中 1 次
+- G8 `check-schema-references.mjs` → 2480 页 / 7957 `@id`，悬空 0；`check-image-catalog.mjs` → 孤儿 0 / 悬空引用 0
+- 附加：构建产物中任务书锚文本全部以真实 `<a href>` 渲染；嵌套 `<a>` 0；FAQ 可见文本与 JSON-LD 各 2 次（内容同源）
+
+### 诚实说明
+- 任务书指定的 3 张摄影图（`/images/parts/custom-titanium-thermowell-*.webp` 等）在仓库中不存在，**未引用**（避免破图），改用 `public/images/products/` 下已存在的真实资产；专属摄影图列入「待批准」清单，**未发起任何计费生图**（media-generation 规约）。
+- `custom titanium flanges` / `titanium parts for chemical and battery recycling` / `titanium CNC parts for chemical processing and battery recycling` 三条**禁用**锚文本（dev-plan §5.1）：仅作正文纯文本使用，**不进** keywordMap / main-db，避免与既有锚 `titanium flanges` / `titanium parts` / `titanium CNC parts` 嵌套。
+- 未做：commit + push、部署（属 Ops 范围）。

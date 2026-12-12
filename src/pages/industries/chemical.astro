@@ -206,6 +206,98 @@ const t = useTranslations(lang);
 
   <AudienceHub industry="chemical" />
 
+  <!-- Hydrometallurgical & Lithium-Ion Battery Recycling Equipment -->
+  <!-- 2026-12-10 — Phase 1 increment of the chemical & battery recycling cluster.
+       Links out to the two new dedicated parts verticals:
+         /parts/titanium-thermowells/
+         /parts/titanium-tube-sheets/
+       The anchor texts below are hand-written <a> elements, NOT keywordMap
+       entries — this is deliberate. The linkify pass replaces the longest
+       anchor first and does not protect an already-generated <a>, so a
+       keywordMap anchor that contains an existing anchor would produce
+       nested <a> tags. Hand-written links are immune to that pass. -->
+  <section class="relative py-24 overflow-hidden" style="background-color: var(--theme-bg); border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold rounded-full border" style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);">
+          Battery Recycling &amp; Hydrometallurgy
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--theme-text);">
+          Hydrometallurgical &amp; Lithium-Ion Battery Recycling Equipment
+        </h2>
+        <p class="text-base leading-relaxed max-w-[70ch] mx-auto" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Beyond traditional chlor-alkali and petrochemical processing, BOZE supplies build-to-print
+          titanium CNC machined components for lithium-ion battery black-mass acid leaching, solvent
+          extraction, and MVR evaporator crystallization lines. Every vessel on that route holds an
+          aggressive medium at temperature, which is exactly where titanium earns its place. We machine
+          the instrument and heat-transfer parts that service those vessels, to your drawing, in
+          Grade 2, Grade 5 and Grade 7.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="rounded-2xl border p-8 flex flex-col" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <h3 class="text-lg font-bold mb-3" style="color: var(--theme-text);">Heat Exchangers &amp; MVR Evaporators</h3>
+          <p class="text-sm leading-relaxed mb-4 flex-1" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+            High hole-pitch accuracy perforated tube sheets, segmental baffle plates and channel-cover
+            flanges for the shell-and-tube exchangers and the MVR evaporator crystallisers on the
+            leaching and evaporation duties.
+          </p>
+          <a href="/parts/titanium-tube-sheets/" class="text-sm font-semibold underline inline-flex items-center min-h-[40px]" style="color: var(--primary-strong);">
+            custom CNC machined titanium tube sheets
+          </a>
+        </div>
+        <div class="rounded-2xl border p-8 flex flex-col" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <h3 class="text-lg font-bold mb-3" style="color: var(--theme-text);">Acid Leaching Reactors &amp; Instrumentation</h3>
+          <p class="text-sm leading-relaxed mb-4 flex-1" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+            Solid bar deep-hole drilled thermowell bodies and non-standard NPT/BSP sampling fittings
+            that carry the temperature element into the leach tank, the extraction mixer and the
+            crystalliser without the process fluid touching the sensor.
+          </p>
+          <a href="/parts/titanium-thermowells/" class="text-sm font-semibold underline inline-flex items-center min-h-[40px]" style="color: var(--primary-strong);">
+            bar-stock drilled titanium thermowells
+          </a>
+        </div>
+        <div class="rounded-2xl border p-8 flex flex-col" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <h3 class="text-lg font-bold mb-3" style="color: var(--theme-text);">Acid Slurry Pumps &amp; Valves</h3>
+          <p class="text-sm leading-relaxed mb-4 flex-1" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+            4-axis milled Grade 5 wear-resistant pump impellers, agitator shafts and valve seat inserts
+            for the black-mass slurry circuits, machined from the same stock and released against the
+            same inspection plan.
+          </p>
+          <a href="/parts/titanium-pipe-components/" class="text-sm font-semibold underline inline-flex items-center min-h-[40px]" style="color: var(--primary-strong);">
+            Titanium Pipe Components
+          </a>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border p-8" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+        <h3 class="text-lg font-bold mb-3" style="color: var(--theme-text);">
+          Engineering Note on Hydrofluoric Acid (HF) in Battery Recycling
+        </h3>
+        <p class="text-sm leading-relaxed mb-4 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Residual <strong>LiPF6</strong> electrolyte in shredded battery black mass can hydrolyze into trace
+          hydrofluoric acid (<strong>HF</strong>). Standard Grade 2 titanium experiences rapid corrosion in
+          free-fluoride solutions. For fluoride-bearing circuits, specify <strong>Grade 7 (Ti-0.15Pd)</strong>
+          machined components, or titanium housings paired with PTFE linings.
+        </p>
+        <p class="text-sm leading-relaxed mb-4 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Titanium resists hydrochloric acid, sulphuric acid and oxidising media, and it is the standard
+          choice for most recycling circuits. It is not a general-purpose material for bulk hydrofluoric
+          acid service. If fluoride-containing media appears anywhere in your process, state the medium,
+          the concentration and the temperature in the RFQ. We will confirm the grade against it, or
+          state plainly that titanium is the wrong material for that section.
+        </p>
+        <p class="text-sm leading-relaxed mb-0 max-w-[70ch]" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          For the wider instrument and process-part scope, see
+          <a href="/parts/titanium-thermowells/" class="underline">titanium thermowells</a> and
+          <a href="/parts/titanium-tube-sheets/" class="underline">titanium tube sheets</a>, or send the
+          drawings together in one RFQ so the material traceability and the schedule stay consistent.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <section class="relative py-24 overflow-hidden" style="background: var(--theme-surface); border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">

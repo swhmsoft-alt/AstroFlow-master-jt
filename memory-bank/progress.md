@@ -378,6 +378,14 @@ No new URLs; no content / schema / routing changes; **no image generation**（�
 
   **实施**：① `GradeStructuredData.astro` / `StandardStructuredData.astro` 删除组件侧重复 `BreadcrumbList`，`mainEntityOfPage` 统一指向 `${canonical}#webpage`；② 10 个页面的内联 `Service` 全部迁到 `BaseLayout` props（`hasOfferCatalog`→`serviceOfferCatalog`、`hasCredential`→`serviceHasCertification`、`knowsAbout`→`serviceAdditionalProperty`、实体引用→`mentions`），parts 两页保留独立 `#faq`/`#article`；③ `author/garrett-liu.astro` 删除内联 `WebPage`，改用 `mainEntityId={personId}`，`personId` 斜杠修正并复用 `MANUFACTURING_CENTER_ID`；④ 材料组件 canonical 由请求路径推导（12 语言各自 @id 分区）。
 
+### 2026-12-10 · 化工与电池回收主题集群 Phase 1 — 实施完成（dev-plan §9 门禁 G1–G8 全绿）
+
+  **新建（2）**：`src/pages/parts/titanium-thermowells/index.astro` → `/parts/titanium-thermowells/` · `src/pages/parts/titanium-tube-sheets/index.astro` → `/parts/titanium-tube-sheets/`。
+  **修改（8）**：`src/pages/industries/chemical.astro`（增量模块）· `src/components/audience/AudienceHub.astro`（chemical 增量 FAQ，Schema 单一真源）· `src/config/site.ts`（NAV +2）· `src/components/Footer.astro`（Quick Links +2）· `src/data/parts.ts`（categories / relatedEntities +2）· `src/pages/parts/index.astro`（ItemList +2）· `src/lib/schema.ts`（BREADCRUMB_LABELS +2）· `astro.config.mjs`（keywordMap +8）· `data/keywords/main-db.json`（+8 条 en/mapped）。
+  **本轮收尾补强**：CTA 锚文本改任务书原文；回链锚文本统一 `titanium CNC components for chemical and battery recycling systems`（规避禁用的嵌套长锚）；正文补 `custom titanium tube fittings` / `bar-stock drilled titanium thermowells` / `custom titanium flanges` / `titanium baffle plates` / 连写 `tubesheet`；管板页 +3 FAQ（报价参数 / 胀管孔壁粗糙度 / MVR Grade 2 vs 7）+「Custom titanium flanges and blind end caps」矩阵行；热偶页 +2 FAQ（NPT 咬死 / 含氟选 Grade 7）+「Custom tube fitting / sampling adapter」矩阵行。
+  **门禁**：G1 undefined slug 0 · G2 build 2393 页 Complete / 0 ERROR · G3 两页 Service+FAQPage+BreadcrumbList，Product/price/aggregateRating 全 0 · G4 keywordMap 569 + main-db 529 → 0 broken · G5 五条入链到位 · G6 跨系统 0 串改 · G7 sitemap 两 URL 各命中 1 · G8 引用悬空 0 / 图片孤儿 0；构建产物中任务书锚文本均为真实 `<a href>`，嵌套 `<a>` 0，FAQ 可见与 JSON-LD 各 2 次同源。
+  **未做**：commit + push、部署（Ops 范围）；任务书 3 张专属摄影图待人工批准（未发起计费生图）。
+
   **验证**：`npx tsc --noEmit` 0 error；`npm run build`（Task Scheduler `F3Build`）exit 0；`check-duplicate-schema-ids` 重复 `@id` **241→0** / 裸 URL 悬空 **406→0**；`check-schema-references` dangling **0**（7943 unique @id）；`check-no-product-schema` 0 残留；`check-undefined-slugs` 0；`check-keyword-map` broken 0；`check-system-belonging --ci` 无跨系统串改；`check-mill-products-schema` 9 页通过；`tasks/validate_schema` 全 PASS；`tasks/audit_product_pages` 0 残留 Product / 460 Service 全 OK；`check-session-context --check` OK。EN/DE/FR 三语言材料页 `mainEntityOfPage === #webpage` 抽样全部为 true。
 
   **待授权**：commit + push（部署属 Ops 范畴）。

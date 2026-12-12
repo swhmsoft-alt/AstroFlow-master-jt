@@ -1403,6 +1403,10 @@ const BREADCRUMB_LABELS: Record<string, string> = {
   '/parts/custom-titanium-fishing-parts': 'Custom Titanium Fishing Parts',
   // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (breadcrumb label).
   '/parts/titanium-pem-electrolyzer-parts': 'Titanium PEM Electrolyzer Parts',
+  // 2026-12-10 — dedicated titanium thermowell and tube sheet verticals for the
+  // chemical & battery recycling cluster (breadcrumb labels).
+  '/parts/titanium-thermowells': 'Titanium Thermowells',
+  '/parts/titanium-tube-sheets': 'Titanium Tube Sheets',
 };
 
 const humanizeSeg = (seg: string) =>
