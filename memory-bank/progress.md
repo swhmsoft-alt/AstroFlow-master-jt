@@ -413,3 +413,23 @@ No new URLs; no content / schema / routing changes; **no image generation**（�
   **门禁**：`check-session-context --check` ✅ · `check-undefined-slugs` 0 ✅ · `check-keyword-map` 0 broken ✅ · `npm run build` exit 0 / 0 ERROR ✅ · `audit-ui`（thermowells 页）正文 `<img>`=3 / 破图=0 / 横向溢出=0px / 移动首屏 CTA=9 ✅ · `check-system-belonging --ci` 0 串改 ✅。
 
   **未做**：commit + push、部署（Ops 范围）；原共享资产 `/images/products/titanium-thermowell.svg`、`titanium-chlorine-compressor-impeller.webp`、`titanium-reactor-impeller-blade.svg` **保留未删**（仍可能被其它页面引用）；Hero 工厂照与 ogImage 位图不变；未发起任何计费生图。
+
+---
+
+### 2026-12-12 · TITANIUM-PARTS-PHOTO — 六个钛件配图改为官方 mmx CLI 生成实拍级渲染图 + 自建媒体管线下线（实施完成）
+
+  **背景**：上一批 CAD 蓝图 SVG 是矢量示意图，不是真实产品照片；B2B 买家页面用实拍级渲染图更有说服力。上一轮曾自建一套媒体管线（`scripts/media/` + `data/media/`）并临时写了 3D CAD 渲染器，本次按用户决策**改用官方 `mmx` CLI**并**删除全部自建管线**。
+
+  **通道**：官方 MiniMax CLI `mmx-cli@1.0.31`（全局安装，`%APPDATA%\npm\mmx.cmd`）· `mmx auth login --api-key <订阅 Key>`（Key 从仓库外 `cline_mcp_settings.json` 读取，不打印明文、不入库）· 区域自动探测为 `api.minimax.cn` · `mmx quota` 显示 TokenPlan 通用剩余 97% / 周剩余 87%。命令形态：`mmx image generate --model MiniMax-H3-Image --prompt "..." --size WxH --output-format webp --output-compression 88 --out <绝对路径>.webp --quiet`（`--size` 与 `--aspect-ratio`/`--area` 互斥；CLI 直接输出 WebP，省掉二次压缩）。
+
+  **新建（6 WebP）**：`public/images/titanium-tube-sheets/titanium-tube-sheet-hole-pattern.webp`（1200×900 / 107 KB，管板三角孔阵 + 倒角孔口 + 板厚）· `titanium-sparger-pipe.webp`（1216×560 / 28 KB，曝气管顶部排孔 + 侧支管焊缝 + 螺栓端盖）· `titanium-reactor-impeller-blade.webp`（1216×620 / 50 KB，三叶片斜叶 + 轮毂轴）· `public/images/titanium-thermowells/titanium-thermowell-body.webp`（1200×900 / 25 KB，螺栓法兰 + 螺纹接头 + 长锥形探杆）· `titanium-chlorine-impeller.webp`（1216×560 / 38 KB，罩式六直叶 + 焊缝）· `titanium-reactor-vessel-internals.webp`（1216×620 / 22 KB，剖切反应器 + 搅拌轴叶轮 + 焊接热电偶接口 + 碟形封头焊缝）。统一提示词基线：浅灰无缝影棚背景 / 三分之四视角 / 拉丝钛表面 + 细车削纹 / 柔和漫射光 + 接触阴影 / 冷灰中性色调 / 无文字无尺寸线无蓝图网格无 logo。**逐张 `read_files` 目视验收：形体正确、光影真实、背景干净、无破图、无文字伪影。**
+
+  **修改（4）**：`src/pages/parts/titanium-tube-sheets/index.astro`（3 处 `<figure>`）· `src/pages/parts/titanium-thermowells/index.astro`（3 处 `<figure>`）—— `src` 由 `.svg` 换 `.webp`；`alt` 由「CAD blueprint of …（含尺寸/粗糙度标注描述）」改为**描述实物可辨识特征**的文案；`figcaption` 由「Module context — … not a specific customer drawing」改为「… Illustrative of capability, not a specific customer part.」· `data/systems/scope-map.json`（6 条 `allowFromAnySystem` 改为 `.webp` 路径 + 补登 6 条已删除 `.svg` 路径，因 `git diff --name-only HEAD` 把删除也计入改动；`rules` 移除已删目录 `data/media/`、`scripts/media/`）· `.clinerules/media-generation.md`（重写为「官方 `mmx` CLI 唯一通道」版，删除 MCP 主通道 / 脚本备选 / 三层防护 / 预算台账等已失效章节）。
+
+  **删除（自建媒体管线整体下线）**：`scripts/media/generate-media.mjs` · `scripts/media/preflight-image.mjs` · `data/media/`（`media-budget.json` / `approvals.json` / `completed.json` / `calls.log` / `jobs/`）· `scripts/generate-ai-images.mjs`（Cloudflare FLUX + 智谱 CogView 旧管线，凭据已失效）· `src/lib/ai-image-provider.mjs` · `data/ai-images/manifest.json` · `memory-bank/ai-image-generation.md` · 临时 3D CAD 渲染器 `scripts/_tmp-cad-core.mjs` / `scripts/_tmp-cad-scenes.mjs` · 6 个旧 CAD 蓝图 SVG · `.tmp/cad-preview/`。
+
+  **保留**：`scripts/media/build-video.mjs`（本地 ffmpeg 转码，**零额度消耗**，与生成通道无关）· `src/content/image-catalog.json`（占位图目录，被 `<ImageTextSplit catalogId>` 与 `check-image-catalog.mjs` 使用，非生成管线）· `scripts/generate-product-images.mjs`（占位图生成，与 AI 计费无关）。
+
+  **门禁**：`check-system-belonging --ci` exit 0（30 改动文件：infra 11 / media 12 / shared 4 / three-path 3，无串改）✅ · `check-undefined-slugs` 0 issue ✅ · `npm run build` exit 0 ✅ · `audit-ui` 两页正文有效配图 3 张/页、破图 0、横向溢出 0 ✅。
+
+  **未做**：commit + push、部署（Ops 范围）；未生成任何备选图或候选图（本轮额度消耗 = 恰好 6 张图片，全部为批准清单内的交付物）。

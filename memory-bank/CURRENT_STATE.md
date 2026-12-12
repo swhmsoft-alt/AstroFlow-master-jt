@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-10 (F3 全量收尾)
+- **Last Updated:** 2026-12-12 (/parts/ 卡片 09/10 封面图换实拍图 + 六张钛件实拍图替换 + 自建媒体管线下线)
 - **needs:deep:** no
 
 
@@ -11,37 +11,35 @@
 
 ## 当前 Phase
 
-**F3-DUPLICATE-ID-FIX — ✅ 已完成（全部门禁通过，待 commit + push 授权）**
+**MEDIA-PIPELINE-SLIMDOWN — ✅ 已完成（六张图已生成并接入页面，自建管线已删除）**
 
-- **规格来源**：`docs/schema-audit/f3-fix-handoff.md`（只读，逐文件实施规格 + 回归门禁）。
-- **执行台账（接手先读这个）**：`memory-bank/f3-execution-progress.md` —— 记录已落盘内容、待实施 Step A–E、以及对 handoff §4 的修正。
-- 前序产出：`docs/schema-audit/f3-duplicate-id-assessment.md`（只读评估报告）。
-- 实测（`dist/` 2478 页）：同页重复 `@id` **241 页**（`#breadcrumb` 230 / `#service` 10 / `#webpage` 1）；派生 page-local 悬空 **176 条**（`mainEntityOfPage` 裸 URL）。
-- 根因 = **Schema 双发**：blk0（`src/lib/schema.ts` → `buildPageGraph()`）与 blk1（页面级组件 / 内联块）对同一实体各发一次、同一 `@id`。内联块是独立 script，不在 blk0 的 `@graph` 内 → 删其一不会自动消除另一个。
-- 严重级：**P1（非 P0）** —— 不触发 GSC 报错、不影响排名；代价是实体图谱边断裂 + 跨语言 `@id` 错指。
-- **✅ 重要修正（原 §4 清单基本可关闭）**：`ISO 13485` / `AMS 2774` / `AMS 2759` 等标准号空洞 **在工作区已被修复**（`git show HEAD` 有洞、工作区无洞）→ 无需再改文案；仅剩 `dist/` 未重建（线上仍旧）。
-- 历史 Phase：**SCHEMA-AUDIT-REMEDIATION（F1/F2/F4/F5/D8–D11 已落地）** · **SCHEMA-ENTITY-AUDIT（只读）** · **SCHEMA-PRODUCT→SERVICE 迁移（G1–G10 全绿）**
+- **产出（6 张 WebP 实拍级渲染图，`mmx` CLI / MiniMax-H3-Image 官方通道）**：
+  - `public/images/titanium-tube-sheets/titanium-tube-sheet-hole-pattern.webp`（1200×900）
+  - `public/images/titanium-tube-sheets/titanium-sparger-pipe.webp`（1216×560）
+  - `public/images/titanium-tube-sheets/titanium-reactor-impeller-blade.webp`（1216×620）
+  - `public/images/titanium-thermowells/titanium-thermowell-body.webp`（1200×900）
+  - `public/images/titanium-thermowells/titanium-chlorine-impeller.webp`（1216×560）
+  - `public/images/titanium-thermowells/titanium-reactor-vessel-internals.webp`（1216×620）
+- **页面替换**：`src/pages/parts/titanium-tube-sheets/index.astro`（3 处）· `src/pages/parts/titanium-thermowells/index.astro`（3 处）—— `src` 由 `.svg` 换 `.webp`；`alt` 由「CAD blueprint of…」改为描述实物特征的文案；`figcaption` 由「Module context — …customer drawing」改为「Illustrative of capability, not a specific customer part」。
+- **旧资产删除**：6 个 CAD 蓝图 SVG 已删。
+- **2026-12-12 追加**：`/parts/` 分类卡片 09「Titanium Thermowells」与 10「Titanium Tube Sheets」的封面图由线框 SVG 换为实拍 WebP（`src/data/parts.ts` 的 `PARTS_LANDING.categories` `image` / `imageAlt`）：`/images/titanium-thermowells/titanium-thermowell-body.webp` · `/images/titanium-tube-sheets/titanium-tube-sheet-hole-pattern.webp`。URL / href 未改动。
+- **自建媒体管线整体下线（删除）**：`scripts/media/generate-media.mjs` · `scripts/media/preflight-image.mjs` · `data/media/`（budget / approvals / jobs / calls.log / completed）· `scripts/generate-ai-images.mjs` · `src/lib/ai-image-provider.mjs` · `data/ai-images/` · `memory-bank/ai-image-generation.md` · 临时 3D CAD 渲染器 `scripts/_tmp-cad-core.mjs` / `scripts/_tmp-cad-scenes.mjs`。
+- **规则改写**：`.clinerules/media-generation.md` 重写为「官方 `mmx` CLI 唯一通道」。
+- **保留**：`scripts/media/build-video.mjs`（本地 ffmpeg 转码，**零额度消耗**，与生成通道无关）。
+- 历史 Phase：**F3-DUPLICATE-ID-FIX（✅ 已完成，待 commit + push 授权）** · **SCHEMA-AUDIT-REMEDIATION（F1/F2/F4/F5/D8–D11 已落地）** · **SCHEMA-ENTITY-AUDIT（只读）** · **SCHEMA-PRODUCT→SERVICE 迁移（G1–G10 全绿）**
 
 ## 下一门禁
 
-1. **✅ Step A — 验证已落盘改动**：`npx tsc --noEmit` → 0 error；`npm run build`（Task Scheduler `F3Build`）→ exit 0。
-2. **✅ Step B — 10 个内联 Service 页迁移**：全部改为 `BaseLayout` props（`serviceOfferCatalog` / `serviceHasCertification` / `serviceAdditionalProperty` / `mentions`）；parts 两页保留独立 `#faq` / `#article`。
-3. **✅ Step C — 作者页** `author/garrett-liu.astro`：删内联 WebPage，改用 `mainEntityId={personId}`，`personId` 斜杠修正，复用 `MANUFACTURING_CENTER_ID`。
-4. **✅ Step D — 材料组件 canonical 本地化**：`GradeStructuredData.astro` 由请求路径推导 canonical（12 语言各自分区）；`StandardStructuredData.astro` `mainEntityOfPage` → `${canonicalURL.href}#webpage`。EN / DE / FR 三语言抽样验证 `mainEntityOfPage === #webpage` 全部为 true。
-5. **✅ Step E — 门禁全绿**：
-   - `check-duplicate-schema-ids` → 重复 `@id` **0** / 裸 URL 悬空 **0**（扫描 2478 页 / 4459 ld+json 块 / 48830 节点）
-   - `check-schema-references` → dangling **0**（7943 unique @id）
-   - `check-no-product-schema` → 0 个 Product 家族实体
-   - `check-undefined-slugs` → 0 issue（15 个 `[...slug].astro`）
-   - `check-keyword-map` → keywordMap 561 / main-db 521，broken **0**
-   - `check-system-belonging --ci` → 无跨系统串改
-   - `check-mill-products-schema` → 9 页通过
-   - `tasks/validate_schema` → 全部 PASS；`tasks/audit_product_pages` → 0 残留 Product，460 Service 全 OK
-   - `check-session-context --check` → OK
-6. **📌 剩余待授权**：commit + push（部署属 Ops 范畴，不在 Cline 职责内）。
-7. **📌 上一轮遗留（非本批）**：`/parts/titanium-pem-electrolyzer-parts/` 2 张用户 JPEG 未接入；Cookie 横幅遮挡 hero CTA；全局 4 处内联 style CTA；`/industries/energy/` PEM 模块 EN-only；部署后 PSI mobile 复测。
+1. **✅ 六张图生成并验收** —— 逐张 `read_files` 目视核对形体/光影/背景，全部合格；`mmx quota` 显示通用剩余 97%、周剩余 87%。
+2. **✅ 页面引用替换** —— 6 处 `src` / `alt` / `figcaption` 全部改为实物文案。
+3. **✅ 管线清理** —— 见上方「自建媒体管线整体下线」。
+4. **✅ `check-system-belonging --ci`** —— 无跨系统串改（scope-map 的 6 条 `allowFromAnySystem` 已改为 `.webp` 路径）。
+5. **✅ `npm run build`** —— exit 0。
+6. **✅ UI 审计** —— `scripts/audit-ui.mjs` 对两个页面：正文有效配图 3 张/页、0 破图、无横向溢出。
+7. **📌 待授权**：commit + push（部署属 Ops 范畴，不在 Cline 职责内）。
+8. **📌 上一轮遗留（非本批）**：`/parts/titanium-pem-electrolyzer-parts/` 2 张用户 JPEG 未接入；Cookie 横幅遮挡 hero CTA；全局 4 处内联 style CTA；`/industries/energy/` PEM 模块 EN-only；部署后 PSI mobile 复测。
 
-## 当前 system 判定提示
+## 当前 system 判定提示## 当前 system 判定提示
 
 最近的活跃任务属于 **`three-path`**（页级结构/内链/Schema）。仅当对象是 `src/content/blog/**` 正文才切 `content-quality`；仅当涉及生图/素材台账才切 `media`。
 

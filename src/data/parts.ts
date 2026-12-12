@@ -312,9 +312,9 @@ export const PARTS_LANDING: PartsLandingData = {
       slug: 'titanium-thermowells',
       blurb:
         'CNC drilled titanium thermowells for chemical processing and hydrometallurgical battery recycling: insertion and protective thermowells, thermowell flanges, flange adapters and weld ferrules in Grade 2 / 5 / 7.',
-      image: '/images/products/titanium-thermowell.svg',
+      image: '/images/titanium-thermowells/titanium-thermowell-body.webp',
       imageAlt:
-        'Technical drawing of a titanium thermowell with a threaded process connection, an insertion bore and a mounting flange',
+        'Grade 5 titanium protection thermowell with a bolted round mounting flange, a threaded process connection and a long tapered wetted probe extending to the tip',
       reviewFactors: ['Deep-bore drilling + turning', '±0.05 mm standard tolerance', 'EN 10204 3.1 MTC', 'Burr-free · oil-free'],
     },
     {
@@ -325,9 +325,9 @@ export const PARTS_LANDING: PartsLandingData = {
       slug: 'titanium-tube-sheets',
       blurb:
         'CNC drilled titanium tube sheets for shell-and-tube heat exchangers in chemical processing and battery recycling: drilled tube sheets, channel covers, baffle plates and passivation equipment in Grade 2 / 5 / 7.',
-      image: '/images/products/titanium-heat-exchanger-tube-sheet.svg',
+      image: '/images/titanium-tube-sheets/titanium-tube-sheet-hole-pattern.webp',
       imageAlt:
-        'Technical drawing of a titanium heat exchanger tube sheet with a drilled hole pattern, passivation channel and sealing lands',
+        'Grade 5 titanium heat exchanger tube sheet: a thick circular plate drilled with a staggered triangular hole pattern across the face, chamfered hole mouths and the machined plate thickness visible at the rim',
       reviewFactors: ['CNC hole-pattern drilling', 'CMM sealing-land flatness', 'EN 10204 3.1 MTC', 'Triangle · staggered · aligned'],
     },
     {
