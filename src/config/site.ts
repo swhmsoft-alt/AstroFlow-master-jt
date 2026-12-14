@@ -8,10 +8,33 @@ export const SITE = {
   author: 'Boze Titanium Manufacturing Center',
 } as const;
 
+/** A single link inside a mega-menu column. */
+export interface NavChildItem {
+  name: string;
+  href: string;
+  /** Optional one-line micro-copy rendered under the link label. */
+  description?: string;
+  /** Optional visual emphasis (used for the primary item of a column). */
+  highlight?: boolean;
+}
+
+/** One column of a mega-menu dropdown. */
+export interface NavColumn {
+  heading: string;
+  items: NavChildItem[];
+  /** Optional "see all" link pinned to the bottom of the column. */
+  hub?: { name: string; href: string };
+}
+
 export interface NavItem {
   name: string;
   href: string;
-  children?: { heading: string; items: { name: string; href: string }[] }[];
+  children?: NavColumn[];
+  /** Optional bottom bar of the mega-menu (grades strip + conversion CTA). */
+  footer?: {
+    left: string;
+    cta: { name: string; href: string };
+  };
 }
 
 /**
@@ -29,14 +52,23 @@ function filterNavByLang(items: NavItem[], lang: string): NavItem[] {
         .map((col) => ({
           ...col,
           items: col.items.filter((c) => isRouteAvailableInLang(c.href, lang)),
+          // A column hub link pointing at an unavailable route must be dropped
+          // too — otherwise a non-EN locale would render a link to an EN-only
+          // page, violating the "0-link entry" rule documented below.
+          hub: col.hub && isRouteAvailableInLang(col.hub.href, lang) ? col.hub : undefined,
         }))
         .filter((col) => col.items.length > 0);
       if (filteredChildren.length === 0) return null;
+      // Same treatment for the mega-menu bottom-bar CTA.
+      const footer =
+        item.footer && isRouteAvailableInLang(item.footer.cta.href, lang)
+          ? item.footer
+          : undefined;
       // Drop the parent if its own href is unavailable AND it has no surviving children 鈥?rare
       if (!isRouteAvailableInLang(item.href, lang)) {
-        return { ...item, children: filteredChildren };
+        return { ...item, children: filteredChildren, footer };
       }
-      return { ...item, children: filteredChildren };
+      return { ...item, children: filteredChildren, footer };
     })
     .filter((x): x is NavItem => x !== null);
 }
@@ -289,48 +321,91 @@ export function getNavigation(lang: string): NavItem[] {
   const solutionsItem: NavItem = {
     name: 'Solutions',
     href: '/products/',
+    // 2026-12-14 — B2B mega-menu refactor: 3 columns + bottom bar.
+    // Every href below is a verified live route (dist/<path>/index.html exists
+    // AND the URL appears in the aggregated dist/sitemap-*.xml set). No new
+    // routes were invented; no existing entries were dropped.
     children: [
       {
-        heading: 'Solutions',
+        heading: 'Custom CNC Machining',
         items: [
-          { name: 'Custom Titanium Parts', href: '/parts/' },
-          // 2026-11-27 — dedicated hydrofoil vertical under /parts/. The whole
-          // /parts/ tree is English-only (see route-availability.mjs), and the
-          // Solutions dropdown is English-only as well, so this entry never
-          // appears in a non-English locale.
-          { name: 'Titanium Hydrofoil Parts', href: '/parts/titanium-hydrofoil-fuselage-and-hardware/' },
-          // 2026-12-04 — dedicated titanium RC parts vertical (English-only).
-          { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/' },
-          // 2026-12-07 — dedicated titanium fishing parts vertical (English-only).
-          { name: 'Custom Titanium Fishing Parts', href: '/parts/custom-titanium-fishing-parts/' },
-          // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (English-only).
-          { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/' },
-          // 2026-12-10 — dedicated titanium thermowell and tube sheet verticals for
-          // the chemical & battery recycling cluster (English-only).
-          { name: 'Titanium Thermowells', href: '/parts/titanium-thermowells/' },
-          { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/' },
-          { name: 'Titanium Solutions', href: '/products/' },
-          { name: 'Titanium Standard Parts', href: '/standard-parts/' },
-          { name: 'Titanium Mill Products', href: '/mill-products/' },
+          {
+            name: 'Custom Titanium Parts',
+            href: '/parts/',
+            // ±0.005–0.05 mm is the site-wide CMM-verified tolerance claim
+            // (see /5-axis-titanium-machining/, /capabilities/supplier-evaluation/).
+            description: 'CNC machining to ±0.005–0.05 mm, AS9100D',
+            highlight: true,
+          },
+          {
+            name: 'Titanium Thermowells',
+            href: '/parts/titanium-thermowells/',
+            description: 'Chemical & battery recycling duty',
+          },
+          {
+            name: 'Titanium Tube Sheets',
+            href: '/parts/titanium-tube-sheets/',
+            description: 'Heat-exchanger shell duty',
+          },
         ],
+        hub: { name: 'All Custom Parts', href: '/parts/' },
       },
       {
-        // BSI Phase G-9 · 5-inbound #1 — Mill Products sub-form access from the
-        // top Solutions dropdown. Each entry is a real page under the hub; no
-        // fabricated routes. Keep aligned with src/pages/mill-products/*.astro.
-        heading: 'Mill Products',
+        heading: 'Industry Solutions',
         items: [
-          { name: 'Titanium Ingots', href: '/mill-products/ingot/' },
-          { name: 'Titanium Bars & Rods', href: '/mill-products/bars-rods/' },
-          { name: 'Titanium Plates & Sheets', href: '/mill-products/plates-sheets/' },
-          { name: 'Titanium Tubes & Pipes', href: '/mill-products/tubes-pipes/' },
-          { name: 'Titanium Wire', href: '/mill-products/wire/' },
-          { name: 'Titanium Foil & Coils', href: '/mill-products/foil-coils/' },
-          { name: 'Titanium Woven Mesh', href: '/mill-products/mesh/' },
-          { name: 'Dental Titanium Discs', href: '/mill-products/dental-titanium-disc/' },
+          {
+            name: 'Titanium PEM Electrolyzer Parts',
+            href: '/parts/titanium-pem-electrolyzer-parts/',
+            description: 'Green hydrogen stack components',
+          },
+          {
+            name: 'Titanium Hydrofoil Fuselage & Hardware',
+            href: '/parts/titanium-hydrofoil-fuselage-and-hardware/',
+            description: 'Grade 5 foil & hardware',
+          },
+          {
+            name: 'Custom Titanium Fishing Parts',
+            href: '/parts/custom-titanium-fishing-parts/',
+            description: 'OEM salt-water tackle',
+          },
+          {
+            name: 'Custom Titanium RC Parts',
+            href: '/parts/custom-titanium-rc-parts/',
+            description: 'OEM screw kits & CNC parts',
+          },
         ],
+        hub: { name: 'All Industry Solutions', href: '/products/' },
+      },
+      {
+        // Mill Products sub-form access from the top Solutions dropdown.
+        // Each entry is a real page under the hub; no fabricated routes.
+        // Keep aligned with src/pages/mill-products/*.astro.
+        heading: 'Standard & Mill Products',
+        items: [
+          {
+            name: 'Titanium Standard Parts',
+            href: '/standard-parts/',
+            description: 'ASTM / ASME / DIN fasteners & fittings',
+          },
+          { name: 'Titanium Bars & Rods', href: '/mill-products/bars-rods/', description: 'ASTM B348 · AMS 4928' },
+          { name: 'Titanium Plates & Sheets', href: '/mill-products/plates-sheets/', description: 'ASME SB265 · AMS 4911' },
+          { name: 'Titanium Tubes & Pipes', href: '/mill-products/tubes-pipes/', description: 'ASTM B338 / B861 / B862' },
+          { name: 'Titanium Wire', href: '/mill-products/wire/', description: 'ASTM B863 · AMS 4951' },
+          { name: 'Titanium Foil & Coils', href: '/mill-products/foil-coils/', description: 'ASTM B265 · AMS 4900' },
+          { name: 'Titanium Woven Mesh', href: '/mill-products/mesh/', description: 'ASTM E2016 · ISO 9044' },
+          { name: 'Titanium Ingots', href: '/mill-products/ingot/', description: 'ASTM B977 VAR melt' },
+          { name: 'Dental Titanium Discs', href: '/mill-products/dental-titanium-disc/', description: 'CAD/CAM milling blank, ASTM F67/F136' },
+        ],
+        hub: { name: 'All Mill Products', href: '/mill-products/' },
       },
     ],
+    // Bottom bar: material-grade strip on the left, conversion CTA on the right.
+    // The CTA targets the site's existing RFQ endpoint (/rfq/) — there is no
+    // /contact/ route in this project, and we never invent one.
+    footer: {
+      left: 'Grades: Gr.1, Gr.2, Gr.5 (Ti-6Al-4V) · ASTM / DIN / ISO',
+      cta: { name: 'Upload CAD for Quote', href: '/rfq/' },
+    },
   };
   const englishNav: NavItem[] = [];
   let solutionsInserted = false;

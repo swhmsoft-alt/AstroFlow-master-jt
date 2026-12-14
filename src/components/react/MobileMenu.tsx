@@ -74,14 +74,59 @@ function NavItemWithChildren({ item, onClose }: { item: NavItem; onClose: () => 
                         onMouseOver={(e) => { e.currentTarget.style.color = 'var(--theme-primary)'; e.currentTarget.style.backgroundColor = 'color-mix(in srgb, var(--theme-primary) 10%, transparent)' }}
                         onMouseOut={(e) => { e.currentTarget.style.color = 'color-mix(in srgb, var(--theme-text) 65%, transparent)'; e.currentTarget.style.backgroundColor = 'transparent' }}
                       >
-                        {child.name}
+                        <span
+                          className="block"
+                          style={child.highlight ? { color: 'var(--theme-primary)', fontWeight: 600 } : undefined}
+                        >
+                          {child.name}
+                        </span>
+                        {child.description && (
+                          <span className="block text-xs leading-snug pt-0.5" style={{ color: 'var(--text-muted)', opacity: 0.7 }}>
+                            {child.description}
+                          </span>
+                        )}
                       </a>
                     </Dialog.Close>
                   </li>
                 ))}
               </ul>
+              {column.hub && (
+                <Dialog.Close asChild>
+                  <a
+                    href={column.hub.href}
+                    onClick={onClose}
+                    className="mt-1.5 block px-3 py-2 text-sm font-semibold rounded-md"
+                    style={{ color: 'var(--theme-primary)' }}
+                  >
+                    {column.hub.name} →
+                  </a>
+                </Dialog.Close>
+              )}
             </div>
           ))}
+          {item.footer && (
+            <div
+              className="mt-2 pt-2.5 flex flex-col gap-1.5"
+              style={{ borderTop: '1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent)' }}
+            >
+              <span className="text-xs" style={{ color: 'var(--text-muted)', opacity: 0.8 }}>
+                {item.footer.left}
+              </span>
+              {/* The panel-level "Request a Quote" button already covers the
+                  conversion path, so on mobile the bottom bar only adds the
+                  grades strip + a quick route to the RFQ form. */}
+              <Dialog.Close asChild>
+                <a
+                  href={item.footer.cta.href}
+                  onClick={onClose}
+                  className="block px-3 py-2 text-sm font-semibold rounded-md"
+                  style={{ color: 'var(--theme-primary)' }}
+                >
+                  {item.footer.cta.name} →
+                </a>
+              </Dialog.Close>
+            </div>
+          )}
         </div>
       )}
     </div>

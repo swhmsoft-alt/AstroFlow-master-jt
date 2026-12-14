@@ -266,7 +266,7 @@ const logoSubtext = t('header.logoSubtext');
         const itemLabel = t(navKeyByHref[item.href] || item.name);
         const itemLabelText = isEnOnly ? `${itemLabel} (EN)` : itemLabel;
         return (
-        <div class="relative group">
+        <div class="relative group" data-mm>
           {isEnOnly ? (
             <span
               data-i18n-missing={item.href}
@@ -285,6 +285,8 @@ const logoSubtext = t('header.logoSubtext');
           ) : (
           <a
             href={localizePath(item.href, currentLang)}
+            data-mm-trigger
+            aria-haspopup={hasChildren ? 'true' : undefined}
             class={`px-4 py-2 text-sm font-medium rounded-lg transition-all relative flex items-center gap-1 ${
               isActive 
                 ? 'nav-active' 
@@ -305,7 +307,11 @@ const logoSubtext = t('header.logoSubtext');
           )}
           {hasChildren && (
             <!-- Dropdown -->
-            <div class="absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto">
+            <!-- 2026-12-14 — `group-focus-within` mirrors `group-hover` so the panel
+                 is reachable by keyboard (Tab into the item opens it, Tab out closes
+                 it). `data-mm-open` is set by the inline script for touch devices and
+                 is cleared on Escape / outside click. -->
+            <div class="mm-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto">
               {item.children!.length === 1 ? (
                 <!-- Single-column dropdown: horizontal row layout -->
                 <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); min-width: 500px; max-width: 900px;">
@@ -339,7 +345,11 @@ const logoSubtext = t('header.logoSubtext');
                 </div>
               ) : (
                 <!-- Multi-column dropdown: 3-column horizontal layout -->
-                <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); min-width: 950px; max-width: 1200px;">
+                <!-- Width is viewport-capped so the panel can never exceed the
+                     screen; the inline script then shifts it back inside a 16px
+                     gutter (`--mm-shift`). min-width is intentionally absent —
+                     it would win over max-width and force clipping. -->
+                <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); width: min(1100px, calc(100vw - 2rem)); max-width: 1280px;">
                   <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
                     {item.children!.map((column) => (
                       <div class="flex flex-col gap-3">
@@ -365,18 +375,58 @@ const logoSubtext = t('header.logoSubtext');
                               <li>
                                 <a
                                   href={localizePath(child.href, currentLang)}
-                                  class="header-dropdown-multi block text-sm py-1.5 rounded transition-all hover:translate-x-0.5"
-                                  style="color: var(--text-muted);"
+                                  class={`header-dropdown-multi block text-sm py-1.5 rounded transition-all hover:translate-x-0.5 ${child.highlight ? 'font-semibold' : ''}`}
+                                  style={child.highlight ? { color: 'var(--theme-primary)' } : { color: 'var(--text-muted)' }}
                                 >
                                   {t(childNavKeyByHref[child.href] || child.name)}
                                 </a>
+                                {child.description && (
+                                  <span
+                                    class="block text-xs leading-snug pb-0.5"
+                                    style="color: var(--text-muted); opacity: 0.7;"
+                                  >
+                                    {child.description}
+                                  </span>
+                                )}
                               </li>
                             );
                           })}
                         </ul>
+                        {column.hub && (
+                          // mt-auto pins every column's hub link to the column
+                          // floor, so the three hubs share one horizontal baseline
+                          // on desktop (grid rows stretch by default).
+                          <a
+                            href={localizePath(column.hub.href, currentLang)}
+                            class="header-dropdown-multi mt-auto pt-3 text-sm font-semibold flex items-center gap-1 border-t"
+                            style="color: var(--theme-primary); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);"
+                          >
+                            {column.hub.name}
+                            <span aria-hidden="true">&rarr;</span>
+                          </a>
+                        )}
                       </div>
                     ))}
                   </div>
+                  {item.footer && (
+                    // Bottom bar: grades strip (left) + conversion CTA (right).
+                    <div
+                      class="mt-6 pt-4 flex flex-wrap items-center justify-between gap-3 border-t"
+                      style="border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);"
+                    >
+                      <span class="text-xs" style="color: var(--text-muted); opacity: 0.8;">
+                        {item.footer.left}
+                      </span>
+                      <a
+                        href={localizePath(item.footer.cta.href, currentLang)}
+                        class="header-dropdown-cta inline-flex items-center gap-1 text-sm font-semibold"
+                        style="color: var(--theme-primary);"
+                      >
+                        {item.footer.cta.name}
+                        <span aria-hidden="true">&rarr;</span>
+                      </a>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -411,6 +461,111 @@ const logoSubtext = t('header.logoSubtext');
   </nav>
 </header>
 
+<script>
+  // 2026-12-14 — mega-menu interaction hardening.
+  // Hover devices already open panels via CSS `group-hover`; keyboard users get
+  // `group-focus-within`. This script adds the two cases CSS cannot express:
+  //   1. Touch / no-hover devices: tap the trigger to open, tap again (or tap
+  //      outside) to close, instead of navigating away on the first tap.
+  //   2. Escape anywhere closes every open panel and returns focus to its trigger.
+  (() => {
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-mm]'));
+    if (groups.length === 0) return;
+
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const closeAll = (except?: HTMLElement) => {
+      for (const g of groups) {
+        if (g === except) continue;
+        g.removeAttribute('data-mm-open');
+        g.querySelector('[data-mm-trigger]')?.setAttribute('aria-expanded', 'false');
+      }
+    };
+
+    for (const group of groups) {
+      const trigger = group.querySelector<HTMLAnchorElement>('[data-mm-trigger]');
+      if (!trigger || !group.querySelector('.mm-panel')) continue;
+
+      trigger.setAttribute('aria-expanded', 'false');
+
+      // A suppressed group ignores the CSS `:hover` / `:focus-within` reveal
+      // until the pointer leaves and comes back, or focus leaves the group.
+      // This is what lets Escape actually dismiss a hover-opened panel.
+      group.addEventListener('mouseenter', () => group.removeAttribute('data-mm-suppress'));
+      group.addEventListener('focusout', (event) => {
+        if (!group.contains(event.relatedTarget as Node | null)) {
+          group.removeAttribute('data-mm-suppress');
+        }
+      });
+
+      // On hover-capable pointers the CSS handles opening, so a click keeps its
+      // default behaviour (navigate to the parent hub) — that is what desktop
+      // users expect. On touch / coarse pointers we intercept the first tap.
+      if (!canHover) {
+        trigger.addEventListener('click', (event) => {
+          if (group.getAttribute('data-mm-open') === 'true') return; // second tap navigates
+          event.preventDefault();
+          closeAll(group);
+          group.setAttribute('data-mm-open', 'true');
+          trigger.setAttribute('aria-expanded', 'true');
+        });
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      // The panel can be open because of `:hover`, `:focus-within` or the
+      // explicit `data-mm-open` flag, so look for the group that is actually
+      // engaged rather than only the flag.
+      const group =
+        groups.find((g) => g.contains(document.activeElement)) ??
+        groups.find((g) => g.matches(':hover'));
+      if (!group) return;
+      const trigger = group.querySelector<HTMLElement>('[data-mm-trigger]');
+      if (!trigger) return;
+      group.removeAttribute('data-mm-open');
+      group.setAttribute('data-mm-suppress', 'true');
+      trigger.setAttribute('aria-expanded', 'false');
+      trigger.focus();
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as Node | null;
+      if (!target) return;
+      for (const g of groups) {
+        if (!g.contains(target)) g.removeAttribute('data-mm-open');
+      }
+    });
+
+    // 2026-12-14 — keep every panel fully inside the viewport. Panels are
+    // horizontally centred on their trigger, so a wide 3-column panel on a
+    // left-hand nav item would otherwise hang off the left edge. We measure
+    // once per layout change and publish the correction as `--mm-shift`, which
+    // the scoped CSS applies through the independent `translate` property.
+    const GUTTER = 16;
+    const clampPanels = () => {
+      for (const group of groups) {
+        const panel = group.querySelector<HTMLElement>('.mm-panel');
+        const inner = panel?.firstElementChild as HTMLElement | null;
+        if (!panel || !inner) continue;
+        group.style.setProperty('--mm-shift', '0px');
+        const rect = inner.getBoundingClientRect();
+        let shift = 0;
+        if (rect.left < GUTTER) shift = GUTTER - rect.left;
+        else if (rect.right > window.innerWidth - GUTTER) {
+          shift = window.innerWidth - GUTTER - rect.right;
+        }
+        if (shift !== 0) group.style.setProperty('--mm-shift', `${Math.round(shift)}px`);
+      }
+    };
+
+    clampPanels();
+    window.addEventListener('resize', clampPanels);
+    // Fonts change label widths on some platforms, which can reflow the panel.
+    if (document.fonts?.ready) void document.fonts.ready.then(clampPanels);
+  })();
+</script>
+
 <style>
   /* T1-P0 (2026-10-16): Replaced inline onmouseover/onmouseout with scoped :hover. */
   /* The top-level nav <a> in the desktop strip changes color/opacity on hover. */
@@ -435,5 +590,48 @@ const logoSubtext = t('header.logoSubtext');
   .cta-glow:hover {
     background-color: color-mix(in srgb, var(--theme-primary) 80%, black);
     box-shadow: 0 0 20px color-mix(in srgb, var(--theme-primary) 50%, transparent);
+  }
+
+  /* 2026-12-14 — mega-menu bottom-bar CTA hover/focus. */
+  .header-dropdown-cta:hover,
+  .header-dropdown-cta:focus-visible {
+    color: var(--theme-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* 2026-12-14 — keyboard focus ring for every dropdown link, so the mega menu
+     is operable without a mouse (groups are already revealed via
+     `group-focus-within` on the panel). */
+  .header-dropdown-multi:focus-visible,
+  .header-dropdown-single:focus-visible {
+    outline: 2px solid var(--theme-primary);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  /* 2026-12-14 — viewport clamp for the mega-menu panel.
+     Uses `margin-left` (NOT the `translate` property): the panel is centred by
+     the `-translate-x-1/2` utility, and writing `translate` here would replace
+     that centring instead of composing with it. `--mm-shift` is computed by the
+     inline script. */
+  .mm-panel {
+    margin-left: var(--mm-shift, 0px);
+  }
+
+  /* 2026-12-14 — Escape dismissal. A suppressed group ignores the hover /
+     focus reveal until the pointer re-enters or focus leaves the group. */
+  [data-mm-suppress='true'] > .mm-panel {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+
+  /* 2026-12-14 — explicit open state (touch / click). Cleared by the inline
+     script on Escape or outside click. */
+  [data-mm-open='true'] > .mm-panel {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
   }
 </style>
