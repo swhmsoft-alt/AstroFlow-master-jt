@@ -21,6 +21,15 @@ const pageDescription =
   "Custom titanium parts manufacturing for aerospace, marine, UAV, motorsport and industrial applications. CNC machining, welding, EDM and rapid prototyping from Baoji, China's titanium manufacturing hub.";
 const canonicalUrl = `${SITE}/parts/`;
 
+// Shop-floor video shown in the #process-evidence section of PartsLanding.astro.
+// Values are physical facts of the actual file (720x1280 / 10.1 s / muted
+// autoplay loop), so the VideoObject stays in parity with the rendered page —
+// GSC requires name + thumbnailUrl + uploadDate, all three are real here.
+const PROCESS_VIDEO_URL = `${SITE}/video/custom-titanium-parts-process.mp4`;
+const PROCESS_VIDEO_POSTER = `${SITE}/video/custom-titanium-parts-process-poster.webp`;
+const PROCESS_VIDEO_UPLOAD_DATE = '2026-12-14T00:00:00+08:00';
+
+
 // Supplementary JSON-LD: Service + FAQPage. CollectionPage + ItemList are
 // generated automatically by BaseLayout via pageType="products-hub".
 // Service.additionalProperty is a flat mirror of the visible Procurement
@@ -51,6 +60,22 @@ const supplementarySchema = {
         name: f.question,
         acceptedAnswer: { '@type': 'Answer', text: f.answer },
       })),
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': `${canonicalUrl}#process-video`,
+      name: 'Grade 5 Titanium: Heat Control Matters',
+      description:
+        'Shop-floor clip from the Boze titanium workshop: CNC milling of a Grade 5 (Ti-6Al-4V) part under flood coolant, the finished part after machining, and digital caliper verification of a turned feature.',
+      thumbnailUrl: [PROCESS_VIDEO_POSTER],
+      uploadDate: PROCESS_VIDEO_UPLOAD_DATE,
+      duration: 'PT10S',
+      contentUrl: PROCESS_VIDEO_URL,
+      width: 720,
+      height: 1280,
+      isFamilyFriendly: true,
+      inLanguage: 'en',
+      publisher: { '@id': `${SITE}/#manufacturing-center` },
     },
   ],
 };

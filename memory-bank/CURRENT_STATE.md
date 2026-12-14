@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-12 (/parts/ 卡片 09/10 封面图换实拍图 + 六张钛件实拍图替换 + 自建媒体管线下线)
+- **Last Updated:** 2026-12-14 (#process-evidence UI 精修：45:55 布局 / HUD 角标 / 章节联动 / CTA 升级)
 - **needs:deep:** no
 
 
@@ -11,6 +11,16 @@
 
 ## 当前 Phase
 
+**PARTS-PROCESS-VIDEO — ✅ 已完成（2026-12-14，仅 EN `/parts/`）· UI 精修已完成（2026-12-14）**
+
+- 资源：`public/video/custom-titanium-parts-process.mp4`（由 `Custom Titanium Parts Content Scripts.mp4` 重命名，720x1280 / 10.08s / 1.53MB）+ `custom-titanium-parts-process-poster.webp`（30KB，取自 8s 帧）。
+- 页面：`src/components/parts/PartsLanding.astro` 新增 `#process-evidence` 节（Intro 之后、Drawing & DFM Review 之前），左文案右竖屏 `video controls muted loop preload=metadata poster`，figcaption = Illustrative of capability。
+- 门禁：`npm run build` Complete!；dist 内 video + mp4 + poster 均存在；`check-system-belonging --ci` 无跨系统；`audit-ui` browser 模式 0 溢出 / 0 破图 / 正文 img 14；桌面与 390x844 均无横向溢出。
+- 未加 VideoObject schema（避免与可见内容不一致）。**未部署**。
+- **2026-12-14 UI 精修（本轮）**：桌面网格改 9 列 4/5（媒体 ≈44–45%）；媒体框 `aspect-[4/5]` + `<video>` `object-cover` 无损中心裁剪（源文件未重剪）；HUD 角标 `bg-slate-900/75 backdrop-blur-md font-mono text-xs`（MAT / TOL）；figcaption 改 `text-xs italic text-slate-400`、无灰框；毛玻璃播放/暂停按钮 + 3px 进度轨；3 张章节卡（左侧指示条 + 柔和高亮）与 `timeupdate` 0–4 / 4–7 / 7–10 s 联动，点击 seek 到 0 / 4 / 7 s；CTA 加右箭头 + 橙色柔光投影 + 信任小字。原生 `<script>`，遵循 `prefers-reduced-motion`。
+- **门禁（本轮）**：`npm run build` exit 0（两次，7/7 步骤）；`check-system-belonging --ci` 无跨系统；`audit-ui --static` 正文 img 14 / 破图 0；浏览器实测媒体 514×642（4:5）、列宽 514/654 ≈ 44%:56%、章节联动正确（5.3s→#2、8.3s→#3、点击→7.38s）、暂停按钮 aria 同步、390×844 无横向溢出（HUD 285px 完整落在 358px 媒体框内）。**未部署**。
+
+### 历史 Phase（MEDIA-PIPELINE-SLIMDOWN）
 **MEDIA-PIPELINE-SLIMDOWN — ✅ 已完成（六张图已生成并接入页面，自建管线已删除）**
 
 - **产出（6 张 WebP 实拍级渲染图，`mmx` CLI / MiniMax-H3-Image 官方通道）**：

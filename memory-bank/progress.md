@@ -433,3 +433,12 @@ No new URLs; no content / schema / routing changes; **no image generation**（�
   **门禁**：`check-system-belonging --ci` exit 0（30 改动文件：infra 11 / media 12 / shared 4 / three-path 3，无串改）✅ · `check-undefined-slugs` 0 issue ✅ · `npm run build` exit 0 ✅ · `audit-ui` 两页正文有效配图 3 张/页、破图 0、横向溢出 0 ✅。
 
   **未做**：commit + push、部署（Ops 范围）；未生成任何备选图或候选图（本轮额度消耗 = 恰好 6 张图片，全部为批准清单内的交付物）。
+
+- ✅ **PARTS-PROCESS-VIDEO-UI — `/parts/` 的 #process-evidence 区块 UI 精修（2026-12-14，system=three-path，单文件改动）**
+
+  **范围**：仅 `src/components/parts/PartsLanding.astro`。视频 / 封面路径（`/video/custom-titanium-parts-process.mp4`、`-poster.webp`）与全部内部链接（`/rfq/`、`/materials/` 等）**一字未改**，无新增 URL。
+
+  **改动**：① 桌面网格 `lg:grid-cols-5`（2/3）→ `lg:grid-cols-9`（4/5），实测列宽 514 / 654 px ≈ **44% : 56%**；② 媒体容器 `aspect-[4/5] overflow-hidden rounded-2xl`，`<video>` 改 `absolute inset-0 h-full w-full object-cover` **中心裁剪**（720×1280 源文件未重剪，实测渲染 512×640，`objectFit: cover`）；③ 左上角 HUD 角标 `bg-slate-900/75 backdrop-blur-md font-mono text-xs` → `MAT: Ti-6Al-4V (Grade 5) | TOL: ±0.05 mm`（移动端 285 px 宽完整落在 358 px 媒体框内）；④ figcaption 去掉灰色外框，改 `text-xs italic text-slate-400`；⑤ 新增毛玻璃播放/暂停按钮（44×44，hover/`focus-visible:ring`，`aria-label` 随播放态切换）+ 3 px 进度轨；⑥ 3 条列表 → 可点击章节卡（左侧 3 px 指示条 + `color-mix(--theme-primary 10%)` 柔和高亮 + 序号块 + 时间码），`data-start` = 0 / 4 / 7；⑦ 原生 `<script>`：`timeupdate` 驱动 0–4 s → 第 1 步、4–7 s → 第 2 步、7–10 s → 第 3 步自动高亮，点击卡片 `video.currentTime = start + 0.05` 并 `play()`，`prefers-reduced-motion` 时停在封面帧；⑧ 第 3 条文案改 `Digital caliper & micrometer verification — in-process dimensional check at the bench`；⑨ CTA 加右箭头（`group-hover:translate-x-1`）+ 橙色柔光投影（`color-mix(--theme-primary)`，hover 加深上浮）+ 下方信任小字 `NDA protected · 24h DFM engineering review`。所有颜色走 `--theme-*` 令牌（当前 `pure-bw-orange` 下 `--theme-primary = #FF5A00`，即橙色）。
+
+  **门禁**：`npm run build` exit 0 ×2（7/7 步骤）✅ · `check-system-belonging --ci` 无跨系统（changed 5：three-path 2 / infra 2 / shared 1）✅ · `audit-ui --static`：正文 `<img>` 14、破图 0 ✅ · 浏览器实测（astro preview + DevTools）：章节联动 5.3 s→#2 / 8.3 s→#3 / 9.8 s→#3，点击第 3 卡后 currentTime 7.38 s 且继续播放，点击第 1 卡回到 0.30 s；暂停按钮 `aria-label` 与图标同步；1440 与 390×844 均 `scrollWidth - clientWidth = 0` ✅ · 时间码对比度 45% → 58% 后约 5.3:1。**未 commit / 未 push / 未部署**。
+
