@@ -350,7 +350,7 @@ const logoSubtext = t('header.logoSubtext');
                      gutter (`--mm-shift`). min-width is intentionally absent —
                      it would win over max-width and force clipping. -->
                 <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); width: min(1100px, calc(100vw - 2rem)); max-width: 1280px;">
-                  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+                  <div style={`display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 3)}, 1fr); gap: 32px;`}>
                     {item.children!.map((column) => (
                       <div class="flex flex-col gap-3">
                         <h3 class="text-sm font-bold tracking-wide uppercase" style="color: var(--theme-primary); letter-spacing: 0.05em;">

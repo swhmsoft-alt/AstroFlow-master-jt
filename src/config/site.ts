@@ -199,31 +199,89 @@ export const NAVIGATION: NavItem[] = [
   {
     name: 'Capabilities',
     href: '/capabilities/',
+    // 2026-12-14 — B2B mega-menu refactor: 3 columns + bottom bar.
+    // Every href below is a verified live route (dist/<path>/index.html exists AND
+    // the URL appears in the aggregated dist/sitemap-*.xml set). No new routes
+    // were invented. The column hubs point at the existing master hubs:
+    //   /capabilities/            (capability master hub)
+    //   /blog/quality-standards/  (Quality & Standards — Hub)
+    //   /blog/procurement-services/ (Procurement & Services — Hub)
+    // The two blog hubs are English-only pages (verified: absent from the
+    // sitemap of all 11 non-default locales), so they are registered in
+    // route-availability.mjs EN_ONLY_PREFIXES and get filtered out of the
+    // non-English nav by filterNavByLang() — no cross-language dead links.
     children: [
       {
-        heading: 'Our Capabilities',
+        heading: 'Machining & Engineering',
         items: [
-          { name: 'Manufacturing Capabilities', href: '/capabilities/manufacturing/' },
-          { name: 'Engineering Support', href: '/capabilities/engineering/' },
-          { name: 'Production Capacity', href: '/capabilities/capacity/' },
-          { name: 'Quality Assurance', href: '/capabilities/quality/' },
-          { name: 'Inspection & Testing', href: '/capabilities/inspection/' },
-          { name: 'Material Traceability', href: '/capabilities/traceability/' },
-          { name: 'Certifications', href: '/capabilities/certifications/' },
-          { name: 'Equipment Inventory', href: '/equipment/' },
-          { name: 'Compliance & Certifications', href: '/capabilities/compliance/' },
-          { name: 'Supplier Evaluation', href: '/capabilities/supplier-evaluation/' },
+          {
+            name: 'Manufacturing Capabilities',
+            href: '/capabilities/manufacturing/',
+            description: 'Production infrastructure & titanium processes',
+          },
+          {
+            name: 'Equipment Inventory',
+            href: '/equipment/',
+            description: 'Machine list, tooling & CMM assets',
+          },
+          {
+            name: 'Production Capacity',
+            href: '/capabilities/capacity/',
+            description: 'Prototype to volume production',
+          },
+          {
+            name: 'Engineering & DFM Support',
+            href: '/capabilities/engineering/',
+            description: 'DFM review & tolerance support',
+          },
         ],
+        hub: { name: 'All Capabilities', href: '/capabilities/' },
       },
       {
-        heading: 'Delivery & Logistics',
+        heading: 'Quality & Compliance',
         items: [
-          { name: 'Lead Time Guide', href: '/capabilities/lead-time/' },
-          { name: 'Logistics & Shipping', href: '/capabilities/logistics/' },
-          { name: 'ECO Iteration & DFM', href: '/capabilities/eco-iteration/' },
+          {
+            name: 'Quality Assurance & Testing',
+            href: '/capabilities/quality/',
+            description: 'AS9100D QA process & CMM reports',
+          },
+          {
+            name: 'Material Traceability',
+            href: '/capabilities/traceability/',
+            description: 'Heat, lot & MTR traceability',
+          },
+          {
+            name: 'Certifications & Compliance',
+            href: '/capabilities/compliance/',
+            description: 'Compliance scope & certification standards',
+          },
         ],
+        hub: { name: 'Quality Standards', href: '/blog/quality-standards/' },
+      },
+      {
+        heading: 'Lead Time & Logistics',
+        items: [
+          {
+            name: 'Lead Time Guide',
+            href: '/capabilities/lead-time/',
+            description: 'Sample, prototype & production tiers',
+          },
+          {
+            name: 'Logistics & Shipping',
+            href: '/capabilities/logistics/',
+            description: 'Incoterms, packaging & freight',
+          },
+        ],
+        hub: { name: 'Delivery & Supply', href: '/blog/procurement-services/' },
       },
     ],
+    // Bottom bar: capability spec strip (left) + conversion CTA (right).
+    // The CTA targets the site's existing RFQ endpoint (/rfq/) — there is no
+    // /contact/ route in this project, and we never invent one.
+    footer: {
+      left: 'Grades: Gr.2, Gr.5 (Ti-6Al-4V) · 3/5-Axis CNC · CMM ±0.005–0.05 mm · MTR Traceable',
+      cta: { name: 'Request Capability & Quote', href: '/rfq/' },
+    },
   },
   {
     name: 'Industries',

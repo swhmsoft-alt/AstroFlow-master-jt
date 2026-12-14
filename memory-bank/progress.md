@@ -442,3 +442,14 @@ No new URLs; no content / schema / routing changes; **no image generation**（�
 
   **门禁**：`npm run build` exit 0 ×2（7/7 步骤）✅ · `check-system-belonging --ci` 无跨系统（changed 5：three-path 2 / infra 2 / shared 1）✅ · `audit-ui --static`：正文 `<img>` 14、破图 0 ✅ · 浏览器实测（astro preview + DevTools）：章节联动 5.3 s→#2 / 8.3 s→#3 / 9.8 s→#3，点击第 3 卡后 currentTime 7.38 s 且继续播放，点击第 1 卡回到 0.30 s；暂停按钮 `aria-label` 与图标同步；1440 与 390×844 均 `scrollWidth - clientWidth = 0` ✅ · 时间码对比度 45% → 58% 后约 5.3:1。**未 commit / 未 push / 未部署**。
 
+- ✅ **CAPABILITIES-MENU-3COL — 导航巨菜单重构为 3 列紧凑下拉（2026-12-14，system=three-path）**
+
+  **范围**：`src/config/site.ts`（NAVIGATION 的 Capabilities 节点）· `src/config/route-availability.mjs`（EN_ONLY_PREFIXES）· `src/components/Header.astro`（列数计算）。3 文件改动，**零新增 URL**，未手写 JSON-LD，未改 `src/lib/schema.ts`，未改 `astro.config.mjs` 重定向。
+
+  **改动**：Capabilities 下拉重写为 3 列 —— *Machining & Engineering*（Manufacturing Capabilities / Equipment Inventory / Production Capacity / Engineering & DFM Support）、*Quality & Compliance*（Quality Assurance & Testing / Material Traceability / Certifications & Compliance）、*Lead Time & Logistics*（Lead Time Guide / Logistics & Shipping）；每项带 `description`；每列带 `hub`（`/capabilities/`、`/blog/quality-standards/`、`/blog/procurement-services/`）；新增 `footer`（左侧 spec strip「Grades: Gr.2, Gr.5 (Ti-6Al-4V) · 3/5-Axis CNC · CMM ±0.005–0.05 mm · MTR Traceable」+ 右侧 CTA「Request Capability & Quote」→ `/rfq/`）。两个 blog hub 为 EN-only 页，已注册进 `route-availability.mjs` 的 EN_ONLY_PREFIXES，被 `filterNavByLang()` 在 11 个非默认语言中过滤。
+
+  **死链归因（本轮新增结论）**：`node scripts/check-dead-links.mjs --ci` → **exit 1**，summary.dead = **146**。与 git HEAD 的 `_audit/dead-links.json` 基线（dead = 146）做 target 集合差分 → **新增 0 条、修复 0 条**。清单内全部（`/xx/titanium-cnc-machining-services/grade-N-.../`、`/xx/author/garrett-liu/`、`/materials/mil-std-810h/`、`/materials/grade-12/`、`/contact/`、`/documentation/` 等）**均为改动前既有死链**，与本次菜单重构无因果关系。另核：`site.ts` 全部 117 个导航 href 无一落在死链集合内；除 `/materials/#comparison`（页内锚点）外全部在 `dist/<path>/index.html` 落地。
+
+  **产物核对**：`dist/index.html` 命中 3 列标题（`&amp;` 转义后）、`repeat(3, 1fr)` 网格、13 个 href、14 个标签、spec strip、CTA —— 全数 OK。`src/components/react/MobileMenu.tsx` **无需改动**（其 `column.hub` 与 `child.description` 渲染逻辑已存在）。
+
+  **门禁**：`npm run build` exit 0（2393 页）· `check-undefined-slugs.mjs` 0 issue · `check-keyword-map.mjs` 0 broken（mapped 529）· `check-system-belonging --ci` exit 0（changed 5：three-path 3 / infra 2，无跨系统）· `check-dead-links --ci` exit 1（既有死链，见上）。**未 commit / 未 push / 未部署。**

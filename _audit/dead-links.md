@@ -1,16 +1,16 @@
 # Dead Link Report (Spider-style BFS)
 
-**Generated**: 2026-12-04T08:28:37.048Z
+**Generated**: 2026-12-14T09:57:08.706Z
 
 ## Summary
 
 | Metric | Count |
 |---|---|
-| Sitemap routes | 2376 |
-| HTML files in dist | 2476 |
-| Internal refs crawled | 362645 |
-| Unique targets | 2490 |
-| Valid (in sitemap) | 2341 |
+| Sitemap routes | 2380 |
+| HTML files in dist | 2480 |
+| Internal refs crawled | 374408 |
+| Unique targets | 2495 |
+| Valid (in sitemap) | 2346 |
 | Via 301 redirect | 1 |
 | System/excluded | 2 |
 | **DEAD total** | **146** |
@@ -19,9 +19,9 @@
 |   └─ both | 0 |
 
 **Injection source stats** (where dead hrefs come from):
-  - `astro.config.mjs` keywordMap: 548 entries
-  - `data/keywords/main-db.json` (status='mapped'): 507 entries
-  - `src/` hardcoded: 291 uniques (most likely all valid)
+  - `astro.config.mjs` keywordMap: 569 entries
+  - `data/keywords/main-db.json` (status='mapped'): 529 entries
+  - `src/` hardcoded: 307 uniques (most likely all valid)
 
 ## Severity Legend
 
@@ -860,6 +860,27 @@ For each dead link, find where it's injected:
 
 ---
 
+### ❌ `/capabilities/standards-compliance/` — 2 ref(s)
+
+**Anchor (user-visible) refs: 2**
+
+- `/parts`
+- `/parts/titanium-pem-electrolyzer-parts`
+
+**Source files** (2 occurrences):
+
+- `src/data/parts.ts:558`
+    `{ name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },`
+- `src/pages/parts/titanium-pem-electrolyzer-parts/index.astro:234`
+    `href: '/capabilities/standards-compliance/',`
+
+**Slug occurrences in src/** (potential dynamic-injection source, 1):
+
+- `src/pages/standard-parts/index.astro:267`
+    `<section id="standards-compliance" class="py-16 lg:py-20" style="background: var(--theme-bg);">`
+
+---
+
 ### ❌ `/de/author/garrett-liu/` — 1 ref(s)
 
 **Anchor (user-visible) refs: 1**
@@ -980,24 +1001,6 @@ For each dead link, find where it's injected:
 
 - `src/content/blog/titanium-wire-edm-bearing-seats.md:64`
     `For design engineers and procurement teams specifying bearing seats in titanium components, the [wire EDM machining process page](/titanium‑cnc‑machining‑services/wire‑edm‑machining/) provides an overview of capability a`
-
----
-
-### ❌ `/capabilities/standards-compliance/` — 1 ref(s)
-
-**Anchor (user-visible) refs: 1**
-
-- `/parts`
-
-**Source files** (1 occurrence):
-
-- `src/data/parts.ts:500`
-    `{ name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },`
-
-**Slug occurrences in src/** (potential dynamic-injection source, 1):
-
-- `src/pages/standard-parts/index.astro:267`
-    `<section id="standards-compliance" class="py-16 lg:py-20" style="background: var(--theme-bg);">`
 
 ---
 
@@ -1876,18 +1879,18 @@ For each dead link, find where it's injected:
 
 ## 🟡 <link> SEO/hreflang-only Dead Links (1)
 
-### ❌ `/site.webmanifest` — 2343 ref(s)
+### ❌ `/site.webmanifest` — 2347 ref(s)
 
-**Meta (hreflang/link) refs: 2343**
+**Meta (hreflang/link) refs: 2347**
 
 - `/404`
 - `/5-axis-titanium-machining`
 - `/about`
-- _...and 2340 more_
+- _...and 2344 more_
 
 **Source files** (1 occurrence):
 
-- `src/layouts/BaseLayout.astro:462`
+- `src/layouts/BaseLayout.astro:514`
     `<link rel="manifest" href="/site.webmanifest" />`
 
 ---

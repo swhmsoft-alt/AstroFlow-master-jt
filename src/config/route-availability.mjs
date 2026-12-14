@@ -98,6 +98,13 @@ export const EN_ONLY_PREFIXES = Object.freeze([
   // Blog pagination + legacy category hubs (English-only)
   '/blog/page/',
   '/blog/category/',
+  // 2026-12-14 — blog category hub pages that exist in English only
+  // (verified: present in the EN sitemap, absent from all 11 non-default
+  // locale sitemaps). They are used as column hubs of the Capabilities
+  // mega-menu, so they MUST be denylisted — otherwise the non-English nav
+  // would emit /<lang>/blog/quality-standards/ links that 404.
+  '/blog/quality-standards/',
+  '/blog/procurement-services/',
   // Collection-less hub (no case studies published yet)
   '/case-studies/',
   // EN-only industry landing page

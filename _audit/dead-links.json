@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-04T08:28:37.044Z",
+  "generatedAt": "2026-12-14T09:57:08.703Z",
   "mode": "spider-bfs",
   "summary": {
-    "sitemapRoutes": 2376,
-    "distHtmlFiles": 2476,
-    "internalRefs": 362645,
-    "uniqueTargets": 2490,
-    "valid": 2341,
+    "sitemapRoutes": 2380,
+    "distHtmlFiles": 2480,
+    "internalRefs": 374408,
+    "uniqueTargets": 2495,
+    "valid": 2346,
     "redirects": 1,
     "system": 2,
     "dead": 146,
@@ -4978,6 +4978,35 @@
       ]
     },
     {
+      "target": "/capabilities/standards-compliance/",
+      "sourceType": "anchor",
+      "anchorReferencedBy": [
+        "/parts",
+        "/parts/titanium-pem-electrolyzer-parts"
+      ],
+      "metaReferencedBy": [],
+      "srcReferences": [
+        {
+          "file": "src/data/parts.ts",
+          "line": 558,
+          "snippet": "{ name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },"
+        },
+        {
+          "file": "src/pages/parts/titanium-pem-electrolyzer-parts/index.astro",
+          "line": 234,
+          "snippet": "href: '/capabilities/standards-compliance/',"
+        }
+      ],
+      "injectedSources": [],
+      "slugSources": [
+        {
+          "file": "src/pages/standard-parts/index.astro",
+          "line": 267,
+          "snippet": "<section id=\"standards-compliance\" class=\"py-16 lg:py-20\" style=\"background: var(--theme-bg);\">"
+        }
+      ]
+    },
+    {
       "target": "/de/author/garrett-liu/",
       "sourceType": "anchor",
       "anchorReferencedBy": [
@@ -5114,29 +5143,6 @@
       ],
       "injectedSources": [],
       "slugSources": []
-    },
-    {
-      "target": "/capabilities/standards-compliance/",
-      "sourceType": "anchor",
-      "anchorReferencedBy": [
-        "/parts"
-      ],
-      "metaReferencedBy": [],
-      "srcReferences": [
-        {
-          "file": "src/data/parts.ts",
-          "line": 500,
-          "snippet": "{ name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },"
-        }
-      ],
-      "injectedSources": [],
-      "slugSources": [
-        {
-          "file": "src/pages/standard-parts/index.astro",
-          "line": 267,
-          "snippet": "<section id=\"standards-compliance\" class=\"py-16 lg:py-20\" style=\"background: var(--theme-bg);\">"
-        }
-      ]
     },
     {
       "target": "/products/product-entities/titanium-blind-flange-asme-b16.5/",
@@ -7257,6 +7263,7 @@
         "/nl/titanium-surface-treatment/polishing-sandblasting",
         "/nl/tools",
         "/nl/use-cases",
+        "/parts/custom-titanium-fishing-parts",
         "/parts/custom-titanium-rc-parts",
         "/parts",
         "/parts/titanium-anode",
@@ -7266,7 +7273,10 @@
         "/parts/titanium-marine-parts",
         "/parts/titanium-medical-components",
         "/parts/titanium-motorsport-parts",
+        "/parts/titanium-pem-electrolyzer-parts",
         "/parts/titanium-pipe-components",
+        "/parts/titanium-thermowells",
+        "/parts/titanium-tube-sheets",
         "/parts/titanium-uav-components",
         "/pl/about",
         "/pl/blog/aerospace-titanium-full-process-supply",
@@ -8454,7 +8464,7 @@
       "srcReferences": [
         {
           "file": "src/layouts/BaseLayout.astro",
-          "line": 462,
+          "line": 514,
           "snippet": "<link rel=\"manifest\" href=\"/site.webmanifest\" />"
         }
       ],

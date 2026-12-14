@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-14 (#process-evidence UI 精修：45:55 布局 / HUD 角标 / 章节联动 / CTA 升级)
+- **Last Updated:** 2026-12-14 (CAPABILITIES-MENU-3COL：3 列紧凑下拉 + 死链归因 + 收尾)
 - **needs:deep:** no
 
 
@@ -11,6 +11,19 @@
 
 ## 当前 Phase
 
+**CAPABILITIES-MENU-3COL — ✅ 已完成（2026-12-14）**
+
+- **改动（3 文件）**：`src/config/site.ts`（Capabilities 导航重写为 3 列：Machining & Engineering 4 项 / Quality & Compliance 3 项 / Lead Time & Logistics 2 项；每项带 `description`；每列带 `hub`；新增 `footer` = capability spec strip + CTA → `/rfq/`）· `src/config/route-availability.mjs`（`/blog/quality-standards/`、`/blog/procurement-services/` 注册为 EN-only 前缀）· `src/components/Header.astro`（列数 → `Math.min(item.children!.length, 3)`）。
+- **全部 href 为既有路由（零新增 URL）**：`/capabilities/`、`/capabilities/manufacturing/`、`/equipment/`、`/capabilities/capacity/`、`/capabilities/engineering/`、`/capabilities/quality/`、`/capabilities/traceability/`、`/capabilities/compliance/`、`/capabilities/lead-time/`、`/capabilities/logistics/`、`/blog/quality-standards/`、`/blog/procurement-services/`、`/rfq/`。
+- **死链归因（本轮结论）**：`check-dead-links --ci` exit 1，dead = **146**；与 git HEAD 基线（dead = 146）做 target 集合差分 → **新增 0 / 修复 0**。清单内全部（`/xx/...`、`/xx/author/garrett-liu/`、`/materials/mil-std-810h/` 等）为**改动前既有死链**，与本次重构无因果关系；`site.ts` 117 个导航 href 无一落在死链集合内。
+- **产物核对**：`dist/index.html` 命中 3 列标题（`&amp;` 转义后）、`repeat(3, 1fr)` 网格、13 个 href、14 个标签、spec strip、`Request Capability & Quote` CTA —— 全数 OK。
+- **门禁**：`npm run build` exit 0（2393 页）· `check-undefined-slugs` 0 issue · `check-keyword-map` 0 broken（mapped 529）· `check-system-belonging --ci` exit 0（changed 5：three-path 3 / infra 2，无跨系统）· `check-dead-links --ci` exit 1（既有死链）。
+- **未做**：commit + push（待授权）；未部署。`src/components/react/MobileMenu.tsx` 无需改动（其 `column.hub` / `child.description` 渲染已存在）。
+- **遗留**：本地化下拉子项标签仍显示英文（`childNavKeyByHref` 的 key 缺尾斜杠，既有行为，非本次引入）。
+
+---
+
+### 历史 Phase（PARTS-PROCESS-VIDEO）
 **PARTS-PROCESS-VIDEO — ✅ 已完成（2026-12-14，仅 EN `/parts/`）· UI 精修已完成（2026-12-14）**
 
 - 资源：`public/video/custom-titanium-parts-process.mp4`（由 `Custom Titanium Parts Content Scripts.mp4` 重命名，720x1280 / 10.08s / 1.53MB）+ `custom-titanium-parts-process-poster.webp`（30KB，取自 8s 帧）。
@@ -40,14 +53,14 @@
 
 ## 下一门禁
 
-1. **✅ 六张图生成并验收** —— 逐张 `read_files` 目视核对形体/光影/背景，全部合格；`mmx quota` 显示通用剩余 97%、周剩余 87%。
-2. **✅ 页面引用替换** —— 6 处 `src` / `alt` / `figcaption` 全部改为实物文案。
-3. **✅ 管线清理** —— 见上方「自建媒体管线整体下线」。
-4. **✅ `check-system-belonging --ci`** —— 无跨系统串改（scope-map 的 6 条 `allowFromAnySystem` 已改为 `.webp` 路径）。
-5. **✅ `npm run build`** —— exit 0。
-6. **✅ UI 审计** —— `scripts/audit-ui.mjs` 对两个页面：正文有效配图 3 张/页、0 破图、无横向溢出。
+1. **✅ 3 列下拉重构** —— site.ts / route-availability.mjs / Header.astro 三文件已落地。
+2. **✅ 路由核验** —— 13 个目的地全部对照 `dist/` 与 sitemap 验证存在，零新增 URL。
+3. **✅ 死链归因** —— 基线差分：新增 0、修复 0；146 条既有死链与本次无关。
+4. **✅ 产物核对** —— dist/index.html 三列 / hub / strip / CTA 全部命中。
+5. **✅ 门禁** —— undefined-slugs 0 · keyword-map 0 · system-belonging exit 0 · build exit 0。
+6. **✅ 临时文件清理** —— `_build.log`、`_build.err`、`_build-detached.cmd`、`_g3.txt`、`_inspect.cjs`、`_insp.txt` 及本轮 `_deadlinks.out`、`_diff.txt`、`_dl.txt`、`_baseline.json`、`_verify.mjs`、`_upd.mjs` 已删除。
 7. **📌 待授权**：commit + push（部署属 Ops 范畴，不在 Cline 职责内）。
-8. **📌 上一轮遗留（非本批）**：`/parts/titanium-pem-electrolyzer-parts/` 2 张用户 JPEG 未接入；Cookie 横幅遮挡 hero CTA；全局 4 处内联 style CTA；`/industries/energy/` PEM 模块 EN-only；部署后 PSI mobile 复测。
+8. **📌 上一轮遗留（非本批）**
 
 ## 当前 system 判定提示## 当前 system 判定提示
 
