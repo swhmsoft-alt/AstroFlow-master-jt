@@ -12,6 +12,13 @@ export const SITE = {
 export interface NavChildItem {
   name: string;
   href: string;
+  /**
+   * Optional locale-aware fallback href.  Used when `href` is an English-only
+   * route (e.g. the grade-machining pages) and the current locale has no
+   * counterpart: the nav then points at the localized twin of the same
+   * subject instead of dropping the item altogether.
+   */
+  localizedHref?: string;
   /** Optional one-line micro-copy rendered under the link label. */
   description?: string;
   /** Optional visual emphasis (used for the primary item of a column). */
@@ -30,6 +37,12 @@ export interface NavItem {
   name: string;
   href: string;
   children?: NavColumn[];
+  /**
+   * Optional "see everything" entry rendered as the FIRST item of the mobile
+   * accordion (desktop shows it as the dropdown bottom-bar CTA).  Points at the
+   * top-level hub of the dropdown, e.g. Services -> /services/.
+   */
+  hub?: { name: string; href: string };
   /** Optional bottom bar of the mega-menu (grades strip + conversion CTA). */
   footer?: {
     left: string;
@@ -51,7 +64,20 @@ function filterNavByLang(items: NavItem[], lang: string): NavItem[] {
       const filteredChildren = item.children
         .map((col) => ({
           ...col,
-          items: col.items.filter((c) => isRouteAvailableInLang(c.href, lang)),
+          items: col.items
+            // A child whose primary href does not exist in this locale may
+            // declare a `localizedHref` (the same subject, translated).  When
+            // that twin is available we keep the item and point it there, so
+            // the 5-column structure survives in every locale instead of
+            // collapsing to 4 columns.
+            .map((c) =>
+              isRouteAvailableInLang(c.href, lang) || !c.localizedHref
+                ? c
+                : isRouteAvailableInLang(c.localizedHref, lang)
+                  ? { ...c, href: c.localizedHref }
+                  : c
+            )
+            .filter((c) => isRouteAvailableInLang(c.href, lang)),
           // A column hub link pointing at an unavailable route must be dropped
           // too — otherwise a non-EN locale would render a link to an EN-only
           // page, violating the "0-link entry" rule documented below.
@@ -76,71 +102,104 @@ function filterNavByLang(items: NavItem[], lang: string): NavItem[] {
 export const NAVIGATION: NavItem[] = [
   { name: 'Home', href: '/' },
   {
+    // 2026-12-15 — Services mega-menu rewritten as a 5-column FULL-CHAIN
+    // architecture (raw material → forming → cutting → machining → grades →
+    // surface / additive / value-added). Every href below is a verified live
+    // route (dist/<path>/index.html exists AND the URL appears in the
+    // aggregated dist/sitemap-*.xml set). No new routes were invented.
+    //
+    // Column map:
+    //   1 RAW MATERIAL & FORMING              → /titanium-forming-heavy-manufacturing/*
+    //   2 CUTTING & FABRICATION               → /titanium-fabrication-services/*
+    //   3 CNC MACHINING                       → /titanium-cnc-machining-services/*
+    //   4 MATERIAL GRADES MACHINING           → /titanium-cnc-machining-services/grade-*
+    //   5 SURFACE, ADDITIVE & VALUE-ADDED     → /titanium-surface-treatment/*,
+    //                                             /titanium-additive-manufacturing/*,
+    //                                             /laser-marking-custom-logo/,
+    //                                             /branded-custom-packaging-services/
+    //
+    // The three branch hubs (Fabrication / CNC / Surface) are marked
+    // `highlight: true` so they render in the accent colour above their
+    // sub-items, mirroring the existing Solutions dropdown pattern.
     name: 'Services',
     href: '/services/',
+    // The dropdown's main hub entry — points at the existing /services/ hub.
+    // Rendered as the first item of the mobile accordion and as the
+    // dropdown bottom-bar CTA on desktop.
+    hub: { name: 'All Titanium Services', href: '/services/' },
     children: [
       {
-        heading: 'CNC Machining',
+        heading: 'Raw Material & Forming',
         items: [
-          { name: 'Titanium CNC Machining Services', href: '/titanium-cnc-machining-services/' },
-          // 2026-10-14 鈥?Navigation slim-down per Buyer Search Intelligence.
-          // Only the 3 flagship grades (Grade 2 / 5 / 23) appear in the top
-          // dropdown. The other 7 grade sub-pages are still reachable from
-          // the /titanium-cnc-machining-services/ hub page card grid, the
-          // /materials/ dimension, keywordMap, and sitemaps 鈥?no orphan.
-          { name: 'Grade 2 CP-Ti Machining', href: '/titanium-cnc-machining-services/grade-2-titanium-cnc-machining/' },
-          { name: 'Grade 5 Ti-6Al-4V Machining', href: '/titanium-cnc-machining-services/grade-5-titanium-cnc-machining/' },
-          { name: 'Grade 23 Ti-6Al-4V ELI Machining', href: '/titanium-cnc-machining-services/grade-23-titanium-cnc-machining/' },
-          { name: '3/5-Axis CNC Machining', href: '/titanium-cnc-machining-services/3-5-axis-cnc-machining/' },
-          { name: 'CNC Milling & Turning', href: '/titanium-cnc-machining-services/cnc-milling-turning/' },
-          { name: 'Wire EDM Machining', href: '/titanium-cnc-machining-services/wire-edm-machining/' },
-          { name: 'Custom Industrial Components', href: '/titanium-cnc-machining-services/custom-industrial-components/' },
+          { name: 'Raw Material Preparation & Sizing', href: '/titanium-forming-heavy-manufacturing/raw-material-preparation-sizing/' },
+          { name: 'Titanium Forging', href: '/titanium-forming-heavy-manufacturing/titanium-forging/' },
+          { name: 'Titanium Extrusion', href: '/titanium-forming-heavy-manufacturing/titanium-extrusion/' },
+          // 2026-12-15 — visual hierarchy fix: `highlight` now means
+          // "branch hub" (rendered as a neutral pill/card link), NOT "orange".
+          // Only the three branch hubs keep it, so the panel no longer sprays
+          // orange across every sub-group row.
+          { name: 'Titanium Forming & Heavy Manufacturing', href: '/titanium-forming-heavy-manufacturing/' },
         ],
       },
       {
-        heading: 'Additive',
+        heading: 'Cutting & Fabrication',
         items: [
-          { name: 'Titanium Additive Manufacturing', href: '/titanium-additive-manufacturing/' },
-          { name: '3D Printing (SLM / DMLS)', href: '/titanium-additive-manufacturing/3d-printing-slm/' },
-          { name: 'Rapid Prototyping', href: '/titanium-additive-manufacturing/rapid-prototyping/' },
-          { name: 'Low-Volume Production', href: '/titanium-additive-manufacturing/low-volume-production/' },
-        ],
-      },
-      {
-        heading: 'Fabrication',
-        items: [
-          { name: 'Titanium Fabrication Services', href: '/titanium-fabrication-services/' },
+          { name: 'Titanium Fabrication Services', href: '/titanium-fabrication-services/', highlight: true },
           { name: 'Laser Cutting (Sheet & Tube)', href: '/titanium-fabrication-services/laser-cutting/' },
           { name: 'Waterjet Cutting', href: '/titanium-fabrication-services/waterjet-cutting/' },
           { name: 'Titanium Welding & Assembly', href: '/titanium-fabrication-services/titanium-welding-assembly/' },
         ],
       },
       {
-        heading: 'Forming & Heavy',
+        heading: 'CNC Machining',
         items: [
-          { name: 'Titanium Forming & Heavy Manufacturing', href: '/titanium-forming-heavy-manufacturing/' },
-          { name: 'Titanium Forging', href: '/titanium-forming-heavy-manufacturing/titanium-forging/' },
-          { name: 'Titanium Extrusion', href: '/titanium-forming-heavy-manufacturing/titanium-extrusion/' },
-          { name: 'Raw Material Preparation & Sizing', href: '/titanium-forming-heavy-manufacturing/raw-material-preparation-sizing/' },
+          { name: 'Titanium CNC Machining Services', href: '/titanium-cnc-machining-services/', highlight: true },
+          { name: 'CNC Milling & Turning', href: '/titanium-cnc-machining-services/cnc-milling-turning/' },
+          { name: 'Wire EDM Machining', href: '/titanium-cnc-machining-services/wire-edm-machining/' },
+          { name: '3/5-Axis CNC Machining', href: '/titanium-cnc-machining-services/3-5-axis-cnc-machining/' },
+          { name: 'Custom Industrial Components', href: '/titanium-cnc-machining-services/custom-industrial-components/' },
         ],
       },
       {
-        heading: 'Surface Treatment',
+        // 2026-10-14 — navigation slim-down per Buyer Search Intelligence:
+        // only the 3 flagship grades (Grade 2 / 5 / 23) appear in the top
+        // dropdown. The other 7 grade sub-pages are still reachable from
+        // the /titanium-cnc-machining-services/ hub page card grid, the
+        // /materials/ dimension, keywordMap, and sitemaps — no orphan.
+        heading: 'Material Grades Machining',
         items: [
-          { name: 'Titanium Surface Treatment', href: '/titanium-surface-treatment/' },
+          // 2026-12-15 — the three grade-machining pages exist in English only
+          // (EN_ONLY_PREFIXES in src/config/route-availability.mjs). Each item
+          // therefore declares `localizedHref`: the translated grade page of
+          // the same alloy, so the column survives in all 12 locales instead
+          // of disappearing and leaving a 4-column menu.
+          { name: 'Grade 2 CP-Ti Machining', href: '/titanium-cnc-machining-services/grade-2-titanium-cnc-machining/', localizedHref: '/materials/grade-2/' },
+          { name: 'Grade 5 Ti-6Al-4V Machining', href: '/titanium-cnc-machining-services/grade-5-titanium-cnc-machining/', localizedHref: '/materials/grade-5/' },
+          { name: 'Grade 23 Ti-6Al-4V ELI Machining', href: '/titanium-cnc-machining-services/grade-23-titanium-cnc-machining/', localizedHref: '/materials/grade-23/' },
+        ],
+      },
+      {
+        heading: 'Surface, Additive & Value-Added',
+        items: [
+          { name: 'Titanium Surface Treatment', href: '/titanium-surface-treatment/', highlight: true },
           { name: 'Anodizing', href: '/titanium-surface-treatment/anodizing/' },
           { name: 'Chemical Passivation', href: '/titanium-surface-treatment/chemical-passivation/' },
           { name: 'Polishing & Sandblasting', href: '/titanium-surface-treatment/polishing-sandblasting/' },
-        ],
-      },
-      {
-        heading: 'Value-Added',
-        items: [
-          { name: 'Branded & Custom Packaging', href: '/branded-custom-packaging-services/' },
+          { name: 'Titanium Additive Manufacturing', href: '/titanium-additive-manufacturing/' },
+          { name: '3D Printing (SLM / DMLS)', href: '/titanium-additive-manufacturing/3d-printing-slm/' },
+          { name: 'Rapid Prototyping', href: '/titanium-additive-manufacturing/rapid-prototyping/' },
+          { name: 'Low-Volume Production', href: '/titanium-additive-manufacturing/low-volume-production/' },
           { name: 'Laser Marking & Custom Logo', href: '/laser-marking-custom-logo/' },
+          { name: 'Branded & Custom Packaging', href: '/branded-custom-packaging-services/' },
         ],
       },
     ],
+    // Bottom bar of the dropdown: full-chain positioning statement (left) +
+    // the primary link into the /services/ hub (right).
+    footer: {
+      left: 'Baoji Titanium Valley Full-Chain Manufacturing · From Raw Material & Forging to CNC Machining & Finishing',
+      cta: { name: 'Explore All Titanium Services', href: '/services/' },
+    },
   },
   {
     name: 'Materials',

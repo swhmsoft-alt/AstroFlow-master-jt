@@ -55,6 +55,21 @@ function NavItemWithChildren({ item, onClose }: { item: NavItem; onClose: () => 
       </button>
       {open && (
         <div className="px-4 pb-3 space-y-3">
+          {/* 2026-12-15 — the dropdown's main hub entry ("All Titanium
+              Services") is rendered as the FIRST link of the accordion so the
+              /services/ hub is reachable from the mobile menu. */}
+          {item.hub && (
+            <Dialog.Close asChild>
+              <a
+                href={item.hub.href}
+                onClick={onClose}
+                className="block px-3 py-2 text-sm font-semibold rounded-md"
+                style={{ color: 'var(--theme-primary)' }}
+              >
+                {item.hub.name} →
+              </a>
+            </Dialog.Close>
+          )}
           {item.children.map((column) => (
             <div key={column.heading}>
               <h4 className="text-xs font-bold uppercase tracking-wider mb-1.5 mt-3 first:mt-0"

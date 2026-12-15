@@ -182,12 +182,12 @@ const childNavKeyByHref: Record<string, string> = {
 // Map (parent href → heading text → translation key) for dropdown column headings
 const navHeadingKeyByParent: Record<string, Record<string, string>> = {
   '/services': {
+    // 2026-12-15 — 5-column full-chain Services mega-menu.
+    'Raw Material & Forming': 'nav.services.rawMaterialForming',
+    'Cutting & Fabrication': 'nav.services.cuttingFabrication',
     'CNC Machining': 'nav.services.cncMachining',
-    'Additive': 'nav.services.additive',
-    'Fabrication': 'nav.services.fabrication',
-    'Forming & Heavy': 'nav.services.formingHeavy',
-    'Surface Treatment': 'nav.services.surfaceTreatment',
-    'Value-Added': 'nav.services.valueAdded',
+    'Material Grades Machining': 'nav.services.materialGradesMachining',
+    'Surface, Additive & Value-Added': 'nav.services.surfaceAdditiveValueAdded',
   },
   '/materials': {
     'Titanium Grades': 'nav.materials.titaniumGrades',
@@ -263,11 +263,13 @@ const childDescKeyByHref: Record<string, string> = {
 // every non-English nav by filterNavByLang().
 const hubKeyByHref: Record<string, string> = {
   '/capabilities/': 'nav.capabilities.allCapabilities',
+  '/services/': 'nav.services.allServices',
 };
 
 // Map parent href → mega-menu bottom-bar strings (grades strip + CTA).
 const footerKeyByParent: Record<string, { left: string; cta: string }> = {
   '/capabilities/': { left: 'nav.capabilities.footerStrip', cta: 'nav.capabilities.footerCta' },
+  '/services/': { left: 'nav.services.footerStrip', cta: 'nav.services.footerCta' },
 };
 
 // Translate a key, falling back to the English source string when the key is
@@ -291,6 +293,12 @@ const localizedNav: NavItem[] = navItems.map((item) => {
   return {
     ...item,
     name: tOr(navKeyByHref[item.href], item.name),
+    // The dropdown's own hub entry ("All Titanium Services"). Its label is
+    // translated through `hubKeyByHref`; the href is left untouched here and
+    // localized by the renderers.
+    hub: item.hub
+      ? { ...item.hub, name: tOr(hubKeyByHref[item.hub.href], item.hub.name) }
+      : undefined,
     children: item.children?.map((column) => ({
       ...column,
       heading: tOr(getHeadingKey(item.href, column.heading), column.heading),
@@ -317,6 +325,30 @@ const localizedNav: NavItem[] = navItems.map((item) => {
       : undefined,
   };
 });
+
+// The React mobile menu renders raw hrefs, so the locale prefix has to be
+// applied here (the desktop mega-menu localizes on the fly at render time).
+const mobileNav: NavItem[] = localizedNav.map((item) => ({
+  ...item,
+  href: localizePath(item.href, currentLang),
+  hub: item.hub ? { ...item.hub, href: localizePath(item.hub.href, currentLang) } : undefined,
+  children: item.children?.map((column) => ({
+    ...column,
+    items: column.items.map((child) => ({
+      ...child,
+      href: localizePath(child.href, currentLang),
+    })),
+    hub: column.hub
+      ? { ...column.hub, href: localizePath(column.hub.href, currentLang) }
+      : undefined,
+  })),
+  footer: item.footer
+    ? {
+        ...item.footer,
+        cta: { ...item.footer.cta, href: localizePath(item.footer.cta.href, currentLang) },
+      }
+    : undefined,
+}));
 
 // Static site identity (previously loaded from CMS collection 'general')
 const siteName = SITE.title;
@@ -385,6 +417,10 @@ const logoSubtext = t('header.logoSubtext');
         const isEnOnly = enOnly(item.href);
         const itemLabel = item.name;
         const itemLabelText = isEnOnly ? `${itemLabel} (EN)` : itemLabel;
+        // 2026-12-15 — the Services mega-menu (5 columns) is the only dropdown
+        // that receives the refined `mm-svc-*` visual hierarchy. Every other
+        // dropdown keeps its existing look.
+        const isServices = item.href === '/services/';
         return (
         <div class="relative group" data-mm>
           {isEnOnly ? (
@@ -431,7 +467,7 @@ const logoSubtext = t('header.logoSubtext');
                  is reachable by keyboard (Tab into the item opens it, Tab out closes
                  it). `data-mm-open` is set by the inline script for touch devices and
                  is cleared on Escape / outside click. -->
-            <div class="mm-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto">
+            <div class={`mm-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto ${isServices ? 'mm-panel-wide' : ''}`}>
               {item.children!.length === 1 ? (
                 <!-- Single-column dropdown: horizontal row layout -->
                 <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); min-width: 500px; max-width: 900px;">
@@ -464,19 +500,49 @@ const logoSubtext = t('header.logoSubtext');
                   </div>
                 </div>
               ) : (
-                <!-- Multi-column dropdown: 3-column horizontal layout -->
+                <!-- Multi-column dropdown: multi-column horizontal layout -->
                 <!-- Width is viewport-capped so the panel can never exceed the
-                     screen; the inline script then shifts it back inside a 16px
-                     gutter (`--mm-shift`). min-width is intentionally absent —
-                     it would win over max-width and force clipping. -->
-                <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); width: min(1100px, calc(100vw - 2rem)); max-width: 1280px;">
-                  <div style={`display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 3)}, 1fr); gap: 32px;`}>
+                     screen. min-width is intentionally absent — it would win
+                     over max-width and force clipping. The Services panel is
+                     additionally anchored to the viewport (`.mm-panel-wide`);
+                     the other panels stay trigger-relative and are corrected
+                     by the inline script via `--mm-shift`. -->
+                <div
+                  class={isServices ? 'mm-svc-panel rounded-xl shadow-2xl border' : 'rounded-xl shadow-2xl border'}
+                  style={`background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); width: min(${item.children!.length >= 5 ? 1340 : 1100}px, calc(100vw - 2rem)); max-width: 1600px;`}
+                >
+                  <div class={isServices ? 'mm-svc-body' : 'p-8'}>
+                  {/* 2026-12-15 — visual refinement. The Services mega-menu (5 columns)
+                      gets its own class set (`mm-svc-*`) so the hierarchy reads
+                      cleanly: orange only on the column headers, neutral dark text
+                      on regular links, and pill/cards on the three branch hubs.
+                      Every other dropdown keeps the previous styling. */}
+                  <div
+                    class={isServices ? 'mm-svc-grid' : ''}
+                    style={isServices
+                      ? `display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 5)}, minmax(0, 1fr));`
+                      : `display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 5)}, minmax(0, 1fr)); gap: ${item.children!.length >= 5 ? 24 : 32}px;`}
+                  >
+                    {/* 2026-12-15 — visual refinement. The Services mega-menu
+                        (5 columns) renders its headers as a dedicated grid ROW
+                        so all five headings share one baseline: a heading that
+                        wraps to two lines can never push its column's first
+                        link below the other four. Other dropdowns keep the
+                        previous one-grid-item-per-column structure. */}
+                    {isServices && item.children!.map((column) => (
+                      <h3 class="mm-svc-head">{column.heading}</h3>
+                    ))}
                     {item.children!.map((column) => (
-                      <div class="flex flex-col gap-3">
-                        <h3 class="text-sm font-bold tracking-wide uppercase" style="color: var(--theme-primary); letter-spacing: 0.05em;">
-                          {column.heading}
-                        </h3>
-                        <ul class="flex flex-col gap-1.5">
+                      <div class={isServices ? 'mm-svc-col' : 'flex flex-col gap-3'}>
+                        {!isServices && (
+                          <h3
+                            class="text-sm font-bold tracking-wide uppercase"
+                            style={{ color: 'var(--theme-primary)', letterSpacing: '0.05em' }}
+                          >
+                            {column.heading}
+                          </h3>
+                        )}
+                        <ul class={`flex flex-col gap-1.5 ${isServices ? 'mm-svc-list' : ''}`}>
                           {column.items.map((child) => {
                             const childEnOnly = enOnly(child.href);
                             return childEnOnly ? (
@@ -495,8 +561,12 @@ const logoSubtext = t('header.logoSubtext');
                               <li>
                                 <a
                                   href={localizePath(child.href, currentLang)}
-                                  class={`header-dropdown-multi block text-sm py-1.5 rounded transition-all hover:translate-x-0.5 ${child.highlight ? 'font-semibold' : ''}`}
-                                  style={child.highlight ? { color: 'var(--theme-primary)' } : { color: 'var(--text-muted)' }}
+                                  class={`block text-sm py-1.5 rounded transition-all ${
+                                    isServices
+                                      ? (child.highlight ? 'mm-svc-hub' : 'mm-svc-item')
+                                      : `header-dropdown-multi hover:translate-x-0.5 ${child.highlight ? 'font-semibold' : ''}`
+                                  }`}
+                                  style={isServices ? undefined : (child.highlight ? { color: 'var(--theme-primary)' } : { color: 'var(--text-muted)' })}
                                 >
                                   {child.name}
                                 </a>
@@ -529,24 +599,29 @@ const logoSubtext = t('header.logoSubtext');
                     ))}
                   </div>
                   {item.footer && (
-                    // Bottom bar: grades strip (left) + conversion CTA (right).
+                    // Bottom bar: full-chain positioning strip (left) + conversion
+                    // CTA (right). For the Services menu it becomes a distinct
+                    // bordered strip that spans the panel width.
                     <div
-                      class="mt-6 pt-4 flex flex-wrap items-center justify-between gap-3 border-t"
-                      style="border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);"
+                      class={isServices
+                        ? 'mm-svc-foot'
+                        : 'mt-6 pt-4 flex flex-wrap items-center justify-between gap-3 border-t'}
+                      style={isServices ? undefined : { borderColor: 'color-mix(in srgb, var(--theme-primary) 15%, transparent)' }}
                     >
-                      <span class="text-xs" style="color: var(--text-muted); opacity: 0.8;">
+                      <span class={isServices ? 'mm-svc-foot-text' : 'text-xs'} style={isServices ? undefined : { color: 'var(--text-muted)', opacity: 0.8 }}>
                         {item.footer.left}
                       </span>
                       <a
                         href={localizePath(item.footer.cta.href, currentLang)}
-                        class="header-dropdown-cta inline-flex items-center gap-1 text-sm font-semibold"
-                        style="color: var(--theme-primary);"
+                        class={`${isServices ? 'mm-svc-cta' : 'header-dropdown-cta'} inline-flex items-center gap-1 text-sm font-semibold`}
+                        style={isServices ? undefined : { color: 'var(--theme-primary)' }}
                       >
                         {item.footer.cta.name}
                         <span aria-hidden="true">&rarr;</span>
                       </a>
                     </div>
                   )}
+                  </div>
                 </div>
               )}
             </div>
@@ -571,7 +646,7 @@ const logoSubtext = t('header.logoSubtext');
     <!-- Mobile Menu Button -->
     <MobileMenu
       client:idle
-      items={localizedNav}
+      items={mobileNav}
       toggleMenuLabel={t('react.mobilemenu.toggle_menu')}
       navigationMenuLabel={t('react.mobilemenu.navigation_menu')}
       mainNavigationMenuLabel={t('react.mobilemenu.main_navigation_menu')}
@@ -668,6 +743,11 @@ const logoSubtext = t('header.logoSubtext');
         const panel = group.querySelector<HTMLElement>('.mm-panel');
         const inner = panel?.firstElementChild as HTMLElement | null;
         if (!panel || !inner) continue;
+        // 2026-12-15 — `.mm-panel-wide` (the Services mega-menu) is anchored to
+        // the viewport with `position: fixed` + `margin-inline: auto`, so it is
+        // already centred and can never overflow. It must be skipped here: the
+        // trigger-relative correction would fight with the viewport anchoring.
+        if (panel.classList.contains('mm-panel-wide')) continue;
         group.style.setProperty('--mm-shift', '0px');
         const rect = inner.getBoundingClientRect();
         let shift = 0;
@@ -683,6 +763,40 @@ const logoSubtext = t('header.logoSubtext');
     window.addEventListener('resize', clampPanels);
     // Fonts change label widths on some platforms, which can reflow the panel.
     if (document.fonts?.ready) void document.fonts.ready.then(clampPanels);
+
+    // 2026-12-15 — publish the trigger's bottom edge as `--mm-top` so the
+    // viewport-anchored Services panel starts exactly at the trigger.
+    // This removes the empty strip between trigger and panel; the pointer
+    // therefore never leaves the hovered group on its way down, which was
+    // causing the menu to vanish as soon as the mouse moved off the label.
+    const syncWideTops = () => {
+      for (const group of groups) {
+        const panel = group.querySelector<HTMLElement>('.mm-panel');
+        const trigger = group.querySelector<HTMLElement>('[data-mm-trigger]');
+        if (!panel || !trigger || !panel.classList.contains('mm-panel-wide')) continue;
+        const rect = trigger.getBoundingClientRect();
+        group.style.setProperty('--mm-top', `${Math.round(rect.bottom)}px`);
+      }
+    };
+    syncWideTops();
+    window.addEventListener('resize', syncWideTops);
+    window.addEventListener('scroll', syncWideTops, { passive: true });
+    if (document.fonts?.ready) void document.fonts.ready.then(syncWideTops);
+
+    // 2026-12-15 — the first measurement above can run before the header has
+    // settled (web fonts + the flex nav), which left the wide 1340px Services
+    // panel shifted off the LEFT edge of the viewport on first paint. Re-clamp
+    // once the document has loaded, on the next animation frame, and whenever
+    // the panel's own size changes (font swap, resize, content change).
+    window.addEventListener('load', clampPanels);
+    requestAnimationFrame(() => requestAnimationFrame(clampPanels));
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => clampPanels());
+      for (const g of groups) {
+        const inner = g.querySelector('.mm-panel')?.firstElementChild;
+        if (inner) ro.observe(inner);
+      }
+    }
   })();
 </script>
 
@@ -739,6 +853,42 @@ const logoSubtext = t('header.logoSubtext');
     margin-left: var(--mm-shift, 0px);
   }
 
+  /* 2026-12-15 — wide-panel anchoring.
+     The Services panel is up to 1340px wide, i.e. wider than the space
+     between the trigger and the right viewport edge on a 1280px screen.
+     Centring it on the trigger (the default `.mm-panel` behaviour) pushed it
+     off the LEFT edge of the viewport, and the JS `--mm-shift` correction
+     could not recover it because the panel is positioned with
+     `-translate-x-1/2` on an absolutely-positioned wrapper.
+     Anchoring the wide panel to the VIEWPORT (`position: fixed`) makes the
+     fit deterministic at every width: the panel is always centred in the
+     screen and can never overflow horizontally. */
+  .mm-panel-wide {
+    position: fixed;
+    top: var(--mm-top, 5rem);
+    left: 0 !important;
+    right: 0;
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    /* Neutralise the trigger-centred transform utilities
+       (`left-1/2 -translate-x-1/2`) in both the legacy `transform` and the
+       Tailwind v4 `translate` property form. */
+    transform: none !important;
+    translate: none !important;
+    margin-left: auto !important;
+    /* 2026-12-15 — the wrapper now starts exactly at the trigger's bottom edge
+       (`--mm-top`), so the panel's transparent padding region bridges the
+       distance down to the visible card. Without it the pointer would cross an
+       empty strip that belongs to neither the trigger nor the panel, which
+       broke `group-hover` and made the menu blink away on the way down.
+       1.5rem keeps the visible card just below the header bar. */
+    padding-top: 1.5rem;
+  }
+  .mm-panel-wide > * {
+    max-width: calc(100vw - 2rem);
+  }
+
   /* 2026-12-14 — Escape dismissal. A suppressed group ignores the hover /
      focus reveal until the pointer re-enters or focus leaves the group. */
   [data-mm-suppress='true'] > .mm-panel {
@@ -753,5 +903,217 @@ const logoSubtext = t('header.logoSubtext');
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     2026-12-15 — Services 5-column mega-menu visual refinement.
+
+     Design goals
+     1. Stop overusing orange: it belongs to the COLUMN HEADERS only.
+        Regular links are neutral dark text that turns orange on hover.
+     2. The three branch hubs (Fabrication / CNC / Surface) become quiet
+        pill-cards instead of raw orange text.
+     3. All five column headers share one baseline, so the first link of
+        every column starts on the same horizontal line even when a header
+        wraps to two lines.
+     4. Vertical dividers + tighter item rhythm keep the wide panel
+        structured instead of floating.
+     5. The bottom bar becomes a distinct footer strip.
+
+     Colours are the brand-orange / slate ramp requested by the design
+     brief; the panel surface still comes from the theme token
+     (--theme-surface) so the menu follows the active theme.
+     ══════════════════════════════════════════════════════════════════════ */
+  .mm-svc-panel {
+    overflow: hidden;
+  }
+
+  .mm-svc-body {
+    padding: 1.25rem 1.5rem 0;
+  }
+
+  /* Column headers — orange, uppercase, 11–12px, semibold, wide tracking.
+     The bottom rule gives every column the same header block, so all five
+     first links share one baseline. */
+  .mm-svc-head {
+    display: flex;
+    align-items: flex-start;
+    min-height: 2.25rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 11px;
+    line-height: 1.45;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #ea580c;
+  }
+
+  /* Grid layout for the Services menu.
+     Row 1 = the five column headers, Row 2 = the five column bodies.
+     Because the headers are grid items in ONE row, they share a single row
+     height: a heading that wraps to two lines can never push its column's
+     first link below the other four. */
+  .mm-svc-grid {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    column-gap: 1.5rem;
+    row-gap: 0.75rem;
+  }
+
+  /* Column body: left padding + a hairline divider between columns.
+     The first column has no divider (it sits at the panel's left edge). */
+  .mm-svc-col {
+    padding-left: 1.25rem;
+    border-left: 1px solid #f1f5f9;
+  }
+  .mm-svc-col:first-of-type {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  /* The header row keeps the same column gutter as its body column so the
+     heading stays optically aligned with the links below it. */
+  .mm-svc-grid > .mm-svc-head {
+    padding-left: 1.25rem;
+  }
+  .mm-svc-grid > .mm-svc-head:first-of-type {
+    padding-left: 0;
+  }
+  /* Tighter vertical rhythm so the 10-item 5th column does not stretch
+     the whole panel. */
+  .mm-svc-list {
+    gap: 0.125rem;
+  }
+  .mm-svc-list > li {
+    margin: 0;
+  }
+
+  /* Regular links — neutral dark text, orange on hover. */
+  .mm-svc-item {
+    color: #334155;
+    font-weight: 400;
+    padding: 0.3125rem 0.5rem;
+    border-radius: 0.375rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .mm-svc-item:hover,
+  .mm-svc-item:focus-visible {
+    color: #ea580c;
+    background-color: #fff7ed;
+    opacity: 1;
+  }
+
+  /* Branch hubs — quiet pill/card with dark bold text. */
+  .mm-svc-hub {
+    display: inline-block;
+    color: #0f172a;
+    font-weight: 500;
+    padding: 0.3125rem 0.625rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.375rem;
+    background-color: #f8fafc;
+    box-shadow: inset 0 0 0 1px #f1f5f9;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .mm-svc-hub:hover,
+  .mm-svc-hub:focus-visible {
+    color: #ea580c;
+    background-color: #fff7ed;
+    box-shadow: inset 0 0 0 1px #fed7aa;
+    opacity: 1;
+  }
+
+  /* Bottom bar — distinct footer strip spanning the full panel width.
+     The negative inline margins let it bleed to the panel edges (the panel
+     has overflow:hidden + rounded corners, so the strip's bottom corners
+     are clipped to the panel radius). */
+  .mm-svc-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.25rem -1.5rem 0;
+    padding: 0.75rem 1.5rem;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+  }
+  .mm-svc-foot-text {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #64748b;
+  }
+  .mm-svc-cta {
+    color: #ea580c;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .mm-svc-cta:hover,
+  .mm-svc-cta:focus-visible {
+    color: #c2410c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* The generic mega-menu hover rule (color: var(--theme-primary)) must not
+     override the Services item colours above. */
+  .mm-svc-panel .header-dropdown-multi:hover {
+    color: inherit;
+  }
+  .mm-svc-panel .mm-svc-item:hover {
+    color: #ea580c;
+  }
+  .mm-svc-panel .mm-svc-hub:hover {
+    color: #ea580c;
+  }
+
+  /* Keyboard focus ring for the Services menu. */
+  .mm-svc-panel .mm-svc-item:focus-visible,
+  .mm-svc-panel .mm-svc-hub:focus-visible,
+  .mm-svc-panel .mm-svc-cta:focus-visible {
+    outline: 2px solid #ea580c;
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  /* Dark-theme guard. The slate ramp above assumes a light panel surface
+     (the active theme `pure-bw-orange` uses --theme-surface #F5F5F5).
+     On the three deep themes the same neutral ramp would fail contrast, so
+     the menu re-maps to the light-on-dark equivalents. */
+  :global([data-theme='aerospace-precision']) .mm-svc-item,
+  :global([data-theme='cold-titanium-steel']) .mm-svc-item,
+  :global([data-theme='aerospace-gold']) .mm-svc-item {
+    color: #cbd5e1;
+  }
+  :global([data-theme='aerospace-precision']) .mm-svc-hub,
+  :global([data-theme='cold-titanium-steel']) .mm-svc-hub,
+  :global([data-theme='aerospace-gold']) .mm-svc-hub {
+    color: #f1f5f9;
+    background-color: rgba(148, 163, 184, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.22);
+  }
+  :global([data-theme='aerospace-precision']) .mm-svc-head,
+  :global([data-theme='cold-titanium-steel']) .mm-svc-head,
+  :global([data-theme='aerospace-gold']) .mm-svc-head {
+    color: var(--theme-primary);
+    border-bottom-color: rgba(148, 163, 184, 0.2);
+  }
+  :global([data-theme='aerospace-precision']) .mm-svc-col,
+  :global([data-theme='cold-titanium-steel']) .mm-svc-col,
+  :global([data-theme='aerospace-gold']) .mm-svc-col {
+    border-left-color: rgba(148, 163, 184, 0.18);
+  }
+  :global([data-theme='aerospace-precision']) .mm-svc-foot,
+  :global([data-theme='cold-titanium-steel']) .mm-svc-foot,
+  :global([data-theme='aerospace-gold']) .mm-svc-foot {
+    background-color: rgba(15, 23, 42, 0.45);
+    border-top-color: rgba(148, 163, 184, 0.2);
+  }
+  :global([data-theme='aerospace-precision']) .mm-svc-foot-text,
+  :global([data-theme='cold-titanium-steel']) .mm-svc-foot-text,
+  :global([data-theme='aerospace-gold']) .mm-svc-foot-text {
+    color: #94a3b8;
   }
 </style>
