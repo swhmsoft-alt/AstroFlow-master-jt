@@ -405,10 +405,10 @@ export default function TitaniumGradeFinder() {
               <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] rounded-md font-medium"
                 style={{
                   backgroundColor: grade.strength === 'very-high' ? 'color-mix(in srgb, #ef4444 15%, transparent)' :
-                    grade.strength === 'high' ? 'color-mix(in srgb, #f97316 15%, transparent)' :
+                    grade.strength === 'high' ? 'color-mix(in srgb, #0369A1 15%, transparent)' :
                     'color-mix(in srgb, #22c55e 15%, transparent)',
                   color: grade.strength === 'very-high' ? '#ef4444' :
-                    grade.strength === 'high' ? '#f97316' : '#22c55e',
+                    grade.strength === 'high' ? '#0369A1' : '#22c55e',
                 }}
               >
                 <Gauge className="w-2.5 h-2.5" />

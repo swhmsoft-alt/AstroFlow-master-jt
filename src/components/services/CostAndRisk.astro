@@ -93,7 +93,7 @@ const comparison = {
     <ol class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
       {files.map((i) => (
         <li class="rounded-lg p-4 flex items-start" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
-          <span class="w-7 h-7 rounded-full flex items-center justify-center mr-3 shrink-0 text-xs font-bold" style="background-color: var(--theme-primary); color: #ffffff;">{i + 1}</span>
+          <span class="w-7 h-7 rounded-full flex items-center justify-center mr-3 shrink-0 text-xs font-bold" style="background-color: var(--primary-strong); color: #FFFFFF;">{i + 1}</span>
           <div>
             <h4 class="text-sm font-bold mb-1" style="color: var(--theme-text);">{t(`services.file.item${i}.title`)}</h4>
             <p class="text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">{t(`services.file.item${i}.desc`)}</p>
@@ -172,7 +172,7 @@ const comparison = {
 
     {/* ── Dual CTA ── */}
     <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-      <a href="/rfq/" rel="noopener" class="inline-flex items-center px-7 py-3.5 text-base font-semibold rounded-lg shadow-md transition-all" style="background-color: var(--theme-primary); color: #ffffff;">
+      <a href="/rfq/" rel="noopener" class="inline-flex items-center px-7 py-3.5 text-base font-semibold rounded-lg shadow-md transition-all" style="background-color: var(--primary-strong); color: #FFFFFF;">
         {t('services.rfq.cta_primary')}
         <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
       </a>

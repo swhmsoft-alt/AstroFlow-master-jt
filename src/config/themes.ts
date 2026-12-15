@@ -32,7 +32,7 @@ export const THEMES: readonly ThemeMeta[] = [
   { id: 'cold-titanium-steel',  order: 3, label: '冷钛工业灰',                            description: '深石墨蓝 #1B2533 + 钛白 #E8ECEF，中性稳重',                  enabled: false },
   { id: 'aerospace-gold',       order: 4, label: '航空深空 + 香槟金',                      description: '午夜蓝 #0A1929 + 云白 #F5F7FA + 香槟金 #C9A961',              enabled: false },
   { id: 'warm-modern-beige',    order: 5, label: '温暖现代米白',                          description: '深咖 #2B2520 + 米杏 #F5F0E8 + 古铜 #B87333',                 enabled: false },
-  { id: 'pure-bw-orange',       order: 6, label: '纯极简黑白 + 橙',                        description: '纯 #000 / 纯 #FFF + 品牌橙 #FF5A00',                          enabled: true },
+  { id: 'pure-bw-orange',       order: 6, label: '冷白工程底 + 深海工业蓝',                  description: '冷白 #FFFFFF / 冷灰 #F8FAFC + 精密蓝 #0369A1 + 深海蓝 #0F2942', enabled: true },
 ] as const;
 
 // ── Build-time validation ────────────────────────────────────

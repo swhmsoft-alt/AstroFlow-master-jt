@@ -25,7 +25,7 @@ const siteName = SITE.title;
 const siteDescription = SITE.description;
 ---
 
-<footer style="background-color: var(--theme-bg); border-top: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+<footer style="background-color: #0F2942; border-top: 1px solid #1E3A5F;">
   <div class="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
     <div class="grid grid-cols-1 gap-12 lg:grid-cols-5">
       <!-- Company Info -->
@@ -44,8 +44,8 @@ const siteDescription = SITE.description;
           ) : (
             <!-- Fallback: Icon + Text Logo -->
             <>
-              <div class="flex items-center justify-center w-12 h-12 rounded-lg" style="background-color: var(--theme-primary);">
-                <svg class="w-7 h-7" style="color: var(--theme-text);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div class="flex items-center justify-center w-12 h-12 rounded-lg" style="background-color: var(--primary-strong);">
+                <svg class="w-7 h-7" style="color: #FFFFFF;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
               </div>
@@ -307,7 +307,7 @@ const siteDescription = SITE.description;
           <a
             href="/rfq/" target="_blank" rel="noopener noreferrer"
             class="cta-glow-strong inline-flex items-center px-6 py-3 text-sm font-semibold rounded-lg shadow-lg transition-all"
-            style="background-color: var(--theme-primary); color: var(--theme-text);"
+            style="background-color: var(--primary-strong); color: #FFFFFF;"
           >
             {t('footer.getStartedBtn')}
           </a>
@@ -342,7 +342,7 @@ const siteDescription = SITE.description;
     </div>
 
     <!-- Bottom Bar -->
-    <div class="mt-16 pt-8" style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+    <div class="mt-16 pt-8" style="border-top: 1px solid #1E3A5F;">
       <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
         <p class="text-sm" style="color: var(--text-muted);">
           &copy; {new Date().getFullYear()} Boze Titanium Manufacturing Center. Operated by Baoji Boze Metal Products Co., Ltd. All Rights Reserved.
@@ -369,6 +369,19 @@ const siteDescription = SITE.description;
   </div>
 
 <style>
+  /* 2026-12-15 — Footer on deep industrial blue #0F2942.
+     Local token overrides only (no HTML/link/copy change) so the footer
+     inherits the dark-surface palette while the rest of the site stays
+     on the cold-white / cobalt palette.
+     Contrast: #F8FAFC on #0F2942 ≈ 15.4:1 · #CBD5E1 on #0F2942 ≈ 11.1:1 */
+  footer {
+    --theme-text: #F8FAFC;
+    --text-muted: #CBD5E1;
+    --text-muted-on-surface: #CBD5E1;
+    --theme-surface: #16304A;
+    --theme-nav-invert: 1;
+  }
+
   /* T1-P0 (2026-10-16): Replaced inline onmouseover/onmouseout with scoped :hover. */
   .footer-link {
     transition: color 0.2s, opacity 0.2s;
@@ -381,8 +394,8 @@ const siteDescription = SITE.description;
     transition: background-color 0.2s, color 0.2s, opacity 0.2s;
   }
   .footer-social:hover {
-    background-color: var(--theme-primary);
-    color: var(--theme-text);
+    background-color: var(--primary-strong);
+    color: #FFFFFF;
     opacity: 1;
   }
   /* Get Started CTA (50% glow variant). */

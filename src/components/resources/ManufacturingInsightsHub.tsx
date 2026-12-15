@@ -77,7 +77,7 @@ const ACCENT_MAP: Readonly<Record<DashboardAccent, string>> = {
   finish: '#f472b6', // pink — surface finish
   hpc: '#34d399', // emerald — high-pressure coolant
   mtr: '#fbbf24', // amber — MTR
-  weld: '#fb923c', // orange — welding/PED
+  weld: '#60A5FA', // orange — welding/PED
   anodize: '#60a5fa', // blue — anodizing
 };
 

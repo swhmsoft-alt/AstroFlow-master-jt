@@ -942,7 +942,7 @@ export const SECTOR_ACCENT: Readonly<
   aerospace: { border: 'rgba(148,163,184,0.35)', bg: 'rgba(148,163,184,0.08)', text: '#cbd5e1' },
   medical: { border: 'rgba(16,185,129,0.35)', bg: 'rgba(16,185,129,0.08)', text: '#6ee7b7' },
   marine: { border: 'rgba(14,165,233,0.35)', bg: 'rgba(14,165,233,0.08)', text: '#7dd3fc' },
-  motorsport: { border: 'rgba(249,115,22,0.35)', bg: 'rgba(249,115,22,0.08)', text: '#fdba74' },
+  motorsport: { border: 'rgba(2,132,199,0.35)', bg: 'rgba(2,132,199,0.08)', text: '#93C5FD' },
   subsea: { border: 'rgba(99,102,241,0.35)', bg: 'rgba(99,102,241,0.08)', text: '#a5b4fc' },
   edc: { border: 'rgba(168,85,247,0.35)', bg: 'rgba(168,85,247,0.08)', text: '#d8b4fe' },
 };

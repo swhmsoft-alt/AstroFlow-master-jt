@@ -81,7 +81,7 @@ const certs: CertChip[] = [
               class="cert-marquee__chip group block"
               aria-label={t('home.certMarquee.aria.viewCert').replace('{title}', c.title)}
             >
-              <span class="cert-marquee__photo bg-[#ffe1b8] p-1.5 inline-block shrink-0">
+              <span class="cert-marquee__photo bg-[#E0F2FE] p-1.5 inline-block shrink-0">
                 <img
                   src={c.src}
                   alt={c.alt}
@@ -93,7 +93,7 @@ const certs: CertChip[] = [
                 />
               </span>
               <span class="cert-marquee__text flex flex-col justify-center min-w-0">
-                <span class="cert-marquee__num text-[12px] font-semibold leading-none" style="color: #f39800;">{c.num}</span>
+                <span class="cert-marquee__num text-[12px] font-semibold leading-none" style="color: #0369A1;">{c.num}</span>
                 <span class="cert-marquee__title mt-1 text-[14px] font-bold leading-[1.25] line-clamp-2" style="color: var(--theme-text);">{c.title}</span>
               </span>
             </a>
@@ -104,11 +104,11 @@ const certs: CertChip[] = [
         {certs.map((c) => (
           <li class="cert-marquee__item shrink-0">
             <span class="cert-marquee__chip block" aria-hidden="true">
-              <span class="cert-marquee__photo bg-[#ffe1b8] p-1.5 inline-block shrink-0">
+              <span class="cert-marquee__photo bg-[#E0F2FE] p-1.5 inline-block shrink-0">
                 <img src={c.src} alt="" width={c.width} height={c.height} loading="lazy" decoding="async" class="block h-[78px] w-auto" />
               </span>
               <span class="cert-marquee__text flex flex-col justify-center min-w-0">
-                <span class="cert-marquee__num text-[12px] font-semibold leading-none" style="color: #f39800;">{c.num}</span>
+                <span class="cert-marquee__num text-[12px] font-semibold leading-none" style="color: #0369A1;">{c.num}</span>
                 <span class="cert-marquee__title mt-1 text-[14px] font-bold leading-[1.25] line-clamp-2" style="color: var(--theme-text);">{c.title}</span>
               </span>
             </span>
@@ -174,7 +174,7 @@ const certs: CertChip[] = [
   a.cert-marquee__chip:focus-visible {
     transform: translateY(-2px);
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
-    border-color: #f39800;
+    border-color: #0369A1;
     outline: none;
   }
 

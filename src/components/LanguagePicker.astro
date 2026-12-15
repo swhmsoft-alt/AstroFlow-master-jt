@@ -31,12 +31,12 @@ const canonicalPath = removeLangPrefix(Astro.url.pathname);
             w-8 h-8 rounded-md text-xs font-semibold
             transition-all duration-200
             ${isActive
-              ? 'bg-theme-primary text-theme-text shadow-sm'
+              ? 'bg-[var(--primary-strong)] text-white shadow-sm'
               : 'text-theme-text opacity-50 hover:opacity-100 hover:bg-theme-surface'
             }
           `}
           style={isActive
-            ? 'background-color: var(--theme-primary); color: var(--theme-text);'
+            ? 'background-color: var(--primary-strong); color: #FFFFFF;'
             : 'color: var(--theme-text);'
           }
           onmouseover={!isActive ? "this.style.backgroundColor='var(--theme-surface)'; this.style.opacity='1'" : undefined}

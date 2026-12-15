@@ -139,7 +139,7 @@ const cards: CertCard[] = [
               <!-- Left column: number+title (top) + icon (bottom) -->
               <div class="flex flex-col justify-between min-w-0">
                 <div>
-                  <p class="cert-card__num text-[#f39800] text-[18px] font-semibold leading-none">
+                  <p class="cert-card__num text-[#0369A1] text-[18px] font-semibold leading-none">
                     {card.num}
                   </p>
                   <h3 class="cert-card__title mt-2 text-[#1a1a1a] text-[19px] md:text-[21px] lg:text-[23px] leading-[1.2] font-bold">
@@ -152,7 +152,7 @@ const cards: CertCard[] = [
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 39.469 60"
                   aria-hidden="true"
-                  class="cert-card__icon h-9 md:h-10 w-auto text-[#f39800] mt-3 self-start"
+                  class="cert-card__icon h-9 md:h-10 w-auto text-[#0369A1] mt-3 self-start"
                 >
                   <path
                     fill="currentColor"
@@ -169,7 +169,7 @@ const cards: CertCard[] = [
                 href={card.href}
                 target="_blank"
                 rel="noopener"
-                class="cert-card__photo self-center justify-self-end inline-flex bg-[#ffe1b8] p-2 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
+                class="cert-card__photo self-center justify-self-end inline-flex bg-[#E0F2FE] p-2 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
                 aria-label={`Open full-size ${card.title} image in a new tab`}
               >
                 <img
@@ -202,7 +202,7 @@ const cards: CertCard[] = [
   }
 
   .cert-card__hover {
-    background-image: linear-gradient(135deg, #f7a400 0%, #ef8f00 100%);
+    background-image: linear-gradient(135deg, #0369A1 0%, #075985 100%);
   }
 
   .cert-card[data-cert-card]:hover .cert-card__hover,

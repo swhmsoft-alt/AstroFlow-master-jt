@@ -203,18 +203,27 @@
 
 /* Theme 6: pure-bw-orange — NEW (light side, pure minimal) */
 [data-theme="pure-bw-orange"] {
+  /* 2026-12-15 palette revision — 冷白工程底 + 深海工业蓝 / 精密钴蓝.
+  Legacy brand orange (#FF5A00 / #FF7A33 / #C73E00) retired in favour of:
+  --theme-primary  #0369A1  精密钴蓝 (labels, icons, links, highlights)
+  --theme-accent   #0369A1  同上 (accent mirrors primary)
+  --primary-strong #075985  hover / pressed state of primary
+  Contrast notes (WCAG AA, vs #FFFFFF):
+  --theme-text  #0F172A ≈ 17.4:1
+  --text-muted  #334155 ≈ 10.4:1
+  --theme-primary #0369A1 ≈ 5.9:1 (safe for normal-size text).
+  The lighter #0284C7 (≈4.1:1) is NOT used for text or fills. */
   --theme-bg: #FFFFFF;
-  --theme-surface: #F5F5F5;
-  --theme-text: #0A0A0A;
-  --theme-primary: #FF5A00;
-  --theme-accent: #FF7A33;
-  --theme-nav-text: #0A0A0A;
+  --theme-surface: #F8FAFC;
+  --theme-text: #0F172A;
+  --theme-primary: #0369A1;
+  --theme-accent: #0369A1;
+  --theme-nav-text: #0F172A;
   --theme-nav-invert: 0;
-  /* --text-muted pre-tuned: ~5.7:1 on white (≥4.5:1 AA pass) */
-  --text-muted:    #525252;  /* neutral-600 */
-  --text-muted-on-surface: #525252;  /* same on #F5F5F5 (~5.4:1) */
-  /* --primary-strong: --theme-primary #FF5A00 only 3.4:1 on white (FAIL).
-     Darker orange #C73E00 → 5.4:1 (AA pass). */
-  --primary-strong: #C73E00;
+  /* --text-muted pre-tuned: ~10.4:1 on white (≥4.5:1 AA pass) */
+  --text-muted:    #334155;  /* slate-700 */
+  --text-muted-on-surface: #334155;  /* same on #F8FAFC (~10.2:1) */
+  /* --primary-strong: darker cobalt #075985 → 7.6:1 on white (AA pass). */
+  --primary-strong: #075985;
   --primary-on-primary: #FFFFFF;
 }

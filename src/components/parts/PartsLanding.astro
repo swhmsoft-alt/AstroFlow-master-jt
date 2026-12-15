@@ -216,7 +216,7 @@ const processSteps = [
           </div>
 
           <div class="mt-8">
-            <a href="/rfq/" class="process-cta group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-bold" style="background: var(--theme-primary); color: var(--theme-text);">
+            <a href="/rfq/" class="process-cta group inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3.5 text-sm font-bold" style="background: var(--primary-strong); color: #FFFFFF;">
               Send Your Drawing for Review
               <svg class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </a>
@@ -251,8 +251,8 @@ const processSteps = [
       transition: background-color 180ms ease, color 180ms ease;
     }
     .process-step[data-active='true'] .process-step__num {
-      background: var(--theme-primary);
-      color: var(--theme-text);
+      background: var(--primary-strong);
+      color: #FFFFFF;
     }
     .process-step__cue {
       color: color-mix(in srgb, var(--theme-text) 28%, transparent);
@@ -442,7 +442,7 @@ const processSteps = [
                 </div>
               ))}
             </dl>
-            <a href="/rfq/" class="mt-6 inline-flex w-full items-center justify-center px-6 py-3 text-sm font-bold rounded-lg" style="background: var(--theme-primary); color: var(--theme-text);">
+            <a href="/rfq/" class="mt-6 inline-flex w-full items-center justify-center px-6 py-3 text-sm font-bold rounded-lg" style="background: var(--primary-strong); color: #FFFFFF;">
               Submit Drawing for DFM Review
             </a>
           </div>
@@ -678,7 +678,7 @@ const processSteps = [
               {i < rfqSteps.length - 1 && (
                 <div class="hidden md:block absolute top-6 left-1/2 w-full h-0.5" style="background: color-mix(in srgb, var(--theme-primary) 25%, transparent);"></div>
               )}
-              <div class="relative w-12 h-12 rounded-full flex items-center justify-center mb-3 z-10" style="background: var(--theme-primary); color: var(--theme-bg);">
+              <div class="relative w-12 h-12 rounded-full flex items-center justify-center mb-3 z-10" style="background: var(--primary-strong); color: #FFFFFF;">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={step.icon} /></svg>
               </div>
               <div class="text-sm font-bold" style="color: var(--theme-text);">{step.num}. {step.label}</div>
@@ -689,7 +689,7 @@ const processSteps = [
 
       <a href="/rfq/" target="_blank" rel="noopener noreferrer"
         class="mt-10 inline-flex items-center px-8 py-4 text-sm font-bold rounded-xl transition-all hover:scale-105"
-        style="background: var(--theme-primary); color: var(--theme-text);">
+        style="background: var(--primary-strong); color: #FFFFFF;">
         Request Quote
         <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
       </a>
@@ -884,7 +884,7 @@ const processSteps = [
                   <div class="relative rounded-xl border p-5 h-full" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
                     {/* Step number badge */}
                     <div class="flex items-center gap-3 mb-3">
-                      <div class="shrink-0 w-14 h-14 rounded-full flex items-center justify-center font-bold text-lg z-10" style="background: var(--theme-primary); color: var(--theme-bg); border: 3px solid var(--theme-surface);">
+                      <div class="shrink-0 w-14 h-14 rounded-full flex items-center justify-center font-bold text-lg z-10" style="background: var(--primary-strong); color: #FFFFFF; border: 3px solid var(--theme-surface);">
                         {stageNum}
                       </div>
                       <div class="text-sm font-bold leading-tight" style="color: var(--theme-text);">
