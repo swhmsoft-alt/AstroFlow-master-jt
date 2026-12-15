@@ -61,7 +61,7 @@ Multiple bearing seats in the same titanium component should be cut in a single 
 
 For thin‑wall titanium housings with bearing seats, the sequence of operations matters. The wire EDM cuts should be scheduled so that the bearing bores are cut as close to the final manufacturing stage as practical. Cutting bearing seats early in the process sequence risks dimensional change from subsequent machining‑induced stress relief. Cutting them after rough machining but before final finishing operations is a common sequence that balances process stability with surface integrity requirements.
 
-For design engineers and procurement teams specifying bearing seats in titanium components, the [wire EDM machining process page](/titanium‑cnc‑machining‑services/wire‑edm‑machining/) provides an overview of capability and tolerance ranges. For a process review of your titanium bearing component with specific tolerance and surface integrity requirements, [submit your drawing through the engineering RFQ portal](/rfq/).
+For design engineers and procurement teams specifying bearing seats in titanium components, the [wire EDM machining process page](/titanium-cnc-machining-services/wire-edm-machining/) provides an overview of capability and tolerance ranges. For a process review of your titanium bearing component with specific tolerance and surface integrity requirements, [submit your drawing through the engineering RFQ portal](/rfq/).
 
 <!-- VISUAL CONTENT BRIEF (for content planning only — NOT rendered on page)
 

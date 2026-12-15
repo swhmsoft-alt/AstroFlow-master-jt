@@ -13,41 +13,46 @@ interface Props {
 
 const { sku, standards, surfaceFinish, tolerances, ndtMethods, materialSlug } = Astro.props;
 
-const STANDARD_SLUGS: Record<string, string> = {
-  'ASTM B348': 'astm-b348',
-  'ASTM B265': 'astm-b265',
-  'ASTM B381': 'astm-b381',
-  'ASTM B338': 'astm-b338',
-  'ASTM B861': 'astm-b861',
-  'ASTM F67': 'astm-f67',
-  'ASTM F136': 'astm-f136',
-  'ASTM F86': 'astm-f86',
-  'ISO 5832-3': 'iso-5832-3',
-  'ISO 5832-11': 'iso-5832-11',
-  'ISO 2768-m': 'iso-2768',
-  'ISO 9001:2015': 'iso-9001',
-  'ISO 9001': 'iso-9001',
-  'AS9100D': 'as9100d',
-  'ASME': 'asme-bpvc',
-  'MIL-STD-810H': 'mil-std-810h',
-  'ASTM B117': 'astm-b117',
-  'NACE MR0175': 'nace-mr0175',
-  'NORSOK M-001': 'norsok-m-001',
-  'API 6A': 'api-6a',
-  'DIN 13-1': 'din-13-1',
-  'ISO 965-2': 'iso-965-2',
-  'EN 10204 3.1': 'en-10204-3-1',
-  'REACH': 'reach',
-  'RoHS 3': 'rohs-3',
-  'IATF 16949': 'iatf-16949',
+// ── Standards that have a dedicated material page ──────────────────────
+// Canonical page lives under /materials/<slug>/ (verified in dist/sitemap).
+const STANDARD_MATERIAL_LINKS: Record<string, string> = {
+  'ASTM B348': '/materials/astm-b348/',
+  'ASTM B265': '/materials/astm-b265/',
+  'ASTM B381': '/materials/astm-b381/',
+  'ASTM B338': '/materials/astm-b338/',
+  'ASTM B861': '/materials/astm-b861/',
+  'ASTM F67': '/materials/astm-f67/',
+  'ASTM F136': '/materials/astm-f136/',
+  'ASTM F86': '/materials/astm-f86/',
+  'ASTM F2924': '/materials/astm-f2924/',
+  'ASTM F3001': '/materials/astm-f3001/',
+  'ISO 5832-3': '/materials/iso-5832-3/',
+  'ISO 5832-11': '/materials/iso-5832-11/',
+  'MIL-T-9047': '/materials/mil-t-9047/',
 };
 
-function resolveLink(slug: string): string {
-  const key = Object.keys(STANDARD_SLUGS).find(k => slug.includes(k));
-  // F4 — `/materials/astm-b348/` is the canonical page; the old `/standards/`
-  // prefix is a dead link (404). See src/config/route-availability.ts and
-  // 301 redirect in astro.config.mjs `/standards/:slug/` → `/materials/:slug/`.
-  return key ? `/materials/${STANDARD_SLUGS[key]}/` : '#';
+// ── Standards WITHOUT a dedicated page → nearest EXISTING page ─────────
+// No fabricated `/materials/<slug>/` targets: every URL below exists in
+// dist/sitemap-*.xml and the page content actually covers that standard.
+const STANDARD_TOPIC_LINKS: Record<string, string> = {
+  'ISO 2768-m': '/standard-parts/machined-components/', // tolerance classes
+  'ISO 9001:2015': '/capabilities/certifications/',     // certified QMS
+  'ISO 9001': '/capabilities/certifications/',
+  'AS9100D': '/capabilities/certifications/',           // aerospace QMS
+  'IATF 16949': '/capabilities/certifications/',        // automotive QMS
+  'EN 10204 3.1': '/capabilities/traceability/',        // mill certs
+  'REACH': '/capabilities/compliance/',                  // material compliance
+  'RoHS 3': '/capabilities/compliance/',
+  'MIL-STD-810H': '/capabilities/inspection/',          // environmental test
+  'ASTM B117': '/capabilities/inspection/',             // salt-spray test
+};
+
+// Standards with no verifiable page target are rendered as plain text
+// (no anchor) rather than a dead link — see resolveLink().
+function resolveLink(slug: string): string | null {
+  const all = { ...STANDARD_MATERIAL_LINKS, ...STANDARD_TOPIC_LINKS };
+  const key = Object.keys(all).find(k => slug.includes(k));
+  return key ? all[key] : null;
 }
 ---
 
@@ -68,9 +73,14 @@ function resolveLink(slug: string): string {
         <tr class="border-b" style="border-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
           <td class="py-3 px-4" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">Standards &amp; Specifications</td>
           <td class="py-3 px-4" style="color: var(--theme-text);">
-            {standards.length > 0 ? standards.map((s: string) => (
-              <a href={resolveLink(s)} class="inline-block mr-2 mb-1 px-2 py-0.5 text-xs rounded" style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent); color: var(--theme-primary);">{s}</a>
-            )) : <span class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">—</span>}
+            {standards.length > 0 ? standards.map((s: string) => {
+              const href = resolveLink(s);
+              const chip = 'inline-block mr-2 mb-1 px-2 py-0.5 text-xs rounded';
+              const chipStyle = 'background: color-mix(in srgb, var(--theme-primary) 8%, transparent); color: var(--theme-primary);';
+              return href
+                ? <a href={href} class={chip} style={chipStyle}>{s}</a>
+                : <span class={chip} style={chipStyle}>{s}</span>;
+            }) : <span class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">—</span>}
           </td>
         </tr>
         {surfaceFinish && (

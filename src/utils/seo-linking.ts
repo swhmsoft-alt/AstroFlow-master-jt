@@ -180,11 +180,14 @@ export function findSpecValue(
 }
 
 /**
- * 构造本地化联系页路径
+ * 构造本地化询盘页路径
+ *
+ * 本项目**没有** `/contact/` 路由（见 src/config/site.ts 说明），
+ * 买家转化入口统一为 `/rfq/`（询盘表单）。
  *
  * @param lang - 当前语言
- * @returns 本地化 /contact/ 路径
+ * @returns 本地化 /rfq/ 路径
  */
 export function getContactPath(lang: Lang): string {
-  return localizePath('/contact/', lang);
+  return localizePath('/rfq/', lang);
 }

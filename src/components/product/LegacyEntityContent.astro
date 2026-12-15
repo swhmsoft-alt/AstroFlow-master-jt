@@ -10,6 +10,9 @@ export interface Props {
 
 const { data, system, material, allCaps, faqData, materialSlug } = Astro.props;
 const sysSlug = system?.data?.slug || system?.slug || system?.id?.replace(/\.(json|md)$/, '') || '';
+// materialSlug is empty when the material has no dedicated page — link to the
+// /materials/ hub instead of building a non-existent URL (dead-link audit 2026-12).
+const materialHref = materialSlug ? `/materials/${materialSlug}/` : '/materials/';
 ---
 
 <section class="py-10 lg:py-12" style="background: var(--theme-surface);">
@@ -30,7 +33,7 @@ const sysSlug = system?.data?.slug || system?.slug || system?.id?.replace(/\.(js
       {data.material && (
         <div class="flex items-center gap-2 px-4 py-2 rounded-lg border" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
           <span style="color: color-mix(in srgb, var(--theme-text) 40%, transparent);">Material</span>
-          <a href={`/materials/${materialSlug}/`} class="font-semibold" style="color: var(--theme-primary);">{data.material.replace(/\(.*\)/, '').trim()}</a>
+          <a href={materialHref} class="font-semibold" style="color: var(--theme-primary);">{data.material.replace(/\(.*\)/, '').trim()}</a>
         </div>
       )}
       {data.industry && (
@@ -58,7 +61,7 @@ const sysSlug = system?.data?.slug || system?.slug || system?.id?.replace(/\.(js
           {data.alloyReason}
         </p>
         {material && (
-          <a href={`/materials/${materialSlug}/`} class="inline-block mt-2 text-sm font-semibold" style="color: var(--theme-primary);">
+          <a href={materialHref} class="inline-block mt-2 text-sm font-semibold" style="color: var(--theme-primary);">
             Full {data.material.replace(/\(.*\)/, '').trim()} specifications &rarr;
           </a>
         )}

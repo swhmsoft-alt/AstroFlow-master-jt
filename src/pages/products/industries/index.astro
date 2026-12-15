@@ -15,7 +15,9 @@ for (const sys of allSystems) {
   sysCount[ind] = (sysCount[ind] || 0) + (sys.data.productEntities?.length || 0);
 }
 
-const industrySlug = (title: string) => title.toLowerCase().replace(/ & /g, '-').replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+// Industry slug — must match industries/[...slug].astro getStaticPaths
+const industrySlug = (entry: any) =>
+  entry.data?.slug || entry.slug || entry.id?.replace('.json', '') || '';
 const total = industries.length;
 const totalSystems = allSystems.length;
 
@@ -69,7 +71,7 @@ const sorted = [...industries].sort((a, b) =>
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {sorted.map((entry) => {
           const d = entry.data;
-          const slug = industrySlug(d.title);
+          const slug = industrySlug(entry);
           const sysCountThis = allSystems.filter(s => s.data.industry === d.title).length;
           const prodCountThis = sysCount[d.title] || 0;
           return (

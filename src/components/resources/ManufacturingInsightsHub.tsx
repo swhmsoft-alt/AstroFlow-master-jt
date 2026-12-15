@@ -834,7 +834,7 @@ function InsightEvidenceModal(props: {
               style={{ backgroundColor: COLOR_ACCENT, color: 'white' }}>
               {strings.modalRequestCtaLabel} →
             </a>
-            <a href="/contact/"
+            <a href="/rfq/"
               className="inline-flex items-center gap-2 rounded-md px-4 py-2 text-xs font-semibold"
               style={{ color: COLOR_ACCENT, border: `1px solid ${COLOR_ACCENT_25}` }}>
               Talk to an engineer

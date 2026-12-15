@@ -2,6 +2,26 @@
 
 # Progress & TODO
 
+## 2026-12-15 — LEGACY-FIX-BATCH2（B7 + B8 收尾 · 死链 146 → 0） (system: three-path)
+
+**Task**: 承接 `memory-bank/plan-legacy-fix.md` 批次 1 + 批次 2，收掉剩余 12 条死链（B7 / B8），并跑完 5 项门禁。
+
+**Implemented**
+- B7-1 `FeaturedInsights.astro`：3 张卡片改指 3 篇真实 blog；去 `pages` 徽标；CTA → `blog.readMore`。
+- B7-2 `EngineeringDownloads.astro`：5 行 → `/resources/downloads/`；CTA → 新键 `resources.engineeringdownloads.requestAccess`（12 语言）。
+- B8-1 新建 EN 材料页 `/materials/grade-7/`、`/materials/grade-12/`（数据取 `GRADE_DATA`，零编造）。
+- B8-2 grade-8 → `/materials/ams-4943/`（无数据源 → 不建页）。
+- B8-3 `astro.config.mjs`：`/standards/iso-2768/` → `/blog/gdt-titanium-cnc-parts/`；`/documentation/` → `/resources/`。
+- B8-4 `product-entities`：`MATERIAL_SLUG_MAP` + `MATERIAL_PAGE_SLUGS` 白名单（`GRADE_DATA ∪ STANDARD_DATA`），无页牌号回退 `/materials/`；`LegacyEntityContent.astro` 改 `materialHref`（`/materials//` = 0）。
+- B8-5 `/documentation/`（EN 301）+ 11 个本地化 stub 301 → `/xx/resources/`，原「English only」薄页删除。
+
+**Verification**
+- `npm run build` exit 0（2483 HTML）；`check-undefined-slugs` 0；`check-keyword-map` 0 broken；`check-system-belonging --ci` exit 0；**`check-dead-links --ci` exit 0（DEAD 0）**。
+- dist 实测：`/documentation/` → `/resources/`、`/de/documentation/` → `/de/resources/`；`/materials/grade-7|12/` 存在；全站 `/materials//` 计数 0。
+
+**Status**: 全部门禁通过。**未 commit、未 push、未部署**（commit + push 待授权）。
+
+---
 ## 2026-12-10 — F3-DUPLICATE-ID-EVALUATION (system: three-path)
 
 **Task**: 单独评估 F3（约 230 页重复 `@id` 及其派生的 232 条 page-level 悬空引用）。**只读评估，未改任何业务代码**。

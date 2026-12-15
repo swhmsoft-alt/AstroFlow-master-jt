@@ -164,7 +164,13 @@ export default defineConfig({
   '/standards/astm-f86/':      '/materials/astm-f86/',
   '/standards/iso-5832-3/':    '/materials/iso-5832-3/',
   '/standards/iso-5832-11/':   '/materials/iso-5832-11/',
-  '/standards/iso-2768/':      '/materials/iso-2768/',
+  // ISO 2768 has no `/materials/` page — point the legacy inbound path at the
+  // GD&T guide that covers general tolerances for titanium machined parts.
+  '/standards/iso-2768/':      '/blog/gdt-titanium-cnc-parts/',
+
+  // `/documentation/` — the EN page was removed in abac42f7 (Astro template
+  // boilerplate). Keep the URL alive as a 301 to the real Resources hub.
+  '/documentation/':           '/resources/',
   '/standards/astm-f2924/':    '/materials/astm-f2924/',
   '/standards/astm-f3001/':    '/materials/astm-f3001/',
   '/standards/ams-4911/':      '/materials/ams-4911/',

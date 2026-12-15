@@ -326,7 +326,7 @@ export const HUB_STRINGS_EN: ManufacturingHubStrings = {
   emptyDescription:
     'Reset the filters to see all six shop-floor capabilities, or contact engineering for a tailored feasibility review.',
   emptyCtaLabel: 'Talk to an applications engineer',
-  emptyCtaHref: '/contact/',
+  emptyCtaHref: '/rfq/',
 
   // CTA strip
   bottomCtaTitle: 'Send your STEP / IGES file for a workshop feasibility review',

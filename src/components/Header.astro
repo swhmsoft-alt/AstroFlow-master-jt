@@ -162,6 +162,21 @@ const childNavKeyByHref: Record<string, string> = {
   '/parts/titanium-uav-components': 'nav.parts.titaniumUavComponents',
   '/parts/titanium-motorsport-parts': 'nav.parts.titaniumMotorsportParts',
   '/parts/titanium-medical-components': 'nav.parts.titaniumMedicalComponents',
+  // 2026-12-14 — B1: children that had NO key at all (legacy 1 §3.1.3).
+  //
+  // Only the routes that are actually rendered in more than one locale need a
+  // key. The three grade-machining pages and the three capability sub-hubs
+  // (/capabilities/compliance|lead-time|logistics/) are EN-only routes
+  // (EN_ONLY_PREFIXES in src/config/route-availability.mjs): filterNavByLang()
+  // drops them from every non-English nav, and in English their raw name IS
+  // the correct label. Adding keys for them would only add untranslated noise
+  // to 11 locale files.
+  //
+  // '/materials/ti-6211/' and '/tools/' are translated routes → real keys.
+  '/materials/ti-6211': 'nav.materials.ti6211',
+  // Resources — About and Engineering Tools
+  '/about': 'nav.about',
+  '/tools': 'nav.resources.tools',
 };
 
 // Map (parent href → heading text → translation key) for dropdown column headings
@@ -181,6 +196,12 @@ const navHeadingKeyByParent: Record<string, Record<string, string>> = {
   },
   '/capabilities': {
     'Our Capabilities': 'nav.capabilities.ourCapabilities',
+    // 2026-12-14 — B1: the 3-column mega-menu headings introduced by the
+    // 2026-12-14 nav refactor had no key at all, so they rendered in English
+    // in every locale.
+    'Machining & Engineering': 'nav.capabilities.machiningEngineering',
+    'Quality & Compliance': 'nav.capabilities.qualityCompliance',
+    'Lead Time & Logistics': 'nav.capabilities.leadTimeLogistics',
   },
   '/industries': {
     'Industries Served': 'nav.industries.industriesServed',
@@ -193,10 +214,109 @@ const navHeadingKeyByParent: Record<string, Record<string, string>> = {
   },
 };
 
-// Get translation key for a dropdown column heading
-const getHeadingKey = (parentHref: string, heading: string): string => {
-  return navHeadingKeyByParent[parentHref]?.[heading] || heading;
+// 2026-12-14 — B1 fix (legacy 1: dropdown child items / column headings showed
+// English in all 12 locales).
+//
+// ROOT CAUSE: every key in `childNavKeyByHref` below was written WITHOUT a
+// trailing slash ("/materials/grade-1"), while `NAVIGATION` child hrefs always
+// carry one ("/materials/grade-1/") — `trailingSlash: 'always'` in
+// astro.config.mjs. The lookup therefore missed 100% of the time and the
+// label silently fell back to the raw English `child.name`. The same defect
+// existed in `navHeadingKeyByParent` (keyed "/services" while `getHeadingKey`
+// receives "/services/"), so every column heading was English too.
+//
+// FIX: look the href up in BOTH forms instead of rewriting 89 map entries.
+// `childKeyFor()` normalises to a single canonical form; `getHeadingKey()`
+// tries the parent href with and without the trailing slash.
+const stripSlash = (href: string): string => (href.endsWith('/') ? href.slice(0, -1) : href);
+
+/** Child-item translation key for a nav href (tolerates either slash form). */
+const childKeyFor = (href: string): string | undefined => {
+  const direct = childNavKeyByHref[href];
+  if (direct) return direct;
+  const bare = stripSlash(href);
+  return childNavKeyByHref[bare] ?? childNavKeyByHref[`${bare}/`];
 };
+
+/** Column-heading translation key for a parent href (tolerates either slash form). */
+const getHeadingKey = (parentHref: string, heading: string): string => {
+  const table =
+    navHeadingKeyByParent[parentHref] ?? navHeadingKeyByParent[stripSlash(parentHref)];
+  return table?.[heading] || heading;
+};
+
+// Map child href → micro-copy (the one-line description under the label).
+// Only the Capabilities mega-menu carries descriptions on children that are
+// rendered in more than one locale; the EN-only Solutions menu keeps its
+// English source text.
+const childDescKeyByHref: Record<string, string> = {
+  '/capabilities/manufacturing': 'nav.capabilities.descManufacturing',
+  '/equipment': 'nav.capabilities.descEquipment',
+  '/capabilities/capacity': 'nav.capabilities.descCapacity',
+  '/capabilities/engineering': 'nav.capabilities.descEngineering',
+  '/capabilities/quality': 'nav.capabilities.descQuality',
+  '/capabilities/traceability': 'nav.capabilities.descTraceability',
+};
+
+// Map hub href → hub label ("All Capabilities" etc.). The two other
+// Capabilities hubs point at EN-only blog routes and are filtered out of
+// every non-English nav by filterNavByLang().
+const hubKeyByHref: Record<string, string> = {
+  '/capabilities/': 'nav.capabilities.allCapabilities',
+};
+
+// Map parent href → mega-menu bottom-bar strings (grades strip + CTA).
+const footerKeyByParent: Record<string, { left: string; cta: string }> = {
+  '/capabilities/': { left: 'nav.capabilities.footerStrip', cta: 'nav.capabilities.footerCta' },
+};
+
+// Translate a key, falling back to the English source string when the key is
+// absent from BOTH the current locale and the EN fallback (t() returns the key
+// itself in that case, which would leak "nav.foo" into the UI).
+const tOr = (key: string | undefined, fallback: string): string => {
+  if (!key) return fallback;
+  const value = t(key);
+  return value === key ? fallback : value;
+};
+
+// 2026-12-14 — B1: resolve the nav tree ONCE into a translated copy.
+//
+// The desktop mega-menu and the React mobile menu render the SAME tree, but
+// each used to translate its own strings: the desktop called `t()` inline,
+// while the mobile menu rendered the raw `NAVIGATION` strings — so every
+// label in the mobile dropdown was English in all 12 locales. Resolving the
+// tree here gives both renderers one identical, localized data source.
+const localizedNav: NavItem[] = navItems.map((item) => {
+  const footerKeys = footerKeyByParent[item.href];
+  return {
+    ...item,
+    name: tOr(navKeyByHref[item.href], item.name),
+    children: item.children?.map((column) => ({
+      ...column,
+      heading: tOr(getHeadingKey(item.href, column.heading), column.heading),
+      items: column.items.map((child) => ({
+        ...child,
+        name: tOr(childKeyFor(child.href), child.name),
+        description: child.description
+          ? tOr(childDescKeyByHref[stripSlash(child.href)], child.description)
+          : undefined,
+      })),
+      hub: column.hub
+        ? { ...column.hub, name: tOr(hubKeyByHref[column.hub.href], column.hub.name) }
+        : undefined,
+    })),
+    footer: item.footer
+      ? {
+          ...item.footer,
+          left: tOr(footerKeys?.left, item.footer.left),
+          cta: {
+            ...item.footer.cta,
+            name: tOr(footerKeys?.cta, item.footer.cta.name),
+          },
+        }
+      : undefined,
+  };
+});
 
 // Static site identity (previously loaded from CMS collection 'general')
 const siteName = SITE.title;
@@ -259,11 +379,11 @@ const logoSubtext = t('header.logoSubtext');
 
     <!-- Desktop Navigation -->
     <div class="hidden lg:flex lg:items-center lg:space-x-1">
-      {navItems.map((item: NavItem) => {
+      {localizedNav.map((item: NavItem) => {
         const isActive = isActiveLink(item.href);
         const hasChildren = item.children && item.children.length > 0;
         const isEnOnly = enOnly(item.href);
-        const itemLabel = t(navKeyByHref[item.href] || item.name);
+        const itemLabel = item.name;
         const itemLabelText = isEnOnly ? `${itemLabel} (EN)` : itemLabel;
         return (
         <div class="relative group" data-mm>
@@ -316,7 +436,7 @@ const logoSubtext = t('header.logoSubtext');
                 <!-- Single-column dropdown: horizontal row layout -->
                 <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); min-width: 500px; max-width: 900px;">
                   <h3 class="text-sm font-bold tracking-wide uppercase mb-5" style="color: var(--theme-primary); letter-spacing: 0.05em;">
-                    {t(getHeadingKey(item.href, item.children![0].heading))}
+                    {item.children![0].heading}
                   </h3>
                   <div class="flex flex-wrap gap-x-5 gap-y-3">
                     {item.children![0].items.map((child) => {
@@ -329,7 +449,7 @@ const logoSubtext = t('header.logoSubtext');
                           class="text-sm py-2 px-3 rounded-lg whitespace-nowrap border"
                           style="color: var(--text-muted); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); cursor: not-allowed;"
                         >
-                          {t(childNavKeyByHref[child.href] || child.name)} (EN)
+                          {child.name} (EN)
                         </span>
                       ) : (
                         <a
@@ -337,7 +457,7 @@ const logoSubtext = t('header.logoSubtext');
                           class="header-dropdown-single text-sm py-2 px-3 rounded-lg transition-all whitespace-nowrap border"
                           style="color: var(--text-muted); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);"
                         >
-                          {t(childNavKeyByHref[child.href] || child.name)}
+                          {child.name}
                         </a>
                       );
                     })}
@@ -354,7 +474,7 @@ const logoSubtext = t('header.logoSubtext');
                     {item.children!.map((column) => (
                       <div class="flex flex-col gap-3">
                         <h3 class="text-sm font-bold tracking-wide uppercase" style="color: var(--theme-primary); letter-spacing: 0.05em;">
-                          {t(getHeadingKey(item.href, column.heading))}
+                          {column.heading}
                         </h3>
                         <ul class="flex flex-col gap-1.5">
                           {column.items.map((child) => {
@@ -368,7 +488,7 @@ const logoSubtext = t('header.logoSubtext');
                                   class="block text-sm py-1.5 rounded"
                                   style="color: var(--text-muted); cursor: not-allowed;"
                                 >
-                                  {t(childNavKeyByHref[child.href] || child.name)} (EN)
+                                  {child.name} (EN)
                                 </span>
                               </li>
                             ) : (
@@ -378,7 +498,7 @@ const logoSubtext = t('header.logoSubtext');
                                   class={`header-dropdown-multi block text-sm py-1.5 rounded transition-all hover:translate-x-0.5 ${child.highlight ? 'font-semibold' : ''}`}
                                   style={child.highlight ? { color: 'var(--theme-primary)' } : { color: 'var(--text-muted)' }}
                                 >
-                                  {t(childNavKeyByHref[child.href] || child.name)}
+                                  {child.name}
                                 </a>
                                 {child.description && (
                                   <span
@@ -451,7 +571,7 @@ const logoSubtext = t('header.logoSubtext');
     <!-- Mobile Menu Button -->
     <MobileMenu
       client:idle
-      items={navItems}
+      items={localizedNav}
       toggleMenuLabel={t('react.mobilemenu.toggle_menu')}
       navigationMenuLabel={t('react.mobilemenu.navigation_menu')}
       mainNavigationMenuLabel={t('react.mobilemenu.main_navigation_menu')}

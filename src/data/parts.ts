@@ -555,7 +555,7 @@ export const PARTS_LANDING: PartsLandingData = {
       { name: 'Titanium Thermowells', href: '/parts/titanium-thermowells/', relation: 'Industry' },
       { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/', relation: 'Industry' },
       { name: 'Technical Capabilities', href: '/capabilities/', relation: 'Capability' },
-      { name: 'Standards Compliance', href: '/capabilities/standards-compliance/', relation: 'Standard' },
+      { name: 'Standards Compliance', href: '/capabilities/compliance/', relation: 'Standard' },
       { name: 'Request a Quote (RFQ)', href: '/rfq/', relation: 'Commercial' },
     ],
   },

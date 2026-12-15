@@ -105,7 +105,7 @@ function normalizeHref(rawHref, fromPath) {
   // 跳过 fragment-only（同页锚点）
   if (rawHref.startsWith('#')) return null;
   // 跳过静态资源
-  if (/\.(png|jpe?g|gif|webp|svg|ico|pdf|zip|mp4|webm|mp3|css|js|map|woff2?|xml|txt|json)$/i.test(rawHref)) {
+  if (/\.(png|jpe?g|gif|webp|svg|ico|pdf|zip|mp4|webm|mp3|css|js|map|woff2?|xml|txt|json|webmanifest)$/i.test(rawHref)) {
     return null;
   }
   if (rawHref.startsWith('/_astro/') || rawHref.startsWith('/favicon')) return null;

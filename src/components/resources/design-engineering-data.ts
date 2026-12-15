@@ -1034,7 +1034,7 @@ export const HUB_STRINGS_EN: DesignEngineeringHubStrings = {
   ctaPrimaryLabel: 'Request DFM Review',
   ctaPrimaryHref: '/rfq/?part=dfm-review',
   ctaSecondaryLabel: 'Talk to an engineer',
-  ctaSecondaryHref: '/contact/',
+  ctaSecondaryHref: '/rfq/',
   ctaBullets: [
     '1\u20132 business day DFM response',
     'AS9100D / ISO 13485 / ISO 9001 facility',

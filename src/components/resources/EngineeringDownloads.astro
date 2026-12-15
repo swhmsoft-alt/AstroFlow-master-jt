@@ -7,41 +7,44 @@ interface DownloadItem {
   href: string;
 }
 
+// Technical assets are released per project through the Downloads hub — no
+// public file endpoint exists for them (dead-link audit 2026-12), so every row
+// routes to the access page instead of a non-existent .pdf / .step URL.
 const downloads: DownloadItem[] = [
   {
     name: "CAD Standard Models — Titanium Grade 5 (Ti-6Al-4V)",
     description: "ISO 10303 STEP AP242 native 3D models of common titanium billet, bar, plate, and tube stock geometries for engineering integration.",
     format: "STEP",
     size: "4.2 MB",
-    href: "/resources/downloads/cad-grade5-models.step",
+    href: "/resources/downloads/",
   },
   {
     name: "Titanium Property Datasheet — Full Grade Compendium",
     description: "Complete mechanical, thermal, and chemical property datasheet across Grades 1–23, including ASTM/ISO cross-reference tables and heat treatment guidelines.",
     format: "PDF",
     size: "1.8 MB",
-    href: "/resources/downloads/titanium-property-datasheet.pdf",
+    href: "/resources/downloads/",
   },
   {
     name: "2026 Titanium DFM Booklet",
     description: "Definitive design-for-manufacturability reference: minimum wall thickness charts, achievable tolerances per process, surface finish callouts, and anti-galling design rules.",
     format: "PDF",
     size: "6.7 MB",
-    href: "/resources/downloads/2026-titanium-dfm-booklet.pdf",
+    href: "/resources/downloads/",
   },
   {
     name: "Heat Treatment & Stress Relief Parameters",
     description: "Recommended annealing, solution treating, and aging cycles for all wrought titanium grades, with post-treatment mechanical property verification data.",
     format: "PDF",
     size: "3.4 MB",
-    href: "/resources/downloads/heat-treatment-parameters.pdf",
+    href: "/resources/downloads/",
   },
   {
     name: "Welding Procedure Specification (WPS) — Grade 2 & 5",
     description: "Qualified welding parameters for GTAW (TIG) and PAW of commercially pure and alpha-beta titanium alloys, including pre-weld cleaning and purge gas protocols.",
     format: "PDF",
     size: "2.1 MB",
-    href: "/resources/downloads/wps-titanium-grades.pdf",
+    href: "/resources/downloads/",
   },
 ];
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
@@ -131,9 +134,9 @@ const t = useTranslations(currentLang);
                   style="color: var(--theme-primary);"
                   
                 >
-                  <span>{t('resources.engineeringdownloads.downloadPrefix')} {item.format}</span>
-                  <svg class="w-3.5 h-3.5 ml-1.5 transition-transform group-hover/link:translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  <span>{t('resources.engineeringdownloads.requestAccess')}</span>
+                  <svg class="w-3.5 h-3.5 ml-1.5 transition-transform group-hover/link:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
                 </a>
               </td>

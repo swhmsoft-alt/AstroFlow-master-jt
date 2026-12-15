@@ -128,8 +128,33 @@ export const EN_ONLY_PREFIXES = Object.freeze([
   '/capabilities/lead-time/',
   '/capabilities/logistics/',
   '/capabilities/supplier-evaluation/',
-  '/capabilities/standards-compliance/',
   '/capabilities/eco-iteration/',
+  // 2026-12-14 — B4: '/capabilities/standards-compliance/' never existed as a
+  // route (the live page is '/capabilities/compliance/'). The stale prefix made
+  // two links in src/data/parts.ts and the PEM-electrolyzer page point at a
+  // 404. The links now target '/capabilities/compliance/', so the entry is
+  // removed to stop masking the real EN-only route.
+  //
+  // 2026-12-14 — B2: EN-only grade machining pages. Every
+  // '/titanium-cnc-machining-services/grade-N-titanium-cnc-machining/' page
+  // exists in English only (verified against dist/sitemap-*.xml: present in
+  // the EN sitemap, absent from all 11 non-default locales). Listing them
+  // individually is required because normalizePrefix() forces a trailing
+  // slash, so a '/…/grade-' style prefix would never match 'grade-2-…'.
+  '/titanium-cnc-machining-services/grade-2-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-4-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-5-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-6-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-7-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-8-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-9-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-12-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-21-titanium-cnc-machining/',
+  '/titanium-cnc-machining-services/grade-23-titanium-cnc-machining/',
+  // 2026-12-14 — B2: author profile pages are English-only (verified: only
+  // '/author/garrett-liu/' exists, and only in the EN sitemap). Without this
+  // entry every non-English blog page emitted an <a> to a 404 locale URL.
+  '/author/',
   // EN-only Solutions sub-hub (Buyer Search Intelligence Phase G · Mill Products)
   '/mill-products/',
   // EN-only Solutions sub-hub (Buyer Search Intelligence Phase H · Standard Parts)

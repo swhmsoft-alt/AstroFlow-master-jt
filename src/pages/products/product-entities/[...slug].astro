@@ -4,6 +4,9 @@ import LegacyEntityContent from '../../../components/product/LegacyEntityContent
 import RichEntityContent from '../../../components/product/RichEntityContent.astro';
 import { getCollection } from 'astro:content';
 import type { FaqItem, HowToItem } from '../../lib/schema';
+import { GRADE_DATA } from '../../../data/titanium-grades';
+import { STANDARD_DATA } from '../../../data/titanium-standards';
+
 
 export const prerender = true;
 
@@ -87,9 +90,22 @@ const MATERIAL_SLUG_MAP: Record<string, string> = {
   'ti-15v-3cr-3sn-3al': 'grade-21',
   'ti-5al-25sn-eli': 'grade-6',
   'ti-6242-ti-6al-2sn-4zr-2mo': 'grade-6242',
+  'grade-12-ti-03mo-08ni': 'grade-12',
+  'grade-7-ti-015pd': 'grade-7',
 };
+
+// A material detail page exists ONLY under /materials/{slug}/ and only for the
+// slugs backed by a real page (GRADE_DATA + STANDARD_DATA). KG materials
+// without such a page (Ti-6Al-7Nb, Ti-6.5Al-4Sn-9Zr-1Mo-1W, …) fall back to
+// the /materials/ hub — never to a fabricated URL (dead-link audit 2026-12).
+const MATERIAL_PAGE_SLUGS = new Set<string>([
+  ...Object.keys(GRADE_DATA),
+  ...Object.keys(STANDARD_DATA),
+]);
 const matContentSlug = bestMatchedMaterial?.slug || bestMatchedMaterial?.id?.replace('.json', '') || '';
-const materialPageSlug = MATERIAL_SLUG_MAP[matContentSlug] || matContentSlug;
+const mappedMaterialSlug = MATERIAL_SLUG_MAP[matContentSlug] || matContentSlug;
+const materialPageSlug = MATERIAL_PAGE_SLUGS.has(mappedMaterialSlug) ? mappedMaterialSlug : '';
+const materialHref = materialPageSlug ? `/materials/${materialPageSlug}/` : '/materials/';
 
 
 
@@ -224,7 +240,7 @@ const productFaqItems: FaqItem[] | undefined = specFaqItems.length > 0
       <h2 class="text-lg font-bold mb-6" style="color: var(--theme-text);">Related Knowledge</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {data.material && material && (
-          <a href={`/materials/${materialPageSlug}/`} class="block p-4 rounded-xl border transition-all" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+          <a href={materialHref} class="block p-4 rounded-xl border transition-all" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
             <p class="text-xs font-semibold" style="color: var(--theme-primary);">Material</p>
             <p class="text-sm font-bold mt-1" style="color: var(--theme-text);">{data.material.replace(/\(.*\)/, '').trim()}</p>
           </a>

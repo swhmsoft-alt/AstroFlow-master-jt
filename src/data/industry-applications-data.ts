@@ -421,7 +421,7 @@ export const HUB_STRINGS_EN: IndustryApplicationHubStrings = {
   emptyDescription:
     'Reset the filters to see all six industry solutions, or contact our applications team for a tailored feasibility review.',
   emptyCtaLabel: 'Talk to a vertical-industry engineer',
-  emptyCtaHref: '/contact/',
+  emptyCtaHref: '/rfq/',
 
   // Bottom CTA
   bottomCtaTitle:

@@ -34,21 +34,16 @@ const totalEntities = entities.length;
 const totalCapabilities = capabilities.length;
 const totalIndustries = sortedIndustries.length;
 
-// ── Helper: slugify a system title ────────────────────────────────
-const systemSlug = (title: string) =>
-  title.toLowerCase()
-    .replace(/ & /g, '-')
-    .replace(/[/,()]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '');
+// ── Helper: system slug — must match systems/[...slug].astro getStaticPaths
+const systemSlug = (entry: any) =>
+  entry.data?.slug || entry.slug || entry.id?.replace('.json', '') || '';
 
 // ── Build search index (serialized as JSON for client-side search) ─
 const searchIndex = systems.map(sys => ({
   title: sys.data.title,
   industry: sys.data.industry || 'Other',
   description: (sys.data.description || '').substring(0, 120),
-  slug: systemSlug(sys.data.title),
+  slug: systemSlug(sys),
   emoji: sys.data.emoji || '🔧',
   entityCount: sys.data.productEntities?.length || 0,
 }));
@@ -283,10 +278,10 @@ const industryIcons: Record<string, string> = {
             <!-- System Cards -->
             <div class="systems-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {indSystems.map((sys) => {
-                const slug = systemSlug(sys.data.title);
+                const slug = systemSlug(sys);
                 return (
                   <a
-                    href={`/products/systems/${slug}`}
+                    href={`/products/systems/${slug}/`}
                     class="group block p-4 rounded-xl border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
                     style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);"
                     data-search-title={sys.data.title.toLowerCase()}
@@ -353,7 +348,7 @@ const industryIcons: Record<string, string> = {
             <ul class="space-y-1.5">
               {cluster.systems.slice(0, 5).map(sys => (
                 <li>
-                  <a href={`/products/systems/${systemSlug(sys.data.title)}`} class="text-xs flex items-center gap-2 py-1 px-2 rounded-lg transition-colors hover:opacity-80" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                  <a href={`/products/systems/${systemSlug(sys)}/`} class="text-xs flex items-center gap-2 py-1 px-2 rounded-lg transition-colors hover:opacity-80" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
                     <span>{sys.data.emoji || '🔧'}</span>
                     <span class="truncate">{sys.data.title}</span>
                   </a>

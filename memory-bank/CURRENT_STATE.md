@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-14 (CAPABILITIES-MENU-3COL：3 列紧凑下拉 + 死链归因 + 收尾)
+- **Last Updated:** 2026-12-15 (LEGACY-FIX-BATCH2 完成：死链 146 → 0，五门禁全绿，待 commit + push)
 - **needs:deep:** no
 
 
@@ -11,7 +11,26 @@
 
 ## 当前 Phase
 
-**CAPABILITIES-MENU-3COL — ✅ 已完成（2026-12-14）**
+**LEGACY-FIX-PLAN — ✅ 已完成（2026-12-15；死链 146 → 0；五门禁全绿；未 commit / 未 push / 未部署）**
+
+- **目标**：同一轮内修复 遗留 1（本地化下拉子项/列标题显示英文）与 遗留 2（146 条死链 → 0）。
+- **批次 1 + 批次 2 全部落地**：B1 / B2 / B3 / B4 / B5 / B6 / B7 / B8 / B9 / B10 → 死链 **146 → 0**。
+- **本会话（B7 + B8，剩余 12 条）实际落点**：
+  - B7-1 `src/components/resources/FeaturedInsights.astro`：3 张卡片改指 3 篇真实 blog（`/blog/dfm-guide-titanium-parts-design-for-manufacturability/`、`/blog/titanium-grade-23-vs-grade-5-comparison/`、`/blog/why-is-titanium-difficult-to-machine-thermal-dynamics-tool-chatter/`）；删 `pages` 页数徽标；CTA 由「下载白皮书」改 `blog.readMore`（所见即所得）。
+  - B7-2 `src/components/resources/EngineeringDownloads.astro`：5 行动作统一指向真实存在的 `/resources/downloads/`；CTA 改「申请获取」语义（12 语言新键 `resources.engineeringdownloads.requestAccess`）。
+  - B8-1 新建 EN 材料页 `src/pages/materials/grade-7.astro` / `src/pages/materials/grade-12.astro`（数据全部取自既有 `GRADE_DATA`，零编造）。
+  - B8-2 grade-8 唯一引用点改指 `/materials/ams-4943/`（`GRADE_DATA` 无 grade-8 → **不建页**，避免编造牌号数据）。
+  - B8-3 `astro.config.mjs`：`/standards/iso-2768/` → `/blog/gdt-titanium-cnc-parts/`；新增 `/documentation/` → `/resources/`。
+  - B8-4 `src/pages/products/product-entities/[...slug].astro`：`MATERIAL_SLUG_MAP` 补 `grade-12-ti-03mo-08ni → grade-12`、`grade-7-ti-015pd → grade-7`；新增 `MATERIAL_PAGE_SLUGS = GRADE_DATA ∪ STANDARD_DATA` 白名单校验 —— 无对应页的 KG 牌号回退 `/materials/` 汇总页；`src/components/product/LegacyEntityContent.astro` 同步改用 `materialHref`，杜绝 `/materials//`。
+  - B8-5 `/documentation/`：EN 页早在 `abac42f7` 被删（内容为 Astro 模板样板）→ **不重建**，改为 301 → `/resources/`；`src/pages/[lang]/[...slug].astro` 的 11 个本地化 stub 同步 301 → 本地化 `/xx/resources/`，并删除原「English only」薄内容页。
+- **门禁（全部通过）**：`npm run build` exit 0（2483 HTML / 2393 路由）· `check-undefined-slugs` 0 issue · `check-keyword-map` 0 broken（keywordMap 569 / main-db 529）· `check-system-belonging --ci` exit 0（`data/systems/scope-map.json` 增补「blog 内链修复」豁免条目）· **`check-dead-links --ci` exit 0（DEAD 0 / 367244 内部引用）**。
+- **新增 URL（用户已授权范围内）**：`/materials/grade-7/`、`/materials/grade-12/` 两个 EN 页；`/documentation/` 不再是页面而是 301。
+- **下一门禁**：commit + push（不部署；部署属 Ops 范畴）。
+
+---
+
+### 历史 Phase（CAPABILITIES-MENU-3COL）
+**CAPABILITIES-MENU-3COL — ✅ 已完成（2026-12-14，已 commit da5ce2ec）**
 
 - **改动（3 文件）**：`src/config/site.ts`（Capabilities 导航重写为 3 列：Machining & Engineering 4 项 / Quality & Compliance 3 项 / Lead Time & Logistics 2 项；每项带 `description`；每列带 `hub`；新增 `footer` = capability spec strip + CTA → `/rfq/`）· `src/config/route-availability.mjs`（`/blog/quality-standards/`、`/blog/procurement-services/` 注册为 EN-only 前缀）· `src/components/Header.astro`（列数 → `Math.min(item.children!.length, 3)`）。
 - **全部 href 为既有路由（零新增 URL）**：`/capabilities/`、`/capabilities/manufacturing/`、`/equipment/`、`/capabilities/capacity/`、`/capabilities/engineering/`、`/capabilities/quality/`、`/capabilities/traceability/`、`/capabilities/compliance/`、`/capabilities/lead-time/`、`/capabilities/logistics/`、`/blog/quality-standards/`、`/blog/procurement-services/`、`/rfq/`。
@@ -20,8 +39,6 @@
 - **门禁**：`npm run build` exit 0（2393 页）· `check-undefined-slugs` 0 issue · `check-keyword-map` 0 broken（mapped 529）· `check-system-belonging --ci` exit 0（changed 5：three-path 3 / infra 2，无跨系统）· `check-dead-links --ci` exit 1（既有死链）。
 - **未做**：commit + push（待授权）；未部署。`src/components/react/MobileMenu.tsx` 无需改动（其 `column.hub` / `child.description` 渲染已存在）。
 - **遗留**：本地化下拉子项标签仍显示英文（`childNavKeyByHref` 的 key 缺尾斜杠，既有行为，非本次引入）。
-
----
 
 ### 历史 Phase（PARTS-PROCESS-VIDEO）
 **PARTS-PROCESS-VIDEO — ✅ 已完成（2026-12-14，仅 EN `/parts/`）· UI 精修已完成（2026-12-14）**
@@ -58,8 +75,8 @@
 3. **✅ 死链归因** —— 基线差分：新增 0、修复 0；146 条既有死链与本次无关。
 4. **✅ 产物核对** —— dist/index.html 三列 / hub / strip / CTA 全部命中。
 5. **✅ 门禁** —— undefined-slugs 0 · keyword-map 0 · system-belonging exit 0 · build exit 0。
-6. **✅ 临时文件清理** —— `_build.log`、`_build.err`、`_build-detached.cmd`、`_g3.txt`、`_inspect.cjs`、`_insp.txt` 及本轮 `_deadlinks.out`、`_diff.txt`、`_dl.txt`、`_baseline.json`、`_verify.mjs`、`_upd.mjs` 已删除。
-7. **📌 待授权**：commit + push（部署属 Ops 范畴，不在 Cline 职责内）。
+6. **✅ 临时文件清理** —— 本批临时件（`_apply_i18n_b7b8*.mjs`、`_i18n_b7b8_d*.mjs`、`_probe*`、`_dl1*`、`_pm.txt`、`_b*.txt`、`_c*.txt`、`_gate*.txt`、`_task-*.cmd`、`build.log` 等）全部删除。
+7. **📌 待授权**：commit + push（本批 = B1–B10 全部改动 + B7/B8 收尾 + 两个新 EN 材料页；部署属 Ops 范畴，不在 Cline 职责内）。
 8. **📌 上一轮遗留（非本批）**
 
 ## 当前 system 判定提示## 当前 system 判定提示
