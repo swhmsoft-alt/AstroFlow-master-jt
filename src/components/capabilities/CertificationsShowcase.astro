@@ -14,11 +14,14 @@
 interface CertCard {
   num: string;
   title: string;
+  /** Empty string = certificate scan not uploaded yet → text scope panel is rendered instead of an <img>. */
   src: string;
   alt: string;
   href: string;
   width: number;
   height: number;
+  /** Optional scope line shown when no scan is available. */
+  scope?: string;
 }
 
 const cards: CertCard[] = [
@@ -66,6 +69,23 @@ const cards: CertCard[] = [
     href: '/uploads/cert-china-hightech.jpg',
     width: 240,
     height: 342,
+  },
+  {
+    num: '06',
+    title: 'IATF 16949:2016',
+    // TODO(IATF-CERT-IMAGE): no scan uploaded yet — public/uploads has no cert-iatf-16949-* file.
+    // Once the scan is uploaded (suggested: /uploads/cert-iatf-16949-2016.jpg or .webp), set:
+    //   src:  '/uploads/cert-iatf-16949-2016.jpg',
+    //   href: '/uploads/cert-iatf-16949-2016-HD.jpg',
+    //   alt:  '<registrar> IATF 16949:2016 certificate — custom CNC titanium parts and standard / non-standard titanium fasteners',
+    // Until then the card renders the text scope panel below instead of a broken <img>.
+    src: '',
+    alt: 'IATF 16949:2016 automotive quality management system certificate for Baoji Boze Metal Products Co., Ltd — custom CNC titanium parts and standard / non-standard titanium fasteners',
+    href: '',
+    width: 240,
+    height: 342,
+    scope:
+      'Custom CNC Titanium Parts & Standard / Non-Standard Titanium Fasteners',
   },
 ];
 ---
@@ -165,23 +185,39 @@ const cards: CertCard[] = [
               <!-- End left column -->
 
               <!-- Right column: cert photo, contained within card (no overflow) -->
-              <a
-                href={card.href}
-                target="_blank"
-                rel="noopener"
-                class="cert-card__photo self-center justify-self-end inline-flex bg-[#E0F2FE] p-2 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
-                aria-label={`Open full-size ${card.title} image in a new tab`}
-              >
-                <img
-                  src={card.src}
-                  alt={card.alt}
-                  width={card.width}
-                  height={card.height}
-                  loading="lazy"
-                  decoding="async"
-                  class="block w-full h-auto select-none"
-                />
-              </a>
+              {card.src ? (
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="cert-card__photo self-center justify-self-end inline-flex bg-[#E0F2FE] p-2 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
+                  aria-label={`Open full-size ${card.title} image in a new tab`}
+                >
+                  <img
+                    src={card.src}
+                    alt={card.alt}
+                    width={card.width}
+                    height={card.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="block w-full h-auto select-none"
+                  />
+                </a>
+              ) : (
+                <!-- Scan not uploaded yet (see TODO above): show the certification scope instead of a broken image -->
+                <div
+                  class="cert-card__photo self-center justify-self-end inline-flex flex-col justify-center bg-[#E0F2FE] p-3 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
+                  role="note"
+                  aria-label={card.alt}
+                >
+                  <span class="text-[10px] font-semibold uppercase tracking-wider leading-none" style="color: #0369A1;">
+                    Certification Scope
+                  </span>
+                  <span class="mt-1.5 text-[11px] font-medium leading-snug" style="color: #1a1a1a;">
+                    {card.scope}
+                  </span>
+                </div>
+              )}
             </div>
             <!-- End cert-card__content grid -->
           </article>

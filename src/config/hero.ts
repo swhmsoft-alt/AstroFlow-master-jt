@@ -27,10 +27,10 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
   '/': {
     h1: 'End-to-End Titanium Manufacturing Solutions',
     subtitle: 'From titanium additive manufacturing and precision CNC machining to fabrication, finishing, and assembly, we provide complete one-stop solutions for custom titanium parts and components. Built on AS9100-compliant quality systems, we support projects from prototype development to full-scale production.',
-    badge: 'Industry-Leading Solutions | AS9100D Certified',
+    badge: 'Industry-Leading Solutions | AS9100D · IATF 16949 · ISO 9001 Certified',
     keyMetrics: [
       { value: '120+', label: 'Advanced CNC Machining Centers' },
-      { value: 'AS9100D', label: 'Aerospace-Grade Certified' },
+      { value: 'AS9100D', label: 'Aerospace & Automotive-Grade Certified' },
       { value: '24h', label: 'Technical DFM & RFQ Response' },
       { value: '50,000+ pcs', label: 'Monthly Titanium Output' },
     ],
@@ -316,8 +316,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
   // BSI Phase H-D · Standard Parts Fasteners sub-page
   '/standard-parts/fasteners': {
     h1: 'Titanium Fasteners — DIN / ISO / NAS / AS9100D',
-    subtitle: 'High-precision titanium fasteners in CP Gr.2 (semiconductor / chemical) and Gr.5 (Ti-6Al-4V, motorsport / aerospace). Socket head cap screws, hex head bolts, hex nuts, flange nuts, washers, threaded rod. To DIN 912 / DIN 933 / DIN 934 / DIN 6923 / ISO 4014 / ISO 4017 / ISO 4032 / ASME B18.2.1 plus aerospace NAS / AN / MS. AS9100D QMS. Thread-rolled (no cutting) with continuous grain flow. Standard stock 24-48 hours, custom machined 7-10 days, batch heading 3-4 weeks.',
-    badge: 'Standard Parts / Fasteners | AS9100D',
+    subtitle: 'High-precision titanium fasteners in CP Gr.2 (semiconductor / chemical) and Gr.5 (Ti-6Al-4V, motorsport / aerospace). Socket head cap screws, hex head bolts, hex nuts, flange nuts, washers, threaded rod. To DIN 912 / DIN 933 / DIN 934 / DIN 6923 / ISO 4014 / ISO 4017 / ISO 4032 / ASME B18.2.1 plus aerospace NAS / AN / MS. AS9100D, IATF 16949:2016 and ISO 9001 QMS — automotive-grade process control with lot traceability and PPAP / FAI documentation for standard and non-standard titanium fasteners. Thread-rolled (no cutting) with continuous grain flow. Standard stock 24-48 hours, custom machined 7-10 days, batch heading 3-4 weeks.',
+    badge: 'Standard Parts / Fasteners | AS9100D · IATF 16949',
     keyMetrics: [
       { value: 'M2-M36', label: 'Metric size range' },
       { value: '6g/6H or 3A/3B', label: 'Thread tolerance' },
@@ -331,6 +331,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
       'NAS / AN / MS',
       'EN 10204 3.1',
       'AS9100D',
+      'IATF 16949:2016',
     ],
   },
   // BSI Phase H-E · Standard Parts Machined Components sub-page (closes the standard-parts sub-page set)
@@ -348,8 +349,8 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
   },
   '/standard-parts': {
     h1: 'Titanium Standard Parts & Components',
-    subtitle: 'Standard-compliant titanium fasteners, flanges, pipe fittings and machined components supplied to ASTM, ASME, DIN and other applicable specifications — with certified materials, dimensional control and full heat-to-part material traceability. Sourced from Baoji, China\'s titanium manufacturing center, with ISO 9001:2015, AS9100D and ISO 13485 quality systems.',
-    badge: 'Standard Parts Hub | AS9100D Procurement',
+    subtitle: 'Standard-compliant titanium fasteners, flanges, pipe fittings and machined components supplied to ASTM, ASME, DIN and other applicable specifications — with certified materials, dimensional control and full heat-to-part material traceability. Sourced from Baoji, China\'s titanium manufacturing center, with ISO 9001:2015, AS9100D, IATF 16949:2016 and ISO 13485 quality systems.',
+    badge: 'Standard Parts Hub | AS9100D · IATF 16949 Procurement',
     keyMetrics: [
       { value: '4', label: 'Product Families' },
       { value: 'ASTM/ASME/DIN', label: 'Specifications' },
@@ -601,7 +602,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
           },
           {
                 "value": "AS9100D",
-                "label": "Certified"
+                "label": "Aerospace · IATF 16949 Automotive"
           }
     ],
     entityChips: [

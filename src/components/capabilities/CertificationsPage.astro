@@ -45,7 +45,7 @@ const t = useTranslations(currentLang);
     </div>
 
     <!-- Certification Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
 
       <!-- AS9100D -->
       <div
@@ -155,6 +155,37 @@ const t = useTranslations(currentLang);
         </div>
       </div>
 
+      <!-- IATF 16949:2016 -->
+      <div
+        class="group relative rounded-xl p-6 md:p-8 transition-all duration-300 flex flex-col hover-card"
+        style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);"
+      >
+        <div class="flex items-center justify-center w-16 h-16 rounded-xl mb-5" style="background: linear-gradient(135deg, #8b5cf615, #8b5cf605);">
+          <span class="text-sm font-bold text-center leading-tight" style="color: #8b5cf6;">IATF<br/>{t('cap.certificationspage.text_iatf_2016')}</span>
+        </div>
+
+        <h3 class="text-xl font-bold mb-3" style="color: var(--theme-text);">{t('cap.certificationspage.badge_iatf')}</h3>
+
+        <div class="space-y-3 mb-5 flex-1">
+          <div>
+            <p class="text-xs font-semibold mb-0.5" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('cap.certificationspage.badge19')}</p>
+            <p class="text-sm" style="color: var(--theme-text);">{t('cap.certificationspage.text_iatf_2016')}</p>
+            <p class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 40%, transparent);">{t('cap.certificationspage.text_iatf_scope')}</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold mb-0.5" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('cap.certificationspage.badge24')}</p>
+            <p class="text-sm" style="color: var(--theme-primary);">{t('cap.certificationspage.s2.row4_col2')}</p>
+          </div>
+        </div>
+
+        <div class="mt-auto pt-4 border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <span class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-md" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98125;">
+            <svg class="w-3.5 h-3.5 mr-1.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" /></svg>
+            {t('cap.certificationspage.s1.iatf_status')}
+          </span>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -223,6 +254,14 @@ const t = useTranslations(currentLang);
             <td class="px-5 py-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">{t('cap.certificationspage.text35_global_commercial_contract')}</td>
             <td class="px-5 py-5 text-sm">
               <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold rounded-md" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98125;">{t('cap.certificationspage.text29_active_fully_audited')}</span>
+            </td>
+          </tr>
+          <tr class="transition-colors hover:opacity-80" style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+            <td class="px-5 py-5 text-sm font-semibold" style="color: var(--theme-text);">{t('cap.certificationspage.text_iatf_2016')}</td>
+            <td class="px-5 py-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">{t('cap.certificationspage.s2.row4_col2')}</td>
+            <td class="px-5 py-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">{t('cap.certificationspage.text_iatf_scope')}</td>
+            <td class="px-5 py-5 text-sm">
+              <span class="inline-flex items-center px-2.5 py-1 text-xs font-bold rounded-md" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98125;">{t('cap.certificationspage.s1.iatf_status')}</span>
             </td>
           </tr>
         </tbody>

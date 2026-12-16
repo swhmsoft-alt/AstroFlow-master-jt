@@ -508,7 +508,7 @@ export function getNavigation(lang: string): NavItem[] {
             href: '/parts/',
             // ±0.005–0.05 mm is the site-wide CMM-verified tolerance claim
             // (see /5-axis-titanium-machining/, /capabilities/supplier-evaluation/).
-            description: 'CNC machining to ±0.005–0.05 mm, AS9100D',
+            description: 'CNC machining to ±0.005–0.05 mm, AS9100D · IATF 16949',
             highlight: true,
           },
           {
@@ -559,7 +559,7 @@ export function getNavigation(lang: string): NavItem[] {
           {
             name: 'Titanium Standard Parts',
             href: '/standard-parts/',
-            description: 'ASTM / ASME / DIN fasteners & fittings',
+            description: 'ASTM / ASME / DIN fasteners & fittings · IATF 16949',
           },
           { name: 'Titanium Bars & Rods', href: '/mill-products/bars-rods/', description: 'ASTM B348 · AMS 4928' },
           { name: 'Titanium Plates & Sheets', href: '/mill-products/plates-sheets/', description: 'ASME SB265 · AMS 4911' },

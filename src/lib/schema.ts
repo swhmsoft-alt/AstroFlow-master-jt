@@ -346,6 +346,18 @@ export function buildOrganization(): Organization {
     // The Certification @graph node is built by buildAS9100Certification()
     // and emitted once per page in buildPageGraph().
     hasCertification: [{ '@id': CERT_AS9100_ID }],
+    // 2026-12-16 — IATF 16949:2016 (automotive QMS) declared on the Legal Org as
+    // a Text award. Only the standard designation is emitted: the IATF
+    // certificate number, issuing body and validity dates have NOT been
+    // supplied yet, and SCHEMA_RULES forbids inventing identifier/date values.
+    // TODO(IATF-CERT-METADATA): once registrar, certificate number, issue date
+    // and expiry date are confirmed, add buildIATF16949Certification() next to
+    // buildAS9100Certification() and register its @id in hasCertification
+    // (plus a CERT_IATF16949_ID constant next to CERT_AS9100_ID), then drop
+    // this award entry so the claim has exactly one owner node.
+    ...({
+      award: 'IATF 16949:2016 — Automotive Quality Management System Certification',
+    } as Record<string, unknown>),
     // schema.org `industry` is valid on Organization but is not modelled in
     // schema-dts 2.x `CorporationLeaf`. Spread (not a literal property) so the
     // runtime JSON-LD is unchanged while the type checker stays happy.

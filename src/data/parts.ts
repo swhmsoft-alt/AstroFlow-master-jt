@@ -783,7 +783,7 @@ export const PART_PAGES: PartsCategory[] = [
         'Material traceability with EN 10204 3.1 mill test certificates',
         'Non-destructive testing (UT / PT / MPI) as required',
         'Surface roughness and thread gauge verification',
-        'AS9100D & ISO 9001 quality system control',
+        'AS9100D · IATF 16949 · ISO 9001 quality system control',
       ],
     },
     boundaryConditions: {
@@ -945,7 +945,7 @@ export const PART_PAGES: PartsCategory[] = [
         'CMM / laser-tracker dimensional verification for assemblies',
         'EN 10204 3.1 material traceability for all plate and sheet',
         'Post-weld chemical cleaning & passivation',
-        'AS9100D & ISO 9001 quality system control',
+        'AS9100D · IATF 16949 · ISO 9001 quality system control',
       ],
     },
     rfqCta: {
@@ -1050,7 +1050,7 @@ export const PART_PAGES: PartsCategory[] = [
         'Weld inspection with PT and RT per specification',
         'Hydrostatic pressure testing of fabricated spools',
         'Dimensional verification against isometric drawings',
-        'AS9100D & ISO 9001 quality system control',
+        'AS9100D · IATF 16949 · ISO 9001 quality system control',
       ],
     },
     rfqCta: {
@@ -1156,7 +1156,7 @@ export const PART_PAGES: PartsCategory[] = [
         'Dimensional verification with CMM',
         'NDT (PT / UT) on marine-critical components',
         'Surface & passivation verification',
-        'AS9100D & ISO 9001 quality control',
+        'AS9100D · IATF 16949 · ISO 9001 quality control',
       ],
     },
     rfqCta: {
@@ -1278,7 +1278,7 @@ export const PART_PAGES: PartsCategory[] = [
         'Material traceability (EN 10204 3.1)',
         'Surface finish & thread verification',
         'Process control for repeatability',
-        'AS9100D & ISO 9001 quality control',
+        'AS9100D · IATF 16949 · ISO 9001 quality control',
       ],
     },
     rfqCta: {
@@ -1384,7 +1384,7 @@ export const PART_PAGES: PartsCategory[] = [
         'Material traceability (EN 10204 3.1)',
         'Thread & surface verification',
         'NDT (PT / UT) where specified',
-        'AS9100D & ISO 9001 quality control',
+        'AS9100D · IATF 16949 · ISO 9001 quality control',
       ],
     },
     rfqCta: {
