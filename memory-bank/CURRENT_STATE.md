@@ -3,13 +3,40 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-16 (RESOURCES-MENU-4COL 已 commit 4f9da504 → push origin/main；未部署)
+- **Last Updated:** 2026-12-16 (HERO-BORDER-AND-CERTBOX 完成；构建 7/7 + 浏览器抽检全绿；未 commit、未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**HERO-BORDER-AND-CERTBOX — ✅ 已完成（2026-12-16；构建 7/7 + 浏览器抽检全绿；未 commit、未部署）**
+
+- **PremiumHero**（`src/components/home/PremiumHero.astro`）：L46 `<section>` 加 `border-b border-slate-200/80`；认证框 L76–84 五项文字 `text-sm`/`text-xs` → `text-[11px]` + `whitespace-nowrap`，容器 `gap-x-2` → `gap-x-1.5`（**文案 / 颜色 / 分隔符 / 结构一字未改**）。
+- **SubpageHero**（`src/components/ui/SubpageHero.astro`）：L128 外层 `<section>` 由 `relative overflow-x-clip` + inline bg → `relative overflow-x-clip border-b border-slate-200/80 bg-[var(--theme-bg)]`；其余（grid / 卡片 / hideMedia / details 修复 / 20 个 Props / 全部文案）零改动。
+- **门禁（全绿）**：`check-undefined-slugs --ci` 0 issue · `npm run build` 7/7（移动变体 Referenced 11 / Generated 11 / Missing 0 / Errors 0；check-html-shell ✅ 2338 文档；check-mill-products-schema ✅ 9 页）· `check-system-belonging --ci` 无跨系统（23 文件：three-path 19 / shared 3 / infra 1）。
+- **浏览器抽检（`astro preview` + Chrome DevTools，1440×900 与 390×844）**：`/`、`/services/`、`/mill-products/plates-sheets/`、`/parts/`、`/tools/titanium-weight-calculator/`、`/blog/`、`/de/` 全部 `border-b` 1px 生效、`fog=false`、`glow=false`、hero 图 0 破图；`/parts/` 6 帧 Ken Burns；两个 hideMedia 页无媒体卡；1440 下首页认证框 7 项同一 top（单行）；390 下仅在条目间换行且不溢出（certBox right 374 ≤ 390）；页面级仅 1 条既有 404（`android-chrome-192x192.png`，manifest 图标，postbuild 转 webp 后遗留，非本次引入）。
+- **已知既有缺陷（未修，超范围）**：`/de/` 在 390px 存在文档级横向溢出（scrollWidth 481），来源为 Hero 之外区块：装饰光斑 `absolute top-0 left-1/4 w-96 h-96`（right≈482）、德语长词 `gradient-text-accent`（right≈416）、`MaterialMatrix` 表格（right≈436）、页脚母公司行（right≈481）。Hero 自身 right=390 无溢出。
+- **临时文件**：`build.log` / `build.err.log` / `preview.log` / `preview.err.log` / `.tmp/ui-audit/*.webp` 已删除；preview 进程已终止。
+- **下一门禁**：commit + push（不部署；部署属 Ops）。
+
+### 历史 Phase（SUBPAGE-HERO-NO-FOG）
+
+**SUBPAGE-HERO-NO-FOG — ✅ 已完成（2026-12-16；`npm run build` 7/7 全绿；未 commit、未部署）**
+
+- **目标**：`src/components/ui/SubpageHero.astro` 去掉全屏背景图 + 白雾渐变 + 径向辉光，改为与 `components/home/PremiumHero.astro` 一致的「左文案 / 右圆角媒体卡」；新增 `hideMedia` 纯文本模式（tools / blog / case-studies / author 索引页）；修复 `[lang]/` 首页 `.jpg` 移动源 404；`-750w.webp` 变体通用化。
+- **组件重写（`src/components/ui/SubpageHero.astro`）**：新增 `hideMedia` / `mediaAlt` 两个 prop，其余既有 prop 签名与语义不变；`min-h-90 py-20 md:py-28` + `text-center` → `max-w-7xl py-10 lg:py-14` + `text-start`；grid `lg:grid-cols-12`（copy 在 DOM 首位 → RTL 自动镜像）；媒体卡 `aspect-[4/3] rounded-2xl border-slate-200/80`；Ken Burns 叠帧移入卡片内（`/parts/` 6 帧）；`<video>` 分支保留（当前零调用）；副标题加 `:has(details[open])` scoped CSS 真正解除 `line-clamp`。
+- **`-750w` 移动源**：仅在 base 为 `.webp` 时输出 `<source media="(max-width:767px)">`，路径由 `replace(/\.webp$/, '-750w.webp')` 派生。
+- **`hideMedia={true}` 共 14 个调用点**：`pages/tools/` 9 个（index + 8 个工具页）、`pages/[lang]/tools/index.astro`、`pages/blog/index.astro`、`pages/[lang]/blog/index.astro`、`pages/case-studies/index.astro`、`pages/author/garrett-liu.astro`。零 href / URL 变更。
+- **路径修正（已授权 R1）**：`src/pages/[lang]/index.astro:61` `…facility.jpg` → `…facility.webp`（根因：`PremiumHero` 的 `replace(/\.webp$/,'-750w.webp')` 匹配不到 `.jpg` → srcset 变 `…jpg 750w`，而 postbuild 的 `.jpg→.webp` 正则要求扩展名后紧跟引号 → 移动端 404）。`src/pages/index.astro` 与 `src/content/pages/home.md` 经核实已是 `.webp`，无需改。
+- **`scripts/postbuild-images.mjs`**：`generateHeroMobileVariant()`（仅硬编码 facility 一张）→ `collectMobileVariantRefs()` + `generateReferencedMobileVariants()`，扫描 dist HTML 中全部 `-750w.webp` 引用并按同名 `.webp` 幂等生成（越界路径拒绝、缺源仅告警）。
+- **门禁（全绿）**：`check-undefined-slugs --ci` 0 issue · `npm run build` 7/7（postbuild 移动变体 Referenced 11 / Generated 11 / Missing 0 / Errors 0；check-html-shell ✅ 2338 文档；check-mill-products-schema ✅ 9 页）· `check-system-belonging --ci` 无跨系统（21 文件：three-path 19 / infra 1 / shared 1）。
+- **产物核对**：`dist/{services,capabilities,industries/aerospace,mill-products/plates-sheets,de}/index.html` 均含 `aspect-[4/3]` + `lg:grid-cols-12` + 媒体卡 + `-750w.webp 750w`，且无 `radial-gradient(circle at 20% 50%`（辉光已除）；`dist/{tools,blog,case-studies,author/garrett-liu}/index.html` 无 `<picture>`（hideMedia 生效）；`dist/parts/index.html` 6 帧 Ken Burns；dist 共 11 个 `-750w.webp`；`dist/de/index.html` 无 `facility.jpg`。
+- **临时文件**：`_apply-hide-media.mjs` / `_upd_state.mjs` / `build.log` / `build.err.log` 已删除。
+- **下一门禁**：commit + push（不部署；部署属 Ops）。
+
+### 历史 Phase（RESOURCES-MENU-4COL）
 
 **RESOURCES-MENU-4COL — ✅ 已完成并已推送（2026-12-16；commit 4f9da504 → origin/main；未部署）**
 
@@ -109,14 +136,11 @@
 
 ## 下一门禁
 
-1. **✅ Resources 四列巨菜单重构** —— `site.ts` / `Header.astro` / 12 语言翻译已落地。
-2. **✅ 路由核验** —— 4 列全部 href 与 6 个 blog 集群 hub 已对照 `dist/` + sitemap，零新增 URL。
-3. **✅ 死链核验** —— `check-dead-links --ci` DEAD **0**。
-4. **✅ 产物核对** —— EN 4 列 / 新标签 / footer / CTA 命中；DE 本地化生效；非 EN 无 6 个 EN-only hub 的本地化 404 链接。
-5. **✅ 门禁** —— undefined-slugs 0 · keyword-map 0 · system-belonging exit 0 · build Complete（2395 页）。
-6. **✅ 临时文件清理** —— 临时脚本与构建日志已删除。
-7. **✅ 已 commit + push**：commit `4f9da504` → origin/main（不部署；部署属 Ops 范畴）。
-8. **📌 历史已推送**：INDUSTRIES-MENU-3COL `1aecd564` · MATERIALS-MENU-4COL `961907a1` · LEGACY-FIX-PLAN `e1e98b5b`。
+1. **✅ PremiumHero 微调** —— `border-b` + 认证框单行。
+2. **✅ SubpageHero 外层统一** —— `border-b border-slate-200/80 bg-[var(--theme-bg)]`。
+3. **✅ 门禁** —— undefined-slugs 0 · build 7/7 · system-belonging 无跨系统。
+4. **✅ 浏览器抽检** —— 7 页 × 1440/390：无白雾/辉光、分割线生效、hero 图零 404。
+5. **📌 待办**：commit + push（尚未执行）；`/de/` 390px 既有横向溢出（Hero 之外）未修 —— 待授权。
 
 ## 当前 system 判定提示## 当前 system 判定提示
 

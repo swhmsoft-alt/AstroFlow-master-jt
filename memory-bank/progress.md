@@ -512,3 +512,24 @@ No new URLs; no content / schema / routing changes; **no image generation**（�
   **门禁（全绿）**：`npm run build` exit 0（**2395 页**）✅ · `check-undefined-slugs.mjs` 0 issue（扫描 15 个 [...slug].astro）✅ · `check-keyword-map.mjs` 0 broken（keywordMap 569 / main-db 529）✅ · `check-system-belonging --ci` exit 0（changed 22：infra 20 / three-path 2，**无跨系统**）✅ · `check-dead-links.mjs` **0 死链**（2382 sitemap 路由 / 377954 内部引用 / 2337 唯一目标 / DEAD 0）✅ · 12 语言 JSON 全部可解析、6 个新键齐全、无 U+FFFD 乱码。
 
   **临时文件清理**：本批 `.tmp_*` 临时件（脚本 / 日志 / diff 输出）全部删除。**已 commit `1aecd564` + push `origin/main`**；未部署（部署属 Ops 范畴）。
+
+
+## 2026-12-16 — SUBPAGE-HERO-NO-FOG ✅
+
+- **组件重写**：`src/components/ui/SubpageHero.astro` 去全屏背景 / 雾化渐变 / 径向辉光 → 左文案 + 右圆角媒体卡（对齐 `home/PremiumHero.astro`）；新增 `hideMedia` / `mediaAlt`；Ken Burns 叠帧移入卡片；副标题 `:has(details[open])` 解除 line-clamp；RTL 用 `text-start` / `justify-start` + `break-words`。
+- **hideMedia={true} 14 个调用点**：`pages/tools/` 9 · `pages/[lang]/tools/index.astro` · `pages/blog/index.astro` · `pages/[lang]/blog/index.astro` · `pages/case-studies/index.astro` · `pages/author/garrett-liu.astro`。零 URL 变更。
+- **路径修正（已授权 R1）**：`src/pages/[lang]/index.astro:61` `.jpg` → `.webp`（修复移动端 `-750w` 404）。
+- **postbuild 通用化**：`scripts/postbuild-images.mjs` 扫描 dist HTML 中全部 `-750w.webp` 引用并按同名 `.webp` 幂等生成（11/11，0 缺失）。
+- **门禁**：`check-undefined-slugs --ci` 0 issue；`npm run build` 7/7；`check-system-belonging --ci` 无跨系统（21 文件）。
+- **产物核对**：5 个代表页含 `aspect-[4/3]` + `lg:grid-cols-12` + `-750w.webp 750w` 且无辉光；4 个 hideMedia 页无 `<picture>`；`/parts/` 6 帧 Ken Burns。
+- **未做**：commit / push / 部署。
+
+
+## 2026-12-16 — HERO-BORDER-AND-CERTBOX ✅
+
+- **PremiumHero**：`<section>` 加 `border-b border-slate-200/80`；认证框五项文字改 `text-[11px]` + `whitespace-nowrap`，容器 `gap-x-1.5`（文案/颜色/分隔符零改动）。
+- **SubpageHero**：外层 `<section>` 统一为 `relative overflow-x-clip border-b border-slate-200/80 bg-[var(--theme-bg)]`。
+- **门禁**：undefined-slugs 0 · `npm run build` 7/7 · `check-system-belonging --ci` 无跨系统。
+- **浏览器抽检**（1440×900 / 390×844，7 页）：`border-b` 生效、`fog=false`、`glow=false`、hero 图 0 破图；首页认证框 1440 单行 / 390 条目间自然换行且不溢出；`/parts/` 6 帧 Ken Burns；hideMedia 页无媒体卡。
+- **既有缺陷（未修）**：`/de/` 390px 文档级横向溢出 481px，来源为 Hero 之外（装饰光斑 w-96 / 德语长词 / MaterialMatrix 表格 / 页脚母公司行）。
+- **未做**：commit / push / 部署。
