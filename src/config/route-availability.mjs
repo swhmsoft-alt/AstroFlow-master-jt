@@ -61,6 +61,19 @@ const DEFAULT_LANG = 'en';
  *   - The `[lang]` route file exists but `getStaticPaths` returns [] for
  *     those locales (intentional "English-only" decision)
  */
+// English-only blog topic hubs used by the Resources mega-menu. They share the
+// `/blog/<slug>/` shape with posts, so the generic blogMap check below would
+// otherwise mistake them for missing article translations and render them as
+// disabled `(EN)` items even in English.
+const BLOG_CLUSTER_HUBS = new Set([
+  '/blog/materials-grades/',
+  '/blog/machining-processes/',
+  '/blog/design-dfm/',
+  '/blog/problems-solutions/',
+  '/blog/quality-standards/',
+  '/blog/procurement-services/',
+]);
+
 export const EN_ONLY_PREFIXES = Object.freeze([
   // Products hub & sub-trees (English-only by design — multilingual placeholder
   // returns [] in src/pages/[lang]/products/*)
@@ -105,6 +118,13 @@ export const EN_ONLY_PREFIXES = Object.freeze([
   // would emit /<lang>/blog/quality-standards/ links that 404.
   '/blog/quality-standards/',
   '/blog/procurement-services/',
+  // 2026-12-16 — Resources mega-menu blog-topic column. These cluster hubs
+  // exist in English only (verified against dist/sitemap-*.xml); registering
+  // them prevents non-English mobile nav from emitting localized 404 URLs.
+  '/blog/materials-grades/',
+  '/blog/machining-processes/',
+  '/blog/design-dfm/',
+  '/blog/problems-solutions/',
   // Collection-less hub (no case studies published yet)
   '/case-studies/',
   // EN-only industry landing page
@@ -264,6 +284,13 @@ function stripLangPrefix(href) {
  *   isRouteAvailableInLang('/about/',      'de')  → true   (assumed translated)
  */
 export function isRouteAvailableInLang(href, lang, currentLang = lang, blogMap = null) {
+  // Blog cluster hubs are landing pages, not article slugs. Resolve them before
+  // the generic blogMap branch and before the default-locale shortcut.
+  const canonicalHub = stripLangPrefix(String(href || '')).replace(/\/+$/, '') + '/';
+  if (BLOG_CLUSTER_HUBS.has(canonicalHub)) {
+    return lang === DEFAULT_LANG ? true : !isEnglishOnlyPath(canonicalHub);
+  }
+
   // Blog path availability is consulted FIRST, even when `lang === 'en'`.
   // Without this ordering, the `lang === DEFAULT_LANG` shortcut below would
   // silently pass DE-only translations like `/blog/3d-koordinatenmesstechnik-…/`

@@ -1,14 +1,14 @@
 # Dead Link Report (Spider-style BFS)
 
-**Generated**: 2026-12-16T01:40:06.002Z
+**Generated**: 2026-12-16T02:14:14.763Z
 
 ## Summary
 
 | Metric | Count |
 |---|---|
-| Sitemap routes | 2382 |
+| Sitemap routes | 4774 |
 | HTML files in dist | 2483 |
-| Internal refs crawled | 377954 |
+| Internal refs crawled | 386928 |
 | Unique targets | 2340 |
 | Valid (in sitemap) | 2337 |
 | Via 301 redirect | 1 |
@@ -21,6 +21,6 @@
 **Injection source stats** (where dead hrefs come from):
   - `astro.config.mjs` keywordMap: 569 entries
   - `data/keywords/main-db.json` (status='mapped'): 529 entries
-  - `src/` hardcoded: 298 uniques (most likely all valid)
+  - `src/` hardcoded: 302 uniques (most likely all valid)
 
 ## ✅ No dead links found.

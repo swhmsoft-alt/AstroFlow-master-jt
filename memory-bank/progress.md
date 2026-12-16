@@ -1,5 +1,28 @@
 # Progress & TODO
 
+## 2026-12-16 — RESOURCES-MENU-4COL (system: three-path)
+
+**Task**: Rebuild Resources mega menu as 4 columns with dedicated Blog topics column and `/resources/` hub entries using existing routes only.
+
+**Implemented**
+- `src/config/site.ts`: 4 columns — Company Entity & Proof (About Us highlight, Case Studies, FAQs) / Technical Notes & Guides (`/blog/` highlight + 6 cluster hubs) / Knowledge & Engineering (5 existing resource hubs) / Tools & Downloads (`/tools/`, `/resources/downloads/`); mobile `hub` + footer strip/CTA → `/resources/`.
+- `src/components/Header.astro`: `isResources` branching, localized heading/child/hub/footer maps, `mm-res-panel/body/grid/col/head/list/item/hub/foot/cta` styles, focus-visible and dark theme guards.
+- `src/config/route-availability.mjs`: `BLOG_CLUSTER_HUBS` resolved before generic blogMap; 6 hubs registered EN-only so non-English locales do not emit localized 404 links.
+- 12 translation JSONs: +14 keys each (`nav.resources.*`) preserving line endings and BOM state.
+- `_audit/dead-links.{json,md}` refreshed by gate.
+
+**Verification**
+- `npm run build`: Complete, 2395 pages.
+- `check-undefined-slugs`: 0 issues.
+- `check-keyword-map`: 0 broken (569 keywordMap / 529 main-db).
+- `check-system-belonging --ci`: no cross-system edits (infra 13 / three-path 3).
+- `check-dead-links --ci`: 0 dead (2382 sitemap routes / 386928 refs / 2340 unique targets).
+- dist checks: EN 4 columns/labels/footer/CTA present; DE localized labels present and no localized 404 cluster links; all 6 cluster hubs exist under `dist/blog/*/index.html` and EN sitemaps.
+
+**Status**: All gates green. Temp scripts/logs removed. **Not committed / not pushed / not deployed** (awaiting authorization).
+
+---
+
 # Progress & TODO
 
 ## 2026-12-15 — LEGACY-FIX-BATCH2（B7 + B8 收尾 · 死链 146 → 0） (system: three-path)

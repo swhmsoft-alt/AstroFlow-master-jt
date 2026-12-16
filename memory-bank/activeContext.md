@@ -1,4 +1,17 @@
 # Active Context
+
+## 2026-12-16 — RESOURCES-MENU-4COL (system: three-path)
+
+- **Task**: 将 Resources 巨菜单重构为 4 列（Company Entity & Proof / Technical Notes & Guides / Knowledge & Engineering / Tools & Downloads），新增 `/blog/` 置顶入口 + 6 个差异化专题链接 + `/resources/` hub & footer CTA。
+- **Scope**: 零新增 URL；全部 href 为既有路由；不列入 `/blog/applications-industries/` 以避免与 Industries 导航竞争。
+- **Edits**: `src/config/site.ts`（4 列 + hub + footer）· `src/components/Header.astro`（`mm-res-*` 视觉系统 + 本地化映射 + 3 主题暗色守卫）· `src/config/route-availability.mjs`（`BLOG_CLUSTER_HUBS` 先于 `blogMap` 解析，6 个 hub 注册 EN-only）· 12 语言翻译各 +14 键 · `_audit/dead-links.{json,md}`。
+- **Verification**: build Complete（2395 页）· undefined-slugs 0 · keyword-map 0 broken · system-belonging `--ci` 无跨系统 · dead-links DEAD 0 · dist EN/DE 产物核对通过 · 6 个 hub 均在 EN sitemap 且有 `dist` 页面。
+- **Next**: commit + push 待用户授权；不部署。
+
+---
+
+
+# Active Context
 > **Last Updated:** 2026-12-10
 > **Current Focus:** **SCHEMA-AUDIT-REMEDIATION — 实体审计整改已落地并全门禁通过。**
 > **本轮范围**：`memory-bank/schema-audit-remediation-plan.md` 批准的最小必要修复集 = F1 / F2 / F4 / F5 / D8 / D9 / D10 / D11；F3（全站重复 @id）/ D12 / D1 明确 deferred。

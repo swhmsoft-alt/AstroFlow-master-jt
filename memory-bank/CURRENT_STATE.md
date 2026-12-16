@@ -3,13 +3,29 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-16 (INDUSTRIES-MENU-3COL 已 commit 1aecd564 → push origin/main；未部署)
+- **Last Updated:** 2026-12-16 (RESOURCES-MENU-4COL 已完成并通过门禁；待 commit + push)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**RESOURCES-MENU-4COL — ✅ 已完成并通过门禁（2026-12-16；待 commit + push）**
+
+- **目标**：Resources 巨菜单重构为 4 列，新增独立 Blog 主题列与 `/resources/` hub 入口；只用既有路由，零新增 URL。
+- **第 1 列 Company Entity & Proof**：About Us（highlight）/ Case Studies / FAQs。
+- **第 2 列 Technical Notes & Guides**：TB 置顶（highlight → `/blog/`）+ 6 条差异化专题：`/blog/problems-solutions/` · `/blog/materials-grades/` · `/blog/design-dfm/` · `/blog/machining-processes/` · `/blog/quality-standards/` · `/blog/procurement-services/`。刻意不列 `/blog/applications-industries/`（避免与 Industries 导航重叠）。
+- **第 3 列 Knowledge & Engineering**：Knowledge Base / Grades Guide / Design & Engineering Guides / Manufacturing Insights / Industry Applications。
+- **第 4 列 Tools & Downloads**：Engineering Tools (`/tools/`) / Downloads。
+- **Footer strip**：说明文案 + `Explore All Resources →` 指向既有 `/resources/`；`hub` 为移动端 All Resources。
+- **改动（15 源文件 + 2 审计产物 = 17）**：`src/config/site.ts` · `src/components/Header.astro`（`mm-res-*` 4 列样式 + 3 主题暗色守卫）· `src/config/route-availability.mjs`（`BLOG_CLUSTER_HUBS` 优先识别 6 个 EN-only 集群 hub，避免被当成缺失译文文章）· 12 语言翻译各新增 14 键 · `_audit/dead-links.{json,md}`。
+- **门禁（全绿）**：build Complete（2395 页）· undefined-slugs 0 issue · keyword-map 0 broken · system-belonging `--ci` 无跨系统（infra 13 / three-path 3，另 2 audit）· dead-links **DEAD 0**（2382 路由 / 386928 refs / 2340 targets）。
+- **产物核对**：EN `dist/index.html` 命中 4 列结构/全部新标签/hub/footer/CTA；DE 命中本地化列标题与 footer，且无本地化 404 blog-hub 链接；6 个 hub 仅存在于 EN sitemap 且 `dist/blog/<hub>/index.html` 均存在。
+- **临时文件**：`_update_resources_i18n.mjs` / `_verify_resources_menu.mjs` / `build.log` / `build.err.log` / `build.pid` 已删除。
+- **下一门禁**：commit + push（待用户授权；不部署，部署属 Ops）。
+
+### 历史 Phase（INDUSTRIES-MENU-3COL）
 
 **INDUSTRIES-MENU-3COL — ✅ 已完成并已推送（2026-12-16；commit 1aecd564 → origin/main；未部署）**
 
@@ -93,14 +109,15 @@
 
 ## 下一门禁
 
-1. **✅ Industries 三列巨菜单重构** —— `src/config/site.ts` + `src/components/Header.astro` + 12 语言翻译已落地。
-2. **✅ 路由核验** —— 11 条行业路由 + `/industries/` hub 全部对照 `dist/` 与 sitemap 验证存在，零新增 URL。
-3. **✅ 死链核验** —— `check-dead-links` DEAD **0**（2382 sitemap 路由 / 377954 内部引用 / 2337 唯一目标）。
-4. **✅ 产物核对** —— `dist/index.html` 三列 / hub / strip / CTA 全部命中；`dist/de|ja|ar/index.html` 本地化列标题命中。
-5. **✅ 门禁** —— undefined-slugs 0 · keyword-map 0 · system-belonging exit 0 · build exit 0（2395 页）。
-6. **✅ 临时文件清理** —— 本批 `.tmp_*` 临时件全部删除（仅余 2 个早于本会话的历史 `.tmp_entity_ids.txt` / `.tmp_ts_check.txt`）。
-7. **✅ 已 commit + push**：commit `1aecd564` → origin/main（本批 = Industries 菜单重构全部改动；部署属 Ops 范畴，不在 Cline 职责内）。
-8. **📌 上一轮遗留（非本批）**：MATERIALS-MENU-4COL 已 commit `961907a1` → origin/main；LEGACY-FIX-PLAN 已 commit `e1e98b5b`。
+1. **✅ Resources 四列巨菜单重构** —— `site.ts` / `Header.astro` / 12 语言翻译已落地。
+2. **✅ 路由核验** —— 4 列全部 href 与 6 个 blog 集群 hub 已对照 `dist/` + sitemap，零新增 URL。
+3. **✅ 死链核验** —— `check-dead-links --ci` DEAD **0**。
+4. **✅ 产物核对** —— EN 4 列 / 新标签 / footer / CTA 命中；DE 本地化生效；非 EN 无 6 个 EN-only hub 的本地化 404 链接。
+5. **✅ 门禁** —— undefined-slugs 0 · keyword-map 0 · system-belonging exit 0 · build Complete（2395 页）。
+6. **✅ 临时文件清理** —— 临时脚本与构建日志已删除。
+7. **📌 待用户授权**：commit + push（不部署；部署属 Ops 范畴）。
+8. **📌 历史已推送**：INDUSTRIES-MENU-3COL `1aecd564` · MATERIALS-MENU-4COL `961907a1` · LEGACY-FIX-PLAN `e1e98b5b`。
+
 ## 当前 system 判定提示## 当前 system 判定提示
 
 最近的活跃任务属于 **`three-path`**（页级结构/内链/Schema）。仅当对象是 `src/content/blog/**` 正文才切 `content-quality`；仅当涉及生图/素材台账才切 `media`。

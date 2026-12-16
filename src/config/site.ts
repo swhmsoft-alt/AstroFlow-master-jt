@@ -413,30 +413,52 @@ export const NAVIGATION: NavItem[] = [
   {
     name: 'Resources',
     href: '/resources/',
+    // 2026-12-16 — Resources mega-menu rebuilt as 4 columns with a dedicated
+    // blog topic column. Every href is an existing verified route; no new URLs.
+    hub: { name: 'All Resources', href: '/resources/' },
     children: [
       {
-        heading: 'Resource Hub',
+        heading: 'Company Entity & Proof',
         items: [
-          // 2026-10-17 - About promoted to first slot in Resources per Buyer Search Intelligence D5.
-          // Pinned at top so company credentials are reachable in 1 click from any page on the site.
-          { name: 'About', href: '/about/' },
+          { name: 'About Us', href: '/about/', highlight: true },
+          { name: 'Case Studies', href: '/case-studies/' },
+          { name: 'FAQs', href: '/resources/faq/' },
+        ],
+      },
+      {
+        heading: 'Technical Notes & Guides',
+        items: [
+          { name: 'Technical Notes & Guides', href: '/blog/', highlight: true },
+          { name: 'How to Prevent Work Hardening, Chatter & Tool Wear', href: '/blog/problems-solutions/' },
+          { name: 'Grade 2 vs. Grade 5 Selection Scenarios', href: '/blog/materials-grades/' },
+          { name: 'CNC Tolerance, Wall Thickness & DFM Decisions', href: '/blog/design-dfm/' },
+          { name: 'Which Milling, Turning, Drilling or EDM Process Fits?', href: '/blog/machining-processes/' },
+          { name: 'Tolerance, Surface Finish & Inspection Troubleshooting', href: '/blog/quality-standards/' },
+          { name: 'Baoji Titanium Supply Chain & Lead-Time Notes', href: '/blog/procurement-services/' },
+        ],
+      },
+      {
+        heading: 'Knowledge & Engineering',
+        items: [
           { name: 'Titanium Knowledge Base', href: '/resources/titanium-knowledge-base/' },
           { name: 'Titanium Grades Guide', href: '/resources/titanium-grades-guide/' },
           { name: 'Design & Engineering Guides', href: '/resources/design-engineering-guide/' },
           { name: 'Manufacturing Insights', href: '/resources/manufacturing-insights/' },
           { name: 'Industry Applications', href: '/resources/industry-applications/' },
-          { name: 'Case Studies', href: '/case-studies/' },
-          { name: 'FAQs', href: '/resources/faq/' },
+        ],
+      },
+      {
+        heading: 'Tools & Downloads',
+        items: [
           { name: 'Engineering Tools', href: '/tools/' },
           { name: 'Downloads', href: '/resources/downloads/' },
-          // 2026-10-06 鈥?trailing slash audit (Phase A). All hrefs normalized
-          // to match Astro's trailingSlash: 'always' canonical URLs.
-          // 2026-10-06 鈥?/products/ moved out of Resources into the new
-          // Solutions dropdown promoted at top level (see getNavigation).
-          { name: 'Blog', href: '/blog/' },
         ],
       },
     ],
+    footer: {
+      left: 'Technical Documentation, Material References & Company Profile for B2B Buyers',
+      cta: { name: 'Explore All Resources', href: '/resources/' },
+    },
   },
 ];
 
