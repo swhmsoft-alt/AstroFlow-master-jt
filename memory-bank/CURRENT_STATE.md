@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-16 (HERO-BORDER-AND-CERTBOX 完成；构建 7/7 + 浏览器抽检全绿；未 commit、未部署)
+- **Last Updated:** 2026-12-16 (HOMEPAGE-CTA-SPLIT-RFQ 完成；构建 7/7 + 浏览器抽检全绿；未 commit、未部署)
 - **needs:deep:** no
 
 
@@ -19,6 +19,22 @@
 - **浏览器抽检（`astro preview` + Chrome DevTools，1440×900 与 390×844）**：`/`、`/services/`、`/mill-products/plates-sheets/`、`/parts/`、`/tools/titanium-weight-calculator/`、`/blog/`、`/de/` 全部 `border-b` 1px 生效、`fog=false`、`glow=false`、hero 图 0 破图；`/parts/` 6 帧 Ken Burns；两个 hideMedia 页无媒体卡；1440 下首页认证框 7 项同一 top（单行）；390 下仅在条目间换行且不溢出（certBox right 374 ≤ 390）；页面级仅 1 条既有 404（`android-chrome-192x192.png`，manifest 图标，postbuild 转 webp 后遗留，非本次引入）。
 - **已知既有缺陷（未修，超范围）**：`/de/` 在 390px 存在文档级横向溢出（scrollWidth 481），来源为 Hero 之外区块：装饰光斑 `absolute top-0 left-1/4 w-96 h-96`（right≈482）、德语长词 `gradient-text-accent`（right≈416）、`MaterialMatrix` 表格（right≈436）、页脚母公司行（right≈481）。Hero 自身 right=390 无溢出。
 - **临时文件**：`build.log` / `build.err.log` / `preview.log` / `preview.err.log` / `.tmp/ui-audit/*.webp` 已删除；preview 进程已终止。
+- **下一门禁**：commit + push（不部署；部署属 Ops）。
+
+### 历史 Phase（HOMEPAGE-CTA-SPLIT-RFQ）
+
+**HOMEPAGE-CTA-SPLIT-RFQ — ✅ 已完成（2026-12-16；`npm run build` 7/7 全绿；未 commit、未部署）**
+
+- **目标**：首页底部 CTA（`PremiumCTA.astro`）改 12 列分栏：左价值主张 + 信任点 + 指标卡 / 右内嵌 RFQ 表单（复用 `/rfq/` 表单逻辑）。**零 URL 变更**。
+- **新增共享组件**：`src/components/rfq/RfqFormCard.astro`（`/rfq/` 表单 markup + 客户端脚本唯一真源；Props `idPrefix` / `fieldPrefix` / `titleTag` / `tone` / `source` / `returnTo`；`/rfq/` 用默认值 → DOM id `tm-quote` / `tm-rfq-form` / `tm-form-error` / `rfq-*` 与改动前逐字一致）。脚本改为按 `form[data-rfq-form]` 作用域（不再全局 `getElementById`）。
+- **`src/components/landing/HeroRfq.astro`**：右列内联表单卡片 + `<script>` → `<RfqFormCard />`。
+- **`src/components/home/PremiumCTA.astro`**：重写为 `lg:grid-cols-12`（左 `lg:col-span-7` / 右 `lg:col-span-5`）；背景改 `/rfq/` 同款渐变（移除 `<Img src={undefined}>` 层）；左列 badge / H2 / 段落（EN 仍 `linkify`）/ 3 条勾选信任点（EN 10204 3.1 MTR · Direct Baoji Mill-to-CNC Supply Chain · NDA Signed Upon Request）/ **仅保留** `Our Services →`（href 原样 `https://cnc.bozemetal.com/services/`；删除 `Request a Quote →`）/ 4 卡 `15+` · `AS9100D` · `24h RFQ Response` · `Global`；右列 `<RfqFormCard idPrefix="hm" fieldPrefix="hm" titleTag="h3" tone="embedded" source="homepage-bottom-cta" returnTo="/" />`。
+- **配色决策**：**未使用 `#0284C7`**（`global.css` 明文禁用其作文字/填充，对比度 4.1:1 不达 AA）；全部沿用 `--theme-*` / `--primary-strong` 令牌，6 主题兼容。
+- **i18n**：既有文案继续 `t()`；新增元素（3 条信任点、`RFQ Response`、表单 UI）英文硬编码（与 `/[lang]/rfq/` 英文 landing 先例一致）→ 12 个首页同步生效。
+- **后端**：未改 `public/submit-rfq.php`（`source` 字段后端不读取，仅作表单标签留存；`return_to="/"` 为既有支持字段，错误回跳首页）。
+- **门禁（全绿）**：`check-undefined-slugs --ci` 0 issue · `npm run build` 7/7（2483 HTML / 2338 文档 / 移动变体 Referenced 11 · Missing 0 · Errors 0 / mill-products 9 页通过）· `check-system-belonging --ci` 无跨系统（3 文件全 `three-path`）· dist 核对：`dist/index.html` → `hm-rfq-form` 1、`action="/submit-rfq.php"` 1、`homepage-bottom-cta` 1、`name="return_to"` 1、`tm-rfq-form` 0、`undefined` 0；`dist/rfq/index.html` → `tm-rfq-form` 1、`rfq-name` 2；`dist/de/index.html` → `hm-rfq-form` 1。
+- **浏览器抽检（preview + DevTools）**：1440×900 两栏并排（h2 x=105 / 卡片 x=842 w=479）、`docScrollW=docClientW=1425`；390×844 堆叠、指标卡 2 列、`docScrollW=innerW=390` 无溢出；`/rfq/` 表单 id / 字段 / 错误框 id 与改动前一致。
+- **临时文件**：`_patch-hero-rfq.mjs` / `_runbuild.cmd` / `_preview.cmd` / `_build-detached.cmd` / `build*.log` / `preview*.log` / 两张截图 已删除；preview 进程已停止。
 - **下一门禁**：commit + push（不部署；部署属 Ops）。
 
 ### 历史 Phase（SUBPAGE-HERO-NO-FOG）

@@ -1,91 +1,122 @@
 ---
-import Img from '@components/ui/Image.astro';
-import Button from '../ui/Button.astro';
-import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/utils';
+import RfqFormCard from '../rfq/RfqFormCard.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import { linkify } from '../../lib/auto-inline-links';
 import { DEFAULT_LANG } from '../../i18n/ui';
 
 const currentLang = getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
 const isEn = currentLang === DEFAULT_LANG;
+
+// Engineering trust bullets (below the body copy).
+const trustBullets = [
+  'EN 10204 3.1 MTR & Full Traceability',
+  'Direct Baoji Mill-to-CNC Supply Chain',
+  'NDA Signed Upon Request',
+];
+
+// Compact metric cards — 4-column grid at the bottom of the left column.
+// 15+ aligns with the 2011 founding date shown in the About section.
+const metrics = [
+  { value: '15+', label: t('home.cta.years') },
+  { value: 'AS9100D', label: t('home.cta.certified') },
+  { value: '24h', label: 'RFQ Response' },
+  { value: t('home.premiumcta.global'), label: t('home.cta.network') },
+];
+
+const badgeStyle = 'background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);';
+const mutedStyle = 'color: color-mix(in srgb, var(--theme-text) 65%, transparent);';
 ---
 
-<section class="relative py-32 overflow-hidden">
-  <!-- Background Image -->
-  <div class="absolute inset-0">
-    <Img 
-      src={undefined}
-      alt={t('home.premiumcta.modern_warehouse_operations')}
-      class="w-full h-full object-cover"
-      widths={[480,768,1024,1600,2070]}
-      sizes="100vw"
-    />
-    <div class="absolute inset-0" style="background: linear-gradient(to right, color-mix(in srgb, var(--theme-bg) 95%, transparent) 0%, color-mix(in srgb, var(--theme-surface) 90%, transparent) 100%);"></div>
-  </div>
+<section class="relative overflow-hidden border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <!-- Background: light cool-gray/blue gradient matching the /rfq/ hero -->
+  <div
+    class="absolute inset-0"
+    aria-hidden="true"
+    style="background: linear-gradient(135deg, var(--theme-bg) 0%, color-mix(in srgb, var(--theme-primary) 10%, var(--theme-bg)) 55%, var(--theme-surface) 100%);"
+  ></div>
 
-  <!-- Content -->
-  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-    <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-flex items-center px-4 py-2 mb-6 text-sm font-semibold rounded-full border" style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);">
-        {t('home.cta.badge')}
-      </div>
-      <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight" style="color: var(--theme-text);">
-        {t('home.cta.title')}
-      </h2>
-      <p class="text-xl md:text-2xl mb-12 max-w-2xl mx-auto leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);" set:html={isEn ? linkify(t('home.cta.subtitle'), 5) : t('home.cta.subtitle')} />
-      
-      <div class="flex flex-col sm:flex-row gap-6 justify-center mb-16">
-        <a
-          href="/rfq/" target="_blank" rel="noopener noreferrer"
-          class="cta-glow-strong inline-flex items-center justify-center px-8 py-4 text-lg font-semibold rounded-lg shadow-2xl hover:shadow-3xl transition-all group"
-          style="background-color: var(--primary-strong); color: #FFFFFF;"
-        >
-          {t('home.cta.quote')}
-          <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
-        <a
-          href="https://cnc.bozemetal.com/services/"
-          class="cta-secondary inline-flex items-center justify-center px-8 py-4 text-lg font-semibold border-2 rounded-lg shadow-2xl hover:shadow-3xl transition-all group"
-          style="border-color: color-mix(in srgb, var(--theme-primary) 20%, transparent); color: color-mix(in srgb, var(--theme-text) 65%, transparent);"
-        >
-          {t('home.cta.tour')}
-          <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
+  <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-12 lg:items-start">
+      <!-- ===== LEFT: Value proposition & trust signals ===== -->
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center px-4 py-2 mb-5 text-sm font-semibold rounded-full border" style={badgeStyle}>
+          {t('home.cta.badge')}
+        </div>
+
+        <h2 class="text-3xl md:text-4xl lg:text-[2.75rem] font-bold mb-5 leading-tight" style="color: var(--theme-text);">
+          {t('home.cta.title')}
+        </h2>
+
+        <p
+          class="text-base md:text-lg mb-7 max-w-2xl leading-relaxed"
+          style={mutedStyle}
+          set:html={isEn ? linkify(t('home.cta.subtitle'), 5) : t('home.cta.subtitle')}
+        />
+
+        <ul class="mb-8 space-y-3">
+          {
+            trustBullets.map((item) => (
+              <li class="flex items-start gap-3">
+                <span
+                  class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                  style="background: color-mix(in srgb, var(--theme-accent) 18%, transparent); color: var(--theme-accent);"
+                >
+                  <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span class="text-sm md:text-base font-medium" style="color: var(--theme-text);">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mb-8">
+          <a
+            href="https://cnc.bozemetal.com/services/"
+            class="cta-secondary inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold border-2 rounded-lg shadow-sm transition-all group"
+            style="background-color: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 25%, transparent); color: color-mix(in srgb, var(--theme-text) 80%, transparent);"
+          >
+            {t('home.cta.tour')}
+            <svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- 4 compact metric cards -->
+        <ul class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {
+            metrics.map((m) => (
+              <li
+                class="rounded-xl border px-3 py-4 text-center"
+                style="background-color: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);"
+              >
+                <div class="text-xl sm:text-2xl font-bold whitespace-nowrap gradient-text-titanium">{m.value}</div>
+                <div class="mt-1 text-[11px] leading-tight" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">{m.label}</div>
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
-      <!-- Trust indicators (adaptive boxes) -->
-      <div class="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
-        <div class="flex flex-col items-center text-center rounded-xl px-7 py-6 transition-all border" style="background-color: color-mix(in srgb, var(--theme-surface) 80%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
-          <div class="text-3xl md:text-4xl font-bold mb-2 gradient-text-titanium whitespace-nowrap">25+</div>
-          <div class="text-sm whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('home.cta.years')}</div>
-        </div>
-        <div class="flex flex-col items-center text-center rounded-xl px-7 py-6 transition-all border" style="background-color: color-mix(in srgb, var(--theme-surface) 80%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
-          <div class="text-3xl md:text-4xl font-bold mb-2 gradient-text-titanium whitespace-nowrap">{t('home.premiumcta.iso_9001_2')}</div>
-          <div class="text-sm whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('home.cta.certified')}</div>
-        </div>
-        <div class="flex flex-col items-center text-center rounded-xl px-7 py-6 transition-all border" style="background-color: color-mix(in srgb, var(--theme-surface) 80%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
-          <div class="text-3xl md:text-4xl font-bold mb-2 gradient-text-titanium whitespace-nowrap">24/7</div>
-          <div class="text-sm whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('home.cta.support')}</div>
-        </div>
-        <div class="flex flex-col items-center text-center rounded-xl px-7 py-6 transition-all border" style="background-color: color-mix(in srgb, var(--theme-surface) 80%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
-          <div class="text-3xl md:text-4xl font-bold mb-2 gradient-text-titanium whitespace-nowrap">{t('home.premiumcta.global')}</div>
-          <div class="text-sm whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('home.cta.network')}</div>
-        </div>
+      <!-- ===== RIGHT: Embedded RFQ form (shared component, /rfq/ logic) ===== -->
+      <div class="lg:col-span-5">
+        <RfqFormCard
+          idPrefix="hm"
+          fieldPrefix="hm"
+          titleTag="h3"
+          tone="embedded"
+          source="homepage-bottom-cta"
+          returnTo="/"
+        />
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  /* T1-P0 (2026-10-16): Replaced inline onmouseover/onmouseout with scoped :hover. */
-  .cta-glow-strong:hover {
-    background-color: color-mix(in srgb, var(--theme-primary) 85%, black);
-    box-shadow: 0 0 25px color-mix(in srgb, var(--theme-primary) 50%, transparent);
-  }
   .cta-secondary:hover {
     border-color: var(--theme-primary);
     color: var(--theme-primary);

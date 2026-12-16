@@ -1,0 +1,207 @@
+---
+// =============================================================================
+// RfqFormCard.astro — Shared RFQ form card (single source of truth).
+//
+// The form natively POSTs to /submit-rfq.php (cPanel PHP handler → email +
+// server-side archive → redirect /thank-you/). No submission logic lives here.
+//
+// Consumers:
+//   • /rfq/ + /[lang]/rfq/  → src/components/landing/HeroRfq.astro
+//   • Homepage bottom CTA    → src/components/home/PremiumCTA.astro
+//
+// idPrefix    → card / form / error-box ids   (default 'tm'  → tm-quote,
+//               tm-rfq-form, tm-form-error — the historical /rfq/ DOM ids)
+// fieldPrefix → input / textarea ids          (default 'rfq' → rfq-name, …)
+// =============================================================================
+interface Props {
+  idPrefix?: string;
+  fieldPrefix?: string;
+  titleTag?: 'h2' | 'h3';
+  tone?: 'hero' | 'embedded';
+  source?: string;
+  returnTo?: string;
+}
+
+const {
+  idPrefix = 'tm',
+  fieldPrefix = 'rfq',
+  titleTag = 'h2',
+  tone = 'hero',
+  source = '',
+  returnTo = '',
+} = Astro.props;
+
+const cardId = `${idPrefix}-quote`;
+const formId = `${idPrefix}-rfq-form`;
+const errorId = `${idPrefix}-form-error`;
+
+const cardToneClass = tone === 'embedded'
+  ? 'rounded-xl p-6 shadow-lg'
+  : 'rounded-2xl p-6 lg:p-8 shadow-2xl';
+
+const labelClass = 'mb-1.5 block text-xs font-semibold uppercase tracking-wider';
+const labelStyle = 'color: color-mix(in srgb, var(--theme-text) 65%, transparent);';
+const inputClass = 'w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2';
+const inputStyle = 'background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: var(--theme-text);';
+const asteriskStyle = 'color: var(--theme-primary);';
+---
+
+<div
+  id={cardId}
+  data-rfq-card
+  class:list={['border', cardToneClass]}
+  style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent);"
+>
+  {titleTag === 'h2' ? (
+    <h2 class="text-xl lg:text-2xl font-bold leading-tight" style="color: var(--theme-text);">
+      Get an Instant Quote
+      <span style={asteriskStyle}>Within 24 Hours</span>
+    </h2>
+  ) : (
+    <h3 class="text-lg lg:text-xl font-bold leading-tight" style="color: var(--theme-text);">
+      Get an Instant Quote
+      <span style={asteriskStyle}>Within 24 Hours</span>
+    </h3>
+  )}
+  <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+    Submit your project requirements and our processing engineers will respond with a competitive quotation within 24 hours.
+  </p>
+
+  <!-- Error / info toast -->
+  <p id={errorId} data-rfq-error role="status" aria-live="polite" class="mt-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
+
+  <form id={formId} data-rfq-form method="POST" action="/submit-rfq.php" enctype="multipart/form-data" class="mt-6">
+    <!-- Honeypot anti-spam field (bots fill hidden inputs; humans don't) -->
+    <input type="hidden" name="bot-field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    {source && <input type="hidden" name="source" value={source} />}
+    {returnTo && <input type="hidden" name="return_to" value={returnTo} />}
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label for={`${fieldPrefix}-name`} class={labelClass} style={labelStyle}>
+          Name <span style={asteriskStyle}>*</span>
+        </label>
+        <input
+          id={`${fieldPrefix}-name`} name="name" type="text" required autocomplete="name"
+          placeholder="John Carter"
+          class={inputClass} style={inputStyle}
+        />
+      </div>
+      <div>
+        <label for={`${fieldPrefix}-email`} class={labelClass} style={labelStyle}>
+          Corporate Email <span style={asteriskStyle}>*</span>
+        </label>
+        <input
+          id={`${fieldPrefix}-email`} name="email" type="email" required autocomplete="email"
+          placeholder="name@company.com"
+          class={inputClass} style={inputStyle}
+        />
+      </div>
+      <div>
+        <label for={`${fieldPrefix}-phone`} class={labelClass} style={labelStyle}>
+          Phone <span style={asteriskStyle}>*</span>
+        </label>
+        <input
+          id={`${fieldPrefix}-phone`} name="phone" type="tel" required autocomplete="tel"
+          placeholder="+1 555 000 1234"
+          class={inputClass} style={inputStyle}
+        />
+      </div>
+      <div>
+        <label for={`${fieldPrefix}-company`} class={labelClass} style={labelStyle}>
+          Company
+        </label>
+        <input
+          id={`${fieldPrefix}-company`} name="company" type="text" autocomplete="organization"
+          placeholder="AeroTech Industries"
+          class={inputClass} style={inputStyle}
+        />
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <label for={`${fieldPrefix}-details`} class={labelClass} style={labelStyle}>
+        Project Details <span style={asteriskStyle}>*</span>
+      </label>
+      <textarea
+        id={`${fieldPrefix}-details`} name="details" rows="4" required
+        placeholder="Material, quantity, tolerances, delivery target…"
+        class="w-full resize-none rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
+        style={inputStyle}
+      ></textarea>
+    </div>
+
+    <!-- CAD attachment advice — files are sent via email to avoid loss -->
+    <div
+      class="mt-4 flex items-start gap-2.5 rounded-xl border px-4 py-3"
+      style="border-color: color-mix(in srgb, var(--theme-primary) 25%, transparent); background: color-mix(in srgb, var(--theme-primary) 6%, var(--theme-bg));"
+    >
+      <svg class="mt-0.5 h-4 w-4 shrink-0" style="color: var(--theme-primary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+      <p class="text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        Need to send CAD attachments? Email them directly to
+        <a href="mailto:info@bozemetal.com" class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">info@bozemetal.com</a>
+        to avoid losing drawings.
+      </p>
+    </div>
+
+    <button
+      type="submit"
+      class="mt-6 w-full rounded-xl px-8 py-4 text-base font-bold text-white shadow-lg transition-all duration-200 hover:shadow-xl hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BAE6FD] active:scale-[0.99]"
+      style="background: linear-gradient(135deg, #0369A1 0%, #075985 100%);"
+    >
+      Get an Instant Quote Within 24 Hours
+    </button>
+    <p class="mt-4 flex items-center justify-center gap-1.5 text-center text-xs" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+      <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+      </svg>
+      100% confidential · Your designs are safe — NDA available on request
+    </p>
+  </form>
+</div>
+
+<script>
+  // ============================================================
+  // RFQ form client-side enhancement (vanilla JS, no React island).
+  // The form natively POSTs to /submit-rfq.php; JS only:
+  //   1. "Submitting…" state to prevent double submission
+  //   2. Error banner when PHP redirects back with ?rfq=error
+  // Scoped to every `data-rfq-form` on the page so the shared component
+  // can be mounted more than once (e.g. homepage CTA + future pages)
+  // without id collisions.
+  // ============================================================
+  (() => {
+    const forms = Array.from(document.querySelectorAll<HTMLFormElement>('form[data-rfq-form]'));
+    if (forms.length === 0) return;
+
+    const failed = new URLSearchParams(window.location.search).get('rfq') === 'error';
+    const failMessage =
+      'Sorry, your RFQ could not be sent. Please try again or email us directly at info@bozemetal.com.';
+
+    forms.forEach((form) => {
+      const card = form.closest('[data-rfq-card]');
+      const errBox = card ? card.querySelector<HTMLElement>('[data-rfq-error]') : null;
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      let toastTimer = 0;
+
+      function showToast(msg: string) {
+        if (!errBox) return;
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => errBox.classList.add('hidden'), 8000);
+      }
+
+      if (failed) showToast(failMessage);
+
+      if (submitBtn) {
+        form.addEventListener('submit', () => {
+          // Prevent double-submission while the PHP handler processes the request.
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting…';
+        });
+      }
+    });
+  })();
+</script>
