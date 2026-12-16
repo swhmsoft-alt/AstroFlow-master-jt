@@ -358,26 +358,31 @@ export const NAVIGATION: NavItem[] = [
     name: 'Industries',
     // 2026-09-17 dead-link audit 鈥?trailing slash to match canonical page URL.
     href: '/industries/',
+    // 2026-12-16 — the Industries mega-menu was rebuilt as a 3-column full-width
+    // layout (PRECISION & HIGH-TECH / ENERGY, CHEMICAL & MARINE / MEDICAL &
+    // INDUSTRIAL). The hub entry is rendered as the FIRST item of the mobile
+    // accordion, and the bottom-bar CTA points at the same /industries/ hub.
+    // Zero new URLs: every href below is a pre-existing route.
+    hub: { name: 'All Industries', href: '/industries/' },
     children: [
       {
-        heading: 'Industries Served',
+        heading: 'Precision & High-Tech',
         items: [
           { name: 'Aerospace', href: '/industries/aerospace/' },
-          { name: 'Medical', href: '/industries/medical/' },
           { name: 'UAV & Drones', href: '/industries/uav-drones/' },
-          { name: 'AI Infrastructure & Optical Comms', href: '/industries/ai-infrastructure/' },
-          { name: 'Marine', href: '/industries/marine/' },
           { name: 'Semiconductor', href: '/industries/semiconductor/' },
+          { name: 'AI Infrastructure & Optical Comms', href: '/industries/ai-infrastructure/' },
+        ],
+      },
+      {
+        heading: 'Energy, Chemical & Marine',
+        items: [
           { name: 'Energy', href: '/industries/energy/' },
-          { name: 'Chemical', href: '/industries/chemical/' },
-          { name: 'Industrial Equipment', href: '/industries/industrial-equipment/' },
           // 2026-10-22 — EN-only vertical (see EN_ONLY_PREFIXES). Anchor text follows
           // the Buyer-Search nav rule: short (1-3 words), states the business
-          // attribute, matches EU/US B2B procurement search habits. Deliberately
-          // NOT "Luxury Retail & Boutique" — that reads as a boutique *store*
-          // (ambiguous), whereas "Custom Hardware & Retail Displays" signals the
-          // component supplier the buyer is actually looking for.
-          { name: 'Custom Hardware & Retail Displays', href: '/industries/luxury-hardware-and-displays/' },
+          // attribute, matches EU/US B2B procurement search habits.
+          { name: 'Chemical', href: '/industries/chemical/' },
+          { name: 'Marine', href: '/industries/marine/' },
           // 2026-10-22 - Yacht & superyacht refit vertical. Distinct from
           // "Marine": that entry is subsea/offshore (drilling hardware, NACE
           // pressure regime); this one is surface-launched pleasure craft under
@@ -385,7 +390,25 @@ export const NAVIGATION: NavItem[] = [
           { name: 'Yacht & Superyacht', href: '/industries/yacht/' },
         ],
       },
+      {
+        heading: 'Medical & Industrial',
+        items: [
+          { name: 'Medical', href: '/industries/medical/' },
+          { name: 'Industrial Equipment', href: '/industries/industrial-equipment/' },
+          // 2026-10-22 — EN-only vertical (see EN_ONLY_PREFIXES). Deliberately
+          // NOT "Luxury Retail & Boutique" — that reads as a boutique *store*
+          // (ambiguous), whereas "Custom Hardware & Retail Displays" signals the
+          // component supplier the buyer is actually looking for.
+          { name: 'Custom Hardware & Retail Displays', href: '/industries/luxury-hardware-and-displays/' },
+        ],
+      },
     ],
+    // Bottom bar of the dropdown: positioning strip (left) + the primary link
+    // into the /industries/ hub (right).
+    footer: {
+      left: 'Application-Driven Titanium Manufacturing · Supporting OEMs & Industrial Supply Chains',
+      cta: { name: 'Explore All Industries', href: '/industries/' },
+    },
   },
   {
     name: 'Resources',

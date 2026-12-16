@@ -206,7 +206,13 @@ const navHeadingKeyByParent: Record<string, Record<string, string>> = {
     'Lead Time & Logistics': 'nav.capabilities.leadTimeLogistics',
   },
   '/industries': {
-    'Industries Served': 'nav.industries.industriesServed',
+    // 2026-12-16 — the Industries mega-menu was rebuilt as 3 balanced columns
+    // (PRECISION & HIGH-TECH / ENERGY, CHEMICAL & MARINE / MEDICAL &
+    // INDUSTRIAL). Each column heading now has its own translation key so the
+    // header no longer renders the English "Industries Served" in every locale.
+    'Precision & High-Tech': 'nav.industries.precisionHighTech',
+    'Energy, Chemical & Marine': 'nav.industries.energyChemicalMarine',
+    'Medical & Industrial': 'nav.industries.medicalIndustrial',
   },
   '/resources': {
     'Resource Hub': 'nav.resources.resourceHub',
@@ -269,6 +275,10 @@ const hubKeyByHref: Record<string, string> = {
   // 2026-12-15 — the Materials mega-menu leads with the /materials/ hub entry
   // ("All Titanium Materials") on mobile.
   '/materials/': 'nav.materials.allMaterials',
+  // 2026-12-16 — the Industries mega-menu leads with the /industries/ hub entry
+  // ("All Industries") on mobile, so the hub stays reachable from the
+  // accordion without opening a desktop panel.
+  '/industries/': 'nav.industries.allIndustries',
 };
 
 // Map parent href → mega-menu bottom-bar strings (grades strip + CTA).
@@ -276,6 +286,9 @@ const footerKeyByParent: Record<string, { left: string; cta: string }> = {
   '/capabilities/': { left: 'nav.capabilities.footerStrip', cta: 'nav.capabilities.footerCta' },
   '/services/': { left: 'nav.services.footerStrip', cta: 'nav.services.footerCta' },
   '/materials/': { left: 'nav.materials.footerStrip', cta: 'nav.materials.footerCta' },
+  // 2026-12-16 — the Industries mega-menu bottom bar: positioning strip +
+  // the "Explore All Industries" CTA into the /industries/ hub.
+  '/industries/': { left: 'nav.industries.footerStrip', cta: 'nav.industries.footerCta' },
 };
 
 // Translate a key, falling back to the English source string when the key is
@@ -431,6 +444,10 @@ const logoSubtext = t('header.logoSubtext');
         // own visual treatment: orange column headers, neutral slate list
         // items, pill-style hub entries and a muted footer strip.
         const isMaterials = item.href === '/materials/';
+        // 2026-12-16 — the Industries mega-menu (3 balanced columns) reuses the
+        // refined Materials visual system: orange column headers, neutral slate
+        // list items, hairline column dividers and a muted footer strip.
+        const isIndustries = item.href === '/industries/';
         return (
         <div class="relative group" data-mm>
           {isEnOnly ? (
@@ -477,7 +494,7 @@ const logoSubtext = t('header.logoSubtext');
                  is reachable by keyboard (Tab into the item opens it, Tab out closes
                  it). `data-mm-open` is set by the inline script for touch devices and
                  is cleared on Escape / outside click. -->
-            <div class={`mm-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto ${isServices || isMaterials ? 'mm-panel-wide' : ''}`}>
+            <div class={`mm-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto ${isServices || isMaterials || isIndustries ? 'mm-panel-wide' : ''}`}>
               {item.children!.length === 1 ? (
                 <!-- Single-column dropdown: horizontal row layout -->
                 <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); min-width: 500px; max-width: 900px;">
@@ -518,22 +535,24 @@ const logoSubtext = t('header.logoSubtext');
                      the other panels stay trigger-relative and are corrected
                      by the inline script via `--mm-shift`. -->
                 <div
-                  class={isServices ? 'mm-svc-panel rounded-xl shadow-2xl border' : isMaterials ? 'mm-mat-panel rounded-xl shadow-2xl border' : 'rounded-xl shadow-2xl border'}
-                  style={`background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); width: min(${isMaterials ? 1180 : item.children!.length >= 5 ? 1340 : 1100}px, calc(100vw - 2rem)); max-width: 1600px;`}
+                  class={isServices ? 'mm-svc-panel rounded-xl shadow-2xl border' : isMaterials ? 'mm-mat-panel rounded-xl shadow-2xl border' : isIndustries ? 'mm-ind-panel rounded-xl shadow-2xl border' : 'rounded-xl shadow-2xl border'}
+                  style={`background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); width: min(${isMaterials ? 1180 : isIndustries ? 1040 : item.children!.length >= 5 ? 1340 : 1100}px, calc(100vw - 2rem)); max-width: 1600px;`}
                 >
-                  <div class={isServices ? 'mm-svc-body' : isMaterials ? 'mm-mat-body' : 'p-8'}>
+                  <div class={isServices ? 'mm-svc-body' : isMaterials ? 'mm-mat-body' : isIndustries ? 'mm-ind-body' : 'p-8'}>
                   {/* 2026-12-15 — visual refinement. The Services mega-menu (5 columns)
                       gets its own class set (`mm-svc-*`) so the hierarchy reads
                       cleanly: orange only on the column headers, neutral dark text
                       on regular links, and pill/cards on the three branch hubs.
                       Every other dropdown keeps the previous styling. */}
                   <div
-                    class={isServices ? 'mm-svc-grid' : isMaterials ? 'mm-mat-grid grid grid-cols-4 divide-x divide-slate-100' : ''}
+                    class={isServices ? 'mm-svc-grid' : isMaterials ? 'mm-mat-grid grid grid-cols-4 divide-x divide-slate-100' : isIndustries ? 'mm-ind-grid grid grid-cols-3 divide-x divide-slate-100' : ''}
                     style={isServices
                       ? `display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 5)}, minmax(0, 1fr));`
                       : isMaterials
                         ? `display: grid; grid-template-columns: repeat(${item.children!.length}, minmax(0, 1fr));`
-                        : `display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 5)}, minmax(0, 1fr)); gap: ${item.children!.length >= 5 ? 24 : 32}px;`}
+                        : isIndustries
+                          ? `display: grid; grid-template-columns: repeat(${item.children!.length}, minmax(0, 1fr));`
+                          : `display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 5)}, minmax(0, 1fr)); gap: ${item.children!.length >= 5 ? 24 : 32}px;`}
                   >
                     {/* 2026-12-15 — visual refinement. The Services mega-menu
                         (5 columns) renders its headers as a dedicated grid ROW
@@ -545,18 +564,20 @@ const logoSubtext = t('header.logoSubtext');
                       <h3 class="mm-svc-head">{column.heading}</h3>
                     ))}
                     {item.children!.map((column) => (
-                      <div class={isServices ? 'mm-svc-col' : isMaterials ? 'mm-mat-col' : 'flex flex-col gap-3'}>
+                      <div class={isServices ? 'mm-svc-col' : isMaterials ? 'mm-mat-col' : isIndustries ? 'mm-ind-col' : 'flex flex-col gap-3'}>
                         {!isServices && (
                           <h3
                             class={isMaterials
                               ? 'mm-mat-head'
-                              : 'text-sm font-bold tracking-wide uppercase'}
-                            style={isMaterials ? undefined : { color: 'var(--theme-primary)', letterSpacing: '0.05em' }}
+                              : isIndustries
+                                ? 'mm-ind-head'
+                                : 'text-sm font-bold tracking-wide uppercase'}
+                            style={isMaterials || isIndustries ? undefined : { color: 'var(--theme-primary)', letterSpacing: '0.05em' }}
                           >
                             {column.heading}
                           </h3>
                         )}
-                        <ul class={`flex flex-col gap-1.5 ${isServices ? 'mm-svc-list' : isMaterials ? 'mm-mat-list' : ''}`}>
+                        <ul class={`flex flex-col gap-1.5 ${isServices ? 'mm-svc-list' : isMaterials ? 'mm-mat-list' : isIndustries ? 'mm-ind-list' : ''}`}>
                           {column.items.map((child) => {
                             const childEnOnly = enOnly(child.href);
                             return childEnOnly ? (
@@ -580,9 +601,11 @@ const logoSubtext = t('header.logoSubtext');
                                       ? (child.highlight ? 'mm-svc-hub' : 'mm-svc-item')
                                       : isMaterials
                                         ? (child.highlight ? 'mm-mat-hub' : 'mm-mat-item')
-                                        : `header-dropdown-multi hover:translate-x-0.5 ${child.highlight ? 'font-semibold' : ''}`
+                                        : isIndustries
+                                          ? 'mm-ind-item'
+                                          : `header-dropdown-multi hover:translate-x-0.5 ${child.highlight ? 'font-semibold' : ''}`
                                   }`}
-                                  style={isServices || isMaterials ? undefined : (child.highlight ? { color: 'var(--theme-primary)' } : { color: 'var(--text-muted)' })}
+                                  style={isServices || isMaterials || isIndustries ? undefined : (child.highlight ? { color: 'var(--theme-primary)' } : { color: 'var(--text-muted)' })}
                                 >
                                   {child.name}
                                 </a>
@@ -623,16 +646,18 @@ const logoSubtext = t('header.logoSubtext');
                         ? 'mm-svc-foot'
                         : isMaterials
                           ? 'mm-mat-foot'
-                          : 'mt-6 pt-4 flex flex-wrap items-center justify-between gap-3 border-t'}
-                      style={isServices || isMaterials ? undefined : { borderColor: 'color-mix(in srgb, var(--theme-primary) 15%, transparent)' }}
+                          : isIndustries
+                            ? 'mm-ind-foot'
+                            : 'mt-6 pt-4 flex flex-wrap items-center justify-between gap-3 border-t'}
+                      style={isServices || isMaterials || isIndustries ? undefined : { borderColor: 'color-mix(in srgb, var(--theme-primary) 15%, transparent)' }}
                     >
-                      <span class={isServices ? 'mm-svc-foot-text' : isMaterials ? 'mm-mat-foot-text' : 'text-xs'} style={isServices || isMaterials ? undefined : { color: 'var(--text-muted)', opacity: 0.8 }}>
+                      <span class={isServices ? 'mm-svc-foot-text' : isMaterials ? 'mm-mat-foot-text' : isIndustries ? 'mm-ind-foot-text' : 'text-xs'} style={isServices || isMaterials || isIndustries ? undefined : { color: 'var(--text-muted)', opacity: 0.8 }}>
                         {item.footer.left}
                       </span>
                       <a
                         href={localizePath(item.footer.cta.href, currentLang)}
-                        class={`${isServices ? 'mm-svc-cta' : isMaterials ? 'mm-mat-cta' : 'header-dropdown-cta'} inline-flex items-center gap-1 text-sm font-semibold`}
-                        style={isServices || isMaterials ? undefined : { color: 'var(--theme-primary)' }}
+                        class={`${isServices ? 'mm-svc-cta' : isMaterials ? 'mm-mat-cta' : isIndustries ? 'mm-ind-cta' : 'header-dropdown-cta'} inline-flex items-center gap-1 text-sm font-semibold`}
+                        style={isServices || isMaterials || isIndustries ? undefined : { color: 'var(--theme-primary)' }}
                       >
                         {item.footer.cta.name}
                         <span aria-hidden="true">&rarr;</span>
@@ -1266,6 +1291,138 @@ const logoSubtext = t('header.logoSubtext');
   :global([data-theme='aerospace-precision']) .mm-mat-foot-text,
   :global([data-theme='cold-titanium-steel']) .mm-mat-foot-text,
   :global([data-theme='aerospace-gold']) .mm-mat-foot-text {
+    color: #94a3b8;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     2026-12-16 — Industries 3-column mega-menu visual system.
+
+     Design goals (mirrors the refined Services / Materials menus)
+     1. THREE BALANCED columns with hairline dividers (divide-x) so the
+        menu reads as a grid, not a list of lists.
+     2. Column headers: brand-orange, uppercase, 11px, semibold, wide
+        tracking — orange belongs to the headers only.
+     3. Regular industry links: neutral slate text, orange on hover.
+     4. The bottom bar is a muted strip that links into /industries/.
+     ═══════════════════════════════════════════════════════════════════ */
+  .mm-ind-panel {
+    overflow: hidden;
+  }
+
+  .mm-ind-body {
+    padding: 1.25rem 1.5rem 0;
+  }
+
+  /* Column headers — orange, uppercase, 11px, semibold, wide tracking.
+     The min-height + bottom rule give every column the same header block,
+     so the first link of all three columns shares one baseline. */
+  .mm-ind-head {
+    display: flex;
+    align-items: flex-start;
+    min-height: 2.25rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 11px;
+    line-height: 1.45;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #ea580c;
+  }
+
+  /* Column body — the grid already draws the dividers (divide-x), so the
+     column only needs inner padding. */
+  .mm-ind-col {
+    padding: 0 1.25rem;
+  }
+  .mm-ind-col:first-of-type {
+    padding-left: 0;
+  }
+  .mm-ind-col:last-of-type {
+    padding-right: 0;
+  }
+
+  .mm-ind-list {
+    gap: 0.125rem;
+  }
+  .mm-ind-list > li {
+    margin: 0;
+  }
+
+  /* Regular links — neutral slate text, orange on hover. */
+  .mm-ind-item {
+    color: #334155;
+    font-weight: 400;
+    padding: 0.3125rem 0.5rem;
+    border-radius: 0.375rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .mm-ind-item:hover,
+  .mm-ind-item:focus-visible {
+    color: #ea580c;
+    background-color: #fff7ed;
+    opacity: 1;
+  }
+
+  /* Bottom bar — muted strip spanning the full panel width. */
+  .mm-ind-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.25rem -1.5rem 0;
+    padding: 0.75rem 1.5rem;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+  }
+  .mm-ind-foot-text {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #64748b;
+  }
+  .mm-ind-cta {
+    color: #ea580c;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .mm-ind-cta:hover,
+  .mm-ind-cta:focus-visible {
+    color: #c2410c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Keyboard focus ring for the Industries menu. */
+  .mm-ind-panel .mm-ind-item:focus-visible,
+  .mm-ind-panel .mm-ind-cta:focus-visible {
+    outline: 2px solid #ea580c;
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  /* Dark-theme guard — the slate ramp above assumes a light panel surface. */
+  :global([data-theme='aerospace-precision']) .mm-ind-item,
+  :global([data-theme='cold-titanium-steel']) .mm-ind-item,
+  :global([data-theme='aerospace-gold']) .mm-ind-item {
+    color: #cbd5e1;
+  }
+  :global([data-theme='aerospace-precision']) .mm-ind-head,
+  :global([data-theme='cold-titanium-steel']) .mm-ind-head,
+  :global([data-theme='aerospace-gold']) .mm-ind-head {
+    color: #fb923c;
+    border-bottom-color: rgba(148, 163, 184, 0.2);
+  }
+  :global([data-theme='aerospace-precision']) .mm-ind-foot,
+  :global([data-theme='cold-titanium-steel']) .mm-ind-foot,
+  :global([data-theme='aerospace-gold']) .mm-ind-foot {
+    background-color: rgba(15, 23, 42, 0.45);
+    border-top-color: rgba(148, 163, 184, 0.2);
+  }
+  :global([data-theme='aerospace-precision']) .mm-ind-foot-text,
+  :global([data-theme='cold-titanium-steel']) .mm-ind-foot-text,
+  :global([data-theme='aerospace-gold']) .mm-ind-foot-text {
     color: #94a3b8;
   }
 
