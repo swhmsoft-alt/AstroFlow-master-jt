@@ -19,7 +19,7 @@
 - `check-dead-links --ci`: 0 dead (2382 sitemap routes / 386928 refs / 2340 unique targets).
 - dist checks: EN 4 columns/labels/footer/CTA present; DE localized labels present and no localized 404 cluster links; all 6 cluster hubs exist under `dist/blog/*/index.html` and EN sitemaps.
 
-**Status**: All gates green. Temp scripts/logs removed. **Not committed / not pushed / not deployed** (awaiting authorization).
+**Status**: All gates green. Temp scripts/logs removed. **Committed `4f9da504` and pushed to origin/main; not deployed.**
 
 ---
 

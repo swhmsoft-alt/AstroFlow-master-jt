@@ -6,7 +6,7 @@
 - **Scope**: 零新增 URL；全部 href 为既有路由；不列入 `/blog/applications-industries/` 以避免与 Industries 导航竞争。
 - **Edits**: `src/config/site.ts`（4 列 + hub + footer）· `src/components/Header.astro`（`mm-res-*` 视觉系统 + 本地化映射 + 3 主题暗色守卫）· `src/config/route-availability.mjs`（`BLOG_CLUSTER_HUBS` 先于 `blogMap` 解析，6 个 hub 注册 EN-only）· 12 语言翻译各 +14 键 · `_audit/dead-links.{json,md}`。
 - **Verification**: build Complete（2395 页）· undefined-slugs 0 · keyword-map 0 broken · system-belonging `--ci` 无跨系统 · dead-links DEAD 0 · dist EN/DE 产物核对通过 · 6 个 hub 均在 EN sitemap 且有 `dist` 页面。
-- **Next**: commit + push 待用户授权；不部署。
+- **Next**: 已 commit `4f9da504` → push origin/main；未部署。
 
 ---
 

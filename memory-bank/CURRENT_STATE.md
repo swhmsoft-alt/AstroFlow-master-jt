@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-16 (RESOURCES-MENU-4COL 已完成并通过门禁；待 commit + push)
+- **Last Updated:** 2026-12-16 (RESOURCES-MENU-4COL 已 commit 4f9da504 → push origin/main；未部署)
 - **needs:deep:** no
 
 
@@ -11,7 +11,7 @@
 
 ## 当前 Phase
 
-**RESOURCES-MENU-4COL — ✅ 已完成并通过门禁（2026-12-16；待 commit + push）**
+**RESOURCES-MENU-4COL — ✅ 已完成并已推送（2026-12-16；commit 4f9da504 → origin/main；未部署）**
 
 - **目标**：Resources 巨菜单重构为 4 列，新增独立 Blog 主题列与 `/resources/` hub 入口；只用既有路由，零新增 URL。
 - **第 1 列 Company Entity & Proof**：About Us（highlight）/ Case Studies / FAQs。
@@ -23,7 +23,7 @@
 - **门禁（全绿）**：build Complete（2395 页）· undefined-slugs 0 issue · keyword-map 0 broken · system-belonging `--ci` 无跨系统（infra 13 / three-path 3，另 2 audit）· dead-links **DEAD 0**（2382 路由 / 386928 refs / 2340 targets）。
 - **产物核对**：EN `dist/index.html` 命中 4 列结构/全部新标签/hub/footer/CTA；DE 命中本地化列标题与 footer，且无本地化 404 blog-hub 链接；6 个 hub 仅存在于 EN sitemap 且 `dist/blog/<hub>/index.html` 均存在。
 - **临时文件**：`_update_resources_i18n.mjs` / `_verify_resources_menu.mjs` / `build.log` / `build.err.log` / `build.pid` 已删除。
-- **下一门禁**：commit + push（待用户授权；不部署，部署属 Ops）。
+- **下一门禁**：无（已 commit + push；未部署，部署属 Ops）。
 
 ### 历史 Phase（INDUSTRIES-MENU-3COL）
 
@@ -115,7 +115,7 @@
 4. **✅ 产物核对** —— EN 4 列 / 新标签 / footer / CTA 命中；DE 本地化生效；非 EN 无 6 个 EN-only hub 的本地化 404 链接。
 5. **✅ 门禁** —— undefined-slugs 0 · keyword-map 0 · system-belonging exit 0 · build Complete（2395 页）。
 6. **✅ 临时文件清理** —— 临时脚本与构建日志已删除。
-7. **📌 待用户授权**：commit + push（不部署；部署属 Ops 范畴）。
+7. **✅ 已 commit + push**：commit `4f9da504` → origin/main（不部署；部署属 Ops 范畴）。
 8. **📌 历史已推送**：INDUSTRIES-MENU-3COL `1aecd564` · MATERIALS-MENU-4COL `961907a1` · LEGACY-FIX-PLAN `e1e98b5b`。
 
 ## 当前 system 判定提示## 当前 system 判定提示
