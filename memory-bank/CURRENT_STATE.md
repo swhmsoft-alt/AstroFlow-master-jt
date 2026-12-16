@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-16 (IATF-16949-CERT-ROLLOUT 完成；构建 7/7 exit 0；未 commit、未部署)
+- **Last Updated:** 2026-12-16 (IATF-16949-CERT-ROLLOUT 完成并已推送 b4fa1ef4 → origin/main；构建 7/7 exit 0；未部署)
 - **needs:deep:** no
 
 
@@ -11,7 +11,7 @@
 
 ## 当前 Phase
 
-**IATF-16949-CERT-ROLLOUT — ✅ 已完成（2026-12-16；`npm run build` 7/7 exit 0；门禁全绿；未 commit、未部署）**
+**IATF-16949-CERT-ROLLOUT — ✅ 已完成并已推送（2026-12-16；commit b4fa1ef4 → origin/main；构建 7/7 exit 0；未部署）**
 
 - **目标**：全站新增 IATF 16949:2016（汽车 QMS）展示 / 信任背书 / 结构化数据。**零新增 URL、零新增路由、零改动既有 href**。
 - **Hero / 徽章**：`PremiumHero.astro` 品牌条插入 `IATF 16949` 胶囊（→ AS9100D · IATF 16949 · ISO 9001）；`config/hero.ts` 首页 badge、keyMetric2 label（Aerospace & Automotive-Grade Certified，**不加第 5 项**，避免 4 列栅格留白）、`/standard-parts` / `/standard-parts/fasteners` subtitle+badge+entityChips、`/titanium-cnc-machining-services` 指标 label。
@@ -25,7 +25,7 @@
 - **产物核对**：`dist/index.html` 命中 IATF 全部落点 + `award` JSON-LD + 0 undefined；de/ja 本地化生效；certifications 页 6 张 cert-card / 4 列栅格 / 矩阵 4 行 / `src=""` 0 / `cert-iatf` 链接 0；fasteners 与 automotive-motorsports 均命中。
 - **待人工补充**：① `public/uploads/cert-iatf-16949-2016*.jpg|webp` 扫描件 → 填 TODO 的 src/href；② IATF registrar / 编号 / 签发日 / 到期日 → 建 `buildIATF16949Certification()` 并注册 `hasCertification`。
 - **临时文件**：全部 `.tmp_*` + `build*.log` + `build.exitcode.txt` 已删；git status 仅 27 个已改文件。
-- **下一门禁**：commit + push（不部署；部署属 Ops）。
+- **下一门禁**：无（已 commit b4fa1ef4 + push → origin/main；部署属 Ops，不在 Cline 职责内）。
 
 ### 历史 Phase（HERO-BORDER-AND-CERTBOX）
 
