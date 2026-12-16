@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-15 (LEGACY-FIX-BATCH2 完成：死链 146 → 0，五门禁全绿，待 commit + push)
+- **Last Updated:** 2026-12-16 (MATERIALS-MENU-4COL 已 commit + push：961907a1 → origin/main)
 - **needs:deep:** no
 
 
@@ -11,7 +11,18 @@
 
 ## 当前 Phase
 
-**LEGACY-FIX-PLAN — ✅ 已完成（2026-12-15；死链 146 → 0；五门禁全绿；未 commit / 未 push / 未部署）**
+**MATERIALS-MENU-4COL — ✅ 已完成并已同步（2026-12-16；commit 961907a1 已推送 origin/main；未部署）**
+
+- **改动（14 源文件 + 2 审计产物）**：`src/config/site.ts`（Materials 导航重构 4 列：Commercial & Core Grades / Specialty Alloys & Comparison / ASTM & ISO Standards / AMS-MIL-Additive；新增 `hub` + `footer` strip/CTA → 既有 `/materials/`；Grade 9 补 Ti-3Al-2.5V）· `src/components/Header.astro`（`mm-mat-grid` 4 列栅格 + `mm-mat-head`/`col`/`list`/`hub`/`item` 样式 + 底部条 + 本地化列标题 + 移动端 hub 入口）· 12 语言 `src/i18n/translations/*.json`（新增 6 键 `nav.materials.allMaterials` / `astmIsoStandards` / `commercialCoreGrades` / `specialtyAlloysComparison` / `footerStrip` / `footerCta`）· `_audit/dead-links.{json,md}` 刷新。
+- **修复**：`src/i18n/translations/en.json` 头部 BOM 已剥离（此前写入引入，会导致 JSON.parse 失败）。
+- **门禁（全绿）**：`npm run build` 7/7 exit 0（2483 HTML）· `check-undefined-slugs` 0 issue · `check-keyword-map` 0 broken（569 / 529）· `check-system-belonging --ci` exit 0（three-path 2 / infra 12，无跨系统）· `check-dead-links --ci` **0 死链**（375616 内部引用 / 2340 唯一目标）。
+- **产物核对**：`dist/index.html` 命中 `mm-mat-grid` 与 4 列标题；`dist/de/index.html` 命中德语本地化列标题（「Handels- & Kernsorten」等）→ 12 语言本地化生效。
+- **零新增 URL**：全部 href 指向既有路由（含 `/materials/#comparison` hash 锚点）。
+- **下一门禁**：无（部署属 Ops 范畴，不在 Cline 职责内）。
+
+### 历史 Phase（LEGACY-FIX-PLAN）
+
+**LEGACY-FIX-PLAN — ✅ 已完成（2026-12-15；死链 146 → 0；五门禁全绿；已 commit `e1e98b5b`）**
 
 - **目标**：同一轮内修复 遗留 1（本地化下拉子项/列标题显示英文）与 遗留 2（146 条死链 → 0）。
 - **批次 1 + 批次 2 全部落地**：B1 / B2 / B3 / B4 / B5 / B6 / B7 / B8 / B9 / B10 → 死链 **146 → 0**。
