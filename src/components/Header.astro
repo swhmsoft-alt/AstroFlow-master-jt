@@ -190,8 +190,10 @@ const navHeadingKeyByParent: Record<string, Record<string, string>> = {
     'Surface, Additive & Value-Added': 'nav.services.surfaceAdditiveValueAdded',
   },
   '/materials': {
-    'Titanium Grades': 'nav.materials.titaniumGrades',
-    'Titanium Standards': 'nav.materials.titaniumStandards',
+    // 2026-12-15 — the Materials mega-menu was rebuilt as 4 balanced columns.
+    'Commercial & Core Grades': 'nav.materials.commercialCoreGrades',
+    'Specialty Alloys & Comparison': 'nav.materials.specialtyAlloysComparison',
+    'ASTM & ISO Standards': 'nav.materials.astmIsoStandards',
     'AMS, MIL & Additive': 'nav.materials.amsMilAdditive',
   },
   '/capabilities': {
@@ -264,12 +266,16 @@ const childDescKeyByHref: Record<string, string> = {
 const hubKeyByHref: Record<string, string> = {
   '/capabilities/': 'nav.capabilities.allCapabilities',
   '/services/': 'nav.services.allServices',
+  // 2026-12-15 — the Materials mega-menu leads with the /materials/ hub entry
+  // ("All Titanium Materials") on mobile.
+  '/materials/': 'nav.materials.allMaterials',
 };
 
 // Map parent href → mega-menu bottom-bar strings (grades strip + CTA).
 const footerKeyByParent: Record<string, { left: string; cta: string }> = {
   '/capabilities/': { left: 'nav.capabilities.footerStrip', cta: 'nav.capabilities.footerCta' },
   '/services/': { left: 'nav.services.footerStrip', cta: 'nav.services.footerCta' },
+  '/materials/': { left: 'nav.materials.footerStrip', cta: 'nav.materials.footerCta' },
 };
 
 // Translate a key, falling back to the English source string when the key is
@@ -421,6 +427,10 @@ const logoSubtext = t('header.logoSubtext');
         // that receives the refined `mm-svc-*` visual hierarchy. Every other
         // dropdown keeps its existing look.
         const isServices = item.href === '/services/';
+        // 2026-12-15 — the Materials mega-menu (4 balanced columns) gets its
+        // own visual treatment: orange column headers, neutral slate list
+        // items, pill-style hub entries and a muted footer strip.
+        const isMaterials = item.href === '/materials/';
         return (
         <div class="relative group" data-mm>
           {isEnOnly ? (
@@ -467,7 +477,7 @@ const logoSubtext = t('header.logoSubtext');
                  is reachable by keyboard (Tab into the item opens it, Tab out closes
                  it). `data-mm-open` is set by the inline script for touch devices and
                  is cleared on Escape / outside click. -->
-            <div class={`mm-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto ${isServices ? 'mm-panel-wide' : ''}`}>
+            <div class={`mm-panel absolute left-1/2 -translate-x-1/2 top-full pt-4 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto ${isServices || isMaterials ? 'mm-panel-wide' : ''}`}>
               {item.children!.length === 1 ? (
                 <!-- Single-column dropdown: horizontal row layout -->
                 <div class="p-8 rounded-xl shadow-2xl border" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); min-width: 500px; max-width: 900px;">
@@ -508,20 +518,22 @@ const logoSubtext = t('header.logoSubtext');
                      the other panels stay trigger-relative and are corrected
                      by the inline script via `--mm-shift`. -->
                 <div
-                  class={isServices ? 'mm-svc-panel rounded-xl shadow-2xl border' : 'rounded-xl shadow-2xl border'}
-                  style={`background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); width: min(${item.children!.length >= 5 ? 1340 : 1100}px, calc(100vw - 2rem)); max-width: 1600px;`}
+                  class={isServices ? 'mm-svc-panel rounded-xl shadow-2xl border' : isMaterials ? 'mm-mat-panel rounded-xl shadow-2xl border' : 'rounded-xl shadow-2xl border'}
+                  style={`background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent); width: min(${isMaterials ? 1180 : item.children!.length >= 5 ? 1340 : 1100}px, calc(100vw - 2rem)); max-width: 1600px;`}
                 >
-                  <div class={isServices ? 'mm-svc-body' : 'p-8'}>
+                  <div class={isServices ? 'mm-svc-body' : isMaterials ? 'mm-mat-body' : 'p-8'}>
                   {/* 2026-12-15 — visual refinement. The Services mega-menu (5 columns)
                       gets its own class set (`mm-svc-*`) so the hierarchy reads
                       cleanly: orange only on the column headers, neutral dark text
                       on regular links, and pill/cards on the three branch hubs.
                       Every other dropdown keeps the previous styling. */}
                   <div
-                    class={isServices ? 'mm-svc-grid' : ''}
+                    class={isServices ? 'mm-svc-grid' : isMaterials ? 'mm-mat-grid grid grid-cols-4 divide-x divide-slate-100' : ''}
                     style={isServices
                       ? `display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 5)}, minmax(0, 1fr));`
-                      : `display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 5)}, minmax(0, 1fr)); gap: ${item.children!.length >= 5 ? 24 : 32}px;`}
+                      : isMaterials
+                        ? `display: grid; grid-template-columns: repeat(${item.children!.length}, minmax(0, 1fr));`
+                        : `display: grid; grid-template-columns: repeat(${Math.min(item.children!.length, 5)}, minmax(0, 1fr)); gap: ${item.children!.length >= 5 ? 24 : 32}px;`}
                   >
                     {/* 2026-12-15 — visual refinement. The Services mega-menu
                         (5 columns) renders its headers as a dedicated grid ROW
@@ -533,16 +545,18 @@ const logoSubtext = t('header.logoSubtext');
                       <h3 class="mm-svc-head">{column.heading}</h3>
                     ))}
                     {item.children!.map((column) => (
-                      <div class={isServices ? 'mm-svc-col' : 'flex flex-col gap-3'}>
+                      <div class={isServices ? 'mm-svc-col' : isMaterials ? 'mm-mat-col' : 'flex flex-col gap-3'}>
                         {!isServices && (
                           <h3
-                            class="text-sm font-bold tracking-wide uppercase"
-                            style={{ color: 'var(--theme-primary)', letterSpacing: '0.05em' }}
+                            class={isMaterials
+                              ? 'mm-mat-head'
+                              : 'text-sm font-bold tracking-wide uppercase'}
+                            style={isMaterials ? undefined : { color: 'var(--theme-primary)', letterSpacing: '0.05em' }}
                           >
                             {column.heading}
                           </h3>
                         )}
-                        <ul class={`flex flex-col gap-1.5 ${isServices ? 'mm-svc-list' : ''}`}>
+                        <ul class={`flex flex-col gap-1.5 ${isServices ? 'mm-svc-list' : isMaterials ? 'mm-mat-list' : ''}`}>
                           {column.items.map((child) => {
                             const childEnOnly = enOnly(child.href);
                             return childEnOnly ? (
@@ -564,9 +578,11 @@ const logoSubtext = t('header.logoSubtext');
                                   class={`block text-sm py-1.5 rounded transition-all ${
                                     isServices
                                       ? (child.highlight ? 'mm-svc-hub' : 'mm-svc-item')
-                                      : `header-dropdown-multi hover:translate-x-0.5 ${child.highlight ? 'font-semibold' : ''}`
+                                      : isMaterials
+                                        ? (child.highlight ? 'mm-mat-hub' : 'mm-mat-item')
+                                        : `header-dropdown-multi hover:translate-x-0.5 ${child.highlight ? 'font-semibold' : ''}`
                                   }`}
-                                  style={isServices ? undefined : (child.highlight ? { color: 'var(--theme-primary)' } : { color: 'var(--text-muted)' })}
+                                  style={isServices || isMaterials ? undefined : (child.highlight ? { color: 'var(--theme-primary)' } : { color: 'var(--text-muted)' })}
                                 >
                                   {child.name}
                                 </a>
@@ -605,16 +621,18 @@ const logoSubtext = t('header.logoSubtext');
                     <div
                       class={isServices
                         ? 'mm-svc-foot'
-                        : 'mt-6 pt-4 flex flex-wrap items-center justify-between gap-3 border-t'}
-                      style={isServices ? undefined : { borderColor: 'color-mix(in srgb, var(--theme-primary) 15%, transparent)' }}
+                        : isMaterials
+                          ? 'mm-mat-foot'
+                          : 'mt-6 pt-4 flex flex-wrap items-center justify-between gap-3 border-t'}
+                      style={isServices || isMaterials ? undefined : { borderColor: 'color-mix(in srgb, var(--theme-primary) 15%, transparent)' }}
                     >
-                      <span class={isServices ? 'mm-svc-foot-text' : 'text-xs'} style={isServices ? undefined : { color: 'var(--text-muted)', opacity: 0.8 }}>
+                      <span class={isServices ? 'mm-svc-foot-text' : isMaterials ? 'mm-mat-foot-text' : 'text-xs'} style={isServices || isMaterials ? undefined : { color: 'var(--text-muted)', opacity: 0.8 }}>
                         {item.footer.left}
                       </span>
                       <a
                         href={localizePath(item.footer.cta.href, currentLang)}
-                        class={`${isServices ? 'mm-svc-cta' : 'header-dropdown-cta'} inline-flex items-center gap-1 text-sm font-semibold`}
-                        style={isServices ? undefined : { color: 'var(--theme-primary)' }}
+                        class={`${isServices ? 'mm-svc-cta' : isMaterials ? 'mm-mat-cta' : 'header-dropdown-cta'} inline-flex items-center gap-1 text-sm font-semibold`}
+                        style={isServices || isMaterials ? undefined : { color: 'var(--theme-primary)' }}
                       >
                         {item.footer.cta.name}
                         <span aria-hidden="true">&rarr;</span>
@@ -1076,6 +1094,179 @@ const logoSubtext = t('header.logoSubtext');
     outline: 2px solid #0369A1;
     outline-offset: 2px;
     border-radius: 0.375rem;
+  }
+
+  /* ═══════════════════════════════════════════════════════════════════
+     2026-12-15 — Materials 4-column mega-menu visual system.
+
+     Design goals
+     1. Four BALANCED columns with hairline dividers (divide-x) so the
+        menu reads as a grid, not a list of lists.
+     2. Column headers: brand-orange, uppercase, 11px, semibold, wide
+        tracking — orange belongs to the headers only.
+     3. Regular grade/standard links: neutral slate text, orange on hover.
+     4. The two "entry point" items (Grade 5 and the Alloy Comparison)
+        render as quiet warm pills instead of raw list rows.
+     5. The bottom bar is a muted strip that links into /materials/.
+     ═══════════════════════════════════════════════════════════════════ */
+  .mm-mat-panel {
+    overflow: hidden;
+  }
+
+  .mm-mat-body {
+    padding: 1.25rem 1.5rem 0;
+  }
+
+  /* Column headers — orange, uppercase, 11px, semibold, wide tracking.
+     The min-height + bottom rule give every column the same header block,
+     so the first link of all four columns shares one baseline. */
+  .mm-mat-head {
+    display: flex;
+    align-items: flex-start;
+    min-height: 2.25rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 11px;
+    line-height: 1.45;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #ea580c;
+  }
+
+  /* Column body — the grid already draws the dividers (divide-x), so the
+     column only needs inner padding. */
+  .mm-mat-col {
+    padding: 0 1.25rem;
+  }
+  .mm-mat-col:first-of-type {
+    padding-left: 0;
+  }
+  .mm-mat-col:last-of-type {
+    padding-right: 0;
+  }
+
+  .mm-mat-list {
+    gap: 0.125rem;
+  }
+  .mm-mat-list > li {
+    margin: 0;
+  }
+
+  /* Regular links — neutral slate text, orange on hover. */
+  .mm-mat-item {
+    color: #334155;
+    font-weight: 400;
+    padding: 0.3125rem 0.5rem;
+    border-radius: 0.375rem;
+    transition: color 0.15s ease, background-color 0.15s ease;
+  }
+  .mm-mat-item:hover,
+  .mm-mat-item:focus-visible {
+    color: #ea580c;
+    background-color: #fff7ed;
+    opacity: 1;
+  }
+
+  /* Highlighted hub items (Grade 5, Alloy Comparison) — a quiet warm pill. */
+  .mm-mat-hub {
+    display: inline-block;
+    color: #0f172a;
+    font-weight: 500;
+    padding: 0.3125rem 0.625rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.375rem;
+    background-color: #fff7ed;
+    box-shadow: inset 0 0 0 1px #fed7aa;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .mm-mat-hub:hover,
+  .mm-mat-hub:focus-visible {
+    color: #c2410c;
+    background-color: #ffedd5;
+    box-shadow: inset 0 0 0 1px #fdba74;
+    opacity: 1;
+  }
+
+  /* Bottom bar — muted strip spanning the full panel width. */
+  .mm-mat-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 1.25rem -1.5rem 0;
+    padding: 0.75rem 1.5rem;
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+  }
+  .mm-mat-foot-text {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: #64748b;
+  }
+  .mm-mat-cta {
+    color: #ea580c;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .mm-mat-cta:hover,
+  .mm-mat-cta:focus-visible {
+    color: #c2410c;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* The generic mega-menu hover rule must not override the Materials colours. */
+  .mm-mat-panel .header-dropdown-multi:hover {
+    color: inherit;
+  }
+  .mm-mat-panel .mm-mat-item:hover {
+    color: #ea580c;
+  }
+  .mm-mat-panel .mm-mat-hub:hover {
+    color: #c2410c;
+  }
+
+  /* Keyboard focus ring for the Materials menu. */
+  .mm-mat-panel .mm-mat-item:focus-visible,
+  .mm-mat-panel .mm-mat-hub:focus-visible,
+  .mm-mat-panel .mm-mat-cta:focus-visible {
+    outline: 2px solid #ea580c;
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+
+  /* Dark-theme guard — the slate ramp above assumes a light panel surface. */
+  :global([data-theme='aerospace-precision']) .mm-mat-item,
+  :global([data-theme='cold-titanium-steel']) .mm-mat-item,
+  :global([data-theme='aerospace-gold']) .mm-mat-item {
+    color: #cbd5e1;
+  }
+  :global([data-theme='aerospace-precision']) .mm-mat-hub,
+  :global([data-theme='cold-titanium-steel']) .mm-mat-hub,
+  :global([data-theme='aerospace-gold']) .mm-mat-hub {
+    color: #f1f5f9;
+    background-color: rgba(234, 88, 12, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.35);
+  }
+  :global([data-theme='aerospace-precision']) .mm-mat-head,
+  :global([data-theme='cold-titanium-steel']) .mm-mat-head,
+  :global([data-theme='aerospace-gold']) .mm-mat-head {
+    color: #fb923c;
+    border-bottom-color: rgba(148, 163, 184, 0.2);
+  }
+  :global([data-theme='aerospace-precision']) .mm-mat-foot,
+  :global([data-theme='cold-titanium-steel']) .mm-mat-foot,
+  :global([data-theme='aerospace-gold']) .mm-mat-foot {
+    background-color: rgba(15, 23, 42, 0.45);
+    border-top-color: rgba(148, 163, 184, 0.2);
+  }
+  :global([data-theme='aerospace-precision']) .mm-mat-foot-text,
+  :global([data-theme='cold-titanium-steel']) .mm-mat-foot-text,
+  :global([data-theme='aerospace-gold']) .mm-mat-foot-text {
+    color: #94a3b8;
   }
 
   /* Dark-theme guard. The slate ramp above assumes a light panel surface

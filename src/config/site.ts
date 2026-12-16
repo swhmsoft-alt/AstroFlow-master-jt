@@ -204,29 +204,35 @@ export const NAVIGATION: NavItem[] = [
   {
     name: 'Materials',
     href: '/materials/',
+    hub: { name: 'All Titanium Materials', href: '/materials/' },
     children: [
       {
-        heading: 'Titanium Grades',
+        heading: 'Commercial & Core Grades',
         items: [
-          { name: 'Grade 5 Titanium (Ti-6Al-4V)', href: '/materials/grade-5/' },
+          { name: 'Grade 5 Titanium (Ti-6Al-4V)', href: '/materials/grade-5/', highlight: true },
           { name: 'Grade 23 Titanium (Ti-6Al-4V ELI)', href: '/materials/grade-23/' },
           { name: 'Grade 2 Titanium', href: '/materials/grade-2/' },
           { name: 'Grade 1 Titanium', href: '/materials/grade-1/' },
           { name: 'Grade 3 Titanium', href: '/materials/grade-3/' },
           { name: 'Grade 4 Titanium', href: '/materials/grade-4/' },
           { name: 'ELI Grade 4 Titanium', href: '/materials/grade-4-eli/' },
-          { name: 'Grade 6 Titanium (Ti-5Al-2.5Sn)', href: '/materials/grade-6/' },
           { name: 'Grade 9 Titanium (Ti-3Al-2.5V)', href: '/materials/grade-9/' },
-          { name: 'Grade 19 Beta Titanium', href: '/materials/grade-19/' },
-          { name: 'Grade 21 Beta Alloy', href: '/materials/grade-21/' },
-          { name: 'Grade 6242 Aerospace Ti', href: '/materials/grade-6242/' },
-          { name: 'Ti-5-5-5-3 High Strength', href: '/materials/ti-5553/' },
-          { name: 'Ti-6211 Marine Grade (Ti-6Al-2Nb-1Ta-0.8Mo)', href: '/materials/ti-6211/' },
-          { name: 'Titanium Alloy Comparison', href: '/materials/#comparison' },
         ],
       },
       {
-        heading: 'Titanium Standards',
+        heading: 'Specialty Alloys & Comparison',
+        items: [
+          { name: 'Titanium Alloy Comparison', href: '/materials/#comparison', highlight: true },
+          { name: 'Grade 6 Titanium (Ti-5Al-2.5Sn)', href: '/materials/grade-6/' },
+          { name: 'Grade 19 Beta Titanium (Ti-10V-2Fe-3Al)', href: '/materials/grade-19/' },
+          { name: 'Grade 21 Beta Alloy (Ti-15V-3Cr-3Sn-3Al)', href: '/materials/grade-21/' },
+          { name: 'Grade 6242 Aerospace Ti (Ti-6Al-2Sn-4Zr-2Mo)', href: '/materials/grade-6242/' },
+          { name: 'Ti-5Al-5V-5Mo-3Cr High Strength', href: '/materials/ti-5553/' },
+          { name: 'Ti-6211 Marine Grade (Ti-6Al-2Nb-1Ta-0.8Mo)', href: '/materials/ti-6211/' },
+        ],
+      },
+      {
+        heading: 'ASTM & ISO Standards',
         items: [
           { name: 'ASTM B348', href: '/materials/astm-b348/' },
           { name: 'ASTM B265', href: '/materials/astm-b265/' },
@@ -254,6 +260,12 @@ export const NAVIGATION: NavItem[] = [
         ],
       },
     ],
+    // Bottom bar of the dropdown: material-supply strip (left) + the hub link
+    // into /materials/ (right). Both point at the EXISTING /materials/ route.
+    footer: {
+      left: 'Full Titanium Material Supply · Ingot, Bar, Plate, Forging & Custom Specs',
+      cta: { name: 'Explore All Titanium Materials', href: '/materials/' },
+    },
   },
   {
     name: 'Capabilities',
