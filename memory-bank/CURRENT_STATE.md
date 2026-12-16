@@ -3,13 +3,31 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-16 (HOMEPAGE-CTA-SPLIT-RFQ 完成；构建 7/7 + 浏览器抽检全绿；未 commit、未部署)
+- **Last Updated:** 2026-12-16 (IATF-16949-CERT-ROLLOUT 完成；构建 7/7 exit 0；未 commit、未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**IATF-16949-CERT-ROLLOUT — ✅ 已完成（2026-12-16；`npm run build` 7/7 exit 0；门禁全绿；未 commit、未部署）**
+
+- **目标**：全站新增 IATF 16949:2016（汽车 QMS）展示 / 信任背书 / 结构化数据。**零新增 URL、零新增路由、零改动既有 href**。
+- **Hero / 徽章**：`PremiumHero.astro` 品牌条插入 `IATF 16949` 胶囊（→ AS9100D · IATF 16949 · ISO 9001）；`config/hero.ts` 首页 badge、keyMetric2 label（Aerospace & Automotive-Grade Certified，**不加第 5 项**，避免 4 列栅格留白）、`/standard-parts` / `/standard-parts/fasteners` subtitle+badge+entityChips、`/titanium-cnc-machining-services` 指标 label。
+- **Capabilities / 采购决策**：`TechnicalCapabilities.astro` Quality Certification 卡 value → `AS9100D · IATF 16949` + Full Compliance 条补 `IATF 16949:2016`；`JapanTrustDashboard.astro` 右列新增第 6 项 `IATF 16949`（左右各 6 项，无留白）。
+- **Certifications**：`CertificationsShowcase.astro` 新增 `06 IATF 16949:2016` 卡（`src:''` → 渲染 Certification Scope 文字面板、无破图；留 `TODO(IATF-CERT-IMAGE)`）；`CertificationsPage.astro` Section 1 3→4 卡（栅格 `md:grid-cols-3` → `md:grid-cols-2 lg:grid-cols-4`）+ Section 2 矩阵新增第 4 行；`pages/capabilities/certifications.astro` title/description。
+- **关联强化**：`config/site.ts` Solutions 巨菜单 2 条既有 description（href 未改）；`content/industries/automotive-motorsports.json`；`pages/products/industries/[...slug].astro` industryServiceDescription；`pages/standard-parts/fasteners.astro` QMS 规格行 + pageDescription；`data/parts.ts` 6 处；`config/seo.ts` 12 语言 meta。
+- **About**：`BrandAbout.astro` → `AS9100D, IATF 16949 & ISO 9001 certified`；顺带修掉 L61 空 `cred-badge` → `IATF 16949`。`Footer.astro` 无认证字样 → 未改。
+- **i18n（12 语言）**：新增 7 键（`cap.certificationspage.{badge_iatf,text_iatf_2016,text_iatf_scope,s1.iatf_status,s2.row4_col2}` + `home.japanTrust.{iatf,iatfVal}`）；更新 `home.tech.cap2.subtext`、`home.hero.subtitle`、`s4.a0`（three→four + 追加）、`s4.a1`（追加）。`ar_backup_4850.json` 未动。
+- **Schema**：`lib/schema.ts` buildOrganization 增 `award: 'IATF 16949:2016 — Automotive Quality Management System Certification'`（spread 形式）。**未建完整 Certification 节点**：编号/机构/有效期未提供，禁止编造；留 `TODO(IATF-CERT-METADATA)`。
+- **门禁（全绿）**：undefined-slugs 0 · check-encoding 通过 · system-belonging 无跨系统（33 changed：three-path 14 / infra 18 / shared 1）· build 7/7 **exit 0** · keyword-map 0 broken（569 / 529）。
+- **产物核对**：`dist/index.html` 命中 IATF 全部落点 + `award` JSON-LD + 0 undefined；de/ja 本地化生效；certifications 页 6 张 cert-card / 4 列栅格 / 矩阵 4 行 / `src=""` 0 / `cert-iatf` 链接 0；fasteners 与 automotive-motorsports 均命中。
+- **待人工补充**：① `public/uploads/cert-iatf-16949-2016*.jpg|webp` 扫描件 → 填 TODO 的 src/href；② IATF registrar / 编号 / 签发日 / 到期日 → 建 `buildIATF16949Certification()` 并注册 `hasCertification`。
+- **临时文件**：全部 `.tmp_*` + `build*.log` + `build.exitcode.txt` 已删；git status 仅 27 个已改文件。
+- **下一门禁**：commit + push（不部署；部署属 Ops）。
+
+### 历史 Phase（HERO-BORDER-AND-CERTBOX）
 
 **HERO-BORDER-AND-CERTBOX — ✅ 已完成（2026-12-16；构建 7/7 + 浏览器抽检全绿；未 commit、未部署）**
 
