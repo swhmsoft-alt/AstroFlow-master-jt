@@ -28,6 +28,12 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     h1: 'End-to-End Titanium Manufacturing Solutions',
     subtitle: 'From titanium additive manufacturing and precision CNC machining to fabrication, finishing, and assembly, we provide complete one-stop solutions for custom titanium parts and components. Built on AS9100-compliant quality systems, we support projects from prototype development to full-scale production.',
     badge: 'Industry-Leading Solutions | AS9100D Certified',
+    keyMetrics: [
+      { value: '120+', label: 'Advanced CNC Machining Centers' },
+      { value: 'AS9100D', label: 'Aerospace-Grade Certified' },
+      { value: '24h', label: 'Technical DFM & RFQ Response' },
+      { value: '50,000+ pcs', label: 'Monthly Titanium Output' },
+    ],
   },
   '/services': {
     h1: 'Titanium CNC Manufacturing Services',

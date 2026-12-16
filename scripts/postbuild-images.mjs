@@ -206,64 +206,120 @@ async function main() {
   const updated = await updateHtmlReferences();
   console.log(`${updated} HTML files updated with .webp references\n`);
 
-  // 3. P0-1 (2026-10-16): Generate mobile variant for the LCP hero image.
-  // The home page hero (`titanium-cnc-machining-manufacturing-facility.webp`)
-  // is the LCP element on the home page. The <picture><source media="(max-width: 767px)">
-  // in PremiumHero.astro references a `-750w.webp` mobile variant. Without
-  // this step, mobile devices would download the 1920w variant (~137 KB WebP)
-  // even though a 750w (~30-40 KB WebP) would suffice — wasting ~100 KB
-  // and ~150ms of mobile LCP time.
+  // 3. P0-1 (2026-10-16) → generalized: generate every `-750w.webp` mobile
+  // variant that the built HTML actually references.
   //
-  // The 750w is generated from the existing 1920w webp in dist/, not from
-  // the source jpg, so the operation is idempotent and re-runnable.
-  // If the source webp doesn't exist, skip silently (e.g. when called
-  // outside an Astro build context).
-  await generateHeroMobileVariant();
+  // Both PremiumHero (home) and SubpageHero (126 subpages) emit
+  //   <picture><source media="(max-width: 767px)" srcset="…/<name>-750w.webp 750w">
+  // so mobile devices fetch ~30-40 KB instead of the ~137 KB desktop variant.
+  // The variants CANNOT be committed per-image, so this step derives each one
+  // from its sibling `<name>.webp` inside dist/ at post-build time.
+  //
+  // Idempotent: existing variants are left untouched, missing base files are
+  // reported and skipped (never a hard failure), so this is safe to re-run and
+  // safe outside an Astro build context.
+  await generateReferencedMobileVariants();
 
   console.log('Completed.');
 }
 
 /**
- * P0-1 — Generate 750w mobile WebP variant of the LCP hero image.
- * Source: dist/uploads/titanium-cnc-machining-manufacturing-facility.webp
- * Target: dist/uploads/titanium-cnc-machining-manufacturing-facility-750w.webp
+ * Collect every `<p>-750w.webp` path referenced by any built HTML file.
+ * Absolute same-origin URLs are reduced to their pathname.
  */
-async function generateHeroMobileVariant() {
-  const HERO_BASE = 'titanium-cnc-machining-manufacturing-facility';
-  const HERO_WEBP = path.join(distDir, 'uploads', `${HERO_BASE}.webp`);
-  const HERO_MOBILE_WEBP = path.join(distDir, 'uploads', `${HERO_BASE}-750w.webp`);
+async function collectMobileVariantRefs() {
+  const htmlFiles = await collectFiles(distDir, new Set(['.html']));
+  const refs = new Set();
+  const re = /\/[^"'\s<>]*?-750w\.webp/g;
 
-  // Skip if already generated (idempotent)
-  try {
-    await fs.access(HERO_MOBILE_WEBP);
-    console.log(`  ~ ${HERO_BASE}-750w.webp  (mobile variant already exists, skipped)`);
+  for (const htmlPath of htmlFiles) {
+    try {
+      const html = await fs.readFile(htmlPath, 'utf-8');
+      for (const m of html.matchAll(re)) {
+        let p = m[0];
+        const q = p.search(/[?#]/);
+        if (q !== -1) p = p.slice(0, q);
+        // `//host/path` → `/path`
+        if (p.startsWith('//')) {
+          const slash = p.indexOf('/', 2);
+          if (slash === -1) continue;
+          p = p.slice(slash);
+        }
+        refs.add(p);
+      }
+    } catch {
+      // Silently skip inaccessible files
+    }
+  }
+
+  return [...refs];
+}
+
+/**
+ * Generate a 750w WebP variant for every referenced `-750w.webp` file that
+ * does not exist yet, using the sibling `<name>.webp` in dist/ as the source.
+ */
+async function generateReferencedMobileVariants() {
+  const refs = await collectMobileVariantRefs();
+
+  if (refs.length === 0) {
+    console.log('  (no -750w.webp references found in dist/ HTML)');
     return;
-  } catch {
-    // not yet generated
   }
 
-  // Skip if source webp doesn't exist (build context error)
-  try {
-    await fs.access(HERO_WEBP);
-  } catch {
-    console.log(`  ⚠ ${HERO_BASE}.webp not found in dist/ — skipping mobile variant generation`);
-    return;
+  let generated = 0;
+  let skipped = 0;
+  let missing = 0;
+  let errors = 0;
+
+  for (const ref of refs) {
+    // Resolve inside dist/ only — never touch files outside the build output.
+    const variantPath = path.resolve(distDir, `.${ref}`);
+    if (!variantPath.startsWith(distDir)) {
+      console.log(`  ⚠ ${ref}: resolves outside dist/ — skipped`);
+      missing++;
+      continue;
+    }
+    const basePath = variantPath.replace(/-750w\.webp$/, '.webp');
+
+    // Idempotent: keep an existing variant.
+    try {
+      await fs.access(variantPath);
+      skipped++;
+      continue;
+    } catch {
+      // not yet generated
+    }
+
+    // No source to derive from — report and continue.
+    try {
+      await fs.access(basePath);
+    } catch {
+      console.log(`  ⚠ ${ref}: base ${path.basename(basePath)} not found in dist/ — skipped`);
+      missing++;
+      continue;
+    }
+
+    try {
+      await sharp(basePath)
+        .resize({ width: 750, withoutEnlargement: true })
+        .webp({ quality: 80, effort: 4 })
+        .toFile(variantPath);
+
+      const stat = await fs.stat(variantPath);
+      const originalStat = await fs.stat(basePath);
+      const saving = ((1 - stat.size / originalStat.size) * 100).toFixed(1);
+      generated++;
+      console.log(`  ✓ ${ref}`);
+      console.log(`      ${(originalStat.size / 1024).toFixed(1)} KB → ${(stat.size / 1024).toFixed(1)} KB  (-${saving}%)`);
+    } catch (e) {
+      errors++;
+      console.error(`  ✗ ${ref}: ${e.message}`);
+    }
   }
 
-  try {
-    await sharp(HERO_WEBP)
-      .resize({ width: 750, withoutEnlargement: true })
-      .webp({ quality: 80, effort: 4 })
-      .toFile(HERO_MOBILE_WEBP);
-
-    const stat = await fs.stat(HERO_MOBILE_WEBP);
-    const originalStat = await fs.stat(HERO_WEBP);
-    const saving = ((1 - stat.size / originalStat.size) * 100).toFixed(1);
-    console.log(`  ✓ ${HERO_BASE}-750w.webp`);
-    console.log(`      ${(originalStat.size / 1024).toFixed(1)} KB → ${(stat.size / 1024).toFixed(1)} KB  (-${saving}%)`);
-  } catch (e) {
-    console.error(`  ✗ ${HERO_BASE}-750w.webp: ${e.message}`);
-  }
+  console.log(`\n─── Mobile Variant Summary ───`);
+  console.log(`  Referenced: ${refs.length}  |  Generated: ${generated}  |  Already existed: ${skipped}  |  Missing base: ${missing}  |  Errors: ${errors}`);
 }
 
 main().catch(err => { console.error(err); process.exit(1); });

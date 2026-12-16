@@ -9,9 +9,9 @@ primaryCta: Request a Quote
 primaryCtaLink: /rfq/
 secondaryCta: Explore Solutions
 secondaryCtaLink: /services
-heroMediaType: video
+heroMediaType: image
 heroVideoUrl: /uploads/boze-cnc-ti.mp4
-heroImage: /uploads/titanium-cnc-machining-manufacturing-facility.jpg
+heroImage: /uploads/titanium-cnc-machining-manufacturing-facility.webp
 heroImageAlt: Titanium CNC machining manufacturing facility with advanced equipment
 stats:
   - value: 500+

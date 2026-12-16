@@ -90,6 +90,7 @@ const blogPageNumbers = Array.from({ length: totalPages }, (_, i) => i + 1);
       { value: `${totalCaseStudies > 0 ? totalCaseStudies : ''}`, label: totalCaseStudies > 0 ? 'Case Studies' : '' },
     ].filter(m => m.label)}
     entityChips={topCats.map(c => c.replace('Titanium ', 'Ti ').replace(' and ', ' & ').replace(' Applications', ''))}
+    hideMedia={true}
   />
 
 
