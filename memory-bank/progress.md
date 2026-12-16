@@ -473,3 +473,19 @@ No new URLs; no content / schema / routing changes; **no image generation**（�
   **产物核对**：`dist/index.html` 命中 3 列标题（`&amp;` 转义后）、`repeat(3, 1fr)` 网格、13 个 href、14 个标签、spec strip、CTA —— 全数 OK。`src/components/react/MobileMenu.tsx` **无需改动**（其 `column.hub` 与 `child.description` 渲染逻辑已存在）。
 
   **门禁**：`npm run build` exit 0（2393 页）· `check-undefined-slugs.mjs` 0 issue · `check-keyword-map.mjs` 0 broken（mapped 529）· `check-system-belonging --ci` exit 0（changed 5：three-path 3 / infra 2，无跨系统）· `check-dead-links --ci` exit 1（既有死链，见上）。**未 commit / 未 push / 未部署。**
+
+- ✅ **INDUSTRIES-MENU-3COL — 导航 Industries 巨菜单重构为全宽三列 + `/industries/` hub（2026-12-16，system=three-path）**
+
+  **范围**：`src/config/site.ts`（NAVIGATION 的 Industries 节点）· `src/components/Header.astro`（`mm-ind-*` 三列面板 + 本地化列标题 + 移动端 hub 入口）· 12 语言 `src/i18n/translations/*.json`（新增 6 键、移除旧键 1 个）· `_audit/dead-links.{json,md}` 刷新。**零新增 URL**（11 条行业路由全部沿用既有路径，hub 指向既有 `/industries/`）。
+
+  **改动**：`src/config/site.ts` 的 Industries 从单列「Industries Served」重写为 3 列 —— *Precision & High-Tech*（Aerospace / UAV & Drones / Semiconductor / AI Infrastructure & Optical Comms）· *Energy, Chemical & Marine*（Energy / Chemical / Marine / Yacht & Superyacht）· *Medical & Industrial*（Medical / Industrial Equipment / Custom Hardware & Retail Displays）；新增 `hub`「All Industries」→ `/industries/`，新增 `footer`（定位 strip + CTA「Explore All Industries」→ `/industries/`）。`src/components/Header.astro` 新增 `isIndustries` 分支（`mm-panel-wide` 视口锚定 + `mm-ind-grid` 3 列栅格 + `mm-ind-head`/`col`/`list`/`item`/`foot`/`cta` 样式 + `:focus-visible` 焦点环 + 3 套主题色覆盖），复用 Materials 视觉体系。
+
+  **本地化**：12 语言新增 `nav.industries.allIndustries` / `precisionHighTech` / `energyChemicalMarine` / `medicalIndustrial` / `footerStrip` / `footerCta`；`navHeadingKeyByParent['/industries']` 三个列标题各挂独立键，旧英文标题不再泄漏到 11 个非默认语言 locale。旧键 `nav.industries.industriesServed`（HEAD `Header.astro:209` 曾引用）被本次重构**孤立**，但按项目既有约定**保留在 12 语言文件中不删除** —— 与已提交的 MATERIALS 阶段遗留 `nav.materials.titaniumGrades` / `nav.materials.titaniumStandards` 的处理方式一致（`src/` 内已无任何引用，不影响渲染）。
+
+  **EN-only 路由**：`/industries/chemical/`、`/industries/yacht/`、`/industries/luxury-hardware-and-displays/` 为 EN-only（见 `route-availability.mjs` 的 EN_ONLY_PREFIXES）。EN locale 渲染为正常链接；11 个非英语 locale 由 `filterNavByLang()` 过滤，桌面面板与移动端均**不出现**这些条目 —— 与重构前既有行为一致，无死链、无误导性 (EN) 残桩。
+
+  **产物核对**：`dist/index.html` 命中 `mm-ind-panel` / `mm-ind-grid` / 3 列本地化标题 / 11 条行业链接 / footer strip / CTA；`dist/de/index.html` 命中德语列标题与 `/de/industries/` 前缀 href；`dist/ja/index.html`、`dist/ar/index.html` 同理。React 岛 `MobileMenu` 的 `items` props 反序列化后确认：EN 三列 11 项 + hub「All Industries」→ `/industries/`，DE / AR 同结构且 href 已本地化前缀。`dist/industries/index.html` 存在；`dist/sitemap-0.xml` 含 1423 条 industries 相关 URL。
+
+  **门禁（全绿）**：`npm run build` exit 0（**2395 页**）✅ · `check-undefined-slugs.mjs` 0 issue（扫描 15 个 [...slug].astro）✅ · `check-keyword-map.mjs` 0 broken（keywordMap 569 / main-db 529）✅ · `check-system-belonging --ci` exit 0（changed 22：infra 20 / three-path 2，**无跨系统**）✅ · `check-dead-links.mjs` **0 死链**（2382 sitemap 路由 / 377954 内部引用 / 2337 唯一目标 / DEAD 0）✅ · 12 语言 JSON 全部可解析、6 个新键齐全、无 U+FFFD 乱码。
+
+  **临时文件清理**：本批 `.tmp_*` 临时件（脚本 / 日志 / diff 输出）全部删除。**已 commit `1aecd564` + push `origin/main`**；未部署（部署属 Ops 范畴）。

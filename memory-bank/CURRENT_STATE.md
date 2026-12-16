@@ -3,13 +3,25 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-16 (MATERIALS-MENU-4COL 已 commit + push：961907a1 → origin/main)
+- **Last Updated:** 2026-12-16 (INDUSTRIES-MENU-3COL 已 commit 1aecd564 → push origin/main；未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**INDUSTRIES-MENU-3COL — ✅ 已完成并已推送（2026-12-16；commit 1aecd564 → origin/main；未部署）**
+
+- **改动（15 源文件 + 2 审计产物）**：`src/config/site.ts`（Industries 导航重写为 3 列：Precision & High-Tech 4 项 / Energy-Chemical-Marine 4 项 / Medical & Industrial 3 项；新增 `hub`「All Industries」+ `footer` strip/CTA → 既有 `/industries/`）· `src/components/Header.astro`（`mm-panel-wide` 视口锚定 + `mm-ind-grid` 3 列栅格 + `mm-ind-head`/`col`/`list`/`item`/`foot`/`cta` 样式 + `:focus-visible` + 3 套主题色）· 12 语言 `src/i18n/translations/*.json`（新增 6 键 `allIndustries` / `precisionHighTech` / `energyChemicalMarine` / `medicalIndustrial` / `footerStrip` / `footerCta`，旧键 `industriesServed` 被重构孤立但按项目约定保留未删）· `_audit/dead-links.{json,md}` 刷新。
+- **11 条行业标签与路由零变更**：Aerospace / UAV & Drones / Semiconductor / AI Infrastructure & Optical Comms / Energy / Chemical / Marine / Yacht & Superyacht / Medical / Industrial Equipment / Custom Hardware & Retail Displays —— 标签与 href 一字未改，仅重新分组。**零新增 URL**。
+- **EN-only 路由**：Chemical / Yacht / Custom Hardware 为 EN-only，11 个非英语 locale 由 `filterNavByLang()` 过滤（桌面与移动端均不出现）→ 无死链、无误导残桩，与重构前行为一致。
+- **门禁（全绿）**：`npm run build` exit 0（**2395 页**）· `check-undefined-slugs` 0 issue · `check-keyword-map` 0 broken（569 / 529）· `check-system-belonging --ci` exit 0（changed 22：infra 20 / three-path 2，无跨系统）· `check-dead-links` **0 死链**（2382 sitemap 路由 / 377954 内部引用 / 2337 唯一目标）。
+- **产物核对**：`dist/index.html` 命中 `mm-ind-panel` + 3 列本地化标题 + 11 条行业链接 + footer + CTA；`dist/de|ja|ar/index.html` 命中对应语言列标题与本地化 href 前缀；React 岛 `MobileMenu` props 反序列化确认三列结构 + hub 入口正确；`dist/industries/index.html` 存在，`dist/sitemap-0.xml` 含 1423 条 industries URL。
+- **临时文件清理**：本批 `.tmp_*` 全部删除（含 2 个早于本会话的历史 `.tmp_entity_ids.txt` / `.tmp_ts_check.txt`）→ `git status --short` 仅剩 18 个预期改动文件，无未跟踪临时件。
+- **下一门禁**：无（代码已 commit + push；部署属 Ops 范畴，不在 Cline 职责内）。
+
+### 历史 Phase（MATERIALS-MENU-4COL）
 
 **MATERIALS-MENU-4COL — ✅ 已完成并已同步（2026-12-16；commit 961907a1 已推送 origin/main；未部署）**
 
@@ -81,15 +93,14 @@
 
 ## 下一门禁
 
-1. **✅ 3 列下拉重构** —— site.ts / route-availability.mjs / Header.astro 三文件已落地。
-2. **✅ 路由核验** —— 13 个目的地全部对照 `dist/` 与 sitemap 验证存在，零新增 URL。
-3. **✅ 死链归因** —— 基线差分：新增 0、修复 0；146 条既有死链与本次无关。
-4. **✅ 产物核对** —— dist/index.html 三列 / hub / strip / CTA 全部命中。
-5. **✅ 门禁** —— undefined-slugs 0 · keyword-map 0 · system-belonging exit 0 · build exit 0。
-6. **✅ 临时文件清理** —— 本批临时件（`_apply_i18n_b7b8*.mjs`、`_i18n_b7b8_d*.mjs`、`_probe*`、`_dl1*`、`_pm.txt`、`_b*.txt`、`_c*.txt`、`_gate*.txt`、`_task-*.cmd`、`build.log` 等）全部删除。
-7. **📌 待授权**：commit + push（本批 = B1–B10 全部改动 + B7/B8 收尾 + 两个新 EN 材料页；部署属 Ops 范畴，不在 Cline 职责内）。
-8. **📌 上一轮遗留（非本批）**
-
+1. **✅ Industries 三列巨菜单重构** —— `src/config/site.ts` + `src/components/Header.astro` + 12 语言翻译已落地。
+2. **✅ 路由核验** —— 11 条行业路由 + `/industries/` hub 全部对照 `dist/` 与 sitemap 验证存在，零新增 URL。
+3. **✅ 死链核验** —— `check-dead-links` DEAD **0**（2382 sitemap 路由 / 377954 内部引用 / 2337 唯一目标）。
+4. **✅ 产物核对** —— `dist/index.html` 三列 / hub / strip / CTA 全部命中；`dist/de|ja|ar/index.html` 本地化列标题命中。
+5. **✅ 门禁** —— undefined-slugs 0 · keyword-map 0 · system-belonging exit 0 · build exit 0（2395 页）。
+6. **✅ 临时文件清理** —— 本批 `.tmp_*` 临时件全部删除（仅余 2 个早于本会话的历史 `.tmp_entity_ids.txt` / `.tmp_ts_check.txt`）。
+7. **✅ 已 commit + push**：commit `1aecd564` → origin/main（本批 = Industries 菜单重构全部改动；部署属 Ops 范畴，不在 Cline 职责内）。
+8. **📌 上一轮遗留（非本批）**：MATERIALS-MENU-4COL 已 commit `961907a1` → origin/main；LEGACY-FIX-PLAN 已 commit `e1e98b5b`。
 ## 当前 system 判定提示## 当前 system 判定提示
 
 最近的活跃任务属于 **`three-path`**（页级结构/内链/Schema）。仅当对象是 `src/content/blog/**` 正文才切 `content-quality`；仅当涉及生图/素材台账才切 `media`。
