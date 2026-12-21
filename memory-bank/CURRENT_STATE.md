@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-21 (GOOGLE-FAVORITES-ROLLOUT + BRANDABOUT-BADGE 完成；构建 7/7 exit 0；浏览器实机验证通过；未 commit、未部署)
+- **Last Updated:** 2026-12-21 (GOOGLE-FAVORITES-ROLLOUT + BRANDABOUT-BADGE 已完成并已推送 e07dce57 → origin/main；构建 7/7 exit 0；浏览器实机验证通过；未部署)
 - **needs:deep:** no
 
 
@@ -11,7 +11,7 @@
 
 ## 当前 Phase
 
-**GOOGLE-FAVORITES-ROLLOUT + BRANDABOUT-BADGE — ✅ 已完成（2026-12-21；构建 7/7 exit 0；浏览器实机验证通过；未 commit、未部署）**
+**GOOGLE-FAVORITES-ROLLOUT + BRANDABOUT-BADGE — ✅ 已完成并已推送（2026-12-21；commit e07dce57 → origin/main；构建 7/7 exit 0；浏览器实机验证通过；未部署）**
 
 ### 追加需求：BrandAbout 信任卡片加入 Google 收藏（用户提出）
 
@@ -46,8 +46,8 @@
 - **产物核对**：dist **426 页**含 `google-favorites-btn` marker + publisher.js（= blog 文章 + 产品实体页）；**2337 页**含 Deeplink；**首页 / DE 首页 0 个 publisher.js**（LCP 受保护）；marker 渲染为官方无值形式 `<div google-favorites-btn data-theme="light" data-label="default">`；脚本渲染为 `<script defer src="https://news.google.com/swg/js/v1/publisher.js">`（`defer:true async:false`）；本地化文章 CTA 文案已随语言切换（de/ja/ar/ru 已抽验）。
 - **浏览器实机验证（astro preview + DevTools）**：badge **真实渲染** → marker `data-initialized="true"` + 144×40 实寸 + Google 建立 `news.google.com/swg/ui/v1/serviceiframe` iframe（a11y 标题 "Subscribe with Google Service"）；network：`publisher.js` 200 / `serviceiframe` 200 / Google UI 资源全 200。1440×900 无溢出；390×844 `.gf-shell` right=374 ≤ 390 无溢出；产品页 **fav 区块在 `inquiry-section` 之前** ✅。
 - **未引入的既有缺陷（非本次引入）**：① `android-chrome-192x192.png` 404（manifest 图标，postbuild 转 webp 后遗留）；② console `vendor-dialog` / `vendor-react` 报错（项目自身 React 岛）；③ 特定文章 markdown 内 710px 宽表格导致 390px scrollWidth 726（正文内容，非组件）。
-- **临时文件**：`_tmp_fav_inspect.mjs` / `_tmp_fav_i18n.mjs` / `_tmp_fav_verify*.mjs` / `_tmp_fav_report.txt` / `_tmp_fav_verify*.txt` / `_tmp_fav_dl.mjs` / `_tmp_fav_dl.txt` / `preview.log` / `preview.err.log` / `.tmp/ui-audit/*` / `build*.log` 已全部删除；preview 进程已终止。
-- **下一门禁**：commit + push（尚未执行）；部署属 Ops，不在 Cline 职责内。
+- **临时文件**：`_tmp_fav_*.mjs` / `_tmp_fav_*.txt` / `_tmp_fav_*.log` / `_tmp_fav_*.png` / `_tmp_commit_msg.txt` / `_tmp_commit_out.txt` / `_tmp_msg_check*.txt` / `_tmp_push_out.txt` / `_tmp_v.txt` / `preview.log` / `preview.err.log` / `build*.log` / `.tmp/ui-audit/*` 已全部删除；preview 进程已终止。**注**：仓库根目录另有 2026-12-15 遗留的 `_tmp_*.txt` / `_tmp_verify*.mjs`（已被 gitignore，非本次会话产生，未擅自删除）。
+- **下一门禁**：无（已 commit e07dce57 + push → origin/main；部署属 Ops，不在 Cline 职责内）。
 
 ### 历史 Phase（IATF-16949-CERT-ROLLOUT）
 
