@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-21 (FOOTER-5COL-RESTRUCTURE 已完成：页脚 5 栏重构 + 底部版权栏单行 + 12 语言 i18n 152 键；构建 7/7 exit 0；门禁全绿；浏览器实机验证通过；未 commit、未部署)
+- **Last Updated:** 2026-12-21 (FOOTER-5COL-RESTRUCTURE 已完成并已推送 cddecc27 → origin/main；构建 7/7 exit 0；门禁全绿；浏览器实机验证通过；未部署)
 - **needs:deep:** no
 
 
@@ -11,7 +11,7 @@
 
 ## 当前 Phase
 
-**FOOTER-5COL-RESTRUCTURE — ✅ 已完成（2026-12-21；构建 7/7 exit 0；门禁全绿；浏览器实机验证通过；未 commit、未部署）**
+**FOOTER-5COL-RESTRUCTURE — ✅ 已完成（2026-12-21；构建 7/7 exit 0；门禁全绿；浏览器实机验证通过；已推送 cddecc27 → origin/main；未部署）**
 
 - **目标**：把 Footer 从「品牌 / QUICK LINKS(15 项) / SERVICES / GET STARTED / CONTACT US」重构为均衡的 5 栏 B2B 辅助导航（BRAND / SERVICES / APPLICATIONS-PARTS / RESOURCES-COMPANY / CONTACT US），**零新增站内 URL、零新增路由**。
 - **网格**：`grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.1fr_1fr_1.3fr]`（Tailwind v4 任意值；实测列宽 233/194/214/194/253px，5 栏顶对齐）。
@@ -232,7 +232,7 @@
 1. **✅ Footer 5 栏重构** —— BRAND / SERVICES / APPLICATIONS-PARTS / RESOURCES-COMPANY / CONTACT US，网格 `lg:grid-cols-[1.2fr_1fr_1.1fr_1fr_1.3fr]`，底部版权栏桌面端单行。
 2. **✅ 门禁全绿** —— undefined-slugs 0 · build 7/7 exit 0 · keyword-map 0 broken · dead-links DEAD 0 · system-belonging 0 串改。
 3. **✅ 浏览器抽检** —— `/` 与 `/de/` × 1440×900 / 390×844：0 横向溢出、5 栏顶对齐、底部右组单行、(EN) 标记生效。
-4. **📌 待办**：commit + push（尚未执行）；部署属 Ops，不在 Cline 职责内。
+4. **✅ 已 commit + push** —— cddecc27 → origin/main 已同步；部署属 Ops，不在 Cline 职责内。
 5. **⚠️ 本轮取舍（已与用户确认）**：① 按用户要求移除页尾 Google Favorites 零 JS Deeplink（全站 2337 页），互動徽章保留在 426 页高意图页型；② 版权句在 1440px 容器内物理上排 2 行（右组单行已达成）。
 
 ## 当前 system 判定提示## 当前 system 判定提示
