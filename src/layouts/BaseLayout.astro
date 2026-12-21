@@ -390,9 +390,14 @@ const alternateLinks = explicitAlternateLinks || defaultAlternateLinks;
  * the tiered-loading rule forbids.
  *
  * So the interactive badge is enabled ONLY for high-intent product / service
- * trunk pages (the pages a B2B buyer actually evaluates), while every other
- * page keeps the zero-JavaScript footer deeplink. `home` is deliberately NOT
- * in the list: the homepage is LCP-critical and keeps the light deeplink.
+ * trunk pages (the pages a B2B buyer actually evaluates). `home` is
+ * deliberately NOT in the list: the homepage is LCP-critical and must not
+ * pull a third-party script.
+ *
+ * 2026-12-21 — the zero-JavaScript Google Favorites deeplink was removed
+ * from the footer bottom bar (user request: that row must stay on a single
+ * line on desktop). The interactive badge below is now the only Google
+ * Favorites entry point on the site.
  *
  * Pages that render the badge themselves opt out via `hasInlineFavorites`.
  */
@@ -409,8 +414,6 @@ const FAVORITES_BADGE_PAGE_TYPES = new Set<PageType>([
 ]);
 
 const showFavoritesBadge = FAVORITES_BADGE_PAGE_TYPES.has(pageType) && !hasInlineFavorites;
-// Footer deeplink is shown only when the page carries no badge at all.
-const showFavoritesLink = !showFavoritesBadge && !hasInlineFavorites;
 
 const resolvedServiceName = serviceName ?? ((pageType === 'service-detail' || pageType === 'services-hub') ? title : undefined);
 // Phase 2C — case-study pages now use Article (not BlogPosting). Default
@@ -650,7 +653,7 @@ const ldJson = JSON.stringify(pageGraph);
 <BrandAbout showFavorites={showFavoritesBadge} />
 
 </main>
-<Footer showFavoritesLink={showFavoritesLink} />
+<Footer />
 
 <CookieConsent />
 </body>

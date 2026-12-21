@@ -3,13 +3,34 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-21 (GOOGLE-FAVORITES-ROLLOUT + BRANDABOUT-BADGE 已完成并已推送 e07dce57 → origin/main；构建 7/7 exit 0；浏览器实机验证通过；未部署)
+- **Last Updated:** 2026-12-21 (FOOTER-5COL-RESTRUCTURE 已完成：页脚 5 栏重构 + 底部版权栏单行 + 12 语言 i18n 152 键；构建 7/7 exit 0；门禁全绿；浏览器实机验证通过；未 commit、未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**FOOTER-5COL-RESTRUCTURE — ✅ 已完成（2026-12-21；构建 7/7 exit 0；门禁全绿；浏览器实机验证通过；未 commit、未部署）**
+
+- **目标**：把 Footer 从「品牌 / QUICK LINKS(15 项) / SERVICES / GET STARTED / CONTACT US」重构为均衡的 5 栏 B2B 辅助导航（BRAND / SERVICES / APPLICATIONS-PARTS / RESOURCES-COMPANY / CONTACT US），**零新增站内 URL、零新增路由**。
+- **网格**：`grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.1fr_1fr_1.3fr]`（Tailwind v4 任意值；实测列宽 233/194/214/194/253px，5 栏顶对齐）。
+- **五栏内容**（href 全为既有路由，已逐条用 dist/sitemap-*.xml 核验）：
+  - 1 BRAND（1.2fr）：Logo `/uploads/boze-cnc-ti-ico.png` + `footer.description` + LinkedIn/Facebook/Instagram/YouTube（`SOCIAL_LINKS` 原链接，统一补 `target=_blank` + `aria-label`）。
+  - 2 SERVICES（1fr）：`/titanium-cnc-machining-services/` · `/titanium-additive-manufacturing/` · `/titanium-fabrication-services/` · `/titanium-surface-treatment/` + View All Services → `/services/`。
+  - 3 APPLICATIONS / PARTS（1.1fr）：原 QUICK LINKS 的 6 个 parts 垂直（`/parts/titanium-hydrofoil-fuselage-and-hardware/` · `custom-titanium-rc-parts` · `custom-titanium-fishing-parts` · `titanium-pem-electrolyzer-parts` · `titanium-thermowells` · `titanium-tube-sheets`）。`/parts/**` 是 EN-only 路由（route-availability.mjs denylist）→ 11 个非英语语言下指向真实英文页并加 `(EN)` 标记，不留空栏、不造本地化 404。
+  - 4 RESOURCES & COMPANY（1fr）：`/resources/titanium-grades-guide/` · `/resources/design-engineering-guide/` · `/materials/` · `/capabilities/` · `/industries/` · `/about/`。
+  - 5 CONTACT US（1.3fr）：Tel `tel:+869176753303`（+86-917-6753303）· Mobile/WhatsApp `https://wa.me/8618623919905` · Email `mailto:info@bozemetal.com` · Add（短地址常量）· 蓝色主 CTA `Request a Quote ↗` → `/rfq/`。
+- **联系方式标签/值拆分**：旧 i18n 把标签与号码写死在同一个值里（`"Tel: 0917-6753303"` 缺 +86），改为**标签走 i18n、号码/邮箱/地址走常量**，才能精确产出国际格式并让 12 语言都正确。
+- **底部版权栏**：`flex flex-col md:flex-row justify-between items-center gap-4`；分隔线 `border-t border-white/10`；右组 4 条链接逐个 `whitespace-nowrap` + 容器 `md:flex-nowrap` → **桌面端右组实测单行**（所有项 top=814px）。版权句受容器宽度物理上限（内容宽 1216px < 所需 1397px）在 1440px 排 2 行，但仍是同一 flex 行、垂直居中、零溢出。
+- **移除 Google Favorites Deeplink**（用户明确要求，为保证底栏桌面单行）：`Footer` 删除 `showFavoritesLink` prop 与 `<GoogleFavorites variant="link" />`；`BaseLayout` 同步删除 `showFavoritesLink` 计算与传参（`<Footer />`）并更新策略注释。**影响**：全站 2337 页的零 JS Deeplink 消失；`BaseLayout → BrandAbout` 的互動徽章（426 页高意图页型）不受影响 → Google Favorites 现为「互動徽章」唯一形态。dist 实测 `news.google.com/preferences/favorites` 引用 = **0**。
+- **i18n（12 语言 · 共 152 键）**：新增 10 键 `footer.contact.tel|mobile|email|address` / `footer.applicationsParts` / `footer.resourcesCompany` / `footer.viewAllServices` / `footer.resources.titaniumGradesGuide|designEngineeringGuide` / `footer.materials`；**并补齐此前在 9–10 个非英语语言包中根本缺失的 `footer.capabilities` / `footer.industries` / `footer.aboutUs` / `footer.contactUs`**（原状靠 EN 回退显示英文标题）。追加式写入（原 body 字节不变 + 末尾插入新行），CRLF 保留、零 BOM；Materials/Capabilities/Industries 沿用站内 nav 既有译法。EN/RU/AR 各 +10、JA/NL 各 +12、其余 7 语言各 +14。
+- **视觉修正**：`.footer-link` / `.footer-social` 的颜色从内联 style 移入 scoped CSS（旧写法内联色覆盖 `:hover` 规则 → 品牌蓝 hover 实际从未生效）；新增 `footer-heading` / `footer-bullet` / `footer-icon` / `footer-en-tag` / `footer-sep` 统一 5 栏样式；补 `footer a:focus-visible` 焦点环。
+- **门禁（全绿）**：check-undefined-slugs **0 issue** · check-encoding 通过 · build 7/7 **exit 0**（2483 HTML · HTML Shell 2483 ✓ · 移动变体 Referenced 11 / Generated 11 / Missing 0 / Errors 0）· check-keyword-map **0 broken**（569 / 529）· check-dead-links --ci **DEAD 0** · check-system-belonging --ci **0 串改**（17 changed：infra 15 / three-path 2）。
+- **产物核对**：dist/index.html 命中 5 栏 class、`Tel: +86-917-6753303`、`wa.me/8618623919905`、`mailto:info@bozemetal.com`、短地址、`View All Services`、`border-t border-white/10`、`Request a Quote`、favorites = 0；dist/de/index.html 命中德语标题（Dienstleistungen / Anwendungen / Ressourcen & Unternehmen / Kontakt）、德语联系项、**(EN) 标记 × 6**、favorites = 0。
+- **浏览器实机（astro preview + DevTools）**：1440×900 → 5 栏 233/194/214/194/253px 顶对齐、docScrollW 1425 = clientWidth（**0 溢出**）、底栏行高 40px 且右组 1 行、无 favorites deeplink、CTA 存在；390×844（emulation）→ docScrollW 390 = innerW（**0 溢出**）、单栏 358px、0 越界元素、底栏按需换行；`/de/` 390×844 → docScrollW 390（**0 溢出**、页脚 0 越界）、单栏、德语本地化 + 6 个 (EN)。截图视觉复核：5 栏均衡、无大块留白、蓝色 CTA 与联系项线性图标正常。
+- **临时文件**：`_tmp_footer_i18n.mjs` / `.tmp-Footer.bak.astro` / `.tmp-*.txt` / `.tmp/ui-audit/` / `preview.log` / `preview.err.log` / `build.log` / `build.err.log` / `build.exitcode.txt` / `_build-detached.cmd` 全部删除；preview 进程已终止。`git status --short` 仅 16 个预期改动（Footer.astro + BaseLayout.astro + 12 i18n + 2 _audit）。
+- **下一门禁**：commit + push（未部署；部署属 Ops，不在 Cline 职责内）。
 
 **GOOGLE-FAVORITES-ROLLOUT + BRANDABOUT-BADGE — ✅ 已完成并已推送（2026-12-21；commit e07dce57 → origin/main；构建 7/7 exit 0；浏览器实机验证通过；未部署）**
 
@@ -208,11 +229,11 @@
 
 ## 下一门禁
 
-1. **✅ PremiumHero 微调** —— `border-b` + 认证框单行。
-2. **✅ SubpageHero 外层统一** —— `border-b border-slate-200/80 bg-[var(--theme-bg)]`。
-3. **✅ 门禁** —— undefined-slugs 0 · build 7/7 · system-belonging 无跨系统。
-4. **✅ 浏览器抽检** —— 7 页 × 1440/390：无白雾/辉光、分割线生效、hero 图零 404。
-5. **📌 待办**：commit + push（尚未执行）；`/de/` 390px 既有横向溢出（Hero 之外）未修 —— 待授权。
+1. **✅ Footer 5 栏重构** —— BRAND / SERVICES / APPLICATIONS-PARTS / RESOURCES-COMPANY / CONTACT US，网格 `lg:grid-cols-[1.2fr_1fr_1.1fr_1fr_1.3fr]`，底部版权栏桌面端单行。
+2. **✅ 门禁全绿** —— undefined-slugs 0 · build 7/7 exit 0 · keyword-map 0 broken · dead-links DEAD 0 · system-belonging 0 串改。
+3. **✅ 浏览器抽检** —— `/` 与 `/de/` × 1440×900 / 390×844：0 横向溢出、5 栏顶对齐、底部右组单行、(EN) 标记生效。
+4. **📌 待办**：commit + push（尚未执行）；部署属 Ops，不在 Cline 职责内。
+5. **⚠️ 本轮取舍（已与用户确认）**：① 按用户要求移除页尾 Google Favorites 零 JS Deeplink（全站 2337 页），互動徽章保留在 426 页高意图页型；② 版权句在 1440px 容器内物理上排 2 行（右组单行已达成）。
 
 ## 当前 system 判定提示## 当前 system 判定提示
 
