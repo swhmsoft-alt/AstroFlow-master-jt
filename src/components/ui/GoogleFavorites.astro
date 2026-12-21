@@ -1,0 +1,270 @@
+---
+/**
+ * GoogleFavorites.astro — Google Favorites (formerly Preferred Sources) prompt.
+ *
+ * 2026-12-21 — Google merged "Preferred Sources" + Discover "Follow" into
+ * "Favorites" (2026-12-01). Readers who add the site see a "Favorite" badge
+ * on its links in Top Stories / AI Overviews / AI Mode.
+ *
+ * Official implementation (developers.google.com/search/docs/appearance/favorites):
+ *   <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
+ *   <div google-favorites-btn data-theme="light" data-lang="en" data-label="default"></div>
+ *   deeplink: https://www.google.com/preferences/favorites?q=<domain>
+ *
+ * DESIGN RULES (project constraints)
+ *  - TWO MODES, ONE SOURCE OF TRUTH:
+ *      variant="button" → interactive badge, loads publisher.js (HIGH-INTENT pages only)
+ *      variant="link"   → zero-JavaScript deeplink text link (footer / low-traffic shells)
+ *  - The target domain is NEVER hard-coded: it is derived from the project's
+ *    own `site` configuration (src/config/site.ts → SITE.url). Google accepts
+ *    domain-level and subdomain-level sites only, so we take the hostname.
+ *  - `defer` (not `async`) is used so the library scans the DOM only AFTER it
+ *    is fully parsed — otherwise the marker can be missed and the badge
+ *    silently fails to render. `is:inline` keeps Astro from bundling or
+ *    rewriting the tag (same convention as the gtag.js loader in BaseLayout).
+ *  - No `client:*` island, no dependency, no global CSS change. Styling uses
+ *    the site's own --theme-* tokens so all 6 themes stay consistent.
+ *  - No JSON-LD: "Favorites" has no schema.org type. Adding a made-up entity
+ *    would violate the no-fabricated-data rule.
+ */
+import { SITE } from '@config/site';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+export interface Props {
+  /**
+   * "button" → interactive Google badge (loads publisher.js).
+   * "link"   → zero-JavaScript deeplink text link.
+   */
+  variant?: 'button' | 'link';
+  /** Google badge theme. Default "light" matches the active light site theme. */
+  theme?: 'light' | 'dark';
+  /**
+   * Optional button language override. When omitted the badge follows the
+   * VISITOR'S BROWSER language (Google's default behaviour — see the note
+   * next to langAttrs). A Chinese-locale visitor therefore sees a Chinese
+   * badge even on an English page, which is the intended UX.
+   */
+  lang?: string;
+  /** Button label semantics: what the reader is actually favouriting. */
+  label?: 'default' | 'source' | 'creator';
+  /**
+   * Compact presentation: a light, transparent inline row instead of the
+   * bordered "shell" card. Used when the badge is embedded inside an
+   * existing card (e.g. the BrandAbout trust module) where a box-in-a-box
+   * would look heavy.
+   */
+  compact?: boolean;
+  /** Extra classes for the host element. */
+  class?: string;
+}
+
+const {
+  variant = 'button',
+  theme = 'light',
+  lang,
+  label = 'default',
+  compact = false,
+  class: className = '',
+} = Astro.props;
+
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+
+// Target domain — read from the project site config, never hard-coded.
+// new URL(...).hostname → e.g. "cnc.bozemetal.com" (subdomain level, which
+// Google explicitly allows: domain-level and subdomain-level are eligible,
+// subdirectory paths are not).
+const favoritesHost = new URL(SITE.url).hostname;
+const favoritesDeeplink = `https://www.google.com/preferences/favorites?q=${encodeURIComponent(favoritesHost)}`;
+
+// ── Button language ─────────────────────────────────────────────────────────
+// Google auto-localises the badge from the VISITOR'S BROWSER language when
+// `data-lang` is absent. This is the documented default and is the intended
+// behaviour: a Chinese-locale reader sees "添加到收藏夹" even on an English
+// page, and an English reader sees "Add to favorites" on the same page.
+//
+// We deliberately do NOT pin the badge to the page language — pinning it
+// would force every visitor to read a badge in a language they did not ask
+// for. `data-lang` is therefore only emitted when a page explicitly opts in
+// via the `lang` prop.
+//
+// Only codes Google actually ships a badge for are accepted; anything else
+// is ignored and Google falls back to the browser language.
+const GOOGLE_BADGE_LANGS = new Set([
+  'ar', 'cs', 'da', 'de', 'el', 'en', 'es', 'fi', 'fr', 'he', 'hi', 'hu',
+  'id', 'it', 'ja', 'ko', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'th',
+  'tr', 'uk', 'vi', 'zh-CN', 'zh-TW',
+]);
+
+const langAttrs = lang && GOOGLE_BADGE_LANGS.has(lang) ? { 'data-lang': lang } : {};
+---
+
+{variant === 'link' ? (
+  <a
+    href={favoritesDeeplink}
+    target="_blank"
+    rel="noopener noreferrer"
+    class={`gf-link ${className}`}
+    data-gf-deeplink={favoritesHost}
+  >
+    <svg class="gf-link-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2l2.4 6.9H21l-5.4 4.2 2 6.9-5.6-4.1L6.4 20l2-6.9L3 8.9h6.6L12 2z" />
+    </svg>
+    <span>{t('favorites.link.label')}</span>
+  </a>
+) : (
+  compact ? (
+    /* Compact inline row — for embedding inside an existing card. */
+    <div class={`gf-inline ${className}`}>
+      <span class="gf-inline-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.4 6.9H21l-5.4 4.2 2 6.9-5.6-4.1L6.4 20l2-6.9L3 8.9h6.6L12 2z" />
+        </svg>
+      </span>
+      <span class="gf-inline-label">{t('favorites.cta.title')}</span>
+      <span class="gf-inline-badge">
+        <script is:inline defer src="https://news.google.com/swg/js/v1/publisher.js"></script>
+        <div google-favorites-btn data-theme={theme} data-label={label} {...langAttrs}></div>
+      </span>
+    </div>
+  ) : (
+  <aside
+    class={`gf-shell ${className}`}
+    aria-label={t('favorites.cta.title')}
+  >
+    <span class="gf-mark" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l2.4 6.9H21l-5.4 4.2 2 6.9-5.6-4.1L6.4 20l2-6.9L3 8.9h6.6L12 2z" />
+      </svg>
+    </span>
+    <div class="gf-copy">
+      <p class="gf-title">{t('favorites.cta.title')}</p>
+      <p class="gf-body">{t('favorites.cta.body')}</p>
+    </div>
+    <div class="gf-action">
+      <script is:inline defer src="https://news.google.com/swg/js/v1/publisher.js"></script>
+      <div google-favorites-btn data-theme={theme} data-label={label} {...langAttrs}></div>
+    </div>
+  </aside>
+  )
+)}
+
+<style>
+  /* ── Interactive badge (variant="button") ──────────────────────────────
+     Uses only the site's own --theme-* tokens so the block inherits the
+     active theme (all 6 registered themes) and needs no global CSS. */
+  .gf-shell {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--theme-primary) 14%, transparent);
+    background: color-mix(in srgb, var(--theme-primary) 4%, var(--theme-bg));
+  }
+
+  .gf-mark {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    color: var(--theme-primary);
+    background: color-mix(in srgb, var(--theme-primary) 12%, transparent);
+  }
+
+  .gf-copy {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .gf-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--theme-text);
+  }
+
+  .gf-body {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: color-mix(in srgb, var(--theme-text) 62%, transparent);
+  }
+
+  .gf-action {
+    flex-shrink: 0;
+    /* Reserve height before the badge renders to avoid layout shift (CLS). */
+    min-height: 2.25rem;
+    display: flex;
+    align-items: center;
+  }
+
+  @media (max-width: 640px) {
+    .gf-shell {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .gf-copy {
+      flex-basis: 100%;
+      order: 2;
+    }
+    .gf-action {
+      order: 1;
+    }
+  }
+
+  /* ── Compact inline row (variant="button" + compact) ───────────────────
+     Transparent, no border/background: designed to sit inside an existing
+     card (BrandAbout trust module) without turning into a box-in-a-box. */
+  .gf-inline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.625rem;
+  }
+
+  .gf-inline-mark {
+    display: inline-flex;
+    align-items: center;
+    color: var(--theme-primary);
+  }
+
+  .gf-inline-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: color-mix(in srgb, var(--theme-text) 70%, transparent);
+  }
+
+  .gf-inline-badge {
+    display: inline-flex;
+    align-items: center;
+    /* Reserve height before the badge renders to avoid layout shift (CLS). */
+    min-height: 2rem;
+  }
+
+  /* ── Zero-JS deeplink (variant="link") ────────────────────────────────
+     Inherits the host surface's tokens, so it stays legible on the dark
+     footer as well as on light page sections. */
+  .gf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    transition: color 0.2s, opacity 0.2s;
+    color: var(--theme-text);
+  }
+
+  .gf-link:hover {
+    color: var(--theme-primary);
+  }
+
+  .gf-link-icon {
+    flex-shrink: 0;
+    opacity: 0.85;
+  }
+</style>

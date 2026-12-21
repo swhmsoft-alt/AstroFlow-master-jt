@@ -1,10 +1,22 @@
 ﻿---
 import { NAVIGATION, SOCIAL_LINKS, SITE } from '@config/site';
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n/utils';
+import GoogleFavorites from './ui/GoogleFavorites.astro';
 
 // Static site identity (previously loaded from CMS collection 'general')
 const currentLang = getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
+
+export interface Props {
+  /**
+   * Render the zero-JavaScript Google Favorites deeplink in the bottom bar.
+   * BaseLayout sets this to false on pages that already show the interactive
+   * badge, so a page never carries two Favorites prompts at once.
+   */
+  showFavoritesLink?: boolean;
+}
+
+const { showFavoritesLink = true } = Astro.props;
 
 // ── Navigation translation key mappings ────────────────────
 const navKeyByHref: Record<string, string> = {
@@ -347,7 +359,21 @@ const siteDescription = SITE.description;
         <p class="text-sm" style="color: var(--text-muted);">
           &copy; {new Date().getFullYear()} Boze Titanium Manufacturing Center. Operated by Baoji Boze Metal Products Co., Ltd. All Rights Reserved.
         </p>
-        <div class="flex items-center space-x-6 text-sm">
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm md:justify-end">
+          {/* 2026-12-21 — Google Favorites (formerly Preferred Sources) deeplink.
+              Zero JavaScript: a plain text link to the Google Favorites tool.
+              Target domain is resolved inside the component from the project's
+              own site config — no hard-coded URL.
+              NOTE: this row is `flex-wrap` + `gap-*` (not `space-x-6`) so the
+              extra item wraps cleanly on narrow viewports instead of forcing
+              a horizontal overflow (mobile audit 390x844: scrollWidth 444).
+              Hidden when the page already shows the interactive badge. */}
+          {showFavoritesLink && (
+            <>
+              <GoogleFavorites variant="link" />
+              <span style="color: var(--theme-text); opacity: 0.3;">·</span>
+            </>
+          )}
           <a href="https://www.bozemetal.com/" target="_blank" rel="noopener noreferrer" class="text-sm transition-colors" style="color: var(--text-muted);">
             Parent Company: Boze Metal
           </a>

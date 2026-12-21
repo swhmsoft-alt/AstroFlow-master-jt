@@ -2,8 +2,22 @@
 /**
  * BrandAbout — Premium "About the Company" brand module
  * Used site-wide in BaseLayout.astro above the Footer.
+ *
+ * 2026-12-21 — `showFavorites` adds the Google Favorites prompt (the
+ * shared `GoogleFavorites` component, compact inline form) below the CTA
+ * row. It is opt-in because this module renders on EVERY page: BaseLayout
+ * enables it only for high-intent product / service trunk pages, so the
+ * publisher.js third-party script never reaches low-intent pages.
  */
 import { SITE } from '../../config/site';
+import GoogleFavorites from '../ui/GoogleFavorites.astro';
+
+export interface Props {
+  /** Render the Google Favorites prompt under the CTA row. */
+  showFavorites?: boolean;
+}
+
+const { showFavorites = false } = Astro.props;
 ---
 
 <section class="brand-about">
@@ -91,6 +105,13 @@ import { SITE } from '../../config/site';
           Request a Quote
         </a>
       </div>
+
+      <!-- Google Favorites prompt (high-intent trunk pages only) -->
+      {showFavorites && (
+        <div class="mt-8 flex justify-center">
+          <GoogleFavorites variant="button" compact />
+        </div>
+      )}
 
     </div>
 

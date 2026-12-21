@@ -212,7 +212,19 @@ interface Props {
    */
   speakableSelectors?: string[];
   /**
-   * AIO — Comparison-table ItemList. When provided, buildPageGraph emits an
+   * 2026-12-21 — Google Favorites (formerly Preferred Sources).
+   *
+   * Set to true by a page that renders the interactive Google Favorites
+   * badge ITSELF (outside the shared BrandAbout module). BaseLayout then
+   * skips the BrandAbout badge on that page and hides the quiet footer
+   * deeplink, so no page ever carries two Favorites prompts at once.
+   *
+   * Currently set by: blog articles (EN + i18n) and the product-entity
+   * detail pages (badge sits above the inquiry form).
+   */
+  hasInlineFavorites?: boolean;
+  /**
+   * 2026-12-21 — AIO — Comparison-table ItemList. When provided, buildPageGraph emits an
    * additional ItemList entity referencing existing Product @ids with
    * PropertyValue comparison rows. AIO cites such tables for "best X for Y"
    * queries.
@@ -310,6 +322,7 @@ const {
   mentions,
   speakableSelectors,
   comparisonList,
+  hasInlineFavorites = false,
 } = Astro.props;
 
 const rawPath = removeLangPrefix(currentPathname);
@@ -366,6 +379,38 @@ const breadcrumbItems = breadcrumbItemsOverride?.length
       return lbl ? { ...item, name: lbl } : item;
     });
 const alternateLinks = explicitAlternateLinks || defaultAlternateLinks;
+
+/**
+ * ── Google Favorites placement policy (2026-12-21) ───────────────────────
+ *
+ * The BrandAbout module renders on EVERY page (it lives in BaseLayout, above
+ * the Footer). Dropping the interactive Google badge straight into it would
+ * load `news.google.com/swg/js/v1/publisher.js` + the Google badge iframe on
+ * all ~2,480 pages — exactly the "blanket third-party JS on every page" that
+ * the tiered-loading rule forbids.
+ *
+ * So the interactive badge is enabled ONLY for high-intent product / service
+ * trunk pages (the pages a B2B buyer actually evaluates), while every other
+ * page keeps the zero-JavaScript footer deeplink. `home` is deliberately NOT
+ * in the list: the homepage is LCP-critical and keeps the light deeplink.
+ *
+ * Pages that render the badge themselves opt out via `hasInlineFavorites`.
+ */
+const FAVORITES_BADGE_PAGE_TYPES = new Set<PageType>([
+  'services-hub', 'service-detail',
+  'products-hub', 'product-detail',
+  'parts-hub', 'part-detail',
+  'standard-parts-hub', 'standard-part-detail', 'mill-products-hub',
+  'materials',
+  'capabilities',
+  'industries', 'industry-detail',
+  'equipment-detail',
+  'case-studies', 'case-study',
+]);
+
+const showFavoritesBadge = FAVORITES_BADGE_PAGE_TYPES.has(pageType) && !hasInlineFavorites;
+// Footer deeplink is shown only when the page carries no badge at all.
+const showFavoritesLink = !showFavoritesBadge && !hasInlineFavorites;
 
 const resolvedServiceName = serviceName ?? ((pageType === 'service-detail' || pageType === 'services-hub') ? title : undefined);
 // Phase 2C — case-study pages now use Article (not BlogPosting). Default
@@ -602,10 +647,10 @@ const ldJson = JSON.stringify(pageGraph);
 <main class="flex-1">
 <slot />
 
-<BrandAbout />
+<BrandAbout showFavorites={showFavoritesBadge} />
 
 </main>
-<Footer />
+<Footer showFavoritesLink={showFavoritesLink} />
 
 <CookieConsent />
 </body>

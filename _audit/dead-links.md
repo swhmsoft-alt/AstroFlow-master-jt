@@ -1,6 +1,6 @@
 # Dead Link Report (Spider-style BFS)
 
-**Generated**: 2026-12-16T02:14:14.763Z
+**Generated**: 2026-12-21T08:52:47.220Z
 
 ## Summary
 
@@ -8,7 +8,7 @@
 |---|---|
 | Sitemap routes | 4774 |
 | HTML files in dist | 2483 |
-| Internal refs crawled | 386928 |
+| Internal refs crawled | 386918 |
 | Unique targets | 2340 |
 | Valid (in sitemap) | 2337 |
 | Via 301 redirect | 1 |

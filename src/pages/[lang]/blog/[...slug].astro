@@ -10,6 +10,7 @@
  */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BlogAuthorBlock from '../../../components/blog/BlogAuthorBlock.astro';
+import GoogleFavorites from '../../../components/ui/GoogleFavorites.astro';
 import { getCollection } from 'astro:content';
 import { getLangFromUrl, useTranslations, localizePath } from '../../../i18n/utils';
 import { DEFAULT_LANG } from '../../../i18n/ui';
@@ -148,6 +149,7 @@ const hasRelated = relatedEdges.length > 0;
   ogImage={data.coverImage ? `https://cnc.bozemetal.com${data.coverImage}` : undefined}
   alternateLinks={filteredAlternateLinks}
   pageType="blog-post"
+  hasInlineFavorites={true}
 >
   <!-- Breadcrumb -->
   <nav class="border-b" aria-label={t('blog.Slug].breadcrumb')} style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
@@ -235,6 +237,12 @@ const hasRelated = relatedEdges.length > 0;
 
           <!-- Author Block: Full at Article End -->
           <BlogAuthorBlock variant="full" />
+
+          <!-- Google Favorites prompt — placed after the article ends, where the
+               reader has finished evaluating the content (high-intent position). -->
+          <div class="mt-8">
+            <GoogleFavorites variant="button" />
+          </div>
         </article>
         {tocHeadings.length > 0 && (
           <aside class="lg:w-72 xl:w-80 flex-shrink-0">

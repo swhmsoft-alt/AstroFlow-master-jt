@@ -10,6 +10,7 @@ import SemanticClosedLoop from '../products/SemanticClosedLoop.astro';
 import SpecBlock from '../products/SpecBlock.astro';
 import EngineeringReport from '../products/EngineeringReport.astro';
 import InquiryForm from '../react/InquiryForm.tsx';
+import GoogleFavorites from '../ui/GoogleFavorites.astro';
 
 export interface Props {
   SpecContent: any;
@@ -180,6 +181,13 @@ const faqs = (fm.faqs && fm.faqs.length > 0) ? fm.faqs : (data.faq || []);
   pageSlug={pageSlug}
 
 />
+
+<!-- 8.5 Google Favorites prompt — mid-page, above the inquiry form: the reader
+     has finished evaluating specifications / compliance / topology and is
+     about to convert. -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <GoogleFavorites variant="button" />
+</div>
 
 <!-- 9. Inquiry Form — B2B Conversion (client:load) -->
 <InquiryForm

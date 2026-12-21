@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-16 (IATF-16949-CERT-ROLLOUT 完成并已推送 b4fa1ef4 → origin/main；构建 7/7 exit 0；未部署)
+- **Last Updated:** 2026-12-21 (GOOGLE-FAVORITES-ROLLOUT + BRANDABOUT-BADGE 完成；构建 7/7 exit 0；浏览器实机验证通过；未 commit、未部署)
 - **needs:deep:** no
 
 
@@ -11,7 +11,45 @@
 
 ## 当前 Phase
 
-**IATF-16949-CERT-ROLLOUT — ✅ 已完成并已推送（2026-12-16；commit b4fa1ef4 → origin/main；构建 7/7 exit 0；未部署）**
+**GOOGLE-FAVORITES-ROLLOUT + BRANDABOUT-BADGE — ✅ 已完成（2026-12-21；构建 7/7 exit 0；浏览器实机验证通过；未 commit、未部署）**
+
+### 追加需求：BrandAbout 信任卡片加入 Google 收藏（用户提出）
+
+- **关键事实澄清**：`src/components/home/BrandAbout.astro` 组件头注明明写 **"Used site-wide in BaseLayout.astro above the Footer"** → 它渲染在**全站每一頁**（非仅主幹頁面）。若直接在其放入互動徽章，publisher.js + Google iframe 會落到全部 2482 頁，違反「不得全站無差別載入外部 JS」的效能紅線。
+- **解法（分層 + 頁型白名單 + 單一提示原則）**：
+  - `GoogleFavorites.astro` 新增 `compact` prop → 透明無框的輕量 inline 樣式（星形 icon + 標題 + Google 徽章），避免在既有卡片內形成「盒中盒」。
+  - `BrandAbout.astro` 新增 `showFavorites?: boolean` prop（預設 false）→ 在 CTA 按鈕列下方渲染 `<GoogleFavorites variant="button" compact />`。
+  - `BaseLayout.astro` 新增 `FAVORITES_BADGE_PAGE_TYPES` 白名單（services-hub/service-detail · products-hub/product-detail · parts-hub/part-detail · standard-parts-hub/standard-part-detail/mill-products-hub · materials · capabilities · industries/industry-detail · equipment-detail · case-studies/case-study）+ 新 prop `hasInlineFavorites?: boolean`（頁面自帶徽章時 opt-out）。
+  - `Footer.astro` 新增 `showFavoritesLink?: boolean` prop → 頁面已有徽章時抑制頁尾 Deeplink，**保證每頁至多一個收藏提示**。
+  - `hasInlineFavorites={true}` 由 3 個頁面宣告：`src/pages/blog/[...slug].astro`、`src/pages/[lang]/blog/[...slug].astro`、`src/pages/products/product-entities/[...slug].astro`（後者徽章位於詢盤表單上方，位置更優）。
+- **落地分布（dist 实测）**：**1812 頁**載入 publisher.js —— products/ 785 · materials/ 408 · blog/ 166 · equipment/ 156 · industries/ 99 · capabilities/ 89 · parts 14 · services 12 · mill-products 8 · standard-parts 4 · campaign 58（全部高商業意圖頁）；**首頁 / tools / rfq / about / resources = 0 個 publisher.js**（首頁 LCP 零影響，僅保留頁尾零 JS Deeplink）。
+- **一致性验证**：**同時含 badge + 頁尾連結 = 0 頁**、**含 2+ badge = 0 頁**、literal `undefined` = 0。
+- **浏览器实机**：materials/grade-5 → `.gf-inline` 存在 + badge `data-initialized="true"` + 1 個 publisher.js + 頁尾連結已抑制 + **0 橫向溢出**；產品實體頁 → 1 個徽章（詢盤表單上方那個）+ 0 頁尾連結 + 0 重複。**playwright 截圖確認視覺**：徽章居中於「Learn About Us / Request a Quote」兩鈕下方，無重疊、無多餘留白、層級清晰。
+
+### 初版落地（上一輪）
+
+- **目标**：接入 Google Favorites（原 Preferred Sources，2026-12-01 与 Discover Follow 合并）收藏引导，提升 B2B 访客回访率与 AI Overviews / AI Mode 引用点击率。**零新增站内 URL、零新增路由、零改动既有 href**。
+- **新增共享组件**：`src/components/ui/GoogleFavorites.astro` — 双模式单真源。
+  - `variant="button"` → 互動徽章：`<script is:inline defer src="https://news.google.com/swg/js/v1/publisher.js">` + `<div google-favorites-btn data-theme="light" data-label="default">`。用 `defer`（非 `async`）保证 DOM 解析完毕后才扫描，杜绝 marker 漏渲染；`is:inline` 沿用 BaseLayout gtag 既有写法，Astro 不改写属性。
+  - `variant="link"` → **零 JS** Deeplink：`<a href="https://www.google.com/preferences/favorites?q=cnc.bozemetal.com" target="_blank" rel="noopener noreferrer">`。
+  - **目标域名绝不硬编码**：`new URL(SITE.url).hostname`（取自 `src/config/site.ts`）→ `cnc.bozemetal.com`（子域层级；Google 官方明确「域级 + 子域级合格，子目录不合格」）。
+  - 样式仅用 `--theme-surface` / `--theme-primary` / `--theme-text` + `color-mix()`，6 主题兼容；**未改 `global.css` / `astro.config.mjs`**。
+  - **无 JSON-LD**：Favorites 无 schema.org 对应类型，捏造实体违反「不可伪造数据」红线。
+- **分层落地**：
+  - 互動按鈕（載 publisher.js）→ `src/pages/blog/[...slug].astro`（文章末 `BlogAuthorBlock` 后）+ `src/pages/[lang]/blog/[...slug].astro`（本地化文章）+ `src/components/product/RichEntityContent.astro`（§8.5，`InquiryForm` **上方**）+ `src/components/product/LegacyEntityContent.astro`（FAQ 后）。
+  - 零腳本 Deeplink → `src/components/Footer.astro` 底部列（**全站 2337 页**，含首页）。
+- **i18n（12 语言全做，用户确认）**：12 个 `src/i18n/translations/*.json` 各新增 3 键 `favorites.cta.title` / `favorites.cta.body` / `favorites.link.label`。**行尾追加式写入**（不重序列化整档，diff 仅 +5 行/文件），保留 CRLF，**零 BOM**。
+- **CSP 放行（`public/.htaccess`，infra system）**：`script-src` / `img-src` / `connect-src` 各加 `https://news.google.com`；**新增 `frame-src 'self' https://news.google.com`**（原 CSP 无 frame-src → 被 `default-src 'self'` 拦截，按钮会静默不渲染；Google 官方将此列为首要坑）。
+- **徽章語言行為（已確認，不修正）**：Google 徽章在 `data-lang` 缺省時**依訪客瀏覽器語言自動在地化**（本機瀏覽器 zh-CN → 英文頁面上顯示「添加到收藏夹」）。經用戶確認此為 Google 官方預期行為且體驗正確（中文讀者本就應看到中文按鈕），**刻意不綁定頁面語言**；`data-lang` 僅在頁面以 `lang` prop 明確指定時才輸出（且僅接受 Google 實際支援的語言碼白名單）。
+- **修复引入的移动端溢出**：Footer 底部列原为 `flex items-center space-x-6`（不换行），新增一项后 390px 下 scrollWidth 444 → 溢出 54px。改为 `flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm md:justify-end`（用 gap 而非 space-x，避免换行时首项仍带 margin-left）。**实测 444 → 390（无溢出）**。
+- **门禁（全绿）**：build 7/7 exit 0（2483 HTML / 2338 文档 · 移动变体 Referenced 11 / Missing 0 / Errors 0）· check-undefined-slugs **0 issue** · check-keyword-map **0 broken**（569 / 529）· check-dead-links --ci **DEAD 0**（386918 内部引用 / 2340 唯一目标）· check-system-belonging --ci **0 串改**（19 changed：infra 13 / three-path 6）· dist 内 literal `undefined` **0**。
+- **产物核对**：dist **426 页**含 `google-favorites-btn` marker + publisher.js（= blog 文章 + 产品实体页）；**2337 页**含 Deeplink；**首页 / DE 首页 0 个 publisher.js**（LCP 受保护）；marker 渲染为官方无值形式 `<div google-favorites-btn data-theme="light" data-label="default">`；脚本渲染为 `<script defer src="https://news.google.com/swg/js/v1/publisher.js">`（`defer:true async:false`）；本地化文章 CTA 文案已随语言切换（de/ja/ar/ru 已抽验）。
+- **浏览器实机验证（astro preview + DevTools）**：badge **真实渲染** → marker `data-initialized="true"` + 144×40 实寸 + Google 建立 `news.google.com/swg/ui/v1/serviceiframe` iframe（a11y 标题 "Subscribe with Google Service"）；network：`publisher.js` 200 / `serviceiframe` 200 / Google UI 资源全 200。1440×900 无溢出；390×844 `.gf-shell` right=374 ≤ 390 无溢出；产品页 **fav 区块在 `inquiry-section` 之前** ✅。
+- **未引入的既有缺陷（非本次引入）**：① `android-chrome-192x192.png` 404（manifest 图标，postbuild 转 webp 后遗留）；② console `vendor-dialog` / `vendor-react` 报错（项目自身 React 岛）；③ 特定文章 markdown 内 710px 宽表格导致 390px scrollWidth 726（正文内容，非组件）。
+- **临时文件**：`_tmp_fav_inspect.mjs` / `_tmp_fav_i18n.mjs` / `_tmp_fav_verify*.mjs` / `_tmp_fav_report.txt` / `_tmp_fav_verify*.txt` / `_tmp_fav_dl.mjs` / `_tmp_fav_dl.txt` / `preview.log` / `preview.err.log` / `.tmp/ui-audit/*` / `build*.log` 已全部删除；preview 进程已终止。
+- **下一门禁**：commit + push（尚未执行）；部署属 Ops，不在 Cline 职责内。
+
+### 历史 Phase（IATF-16949-CERT-ROLLOUT）
 
 - **目标**：全站新增 IATF 16949:2016（汽车 QMS）展示 / 信任背书 / 结构化数据。**零新增 URL、零新增路由、零改动既有 href**。
 - **Hero / 徽章**：`PremiumHero.astro` 品牌条插入 `IATF 16949` 胶囊（→ AS9100D · IATF 16949 · ISO 9001）；`config/hero.ts` 首页 badge、keyMetric2 label（Aerospace & Automotive-Grade Certified，**不加第 5 项**，避免 4 列栅格留白）、`/standard-parts` / `/standard-parts/fasteners` subtitle+badge+entityChips、`/titanium-cnc-machining-services` 指标 label。

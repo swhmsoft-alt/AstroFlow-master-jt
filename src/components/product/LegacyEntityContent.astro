@@ -1,4 +1,6 @@
 ---
+import GoogleFavorites from '../ui/GoogleFavorites.astro';
+
 export interface Props {
   data: any;
   system: any;
@@ -146,3 +148,9 @@ const materialHref = materialSlug ? `/materials/${materialSlug}/` : '/materials/
     </div>
   </section>
 )}
+
+<!-- Google Favorites prompt — end of the product entity content, after the
+     reader has evaluated the full spec / FAQ block (high-intent position). -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <GoogleFavorites variant="button" />
+</div>
