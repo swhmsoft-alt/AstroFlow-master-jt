@@ -25,9 +25,9 @@ export interface HeroEntry {
 
 export const HERO_CONFIG: Record<string, HeroEntry> = {
   '/': {
-    h1: 'End-to-End Titanium Manufacturing Solutions',
-    subtitle: 'From titanium additive manufacturing and precision CNC machining to fabrication, finishing, and assembly, we provide complete one-stop solutions for custom titanium parts and components. Built on AS9100-compliant quality systems, we support projects from prototype development to full-scale production.',
-    badge: 'Industry-Leading Solutions | AS9100D · IATF 16949 · ISO 9001 Certified',
+    h1: 'Precision Titanium CNC Machining & Full-Chain Manufacturing',
+    subtitle: 'Direct from Baoji’s Titanium Valley, we integrate raw titanium stock, near-net forging, multi-axis CNC machining, and certified finishing under one roof. From 1-piece rapid prototypes to 50,000+ monthly production runs, we deliver complex components with full EN 10204 3.1 traceability.',
+    badge: 'Baoji Titanium Valley Source Hub | AS9100D · IATF 16949 · ISO 9001',
     keyMetrics: [
       { value: '120+', label: 'Advanced CNC Machining Centers' },
       { value: 'AS9100D', label: 'Aerospace & Automotive-Grade Certified' },

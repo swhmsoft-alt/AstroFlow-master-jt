@@ -11,6 +11,10 @@
  * Self-contained: hardcoded English content per spec (1:1 port).
  * No i18n, no new dependencies, no global style changes.
  */
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+
 interface CertCard {
   num: string;
   title: string;
@@ -73,19 +77,13 @@ const cards: CertCard[] = [
   {
     num: '06',
     title: 'IATF 16949:2016',
-    // TODO(IATF-CERT-IMAGE): no scan uploaded yet — public/uploads has no cert-iatf-16949-* file.
-    // Once the scan is uploaded (suggested: /uploads/cert-iatf-16949-2016.jpg or .webp), set:
-    //   src:  '/uploads/cert-iatf-16949-2016.jpg',
-    //   href: '/uploads/cert-iatf-16949-2016-HD.jpg',
-    //   alt:  '<registrar> IATF 16949:2016 certificate — custom CNC titanium parts and standard / non-standard titanium fasteners',
-    // Until then the card renders the text scope panel below instead of a broken <img>.
     src: '',
-    alt: 'IATF 16949:2016 automotive quality management system certificate for Baoji Boze Metal Products Co., Ltd — custom CNC titanium parts and standard / non-standard titanium fasteners',
-    href: '',
+    alt: 'China Quality Certification Centre (CQC) IATF 16949:2016 certificate 0624721 for Baoji Boze Metal Products Co., Ltd — production of titanium standard parts; product design excluded',
+    href: '/uploads/IATF-16949-Certified.pdf',
     width: 240,
     height: 342,
     scope:
-      'Custom CNC Titanium Parts & Standard / Non-Standard Titanium Fasteners',
+      'Production of titanium standard parts · Permitted exclusion: Product Design',
   },
 ];
 ---
@@ -204,11 +202,12 @@ const cards: CertCard[] = [
                   />
                 </a>
               ) : (
-                <!-- Scan not uploaded yet (see TODO above): show the certification scope instead of a broken image -->
-                <div
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="cert-card__photo self-center justify-self-end inline-flex flex-col justify-center bg-[#E0F2FE] p-3 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
-                  role="note"
-                  aria-label={card.alt}
+                  aria-label={`${card.alt} — ${t('cap.certificationspage.iatf.view_pdf')}`}
                 >
                   <span class="text-[10px] font-semibold uppercase tracking-wider leading-none" style="color: #0369A1;">
                     Certification Scope
@@ -216,7 +215,10 @@ const cards: CertCard[] = [
                   <span class="mt-1.5 text-[11px] font-medium leading-snug" style="color: #1a1a1a;">
                     {card.scope}
                   </span>
-                </div>
+                  <span class="mt-2 text-[10px] font-bold underline underline-offset-2" style="color: #0369A1;">
+                    {t('cap.certificationspage.iatf.view_pdf')}
+                  </span>
+                </a>
               )}
             </div>
             <!-- End cert-card__content grid -->

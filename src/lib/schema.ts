@@ -136,6 +136,7 @@ export const MANUFACTURING_CENTER_ID = `${SITEROOT}/#manufacturing-center`;
 // the certificate is issued to the corporate entity Baoji Boze Metal
 // Products Co., Ltd. (not the manufacturing-center plant).
 export const CERT_AS9100_ID = `${MAIN_SITE}/#certification-as9100`;
+export const CERT_IATF16949_ID = `${MAIN_SITE}/#certification-iatf-16949`;
 
 // 鈹€鈹€ B2B Export Markets & Offer Catalog (2026-10-15) 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 //
@@ -345,19 +346,13 @@ export function buildOrganization(): Organization {
     //   number CN054217, issued 2025-04-08, expires 2028-04-07.
     // The Certification @graph node is built by buildAS9100Certification()
     // and emitted once per page in buildPageGraph().
-    hasCertification: [{ '@id': CERT_AS9100_ID }],
-    // 2026-12-16 — IATF 16949:2016 (automotive QMS) declared on the Legal Org as
-    // a Text award. Only the standard designation is emitted: the IATF
-    // certificate number, issuing body and validity dates have NOT been
-    // supplied yet, and SCHEMA_RULES forbids inventing identifier/date values.
-    // TODO(IATF-CERT-METADATA): once registrar, certificate number, issue date
-    // and expiry date are confirmed, add buildIATF16949Certification() next to
-    // buildAS9100Certification() and register its @id in hasCertification
-    // (plus a CERT_IATF16949_ID constant next to CERT_AS9100_ID), then drop
-    // this award entry so the claim has exactly one owner node.
-    ...({
-      award: 'IATF 16949:2016 — Automotive Quality Management System Certification',
-    } as Record<string, unknown>),
+    hasCertification: [
+      { '@id': CERT_AS9100_ID },
+      { '@id': CERT_IATF16949_ID },
+    ],
+    // IATF 16949:2016 certificate metadata verified against the official CQC
+    // scan at /uploads/IATF-16949-Certified.pdf. The Certification node is
+    // built once by buildIATF16949Certification() and emitted per page graph.
     // schema.org `industry` is valid on Organization but is not modelled in
     // schema-dts 2.x `CorporationLeaf`. Spread (not a literal property) so the
     // runtime JSON-LD is unchanged while the type checker stays happy.
@@ -461,6 +456,44 @@ export function buildAS9100Certification(): Certification {
     // JSON-LD byte-identical.
     ...({ validThrough: '2028-04-07' } as Record<string, unknown>),
     url: `${SITEROOT}/uploads/cert-as9100-en9100-bv-HD.jpg`,
+    about: { '@id': ORG_ID },
+  };
+}
+
+/**
+ * IATF 16949:2016 certification
+ *
+ * China Quality Certification Centre (CQC)
+ *   IATF certificate no. 0624721
+ *   CQC certificate no. 2026A01260
+ *   IATF USI no. Y2GYME
+ * Registration date: 2026-12-07
+ * Expiration date: 2029-09-30
+ * Scope: Production of titanium standard parts
+ * Permitted exclusion: Product Design
+ * Source: public/uploads/IATF-16949-Certified.pdf (bilingual CQC scan).
+ */
+export function buildIATF16949Certification(): Certification {
+  return {
+    '@type': 'Certification',
+    '@id': CERT_IATF16949_ID,
+    name: 'IATF 16949:2016 (1st Edition) — Quality Management System Certificate for the Production of Titanium Standard Parts',
+    issuedBy: {
+      '@type': 'Organization',
+      name: 'China Quality Certification Centre (CQC)',
+      url: 'https://www.cqc.com.cn/',
+    },
+    validFrom: '2026-12-07',
+    ...({
+      validThrough: '2029-09-30',
+      identifier: [
+        { '@type': 'PropertyValue', propertyID: 'IATF Certificate No.', value: '0624721' },
+        { '@type': 'PropertyValue', propertyID: 'CQC Certificate No.', value: '2026A01260' },
+        { '@type': 'PropertyValue', propertyID: 'IATF USI No.', value: 'Y2GYME' },
+      ],
+      description: 'Production of titanium standard parts. Permitted exclusion: Product Design.',
+    } as Record<string, unknown>),
+    url: `${SITEROOT}/uploads/IATF-16949-Certified.pdf`,
     about: { '@id': ORG_ID },
   };
 }
@@ -1746,6 +1779,7 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
   graph.push(buildOrganization());
   graph.push(...buildBrands());
   graph.push(buildAS9100Certification());
+  graph.push(buildIATF16949Certification());
   graph.push(buildManufacturingCenter());
   graph.push(buildImageObject());
   graph.push(buildWebSite());

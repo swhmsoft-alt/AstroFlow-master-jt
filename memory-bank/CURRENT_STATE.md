@@ -3,13 +3,27 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-22 (HOMEPAGE-FULLCHAIN-ECOSYSTEM 已完成；build 7/7 exit 0；门禁全绿；桌面/移动浏览器实测通过；待 commit/push；未部署)
+- **Last Updated:** 2026-12-22 (IATF-16949-CERT-EVIDENCE 已完成；build 7/7 exit 0；门禁全绿；EN/DE 双视口实测通过；待 commit/push；未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**IATF-16949-CERT-EVIDENCE — ✅ 已完成（2026-12-22；build 7/7 exit 0；门禁全绿；EN/DE 双视口实测通过；待 commit/push；未部署）**
+
+- **目标**：将 `public/uploads/IATF-16949-Certified.pdf` 正式接入 `/capabilities/certifications/`，按证书原文补齐 IATF 16949:2016 展示与 Schema，**零新增页面路由**。
+- **PDF 原文字段（CQC 双语扫描 2 页）**：IATF Certificate No. `0624721`；CQC Certificate No. `2026A01260`；IATF USI `Y2GYME`；发证机构 China Quality Certification Centre (CQC)；注册日 `2026-12-07`；有效期至 `2029-09-30`；范围 `Production of titanium standard parts`；允许删减 `Product Design`。
+- **页面**：`CertificationsShowcase.astro` 第 06 卡移除 TODO/占位，改为点击打开 PDF（scope 精确对齐证书）；`CertificationsPage.astro` IATF 卡补证书号/USI、发证机构、有效期、PDF 入口，状态改为 `Certified / Valid to 2029-09-30`；认证矩阵 scope 精确化。
+- **12 语言**：新增 4 键 `cap.certificationspage.iatf.{cert_no,registrar,validity,view_pdf}`；更新 `text_iatf_scope`、`s1.iatf_status`、`s4.a0`、`s4.a1`（移除超出证书范围的 custom CNC parts/fasteners 表述）。
+- **Schema**：新增 `CERT_IATF16949_ID = https://www.bozemetal.com/#certification-iatf-16949` + `buildIATF16949Certification()`；`Organization.hasCertification` 注册 AS9100 + IATF；移除临时 `award`。
+- **冲突修正**：`src/components/resources/faq-data.ts` 删除 “we do not currently hold IATF 16949”，改为证书 0624721 与范围原文。
+- **验证**：build 7/7 exit 0；keyword-map 0 broken；dead-links DEAD 0；system-belonging 0 串改；duplicate schema @id 0；dangling refs 0；dist 证书页命中 PDF/编号/日期/范围，旧范围文案 0；`dist/uploads/IATF-16949-Certified.pdf` 1,110,466 bytes；1440×900 与 390×844 实机 0 横向溢出（EN + DE），2 个 PDF 入口。
+- **临时文件**：`.tmp/iatf-cert/`、`.tmp/update-iatf-*.mjs`、build/preview 日志已清理。
+- **下一门禁**：commit + push（未部署，部署属 Ops）。
+
+### 历史 Phase（HOMEPAGE-FULLCHAIN-ECOSYSTEM）
 
 **HOMEPAGE-FULLCHAIN-ECOSYSTEM — ✅ 已完成（2026-12-22；build 7/7 exit 0；门禁全绿；浏览器实测通过；待 commit/push；未部署）**
 
@@ -239,7 +253,7 @@
 
 ## 下一门禁
 
-1. **HOMEPAGE-FULLCHAIN-ECOSYSTEM** — EN 首页新模块已完成；全门禁与双视口实测通过；待 commit + push（部署属 Ops）。
+1. **IATF-16949-CERT-EVIDENCE** — PDF 证书证据已接入认证页与 Schema；全门禁与 EN/DE 双视口实测通过；待 commit + push（部署属 Ops）。
 
 ### 上一门禁（FOOTER-5COL）
 

@@ -214,7 +214,7 @@ export const FAQ_ENTRIES: readonly FaqEntry[] = [
     category: 'quality',
     question: 'Do you provide First Article Inspection Reports (FAIR / AS9102)?',
     answerHtml:
-      'Every new part number receives a complete <strong>AS9102 FAIR</strong> prior to the production run. The report includes: (1) design characteristics with measured values, (2) material traceability chain back to the mill heat number, (3) process-capability data (Cpk indices for critical-to-quality characteristics), (4) ballooned drawing with each feature referenced, and (5) non-conformance log (closed-loop). We can also provide <strong>PPAP</strong> packages for automotive-tier customers (we do not currently hold IATF 16949).',
+      'Every new part number receives a complete <strong>AS9102 FAIR</strong> prior to the production run. The report includes: (1) design characteristics with measured values, (2) material traceability chain back to the mill heat number, (3) process-capability data (Cpk indices for critical-to-quality characteristics), (4) ballooned drawing with each feature referenced, and (5) non-conformance log (closed-loop). We hold <strong>IATF 16949:2016</strong> certification (certificate 0624721) for the production of titanium standard parts; product design is a permitted exclusion. <strong>PPAP</strong> packages are available for automotive-tier customers.',
     tags: ['fair', 'as9102', 'first-article', 'ppap', 'iatf', 'automotive', 'inspection'],
   },
 

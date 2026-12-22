@@ -72,17 +72,23 @@ const heroImageMobile =
       
       <p class="text-base md:text-lg mb-5 max-w-xl leading-relaxed" style="color: var(--text-muted);" set:html={isEn ? linkify(heroDescription, 5) : heroDescription} />
       
-      <!-- Brand Bar — Boze Titanium Manufacturing Center badge -->
+      <!-- Brand Bar — English homepage uses the lean single-line entity strip; localized pages keep the legacy strip -->
       <div class="mb-5 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 px-3 py-2.5 rounded-lg border" style="background-color: color-mix(in srgb, var(--theme-primary) 6%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
-        <span class="text-[11px] font-bold tracking-wide whitespace-nowrap" style="color: var(--theme-primary); letter-spacing: 0.05em;">Boze Titanium Manufacturing Center</span>
-        <span aria-hidden="true" class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">|</span>
-        <span class="text-[11px] font-medium whitespace-nowrap" style="color: var(--text-muted);">Baoji BOZE Metal Products Co., Ltd</span>
-        <span aria-hidden="true" class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">·</span>
-        <span class="text-[11px] font-semibold whitespace-nowrap" style="color: var(--theme-primary);">AS9100D</span>
-        <span aria-hidden="true" class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">·</span>
-        <span class="text-[11px] font-semibold whitespace-nowrap" style="color: var(--theme-primary);">IATF 16949</span>
-        <span aria-hidden="true" class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">·</span>
-        <span class="text-[11px] font-semibold whitespace-nowrap" style="color: var(--theme-primary);">ISO 9001</span>
+        {isEn ? (
+          <span class="text-[11px] font-medium whitespace-normal sm:whitespace-nowrap" style="color: var(--theme-text);">Operated by Baoji BOZE Metal Products Co., Ltd. · Direct Mill-to-CNC Traceability · Same-Day NDA</span>
+        ) : (
+          <>
+            <span class="text-[11px] font-bold tracking-wide whitespace-nowrap" style="color: var(--theme-primary); letter-spacing: 0.05em;">Boze Titanium Manufacturing Center</span>
+            <span aria-hidden="true" class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">|</span>
+            <span class="text-[11px] font-medium whitespace-nowrap" style="color: var(--text-muted);">Baoji BOZE Metal Products Co., Ltd</span>
+            <span aria-hidden="true" class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">·</span>
+            <span class="text-[11px] font-semibold whitespace-nowrap" style="color: var(--theme-primary);">AS9100D</span>
+            <span aria-hidden="true" class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">·</span>
+            <span class="text-[11px] font-semibold whitespace-nowrap" style="color: var(--theme-primary);">IATF 16949</span>
+            <span aria-hidden="true" class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">·</span>
+            <span class="text-[11px] font-semibold whitespace-nowrap" style="color: var(--theme-primary);">ISO 9001</span>
+          </>
+        )}
       </div>
       
       <!-- CTA Buttons with aerospace orange -->

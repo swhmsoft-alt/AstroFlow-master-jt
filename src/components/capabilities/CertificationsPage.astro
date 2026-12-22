@@ -173,16 +173,37 @@ const t = useTranslations(currentLang);
             <p class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 40%, transparent);">{t('cap.certificationspage.text_iatf_scope')}</p>
           </div>
           <div>
+            <p class="text-xs font-semibold mb-0.5" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('cap.certificationspage.iatf.cert_no')}</p>
+            <p class="text-sm" style="color: var(--theme-text);">IATF 0624721 / CQC 2026A01260</p>
+            <p class="text-xs" style="color: color-mix(in srgb, var(--theme-text) 40%, transparent);">IATF USI Y2GYME</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold mb-0.5" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('cap.certificationspage.iatf.registrar')}</p>
+            <p class="text-sm" style="color: var(--theme-text);">China Quality Certification Centre (CQC)</p>
+          </div>
+          <div>
+            <p class="text-xs font-semibold mb-0.5" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('cap.certificationspage.iatf.validity')}</p>
+            <p class="text-sm" style="color: var(--theme-text);">2026-12-07 – 2029-09-30</p>
+          </div>
+          <div>
             <p class="text-xs font-semibold mb-0.5" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">{t('cap.certificationspage.badge24')}</p>
             <p class="text-sm" style="color: var(--theme-primary);">{t('cap.certificationspage.s2.row4_col2')}</p>
           </div>
         </div>
 
         <div class="mt-auto pt-4 border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
-          <span class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-md" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98125;">
-            <svg class="w-3.5 h-3.5 mr-1.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" /></svg>
-            {t('cap.certificationspage.s1.iatf_status')}
-          </span>
+          <div>
+            <span class="inline-flex items-center px-3 py-1.5 text-xs font-bold rounded-md" style="background-color: #10b98115; color: #10b981; border: 1px solid #10b98125;">
+              <svg class="w-3.5 h-3.5 mr-1.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" /></svg>
+              {t('cap.certificationspage.s1.iatf_status')}
+            </span>
+          </div>
+          <a href="/uploads/IATF-16949-Certified.pdf" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center text-xs font-bold underline underline-offset-4" style="color: var(--theme-primary);">
+            {t('cap.certificationspage.iatf.view_pdf')}
+            <svg class="w-3.5 h-3.5 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
         </div>
       </div>
 
