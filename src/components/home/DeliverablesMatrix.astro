@@ -1,0 +1,275 @@
+---
+interface DeliverableCard {
+  title: string;
+  image: string;
+  imageAlt: string;
+  pills: string[];
+  bullets: string[];
+  linkLabel: string;
+  linkHref: string;
+}
+
+interface CategoryPill {
+  label: string;
+  links: { label: string; href: string }[];
+}
+
+const cards: DeliverableCard[] = [
+  {
+    title: 'Precision CNC Machined Parts',
+    image: '/images/products/ti-parts-cat-cnc-machined-bracket_min.webp',
+    imageAlt: '3/4/5-axis CNC machined titanium bracket with pocketed cavities and precision-milled hole pattern',
+    pills: ['3/5-Axis CNC', '±0.005–0.05 mm', '1-pc Prototype to Volume'],
+    bullets: ['Complex structural housings', 'Custom aerospace fittings', 'Tight-tolerance manifolds'],
+    linkLabel: 'View Category →',
+    linkHref: '/parts/',
+  },
+  {
+    title: 'Clean Energy & Heat-Transfer Parts',
+    image: '/images/titanium-tube-sheets/titanium-tube-sheet-hole-pattern.webp',
+    imageAlt: 'Grade 5 titanium heat exchanger tube sheet with a staggered triangular drilled hole pattern and chamfered hole mouths',
+    pills: ['PEM Electrolyzer', 'Tube Sheets', 'Thermowells'],
+    bullets: ['Green hydrogen flow-field & end plates', 'Deep-bore drilled thermowells', 'Multi-hole heat-exchanger tube sheets'],
+    linkLabel: 'View Solutions →',
+    linkHref: '/parts/titanium-pem-electrolyzer-parts/',
+  },
+  {
+    title: 'Welded Pipe Spools & Hydrofoil Hardware',
+    image: '/images/products/hydrofoil/hydrofoil-fuselage-hero.webp',
+    imageAlt: 'Grade 5 titanium hydrofoil fuselage with a contoured hydrodynamic profile and machined interfaces',
+    pills: ['ASTM / ASME Spools', 'Grade 5 Contoured Foils', 'NDT & 3.1 MTR'],
+    bullets: ['Orbital TIG welded pipe assemblies', 'Grade 5 hydrodynamic fuselages', 'Pressure-tested marine fittings'],
+    linkLabel: 'View Parts →',
+    linkHref: '/parts/titanium-hydrofoil-fuselage-and-hardware/',
+  },
+];
+
+const categoryPills: CategoryPill[] = [
+  { label: 'Aerospace & UAV', links: [{ label: 'Aerospace & UAV', href: '/parts/titanium-uav-components/' }] },
+  { label: 'Medical & Orthopedic', links: [{ label: 'Medical & Orthopedic', href: '/parts/titanium-medical-components/' }] },
+  { label: 'Motorsport', links: [{ label: 'Motorsport', href: '/parts/titanium-motorsport-parts/' }] },
+  { label: 'Marine & Subsea', links: [{ label: 'Marine & Subsea', href: '/parts/titanium-marine-parts/' }] },
+  {
+    label: 'Custom RC & Fishing',
+    links: [
+      { label: 'Custom RC', href: '/parts/custom-titanium-rc-parts/' },
+      { label: 'Fishing', href: '/parts/custom-titanium-fishing-parts/' },
+    ],
+  },
+];
+---
+
+<section class="deliverables-section relative overflow-hidden py-16 lg:py-20" style="background-color: var(--theme-bg);">
+  <div class="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="mx-auto mb-9 max-w-5xl text-center">
+      <p
+        class="mb-4 inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-semibold tracking-[0.14em]"
+        style="background-color: color-mix(in srgb, var(--theme-primary) 8%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 35%, transparent); color: var(--primary-strong);"
+      >
+        DELIVERABLES · CUSTOM PARTS &amp; MILL STOCK
+      </p>
+      <h2 class="text-3xl font-bold leading-tight md:text-4xl" style="color: var(--theme-text);">
+        Custom Titanium Components &amp; Standard Mill Products
+      </h2>
+      <p class="mx-auto mt-4 max-w-4xl text-base leading-relaxed md:text-lg" style="color: var(--text-muted);">
+        From print-to-part precision CNC assemblies to ASTM/DIN standard hardware and Baoji mill stock—certified to your exact specification.
+      </p>
+    </header>
+
+    <div class="deliverables-grid grid grid-cols-1 items-stretch gap-5 md:grid-cols-3" aria-label="Custom titanium deliverables">
+      {
+        cards.map((card) => (
+          <article
+            class="deliverable-card flex h-full flex-col overflow-hidden rounded-xl border"
+            style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);"
+          >
+            <div class="aspect-[16/10] shrink-0 overflow-hidden border-b" style="border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+              <img
+                src={card.image}
+                alt={card.imageAlt}
+                width="800"
+                height="500"
+                loading="lazy"
+                decoding="async"
+                class="deliverable-image h-full w-full object-cover"
+              />
+            </div>
+
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="text-lg font-semibold leading-snug" style="color: var(--theme-text);">
+                {card.title}
+              </h3>
+
+              <ul class="mt-3 flex flex-wrap gap-1.5" aria-label={`${card.title} capabilities`}>
+                {card.pills.map((pill) => (
+                  <li
+                    class="rounded-full border px-2.5 py-1 text-[11px] font-semibold leading-none"
+                    style="background-color: color-mix(in srgb, var(--theme-primary) 6%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent); color: var(--primary-strong);"
+                  >
+                    {pill}
+                  </li>
+                ))}
+              </ul>
+
+              <ul class="mt-4 flex-1 space-y-2">
+                {card.bullets.map((bullet) => (
+                  <li class="flex items-start gap-2 text-sm leading-snug" style="color: var(--text-muted);">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style="background-color: var(--theme-primary);" aria-hidden="true"></span>
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <a
+                href={card.linkHref}
+                class="deliverable-link mt-5 inline-flex items-center self-start text-sm font-semibold transition-colors"
+                style="color: var(--primary-strong);"
+              >
+                {card.linkLabel}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-5 flex flex-col gap-4 rounded-xl border px-4 py-3.5 lg:flex-row lg:items-center lg:justify-between"
+      style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);"
+      aria-label="More custom titanium part categories"
+    >
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-1 text-xs font-bold uppercase tracking-[0.12em]" style="color: var(--text-muted);">
+          More Verticals
+        </span>
+        {
+          categoryPills.map((pill) => (
+            <div
+              class="category-pill inline-flex flex-wrap items-center gap-x-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold leading-none"
+              style="background-color: color-mix(in srgb, var(--theme-primary) 5%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 16%, transparent); color: var(--theme-text);"
+            >
+              {pill.links.map((link, index) => (
+                <>
+                  {index > 0 && <span aria-hidden="true" style="color: var(--text-muted);">·</span>}
+                  <a href={link.href} class="category-link transition-colors">{link.label}</a>
+                </>
+              ))}
+            </div>
+          ))
+        }
+      </div>
+
+      <a
+        href="/parts/"
+        class="deliverable-link inline-flex shrink-0 items-center self-start text-sm font-semibold transition-colors lg:self-center"
+        style="color: var(--primary-strong);"
+      >
+        Explore All 13 Custom Categories →
+      </a>
+    </div>
+
+    <div
+      class="mt-5 overflow-hidden rounded-xl border border-l-4"
+      style="background-color: color-mix(in srgb, var(--theme-primary) 4%, var(--theme-surface)); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent); border-left-color: var(--theme-primary);"
+    >
+      <div class="grid grid-cols-1 items-center lg:grid-cols-[1fr_1fr_auto]">
+        <div class="p-5 lg:p-6">
+          <p class="text-xs font-bold uppercase tracking-[0.12em]" style="color: var(--primary-strong);">Standard Parts</p>
+          <h3 class="mt-2 text-lg font-semibold leading-snug" style="color: var(--theme-text);">
+            Standard Titanium Fasteners &amp; Fittings
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-muted);">
+            ASTM, ASME, and DIN bolts, screws, nuts, washers, and pipe fittings with IATF 16949 lot traceability.
+          </p>
+        </div>
+
+        <div class="border-t p-5 lg:border-l lg:border-t-0 lg:p-6" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <p class="text-xs font-bold uppercase tracking-[0.12em]" style="color: var(--primary-strong);">Mill Stock</p>
+          <h3 class="mt-2 text-lg font-semibold leading-snug" style="color: var(--theme-text);">
+            Baoji Source Mill Products
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed" style="color: var(--text-muted);">
+            Bars (ASTM B348), plates (ASME SB265), tubes (ASTM B338), wire, foil, woven mesh, VAR ingots, and dental discs.
+          </p>
+        </div>
+
+        <div class="border-t p-5 lg:border-l lg:border-t-0 lg:p-6" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <a
+            href="/products/"
+            class="deliverables-cta inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition-colors"
+          >
+            Browse Standard &amp; Mill Stock →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .deliverables-grid {
+    grid-auto-rows: 1fr;
+  }
+
+  .deliverable-card {
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .deliverable-card:hover {
+    border-color: color-mix(in srgb, var(--theme-primary) 40%, transparent);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--theme-primary) 8%, transparent);
+  }
+
+  .deliverable-image {
+    transition: transform 350ms ease;
+  }
+
+  .deliverable-card:hover .deliverable-image {
+    transform: scale(1.025);
+  }
+
+  .deliverable-link:hover,
+  .category-link:hover {
+    color: var(--theme-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .deliverable-link:focus-visible,
+  .category-link:focus-visible,
+  .deliverables-cta:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--theme-primary) 35%, transparent);
+    outline-offset: 3px;
+  }
+
+  .category-pill {
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  .category-pill:hover {
+    border-color: color-mix(in srgb, var(--theme-primary) 38%, transparent);
+    background-color: color-mix(in srgb, var(--theme-primary) 9%, transparent);
+  }
+
+  .deliverables-cta {
+    background-color: var(--theme-primary);
+    color: var(--primary-on-primary);
+    white-space: nowrap;
+  }
+
+  .deliverables-cta:hover {
+    background-color: var(--primary-strong);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .deliverable-card,
+    .deliverable-image,
+    .category-pill {
+      transition: none;
+    }
+
+    .deliverable-card:hover .deliverable-image {
+      transform: none;
+    }
+  }
+</style>
