@@ -3,13 +3,23 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-21 (FOOTER-5COL-RESTRUCTURE 已完成并已推送 cddecc27 → origin/main；构建 7/7 exit 0；门禁全绿；浏览器实机验证通过；未部署)
+- **Last Updated:** 2026-12-22 (HOMEPAGE-FULLCHAIN-ECOSYSTEM 已完成；build 7/7 exit 0；门禁全绿；桌面/移动浏览器实测通过；待 commit/push；未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**HOMEPAGE-FULLCHAIN-ECOSYSTEM — ✅ 已完成（2026-12-22；build 7/7 exit 0；门禁全绿；浏览器实测通过；待 commit/push；未部署）**
+
+- **目标**：EN 首页在 ServicesOverview 与 TechnicalCapabilities 之间新增 Baoji Titanium Valley Full-Chain Manufacturing Ecosystem 模块。
+- **改动**：新增 src/components/home/FullChainEcosystem.astro；src/pages/index.astro 仅新增 import 与挂载。
+- **零 URL 新增**：双 CTA 指向既有 #hm-rfq-form（PremiumCTA RfqFormCard idPrefix=hm）。
+- **验证**：build 7/7 exit 0（2483 HTML）；keyword-map 0 broken；dead-links DEAD 0；system-belonging 0 串改；EN 产物内容/顺序/CORE HUB×1/RFQ 锚点×2 正确；DE 无新增英文模块；1440×900 四卡等高 318px、双轨等高 245px、0 溢出；390×844 四卡 358px、0 溢出。
+- **下一门禁**：commit + push（未部署，部署属 Ops）。
+
+### 历史 Phase（FOOTER-5COL-RESTRUCTURE）
 
 **FOOTER-5COL-RESTRUCTURE — ✅ 已完成（2026-12-21；构建 7/7 exit 0；门禁全绿；浏览器实机验证通过；已推送 cddecc27 → origin/main；未部署）**
 
@@ -228,6 +238,10 @@
 - 历史 Phase：**F3-DUPLICATE-ID-FIX（✅ 已完成，待 commit + push 授权）** · **SCHEMA-AUDIT-REMEDIATION（F1/F2/F4/F5/D8–D11 已落地）** · **SCHEMA-ENTITY-AUDIT（只读）** · **SCHEMA-PRODUCT→SERVICE 迁移（G1–G10 全绿）**
 
 ## 下一门禁
+
+1. **HOMEPAGE-FULLCHAIN-ECOSYSTEM** — EN 首页新模块已完成；全门禁与双视口实测通过；待 commit + push（部署属 Ops）。
+
+### 上一门禁（FOOTER-5COL）
 
 1. **✅ Footer 5 栏重构** —— BRAND / SERVICES / APPLICATIONS-PARTS / RESOURCES-COMPANY / CONTACT US，网格 `lg:grid-cols-[1.2fr_1fr_1.1fr_1fr_1.3fr]`，底部版权栏桌面端单行。
 2. **✅ 门禁全绿** —— undefined-slugs 0 · build 7/7 exit 0 · keyword-map 0 broken · dead-links DEAD 0 · system-belonging 0 串改。

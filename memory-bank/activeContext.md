@@ -1,5 +1,17 @@
 # Active Context
 
+## 2026-12-22 — HOMEPAGE-FULLCHAIN-ECOSYSTEM (system: three-path)
+
+- **Task**: Add the Baoji Titanium Valley Full-Chain Manufacturing Ecosystem module to the EN homepage only.
+- **Scope**: One new self-contained Astro component + one import/mount in `src/pages/index.astro`; zero new URLs/routes; no existing homepage section, CSS, Tailwind, i18n, or Schema edits.
+- **Placement**: Strictly between `ServicesOverview` and `TechnicalCapabilities`.
+- **Links**: Both CTA buttons point to verified existing on-page anchor `#hm-rfq-form` from the homepage bottom `RfqFormCard`.
+- **Verification**: build 7/7 exit 0; keyword-map 0 broken; dead-links DEAD 0; system-belonging 0 cross-system; EN dist content/order/anchor checks pass; DE homepage isolated; desktop 1440×900 and mobile 390×844 browser checks show 0 overflow, equal-height desktop cards/tracks, 44px CTA height.
+- **Next**: commit + push pending; deployment belongs to Ops.
+
+---
+
+
 ## 2026-12-16 — RESOURCES-MENU-4COL (system: three-path)
 
 - **Task**: 将 Resources 巨菜单重构为 4 列（Company Entity & Proof / Technical Notes & Guides / Knowledge & Engineering / Tools & Downloads），新增 `/blog/` 置顶入口 + 6 个差异化专题链接 + `/resources/` hub & footer CTA。

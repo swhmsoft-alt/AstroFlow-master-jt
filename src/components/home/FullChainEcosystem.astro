@@ -1,0 +1,231 @@
+---
+interface ProcessStage {
+  number: string;
+  title: string;
+  items: string[];
+  note: string;
+  core?: boolean;
+}
+
+interface BusinessTrack {
+  title: string;
+  points: string[];
+  cta: string;
+}
+
+const stages: ProcessStage[] = [
+  {
+    number: '01',
+    title: 'Upstream Material & Forming',
+    items: [
+      'VAR Ingots, Bars, Plates & Tubes',
+      'Open & Closed-Die Forging',
+      'Hot Extrusion & Sizing',
+      'Gr.1–Gr.23, Ti-5553',
+    ],
+    note: 'Direct mill-level stock access with locked Heat Number traceability.',
+  },
+  {
+    number: '02',
+    title: 'Cutting & Fabrication',
+    items: [
+      'High-Power Laser & Waterjet Cutting',
+      'Sheet Metal Forming',
+      'Orbital & Manual TIG Welding',
+      'Structural Sub-Assemblies',
+    ],
+    note: 'Smooth preparation from heavy raw stock into complex structural blanks.',
+  },
+  {
+    number: '03',
+    title: 'Core CNC & EDM Machining',
+    items: [
+      '3/4/5-Axis CNC Milling & Turning',
+      'Wire EDM & Sinker EDM',
+      '±0.005 mm Tight-Tolerance Finishing',
+      'Complex Geometry Machining',
+    ],
+    note: 'No work hardening or thermal distortion; AS9100D & IATF 16949 compliant.',
+    core: true,
+  },
+  {
+    number: '04',
+    title: 'Surface, Additive & QA Release',
+    items: [
+      'AMS 2488 Anodizing & Passivation',
+      'SLM/DMLS 3D Metal Printing',
+      'CMM & OES/PMI Full Inspection',
+      'EN 10204 3.1 MTR & AS9102 FAI',
+    ],
+    note: 'Turnkey ready-for-assembly delivery with complete pedigree certification.',
+  },
+];
+
+const tracks: BusinessTrack[] = [
+  {
+    title: 'Track A: Print-to-Part Prototyping & Small-Batch Custom',
+    points: [
+      '1-pc MOQ rapid prototyping',
+      '24h engineer-led DFM review',
+      'Same-day bilateral NDA',
+      'Pre-forged bar & plate quick routing',
+    ],
+    cta: 'Submit 3D CAD / Request DFM →',
+  },
+  {
+    title: 'Track B: Baoji Volume Supply Chain & Steady Reorder',
+    points: [
+      'Up to 50,000+ pcs/mo capacity',
+      'Forging + multi-axis CNC cost optimization',
+      'Cpk ≥ 1.67 SPC process control',
+      'Scheduled blanket orders & EN 10204 3.1 release',
+    ],
+    cta: 'Discuss Contract & Volume RFQ →',
+  },
+];
+
+const rfqAnchor = '#hm-rfq-form';
+---
+
+<section class="relative overflow-hidden py-16 lg:py-20" style="background-color: var(--theme-bg);">
+  <div class="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+    <header class="mx-auto mb-10 max-w-7xl text-center">
+      <p
+        class="mb-4 inline-flex items-center rounded-full border px-4 py-1.5 text-xs font-semibold tracking-[0.14em]"
+        style="background-color: color-mix(in srgb, var(--theme-primary) 8%, transparent); border-color: color-mix(in srgb, var(--theme-primary) 35%, transparent); color: var(--primary-strong);"
+      >
+        BAOJI TITANIUM VALLEY · FULL-CHAIN INFRASTRUCTURE
+      </p>
+      <h2 class="text-3xl font-bold leading-tight md:text-4xl xl:text-[1.875rem] xl:whitespace-nowrap" style="color: var(--theme-text);">
+        End-to-End Titanium Manufacturing: From Raw Stock to Finished Parts
+      </h2>
+      <p class="mx-auto mt-4 max-w-4xl text-base leading-relaxed md:text-lg" style="color: var(--text-muted);">
+        Located in Baoji, China’s Titanium Valley, Boze integrates upstream melting and forging, precision multi-axis CNC, and certified surface finishing under one seamless quality system to eliminate multi-vendor handoffs.
+      </p>
+    </header>
+
+    <ol class="stage-flow grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4" aria-label="Four-stage titanium manufacturing process">
+      {
+        stages.map((stage) => (
+          <li class:list={['stage-item relative flex', { 'stage-item--core': stage.core }]}>
+            <article
+              class:list={[
+                'stage-card flex w-full flex-col rounded-xl border p-5',
+                { 'stage-card--core': stage.core },
+              ]}
+              style={stage.core
+                ? 'background-color: color-mix(in srgb, var(--theme-primary) 4%, var(--theme-surface)); border-color: var(--theme-primary); box-shadow: 0 0 0 1px color-mix(in srgb, var(--theme-primary) 25%, transparent);'
+                : 'background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);'}
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold tracking-[0.18em]" style="color: var(--primary-strong);">{stage.number}</span>
+                {stage.core && (
+                  <span
+                    class="rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.12em]"
+                    style="background-color: var(--theme-primary); color: var(--primary-on-primary);"
+                  >
+                    CORE HUB
+                  </span>
+                )}
+              </div>
+
+              <h3 class="mt-3 text-lg font-semibold leading-snug" style="color: var(--theme-text);">
+                {stage.number} · {stage.title}
+              </h3>
+
+              <ul class="mt-4 space-y-2">
+                {stage.items.map((item) => (
+                  <li class="flex items-start gap-2 text-sm leading-snug" style="color: var(--theme-text);">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style="background-color: var(--theme-primary);" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <p class="mt-auto pt-4 text-xs leading-relaxed" style="color: var(--text-muted);">
+                {stage.note}
+              </p>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-6 grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2" aria-label="Two operational business tracks">
+      {
+        tracks.map((track) => (
+          <article
+            class="track-card flex flex-col justify-between rounded-xl border border-l-4 p-6"
+            style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent); border-left-color: var(--theme-primary);"
+          >
+            <div>
+              <h3 class="text-xl font-semibold leading-snug" style="color: var(--theme-text);">{track.title}</h3>
+              <ul class="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {track.points.map((point) => (
+                  <li class="flex items-start gap-2.5 text-sm leading-snug" style="color: var(--theme-text);">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--theme-primary);">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a href={rfqAnchor} class="track-cta mt-5 inline-flex items-center justify-center self-start rounded-lg px-5 py-3 text-sm font-semibold text-white transition-colors">
+              {track.cta}
+            </a>
+          </article>
+        ))
+      }
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .stage-card {
+    transition: border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .stage-item:not(.stage-item--core):hover .stage-card {
+    border-color: color-mix(in srgb, var(--theme-primary) 45%, transparent);
+  }
+
+  .track-cta {
+    background-color: var(--theme-primary);
+    color: var(--primary-on-primary);
+  }
+
+  .track-cta:hover {
+    background-color: var(--primary-strong);
+  }
+
+  .track-cta:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--theme-primary) 35%, transparent);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    .stage-item:not(:last-child)::after {
+      content: '→';
+      position: absolute;
+      top: 50%;
+      right: -1.5rem;
+      z-index: 2;
+      display: flex;
+      width: 1.5rem;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .stage-item--core::after {
+      color: var(--theme-primary);
+    }
+  }
+</style>
+
