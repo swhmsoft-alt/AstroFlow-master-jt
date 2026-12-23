@@ -20,7 +20,9 @@ import { MATERIAL_MATRIX, COMPLIANCE_CALLOUT } from '../../../data/automotive-ra
       </h2>
       <p class="text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
         Grade 5 carries most chassis and fastener work; Ti-6242 takes the hot end; Grade 2 and
-        Grade 9 take the thin-wall tubing and brake lines that have to be bent and welded.
+        Grade 9 take the thin-wall tubing and brake lines that have to be bent and welded. This
+        grade selection matrix is the same table our engineers work from when they return DFM
+        feedback on your drawing.
       </p>
     </div>
 
@@ -74,6 +76,14 @@ import { MATERIAL_MATRIX, COMPLIANCE_CALLOUT } from '../../../data/automotive-ra
       </table>
     </div>
 
+    <p
+      class="mt-3 text-xs italic"
+      style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);"
+    >
+      Reference: AMS 4928 / ASTM B348 for Grade 5 bar; every lot ships with an EN 10204 3.1
+      material test report carrying OES / PMI chemistry.
+    </p>
+
     <div
       role="note"
       class="mt-8 max-w-4xl rounded-xl p-6"
@@ -85,6 +95,38 @@ import { MATERIAL_MATRIX, COMPLIANCE_CALLOUT } from '../../../data/automotive-ra
       <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
         {COMPLIANCE_CALLOUT}
       </p>
+    </div>
+
+    <!-- Honest positioning. Every line restates a fact already published elsewhere
+         on this page (data/automotive-racing.ts, the FAQ and the CTA). -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+      <div
+        class="rounded-xl p-6"
+        style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 14%, transparent);"
+      >
+        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: var(--theme-primary);">
+          Best for:
+        </h3>
+        <ul class="space-y-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
+          <li>IATF 16949-scoped titanium fasteners — DIN / ISO M1–M36 bolts, studs and machined variants.</li>
+          <li>Forged-then-machined chassis, suspension and powertrain parts from 500–5,000+ pieces per part number.</li>
+          <li>Programmes that need PPAP Level 3, an AS9102 FAIR and an EN 10204 3.1 MTR with the production lot.</li>
+          <li>Single-car and dyno prototypes from 1 piece, where the first article has to match the series drawing.</li>
+        </ul>
+      </div>
+      <div
+        class="rounded-xl p-6"
+        style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 14%, transparent);"
+      >
+        <h3 class="text-sm font-bold uppercase tracking-wider mb-3" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+          Not for:
+        </h3>
+        <ul class="space-y-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
+          <li>A measured torque coefficient (Torque K) or galling result quoted before your mating pair, lubricant, finish and preload are fixed.</li>
+          <li>Parts with no print or 3D model — every quotation here is print-to-part.</li>
+          <li>A blanket lead-time promise before the drawing is reviewed; the documentation schedule is confirmed in the quotation for your part number.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>

@@ -3,13 +3,29 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-23 (OFFER-NODE-REMOVAL 已完成并已推送（ccc3ff34 → origin/main）；全站 `@type:"Offer"` 节点清零，改由 ItemList/Service 列表承载；build 7/7 exit 0；门禁全绿；未部署)
+- **Last Updated:** 2026-12-23 (AUTOMOTIVE-RACING-TRINITY-FIX — /industries/automotive-racing/ Trinity 74 → 89（EEAT 62→92 / AI 67→83）；3 个组件纯正文补位；零新增 URL / 零 Schema / 零 i18n 改动；build Complete 2396 pages；门禁全绿；未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**AUTOMOTIVE-RACING-TRINITY-FIX — ✅ 已完成（2026-12-23；build Complete 2396 pages；Trinity 74 → 89；已 commit + push；未部署）**
+
+- **目标**：闭合 `scripts/audit-trinity.mjs /industries/automotive-racing/` 的评分缺口（改前 Buyer 92 / EEAT 62 / AI 67 = 74）。**零新增 URL、零 Schema 改动、零 i18n 改动**，只补可见正文。
+- **改动（3 个组件，全部复述本页既有的 data/automotive-racing.ts 事实）**：
+  - `AutomotiveTrustBar.astro` → 徽章下溯源行 `Titanium-only since 2011 — first-hand CMM data…`（2011 取自 `src/lib/schema.ts` foundingDate 注释；CMM 为既有 QA_CHECKLIST 表述）→ 闭合 `yearsInBusiness` + `uniqueDataPoint`。
+  - `AutomotiveMaterialsSection.astro` → 引言补 `grade selection matrix`；表下加 `Reference: AMS 4928 / ASTM B348…`；合规 Callout 后新增 **Best for: / Not for:** 双栏 → 闭合 `proprietaryFrame` + `sourceDisclosure` + `bestForPattern`。
+  - `AutomotiveCtaSection.astro` → CTA 上方新增 **Step 1–4** 首单流程（STEP/IGES → DFM 报价 → FAIR / PPAP L3 / MTR → 量产 500–5,000+ pcs，无任何交期承诺）→ 闭合 `headingNumbered`。
+- **分数**：Buyer 92 / EEAT **92** / AI **83** / TOTAL **89**（`audit-results/industries/automotive-racing.md` 已刷新；audit-results 为 gitignored）。
+- **剩余 4 项（不硬凑）**：`awareness`（正则只扫 `allContent` 前 5000 字符 = 面包屑 + hero props，主副标题在 `src/config/hero.ts` 不被扫描）；`howToSchema`（HowTo 富结果已下线，且 JSON-LD 只能走 `schema.ts`）；`articleSchema`（脚本 `AI_CHECK_NOT_APPLICABLE` 已排除于分母，P0 清单仍误列）；`quotedSpec`（负向条件被 `AutomotiveQaSection.astro:33/82` 的 Tailwind `space-y-6` / `space-y-3` 字面量命中，全站不可满足）。
+- **门禁**：`check-undefined-slugs --ci` 0 issue · `check-system-belonging --ci` 无跨系统（three-path 3 / infra 1）· `npx astro build` **Complete!（2396 pages）** · dist 实测 7 条新增文案全部命中。
+- **临时文件**：`build.log` / `build.err.log` / `.tmp-build.pid` / `.tmp/upd-state.mjs` 已删。
+- **下一门禁**：无（已 commit + push → origin/main；部署属 Ops，不在 Cline 职责内）。
+
+
+### 历史 Phase（OFFER-NODE-REMOVAL）
 
 **OFFER-NODE-REMOVAL — ✅ 已完成并已推送（2026-12-23；commit ccc3ff34 → origin/main 已同步；build 7/7 exit 0；门禁全绿；未部署）**
 
@@ -327,7 +343,8 @@
 
 ## 下一门禁
 
-1. **OFFER-NODE-REMOVAL** — 全站 `@type:"Offer"` 节点已清零（`"offers":` 键同为 0），改由 `ItemList`/`Service` 列表承载；build 7/7 exit 0；门禁全绿；已推送 ccc3ff34 → origin/main（部署属 Ops）。
+1. **AUTOMOTIVE-RACING-TRINITY-FIX** — `/industries/automotive-racing/` Trinity 74 → 89（EEAT 62→92 / AI 67→83），3 个组件纯正文补位；零 URL / 零 Schema / 零 i18n 改动；build Complete 2396 pages；门禁全绿；已推送 origin/main。
+2. **OFFER-NODE-REMOVAL** — 全站 `@type:"Offer"` 节点已清零（`"offers":` 键同为 0），改由 `ItemList`/`Service` 列表承载；build 7/7 exit 0；门禁全绿；已推送 ccc3ff34 → origin/main（部署属 Ops）。
 
 ### 上一门禁（AUTOMOTIVE-RACING-HUB）
 
