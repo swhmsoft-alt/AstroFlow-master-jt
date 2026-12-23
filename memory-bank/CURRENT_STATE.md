@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-23 (OFFER-NODE-REMOVAL 已完成；全站 `@type:"Offer"` 节点清零，改由 ItemList/Service 列表承载；build 7/7 exit 0；门禁全绿；待 commit + push；未部署)
+- **Last Updated:** 2026-12-23 (OFFER-NODE-REMOVAL 已完成并已推送（ccc3ff34 → origin/main）；全站 `@type:"Offer"` 节点清零，改由 ItemList/Service 列表承载；build 7/7 exit 0；门禁全绿；未部署)
 - **needs:deep:** no
 
 
@@ -11,7 +11,7 @@
 
 ## 当前 Phase
 
-**OFFER-NODE-REMOVAL — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；待 commit + push；未部署）**
+**OFFER-NODE-REMOVAL — ✅ 已完成并已推送（2026-12-23；commit ccc3ff34 → origin/main 已同步；build 7/7 exit 0；门禁全绿；未部署）**
 
 - **目标（用户授权方案 C）**：全站移除 `@type:"Offer"` 节点（含 `Organization.makesOffer`、站点级 OfferCatalog 内 Offer、8 页页级 `Service.hasOfferCatalog` 内 Offer、tool-detail 的 `WebApplication.offers`），改由 `ItemList` / `Service` 列表承载。
 - **改动（4 源文件）**：`src/lib/schema.ts`（删 `makesOffer`；`OFFER_CATALOG_ID`→`SERVICE_CATALOG_ID` = `#service-catalog`；`buildOfferCatalog()`→`buildServiceCatalog()`，`@type:["ItemList","OfferCatalog"]` + `ListItem → Service`（9 条不变）；`buildService()` 页级 catalog 去 Offer 包装；`tool-detail` 删 `offers`；移除 `Offer`/`OfferCatalog` 类型导入）· `src/pages/rfq.astro`（手写 OfferCatalog 2 项→ListItem→Service）· `src/pages/capabilities/eco-iteration/index.astro`（4 项同上）· `tasks/validate_schema.mjs`（策略注释）。
@@ -19,7 +19,7 @@
 - **门禁**：prebuild undefined-slugs 0 · build 7/7 **exit 0**（2484 HTML / 2339 文档）· check-duplicate-schema-ids 0 · check-schema-references dangling 0 · keyword-map 0 broken · dead-links DEAD 0 · system-belonging 0 串改（6 changed：three-path 3 / infra 3）· `npx tsc --noEmit` 0。
 - **保留说明**：容器 `@type` 为数组 `["ItemList","OfferCatalog"]` —— `OfferCatalog` 是 `Organization.hasOfferCatalog` 唯一合法 range；节点内已无任何 `Offer` item。
 - **临时文件**：`.tmp/rm-offer.mjs`、`_build-detached.cmd`、`build*.log`、`build.exitcode.txt` 已删；计划任务 AstroBuild 已删。
-- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+- **下一门禁**：无（已 commit ccc3ff34 + push → origin/main；部署属 Ops，不在 Cline 职责内）。
 
 ### 历史 Phase（AUTOMOTIVE-RACING-HUB）
 
@@ -327,7 +327,7 @@
 
 ## 下一门禁
 
-1. **OFFER-NODE-REMOVAL** — 全站 `@type:"Offer"` 节点已清零（`"offers":` 键同为 0），改由 `ItemList`/`Service` 列表承载；build 7/7 exit 0；门禁全绿；待 commit + push（部署属 Ops）。
+1. **OFFER-NODE-REMOVAL** — 全站 `@type:"Offer"` 节点已清零（`"offers":` 键同为 0），改由 `ItemList`/`Service` 列表承载；build 7/7 exit 0；门禁全绿；已推送 ccc3ff34 → origin/main（部署属 Ops）。
 
 ### 上一门禁（AUTOMOTIVE-RACING-HUB）
 

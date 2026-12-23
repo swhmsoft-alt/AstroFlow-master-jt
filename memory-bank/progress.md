@@ -16,7 +16,7 @@
 - Gates: build 7/7 exit 0 (2484 HTML / 2339 documents) · check-duplicate-schema-ids 0 · check-schema-references dangling 0 · keyword-map 0 broken · dead-links DEAD 0 · system-belonging 0 cross-system (6 changed: three-path 3 / infra 3) · `npx tsc --noEmit` 0.
 - Container type kept as `["ItemList","OfferCatalog"]` because `Organization.hasOfferCatalog` is the only schema.org range that accepts such a list; the node contains zero `Offer` items.
 
-**Status**: Awaiting commit + push. Not deployed (deploy is Ops scope).
+**Status**: Pushed to origin/main (`ccc3ff34`). Not deployed (deploy is Ops scope).
 
 ---
 
