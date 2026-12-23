@@ -142,18 +142,18 @@ const cards: CertCard[] = [
 
     <!-- Card grid: 3 cols ≥992, 2 cols 768–991, 1 col <768 -->
     <ul
-      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 md:gap-y-10 lg:gap-x-[62px] lg:gap-y-12"
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-10 md:gap-y-10 lg:gap-x-15.5 lg:gap-y-12"
     >
       {cards.map((card) => (
         <li>
           <article
-            class="cert-card group relative block aspect-[3/4] overflow-hidden"
+            class="cert-card group relative block aspect-3/4 overflow-hidden"
             data-cert-card
           >
             <!-- Orange gradient hover layer (sits under content) -->
             <span
               aria-hidden="true"
-              class="cert-card__hover absolute inset-0 opacity-0 transition-opacity duration-[400ms] ease-out pointer-events-none rounded-[2px]"
+              class="cert-card__hover absolute inset-0 opacity-0 transition-opacity duration-400 ease-out pointer-events-none rounded-xs"
             ></span>
 
             <!-- Content layer (above gradient): 2-column grid — left: title+icon, right: cert photo (contained);
@@ -197,7 +197,7 @@ const cards: CertCard[] = [
                 href={card.href}
                 target="_blank"
                 rel="noopener"
-                class="cert-card__photo self-center justify-self-end inline-flex bg-[#E0F2FE] p-2 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
+                class="cert-card__photo self-center justify-self-end inline-flex bg-[#E0F2FE] p-2 w-full max-w-42.5 md:max-w-52.5 lg:max-w-57.5 transition-colors duration-400 ease-out"
                 aria-label={`Open full-size ${card.title} image in a new tab`}
               >
                 <img
