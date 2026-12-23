@@ -1,0 +1,104 @@
+---
+// src/components/industries/automotive-racing/AutomotiveQaSection.astro
+// SQE-facing block: certificate scans + the PPAP / FAIR / CMM / laser-marking
+// document checklist. Anchor target for the hero's secondary CTA (#qa-compliance).
+import { QA_CERTIFICATES, QA_CHECKLIST } from '../../../data/automotive-racing';
+---
+
+<section
+  id="qa-compliance"
+  class="relative py-24 overflow-hidden scroll-mt-24"
+  style="background-color: var(--theme-surface);"
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl mb-12">
+      <div
+        class="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold rounded-full border"
+        style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);"
+      >
+        Quality &amp; PPAP
+      </div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--theme-text);">
+        What your SQE receives with the lot
+      </h2>
+      <p class="text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        The certificate scope is narrow and we state it exactly as issued: IATF 16949:2016 covers
+        <span class="font-semibold">Production of titanium standard parts</span>. Custom,
+        drawing-driven parts are controlled under AS9100D with lot-level traceability.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-7xl mx-auto">
+      <!-- Left: certificates -->
+      <div class="space-y-6">
+        <h3 class="text-sm font-bold uppercase tracking-wider" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          Certifications
+        </h3>
+        {QA_CERTIFICATES.map((cert) => (
+          <article
+            class="rounded-xl overflow-hidden"
+            style="background-color: var(--theme-bg); border: 1px solid color-mix(in srgb, var(--theme-primary) 14%, transparent);"
+          >
+            <div class="p-4" style="background-color: #FFFFFF;">
+              <img
+                src={cert.image.src}
+                alt={cert.image.alt}
+                width="640"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-72 object-contain"
+              />
+            </div>
+            <div class="p-5">
+              <h4 class="text-lg font-bold mb-2" style="color: var(--theme-text);">{cert.name}</h4>
+              <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                {cert.detail}
+              </p>
+              {cert.pdf && (
+                <a
+                  href={cert.pdf.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold"
+                  style="color: var(--theme-primary);"
+                >
+                  {cert.pdf.label}
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Right: document checklist -->
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider mb-4" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          Documentation package
+        </h3>
+        <ul class="space-y-3">
+          {QA_CHECKLIST.map((item) => (
+            <li
+              class="flex items-start gap-3 rounded-lg px-4 py-3 text-sm leading-relaxed"
+              style="background-color: var(--theme-bg); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent); color: color-mix(in srgb, var(--theme-text) 78%, transparent);"
+            >
+              <svg
+                class="w-4 h-4 mt-0.5 shrink-0"
+                fill="none"
+                stroke="var(--theme-primary)"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

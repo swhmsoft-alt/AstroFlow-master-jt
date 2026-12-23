@@ -1963,6 +1963,14 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
           ...(data.serviceAdditionalProperty?.length
             ? { additionalProperty: data.serviceAdditionalProperty }
             : {}),
+          // 2026-12-23 — forward Service.hasCertification on the industry-detail
+          // branch too (same shape the service-detail branch already emits at
+          // buildService input line ~1926). Without this spread the prop is
+          // silently dropped for /industries/* pages. Only pages that pass the
+          // prop are affected.
+          ...(data.serviceHasCertification?.length
+            ? { hasCertification: data.serviceHasCertification }
+            : {}),
         }));
       }
       break;

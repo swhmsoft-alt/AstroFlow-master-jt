@@ -1,0 +1,39 @@
+---
+// src/components/industries/automotive-racing/AutomotiveTrustBar.astro
+// Six credential badges rendered directly under the SubpageHero on
+// /industries/automotive-racing/. Data lives in src/data/automotive-racing.ts
+// so the page and the JSON-LD stay in lock-step.
+import { TRUST_BADGES } from '../../../data/automotive-racing';
+---
+
+<section
+  aria-label="Certifications and supply credentials"
+  class="border-b"
+  style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);"
+>
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <ul class="flex flex-wrap items-center justify-center gap-2.5">
+      {TRUST_BADGES.map((badge) => (
+        <li
+          class="inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold leading-tight"
+          style="background-color: color-mix(in srgb, var(--theme-primary) 8%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 20%, transparent); color: color-mix(in srgb, var(--theme-text) 80%, transparent);"
+        >
+          <svg
+            class="w-3.5 h-3.5 shrink-0"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+            style="color: var(--theme-primary);"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+              clip-rule="evenodd"
+            />
+          </svg>
+          {badge}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

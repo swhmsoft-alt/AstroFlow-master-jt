@@ -3,13 +3,60 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-23 (HOMEPAGE-CERT-GRID 已完成并已推送 b5edbd40 → origin/main；build 7/7 exit 0；门禁全绿；未部署)
+- **Last Updated:** 2026-12-23 (AUTOMOTIVE-RACING-HUB 已完成；新 EN-only 行业 hub `/industries/automotive-racing/` + legacy 301 改写；build 7/7 exit 0；门禁全绿；待 commit/push；未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**AUTOMOTIVE-RACING-HUB — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；待 commit + push；未部署）**
+
+- **目标**：新建 EN-only 行业 Hub `/industries/automotive-racing/`（汽车 Tier-1/2 SQE + 赛车队双受众）。用户已逐项授权：新 URL / 301 改写 / EN-only / 巨菜单 + hub 卡片 / 复用现有图（零计费）/ 走 BaseLayout Schema。
+- **新增文件**：`src/data/automotive-racing.ts`（单一真源：4 总成 / 价值工程 / 材料矩阵 / 合规 Callout / QA 清单 / FAQ）· `src/pages/industries/automotive-racing.astro` · `src/components/industries/automotive-racing/` 7 个 Section（TrustBar / Deliverables / ValueEngineering / Materials / Qa / Faq / Cta）。
+- **修改**：`astro.config.mjs`（`/industries/automotive-motorsports/` 301 目标 → `/industries/automotive-racing/`）· `src/config/hero.ts`（新增 HERO_CONFIG 键）· `src/config/site.ts`（Industries 巨菜单 +1 项）· `src/components/Header.astro`（childNavKeyByHref +1）· `src/config/route-availability.mjs`（EN_ONLY_PREFIXES +1）· `src/components/industries/IndustryVerticalsGrid.astro`（hub 卡片 +1）· `src/i18n/translations/en.json`（+7 键，追加式，零 BOM，CRLF 保留）· `src/lib/schema.ts`（industry-detail 分支补齐 `serviceHasCertification` → `Service.hasCertification`，向后兼容）。
+- **Schema（BaseLayout props → buildPageGraph）**：1 个 ld+json 块；`Service`（provider=Organization / serviceType=Precision CNC Machining / additionalProperty×7 / hasCertification=IATF 16949:2016 + AS9100D）+ `FAQPage`（mainEntity 4 问，与可见 Accordion 同源）+ BreadcrumbList + Organization（含 2 个 Certification 节点：IATF #0624721 / AS9100D CN054217）。**无 Product / 无零售 Offer**；页面内 `"@type":"Offer"` 10 处全部来自站点级 B2B Organization.offerCatalog（既有、全站共有，非本页引入）。
+- **合规**：页面与 JSON-LD 内 TC4/TA2/TA15 = 0；无 Torque K / Galling 实测承诺（材料表下 Callout 明确声明）；`/contact/` 不存在 → 主 CTA 走 `/rfq/`（7 处），次 CTA 同页锚点 `#qa-compliance`；Exhaust & EV 卡无 Spoke → 文字标签 + 代码内 `TODO: link`（dist 中 0 可见）。
+- **内链（全部经 dist/sitemap-0.xml 核验）**：`/parts/titanium-motorsport-parts/` · `/products/systems/racing-suspension-rods-linkages-hardware/` · `/standard-parts/fasteners/` · `/materials/grade-{5,6242,9,2}/` · `/rfq/` · `/uploads/IATF-16949-Certified.pdf`。
+- **门禁**：prebuild undefined-slugs 0 · encoding OK · build 7/7 **exit 0**（2484 HTML / 2339 文档）· keyword-map 0 broken（569/529）· dead-links **DEAD 0** · system-belonging --ci 无跨系统（25 changed：three-path 21 / infra 3 / shared 1）。
+- **产物核对**：dist 页 338,609 bytes；h1=1；title / canonical / description 命中；sitemap EN 命中且 11 个非英语 locale **0** 条；EN 首页与 EN `/industries/` hub 含链接，DE 两者均无；301 stub 目标已指向新 hub。
+- **UI 抽检（audit-ui.mjs · browser）**：1440×900 溢出 0px / 正文图 6 / 破图 0 / 表格 2 / 最长段 72 词；390×844 溢出 0px / 首屏 CTA 7 / 纯文本墙 0；小热区(<40px)=41（含全站 Header/Footer 存量，未列为阻断）。
+- **临时文件**：`.tmp/add-automotive-en-keys.mjs`、`.tmp/verify-automotive*.mjs`、`.tmp/upd-state.mjs`、`.tmp/ui-audit/*` 已删。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（INDUSTRY-HERO-IMAGES）（2026-12-23；build 7/7 exit 0；门禁全绿；待 commit/push；未部署）
+
+- **目标**：替换 4 个行业页 Hero 主图（`SubpageHero` 右侧媒体卡），零新增 URL / 路由 / 组件。
+- **根因**：这 4 页原本未传 `backgroundImage`，全部落到 SubpageHero 默认厂区图 `titanium-cnc-machining-manufacturing-facility.webp`；`HERO_CONFIG` 无任何 `uploads/` 字段。
+- **改动（4 文件，每页仅新增 2 个 prop）**：
+  - `src/pages/industries/aerospace.astro` → `/uploads/titanium-aerospace-uav.webp`
+  - `src/pages/industries/medical.astro` → `/uploads/titanium-medical-orthopedic.webp`
+  - `src/pages/industries/industrial-equipment.astro` → `/uploads/titanium-automotive-racing.webp`
+  - `src/pages/industries/marine.astro` → `/uploads/titanium-marine-luxury-cruise.webp`
+  - 各页同步补 `mediaAlt`（按图片实际内容撰写，已用视觉核对：UAV 无人机 / 髋关节与脊柱植入件 / 超跑结构件 / 邮轮）。
+- **图片核实**：4 张均为真实 WebP，2848×1600（比例 1.780，与原厂区图 1.777 一致），位于 `public/uploads/`。
+- **移动端变体**：postbuild 自动生成 4 个 `-750w.webp`（Referenced 15 / Generated 15 / Missing 0 / Errors 0），dist/uploads 内均存在。
+- **未改动（同目录其余 7 个行业页仍用默认厂区图）**：yacht / semiconductor / energy / chemical / ai-infrastructure / uav-drones / luxury-hardware-and-displays。
+- **注意**：`industrial-equipment` 页按要求使用 `titanium-automotive-racing.webp`（画面为超跑车身），与「超声/流体工业设备」语义不完全一致，alt 写为「industrial and automotive equipment」以保持所见即所得。
+- **门禁**：build 7/7 exit 0（2483 HTML / 2338 文档）· check-undefined-slugs 0 issue · check-system-belonging --ci 无跨系统（changed 6：three-path 5 / shared 1）。
+- **临时文件**：`.tmp/inspect-industry-hero.mjs`、`.tmp/inspect-hero-imgs.mjs`、`_build-detached.cmd`、build*.log / build.exitcode.txt / build-detached-run.log 已删；计划任务 AstroBuild 已删除。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（HOMEPAGE-META-UPDATE）
+
+**HOMEPAGE-META-UPDATE — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；待 commit/push；未部署）**
+
+- **目标**：只更新 EN 首页 `meta`（Page Title / Meta Description），零新增 URL / 路由。
+- **唯一代码改动**：`src/config/seo.ts` → `SEO_CONFIG['/']` 的 `title.en` / `description.en`（EN 首页由 `BaseLayout.astro:330-336` 自动取该键；其余语言各自的本地化 meta 逐字未动）。
+- **新值**：Title = `Precision Titanium CNC Machining & Full-Chain Factory | BOZE`；Description = `AS9100D & IATF 16949 certified titanium CNC machining in Baoji Titanium Valley. From mill stock & forging to ±0.005mm 5-axis parts. 24h DFM & EN 10204 3.1.`。
+- **同一真源连带同步**：`<title>` / `meta[name=title]` / `meta[name=description]` / `og:title` / `og:description` / `twitter:title` / `twitter:description` / JSON-LD `WebPage.name` + `WebPage.description` 全部一致（HTML 属性中 `&` 由 Astro 转义，浏览器解析后为原字符）。
+- **未受影响**：`/de/` 首页 title 仍为 `Boze Titanium Manufacturing Center | Präzisions-Titan-CNC-Bearbeitung & Fertigung`（dist 实测）。
+- **门禁**：build 7/7 exit 0（2483 HTML / 2338 documents）· check-undefined-slugs 0 issue · check-system-belonging --ci 无跨系统（changed 1：three-path 1）。
+- **临时文件**：`.tmp/check-home-meta.mjs`、`_build-detached.cmd`、build*.log / build.exitcode.txt / build-detached-run.log 已删；计划任务 AstroBuild 已删除。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（HOMEPAGE-CERT-GRID）
 
 **HOMEPAGE-CERT-GRID — ✅ 已完成并已推送（2026-12-23；commit b5edbd40 → origin/main 已同步；build 7/7 exit 0；门禁全绿；1440×900 / 1024 / 390×844 实测通过；未部署）**
 
@@ -268,7 +315,7 @@
 
 ## 下一门禁
 
-1. **IATF-16949-CERT-EVIDENCE** — PDF 证书证据已接入认证页与 Schema；全门禁与 EN/DE 双视口实测通过；待 commit + push（部署属 Ops）。
+1. **AUTOMOTIVE-RACING-HUB** — 新 EN-only 行业 hub `/industries/automotive-racing/` 已建成，legacy 301 已改写；全门禁与 browser UI 抽检通过；待 commit + push（部署属 Ops）。
 
 ### 上一门禁（FOOTER-5COL）
 

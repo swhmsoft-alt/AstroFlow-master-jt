@@ -1686,6 +1686,37 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
           "Cyclic Load"
     ]
   },
+  // 2026-12-23 — EN-only vertical (EN_ONLY_PREFIXES). Buyer vocabulary is
+  // English-first (IATF 16949 / PPAP Level 3 / SQE) and no translated version
+  // exists yet.
+  '/industries/automotive-racing': {
+    h1: 'IATF 16949 Certified Automotive & Motorsport Titanium CNC Machining',
+    subtitle: 'Backed by upstream melting and closed-die forging in Baoji Titanium Valley and 3/4/5-axis precision CNC machining, we deliver one-stop print-to-part supply — from a single racing prototype to 50,000+ pieces per month of automotive series production.',
+    badge: 'Automotive & Racing',
+
+    keyMetrics: [
+      {
+        "value": "±0.005 mm",
+        "label": "Tolerance"
+      },
+      {
+        "value": "50,000+",
+        "label": "Pieces / Month"
+      },
+      {
+        "value": "1 pc",
+        "label": "Prototype MOQ"
+      }
+    ],
+    entityChips: [
+      "IATF 16949:2016",
+      "AS9100D",
+      "Grade 5 Ti-6Al-4V",
+      "Ti-6242",
+      "Closed-Die Forging",
+      "PPAP Level 3"
+    ]
+  },
   '/products': {
     h1: 'Precision CNC Titanium Components Library',
     subtitle: 'Browse 260+ precision CNC machined titanium components across 60 engineering systems, 12 industries, and 20 alloys. Each component includes material grade, manufacturing process, inspection criteria, and engineering specifications.',

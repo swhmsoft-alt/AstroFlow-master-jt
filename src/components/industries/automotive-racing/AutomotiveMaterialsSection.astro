@@ -1,0 +1,90 @@
+---
+// src/components/industries/automotive-racing/AutomotiveMaterialsSection.astro
+// Automotive grade matrix + the honesty callout. Grade names follow the
+// international designations only (Grade 5 / Ti-6Al-4V, Ti-6242, Grade 2,
+// Grade 9 / Ti-3Al-2.5V) — Chinese GB designations are deliberately absent.
+import { MATERIAL_MATRIX, COMPLIANCE_CALLOUT } from '../../../data/automotive-racing';
+---
+
+<section id="materials" class="relative py-24 overflow-hidden" style="background-color: var(--theme-bg);">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-3xl mb-12">
+      <div
+        class="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold rounded-full border"
+        style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);"
+      >
+        Automotive Grade Matrix
+      </div>
+      <h2 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--theme-text);">
+        Which titanium grade for which part
+      </h2>
+      <p class="text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        Grade 5 carries most chassis and fastener work; Ti-6242 takes the hot end; Grade 2 and
+        Grade 9 take the thin-wall tubing and brake lines that have to be bent and welded.
+      </p>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl" style="border: 1px solid color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+      <table class="w-full min-w-[860px] text-sm border-collapse">
+        <caption class="sr-only">
+          Titanium grades for automotive and motorsport parts: designation, standard, typical
+          applications, core properties and temperature limit
+        </caption>
+        <thead>
+          <tr style="background-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+            <th scope="col" class="text-left font-semibold px-5 py-4" style="color: var(--theme-text);">Grade</th>
+            <th scope="col" class="text-left font-semibold px-5 py-4" style="color: var(--theme-text);">Reference standard</th>
+            <th scope="col" class="text-left font-semibold px-5 py-4" style="color: var(--theme-text);">Typical automotive applications</th>
+            <th scope="col" class="text-left font-semibold px-5 py-4" style="color: var(--theme-text);">Core properties</th>
+            <th scope="col" class="text-left font-semibold px-5 py-4" style="color: var(--theme-text);">Temperature limit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {MATERIAL_MATRIX.map((row) => (
+            <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+              <th scope="row" class="text-left font-semibold px-5 py-4 align-top" style="color: var(--theme-primary);">
+                <span class="block">{row.grade}</span>
+                <span class="mt-2 flex flex-col gap-1">
+                  {row.links.map((link) => (
+                    <a
+                      href={link.href}
+                      class="text-xs font-medium underline"
+                      style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);"
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </span>
+              </th>
+              <td class="px-5 py-4 align-top font-mono text-xs" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+                {row.standard}
+              </td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                {row.applications}
+              </td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                {row.properties}
+              </td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                {row.temperature}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div
+      role="note"
+      class="mt-8 max-w-4xl rounded-xl p-6"
+      style="background-color: color-mix(in srgb, var(--theme-primary) 6%, transparent); border-left: 4px solid var(--theme-primary);"
+    >
+      <h3 class="text-sm font-bold uppercase tracking-wider mb-2" style="color: var(--theme-primary);">
+        What we certify — and what we will not claim
+      </h3>
+      <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 78%, transparent);">
+        {COMPLIANCE_CALLOUT}
+      </p>
+    </div>
+  </div>
+</section>

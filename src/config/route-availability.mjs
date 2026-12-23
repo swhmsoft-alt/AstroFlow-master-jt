@@ -143,6 +143,12 @@ export const EN_ONLY_PREFIXES = Object.freeze([
   // Registered here so NAV filtering, hreflang emission and the rehype
   // i18n-link plugin all suppress this path in the other 11 locales.
   '/industries/yacht/',
+  // 2026-12-23 — EN-only industry landing page. IATF 16949 automotive and
+  // motorsport titanium hub: the buyer vocabulary (SQE, PPAP Level 3, APQP,
+  // Cpk) is English-first and no translated version exists yet. Registered
+  // here so NAV filtering, hreflang emission and the rehype i18n-link plugin
+  // all suppress this path in the other 11 locales.
+  '/industries/automotive-racing/',
   // EN-only capability sub-pages (Buyer Search Intelligence Phase A–D)
   '/capabilities/compliance/',
   '/capabilities/lead-time/',

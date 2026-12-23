@@ -400,6 +400,10 @@ export const NAVIGATION: NavItem[] = [
           // (ambiguous), whereas "Custom Hardware & Retail Displays" signals the
           // component supplier the buyer is actually looking for.
           { name: 'Custom Hardware & Retail Displays', href: '/industries/luxury-hardware-and-displays/' },
+          // 2026-12-23 — EN-only vertical (see EN_ONLY_PREFIXES). IATF 16949
+          // automotive + motorsport hub; filtered out of every non-en locale
+          // by filterNavByLang().
+          { name: 'Automotive & Racing', href: '/industries/automotive-racing/' },
         ],
       },
     ],

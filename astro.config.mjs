@@ -111,7 +111,9 @@ export default defineConfig({
     '/industries/chemical-processing/':         '/industries/chemical/',
     '/industries/marine-offshore/':             '/industries/marine/',
     '/industries/medical-device/':              '/industries/medical/',
-    '/industries/automotive-motorsports/':      '/products/industries/',
+    // 2026-12-23 — dedicated Automotive & Motorsport hub now exists, so the
+    // legacy collection slug resolves to it instead of the generic hub.
+    '/industries/automotive-motorsports/':      '/industries/automotive-racing/',
     '/industries/consumer-electronics/':        '/products/industries/',
     '/industries/cycling---bicycle/':           '/products/industries/',
     '/industries/electroplating-surface-finishing/': '/products/industries/',
