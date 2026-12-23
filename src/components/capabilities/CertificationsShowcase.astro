@@ -18,14 +18,17 @@ const t = useTranslations(currentLang);
 interface CertCard {
   num: string;
   title: string;
-  /** Empty string = certificate scan not uploaded yet → text scope panel is rendered instead of an <img>. */
+  /** Certificate thumbnail rendered in the right-hand photo column. */
   src: string;
   alt: string;
+  /** Full-size asset opened when the thumbnail is clicked. */
   href: string;
   width: number;
   height: number;
-  /** Optional scope line shown when no scan is available. */
+  /** Optional scope line, rendered as a full-width caption under the card content. */
   scope?: string;
+  /** Optional original PDF (certificate source) — rendered as a caption link. */
+  pdf?: string;
 }
 
 const cards: CertCard[] = [
@@ -77,11 +80,12 @@ const cards: CertCard[] = [
   {
     num: '06',
     title: 'IATF 16949:2016',
-    src: '',
+    src: '/uploads/iatf-16949-certified-en.webp',
     alt: 'China Quality Certification Centre (CQC) IATF 16949:2016 certificate 0624721 for Baoji Boze Metal Products Co., Ltd — production of titanium standard parts; product design excluded',
-    href: '/uploads/IATF-16949-Certified.pdf',
-    width: 240,
-    height: 342,
+    href: '/uploads/iatf-16949-certified-en.webp',
+    pdf: '/uploads/IATF-16949-Certified.pdf',
+    width: 3300,
+    height: 5100,
     scope:
       'Production of titanium standard parts · Permitted exclusion: Product Design',
   },
@@ -152,8 +156,14 @@ const cards: CertCard[] = [
               class="cert-card__hover absolute inset-0 opacity-0 transition-opacity duration-[400ms] ease-out pointer-events-none rounded-[2px]"
             ></span>
 
-            <!-- Content layer (above gradient): 2-column grid — left: title+icon, right: cert photo (contained) -->
-            <div class="cert-card__content relative h-full p-5 md:p-6 lg:p-7 grid grid-cols-2 gap-3 z-10">
+            <!-- Content layer (above gradient): 2-column grid — left: title+icon, right: cert photo (contained);
+                 optional 2nd row (col-span-2) = certification scope caption + original PDF link -->
+            <div
+              class:list={[
+                'cert-card__content relative h-full p-5 md:p-6 lg:p-7 grid grid-cols-2 gap-3 z-10',
+                card.scope && 'grid-rows-[1fr_auto]',
+              ]}
+            >
               <!-- Left column: number+title (top) + icon (bottom) -->
               <div class="flex flex-col justify-between min-w-0">
                 <div>
@@ -183,42 +193,44 @@ const cards: CertCard[] = [
               <!-- End left column -->
 
               <!-- Right column: cert photo, contained within card (no overflow) -->
-              {card.src ? (
-                <a
-                  href={card.href}
-                  target="_blank"
-                  rel="noopener"
-                  class="cert-card__photo self-center justify-self-end inline-flex bg-[#E0F2FE] p-2 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
-                  aria-label={`Open full-size ${card.title} image in a new tab`}
-                >
-                  <img
-                    src={card.src}
-                    alt={card.alt}
-                    width={card.width}
-                    height={card.height}
-                    loading="lazy"
-                    decoding="async"
-                    class="block w-full h-auto select-none"
-                  />
-                </a>
-              ) : (
-                <a
-                  href={card.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="cert-card__photo self-center justify-self-end inline-flex flex-col justify-center bg-[#E0F2FE] p-3 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
-                  aria-label={`${card.alt} — ${t('cap.certificationspage.iatf.view_pdf')}`}
-                >
-                  <span class="text-[10px] font-semibold uppercase tracking-wider leading-none" style="color: #0369A1;">
+              <a
+                href={card.href}
+                target="_blank"
+                rel="noopener"
+                class="cert-card__photo self-center justify-self-end inline-flex bg-[#E0F2FE] p-2 w-full max-w-[170px] md:max-w-[210px] lg:max-w-[230px] transition-colors duration-[400ms] ease-out"
+                aria-label={`Open full-size ${card.title} image in a new tab`}
+              >
+                <img
+                  src={card.src}
+                  alt={card.alt}
+                  width={card.width}
+                  height={card.height}
+                  loading="lazy"
+                  decoding="async"
+                  class="block w-full h-auto select-none"
+                />
+              </a>
+
+              <!-- Optional caption row: certification scope + original PDF entry -->
+              {card.scope && (
+                <div class="cert-card__scope col-span-2 self-end border-t pt-2">
+                  <p class="cert-card__scope-label text-[10px] font-semibold uppercase tracking-wider leading-none text-[#0369A1]">
                     Certification Scope
-                  </span>
-                  <span class="mt-1.5 text-[11px] font-medium leading-snug" style="color: #1a1a1a;">
+                  </p>
+                  <p class="cert-card__scope-text mt-1 text-[11px] font-medium leading-snug text-[#1a1a1a]">
                     {card.scope}
-                  </span>
-                  <span class="mt-2 text-[10px] font-bold underline underline-offset-2" style="color: #0369A1;">
-                    {t('cap.certificationspage.iatf.view_pdf')}
-                  </span>
-                </a>
+                  </p>
+                  {card.pdf && (
+                    <a
+                      href={card.pdf}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="cert-card__scope-link mt-1.5 inline-block text-[10px] font-bold underline underline-offset-2 text-[#0369A1]"
+                    >
+                      {t('cap.certificationspage.iatf.view_pdf')}
+                    </a>
+                  )}
+                </div>
               )}
             </div>
             <!-- End cert-card__content grid -->
@@ -277,6 +289,32 @@ const cards: CertCard[] = [
   .cert-card__num,
   .cert-card__title {
     transition: color 400ms ease-out;
+  }
+
+  /* Caption row (certification scope + PDF link): blue hairline by default, white on hover */
+  .cert-card__scope {
+    border-top-color: rgba(3, 105, 161, 0.18);
+    transition: border-color 400ms ease-out;
+  }
+
+  .cert-card__scope-label,
+  .cert-card__scope-text,
+  .cert-card__scope-link {
+    transition: color 400ms ease-out;
+  }
+
+  .cert-card[data-cert-card]:hover .cert-card__scope,
+  .cert-card[data-cert-card]:focus-within .cert-card__scope {
+    border-top-color: rgba(255, 255, 255, 0.45);
+  }
+
+  .cert-card[data-cert-card]:hover .cert-card__scope-label,
+  .cert-card[data-cert-card]:hover .cert-card__scope-text,
+  .cert-card[data-cert-card]:hover .cert-card__scope-link,
+  .cert-card[data-cert-card]:focus-within .cert-card__scope-label,
+  .cert-card[data-cert-card]:focus-within .cert-card__scope-text,
+  .cert-card[data-cert-card]:focus-within .cert-card__scope-link {
+    color: #ffffff;
   }
 
   /* Prevent horizontal overflow on the section (safety net) */
