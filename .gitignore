@@ -82,9 +82,7 @@ i18n-report.json
 audit-results/
 # ── UI audit script output: scripts/audit-ui.mjs reports + screenshots ─
 .tmp/
-# ── Uploads / large binaries (keep in .gitignore) ─
-public/uploads/*.webp
-public/uploads/boze-tmc-*
+# ── Uploads: public/uploads/ 是站点静态资源目录，全部纳入版本控制（2026-12-23 放行） ─
 # ── RFQ inquiry archive download (customer data — never commit) ─
 rfq-downloads/
 
