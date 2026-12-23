@@ -1,5 +1,23 @@
 # Progress & TODO
 
+## 2026-12-23 — AUTOMOTIVE-RACING-HUB + INDUSTRY-HERO-IMAGES + HOMEPAGE-META-UPDATE (system: three-path)
+
+**Task**: Three completed phases committed and pushed to origin/main in one batch.
+
+**Commits**
+- `a39b3222` feat(seo): EN homepage Page Title / Meta Description (`src/config/seo.ts` only).
+- `92db7e69` feat(industries): dedicated Hero image + mediaAlt for aerospace / medical / industrial-equipment / marine.
+- `801150da` feat(industries): new EN-only hub `/industries/automotive-racing/` (data source, 7 section components, page, legacy 301 rewrite, nav + mega menu + grid card, EN_ONLY_PREFIXES, schema industry-detail `Service.hasCertification`).
+
+**Verification**
+- All gates were green before commit (build 7/7 exit 0 · undefined-slugs 0 · keyword-map 0 broken · dead-links DEAD 0 · system-belonging 0 cross-system).
+- Working tree clean after push; `origin/main` synced at `801150da`.
+- This docs sync is committed separately (memory-bank only).
+
+**Status**: Pushed to origin/main. Not deployed (deploy is Ops scope).
+
+---
+
 ## 2026-12-22 — HOMEPAGE-FULLCHAIN-ECOSYSTEM (system: three-path)
 
 **Task**: Add the Baoji Titanium Valley Full-Chain Manufacturing Ecosystem section to the EN homepage between `ServicesOverview` and `TechnicalCapabilities`.

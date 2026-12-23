@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-23 (AUTOMOTIVE-RACING-HUB 已完成；新 EN-only 行业 hub `/industries/automotive-racing/` + legacy 301 改写；build 7/7 exit 0；门禁全绿；待 commit/push；未部署)
+- **Last Updated:** 2026-12-23 (AUTOMOTIVE-RACING-HUB 已完成并已推送（a39b3222 / 92db7e69 / 801150da → origin/main）；新 EN-only 行业 hub `/industries/automotive-racing/` + legacy 301 改写；build 7/7 exit 0；门禁全绿；未部署)
 - **needs:deep:** no
 
 
@@ -11,7 +11,7 @@
 
 ## 当前 Phase
 
-**AUTOMOTIVE-RACING-HUB — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；待 commit + push；未部署）**
+**AUTOMOTIVE-RACING-HUB — ✅ 已完成并已推送（2026-12-23；commit 801150da → origin/main 已同步；build 7/7 exit 0；门禁全绿；未部署）**
 
 - **目标**：新建 EN-only 行业 Hub `/industries/automotive-racing/`（汽车 Tier-1/2 SQE + 赛车队双受众）。用户已逐项授权：新 URL / 301 改写 / EN-only / 巨菜单 + hub 卡片 / 复用现有图（零计费）/ 走 BaseLayout Schema。
 - **新增文件**：`src/data/automotive-racing.ts`（单一真源：4 总成 / 价值工程 / 材料矩阵 / 合规 Callout / QA 清单 / FAQ）· `src/pages/industries/automotive-racing.astro` · `src/components/industries/automotive-racing/` 7 个 Section（TrustBar / Deliverables / ValueEngineering / Materials / Qa / Faq / Cta）。
@@ -23,9 +23,9 @@
 - **产物核对**：dist 页 338,609 bytes；h1=1；title / canonical / description 命中；sitemap EN 命中且 11 个非英语 locale **0** 条；EN 首页与 EN `/industries/` hub 含链接，DE 两者均无；301 stub 目标已指向新 hub。
 - **UI 抽检（audit-ui.mjs · browser）**：1440×900 溢出 0px / 正文图 6 / 破图 0 / 表格 2 / 最长段 72 词；390×844 溢出 0px / 首屏 CTA 7 / 纯文本墙 0；小热区(<40px)=41（含全站 Header/Footer 存量，未列为阻断）。
 - **临时文件**：`.tmp/add-automotive-en-keys.mjs`、`.tmp/verify-automotive*.mjs`、`.tmp/upd-state.mjs`、`.tmp/ui-audit/*` 已删。
-- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+- **下一门禁**：无（已 commit 801150da + push → origin/main；部署属 Ops，不在 Cline 职责内）。
 
-### 历史 Phase（INDUSTRY-HERO-IMAGES）（2026-12-23；build 7/7 exit 0；门禁全绿；待 commit/push；未部署）
+### 历史 Phase（INDUSTRY-HERO-IMAGES）（2026-12-23；已推送 92db7e69；build 7/7 exit 0；门禁全绿；未部署）
 
 - **目标**：替换 4 个行业页 Hero 主图（`SubpageHero` 右侧媒体卡），零新增 URL / 路由 / 组件。
 - **根因**：这 4 页原本未传 `backgroundImage`，全部落到 SubpageHero 默认厂区图 `titanium-cnc-machining-manufacturing-facility.webp`；`HERO_CONFIG` 无任何 `uploads/` 字段。
@@ -45,7 +45,7 @@
 
 ### 历史 Phase（HOMEPAGE-META-UPDATE）
 
-**HOMEPAGE-META-UPDATE — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；待 commit/push；未部署）**
+**HOMEPAGE-META-UPDATE — ✅ 已完成并已推送（2026-12-23；commit a39b3222 → origin/main 已同步；build 7/7 exit 0；门禁全绿；未部署）**
 
 - **目标**：只更新 EN 首页 `meta`（Page Title / Meta Description），零新增 URL / 路由。
 - **唯一代码改动**：`src/config/seo.ts` → `SEO_CONFIG['/']` 的 `title.en` / `description.en`（EN 首页由 `BaseLayout.astro:330-336` 自动取该键；其余语言各自的本地化 meta 逐字未动）。
@@ -315,7 +315,7 @@
 
 ## 下一门禁
 
-1. **AUTOMOTIVE-RACING-HUB** — 新 EN-only 行业 hub `/industries/automotive-racing/` 已建成，legacy 301 已改写；全门禁与 browser UI 抽检通过；待 commit + push（部署属 Ops）。
+1. **AUTOMOTIVE-RACING-HUB** — 新 EN-only 行业 hub `/industries/automotive-racing/` 已建成，legacy 301 已改写；全门禁与 browser UI 抽检通过；已 commit + push（a39b3222 / 92db7e69 / 801150da）；部署属 Ops。
 
 ### 上一门禁（FOOTER-5COL）
 
