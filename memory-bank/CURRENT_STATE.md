@@ -3,13 +3,28 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-22 (IATF-16949-CERT-EVIDENCE 已完成；build 7/7 exit 0；门禁全绿；EN/DE 双视口实测通过；待 commit/push；未部署)
+- **Last Updated:** 2026-12-23 (HOMEPAGE-CERT-GRID 已完成；build 7/7 exit 0；门禁全绿；1440/1024/390 实测通过；待 commit/push；未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**HOMEPAGE-CERT-GRID — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；1440×900 / 1024 / 390×844 实测通过；待 commit/push；未部署）**
+
+- **目标**：首页 `/` 的 Certifications 模块由横向跑马灯改为固定响应式网格（桌面 4 张大卡）+ 原生 `<dialog>` Lightbox。**零新增 URL / 路由**。
+- **唯一代码改动**：`src/components/home/CertificationsMarquee.astro`（文件名保留 → `src/pages/index.astro` 零改动；全仓仅此 1 处调用，12 语言首页不使用该组件）。另有 dead-links 门禁自动刷新的 `_audit/dead-links.{json,md}`（仅时间戳与引用计数）。
+- **网格**：`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6`；删除 `cert-marquee__track` / `@keyframes cert-scroll` / mask-image / 横向 overflow / reduced-motion 分支。
+- **卡片**：`flex flex-col justify-between rounded-xl border border-slate-200 bg-white overflow-hidden`；上图 `h-72 bg-slate-50/80 p-4` + `object-contain drop-shadow-sm` + 右上放大镜按钮；下文 `p-5`（01–04 `text-blue-600` / 标题 / 副标题）；底部 `mt-auto` 元数据栏 `font-mono text-xs`（3 行 `flex flex-col xl:flex-row xl:gap-1.5` → 窄栅格自动堆叠，4 卡元数据栏高度在 1440 / 1024 / 390 全部一致）。
+- **4 张真实图片（public/uploads 实存 .webp，像素已用 sharp 核对）**：01 `cert-as9100-en9100-bv.webp`（Lightbox 用 `cert-as9100-en9100-bv-HD.webp` 1241×1755）；02 `iatf-16949-certified-en.webp`（3300×5100）；03 `cert-sgs-verified-supplier.webp`（去重：原组件 01/02 重复同一张阿里 SGS）；04 `cert-eu-representative.webp`（与 ProdSG 元数据一致，弃用横版 `cert-china-hightech.webp`）。原组件引用的是 `.jpg`（public 内根本不存在，仅靠 postbuild 正则改写）→ 本次改为直引真实 `.webp`。
+- **Lightbox（方案 A）**：原生 `<dialog>` + 组件内 `<script>`，零新增文件 / 零 React 水合；`showModal()`；Esc / 遮罩 / 关闭按钮均可关闭并回焦到卡片按钮；`:global(html:has(dialog.cert-lightbox[open]))` 锁滚动；`.cert-lightbox{margin:auto}` 必须显式声明（Tailwind preflight 把 margin 归零 → 否则 dialog 钉在左上角）。
+- **零变更**：`src/pages/index.astro`、12 语言 i18n（复用 `home.certMarquee.title/subtitle/viewAll` 原键，EN 文案逐字未改）、全局 CSS、图片文件、任何 URL（`View all certifications →` 仍指 `/capabilities/certifications/`）。
+- **门禁**：undefined-slugs 0 · build 7/7 **exit 0**（2483 HTML）· keyword-map 0 broken（569/529）· dead-links **DEAD 0**（387305 refs / 2340 targets）· system-belonging 无跨系统（three-path 1 + infra 2）。
+- **浏览器实测**：1440 → 4 卡 316×487 等高、元数据栏 y=603 h=89 一致、0 溢出；1024 → 4 卡 218×579、元数据栏 h=137 一致；390 → 0 横向溢出、单列 358、媒体区 288；Lightbox 桌面 920×763 居中、移动 358 居中、证书整幅不裁切；Esc / 遮罩 / 关闭按钮 / 点卡片文字均可开可关并回焦。控制台仅既有 404 `android-chrome-192x192.png` 与既有 vendor-dialog/react 报错（非本次引入）。1024 视口文档级横向溢出为 Header 既有问题（`.cert-section` 内 0 溢出）。
+- **临时文件**：`.tmp/cert-*.webp`、`.tmp/cert-dist-check.txt`、`.tmp/kw-check.txt`、`.tmp/upd-state.mjs`、build/preview 日志已删；preview 进程已终止。
+- **下一门禁**：commit + push（未部署；部署属 Ops）。
+### 历史 Phase（IATF-16949-CERT-EVIDENCE）
 
 **IATF-16949-CERT-EVIDENCE — ✅ 已完成（2026-12-22；build 7/7 exit 0；门禁全绿；EN/DE 双视口实测通过；待 commit/push；未部署）**
 
