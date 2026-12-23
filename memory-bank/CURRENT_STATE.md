@@ -3,13 +3,34 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-23 (AUTOMOTIVE-RACING-TRINITY-FIX — /industries/automotive-racing/ Trinity 74 → 89（EEAT 62→92 / AI 67→83）；3 个组件纯正文补位；零新增 URL / 零 Schema / 零 i18n 改动；build Complete 2396 pages；门禁全绿；未部署)
+- **Last Updated:** 2026-12-23 (HOMEPAGE-META-H1-UPDATE — EN 首页 `/` Title / H1 / Subtitle / Meta Description 4 项文案更新；仅 2 文件 4 处字符串；零新增 URL / 零 i18n / 零 Schema 类型改动；build 7/7 exit 0（2484 HTML）；门禁全绿；未部署)
+- **Prev Last Updated:** 2026-12-23 (AUTOMOTIVE-RACING-TRINITY-FIX — /industries/automotive-racing/ Trinity 74 → 89（EEAT 62→92 / AI 67→83）；3 个组件纯正文补位；零新增 URL / 零 Schema / 零 i18n 改动；build Complete 2396 pages；门禁全绿；未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**HOMEPAGE-META-H1-UPDATE — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；未 commit、未部署）**
+
+- **目标**：只更新 EN 首页（`/`）的 SEO Title / H1 / Subtitle / Meta Description。**零新增 URL、零路由改动、零 i18n 包改动、零 Schema 类型改动**。
+- **唯一代码改动（2 文件 4 处字符串）**：
+  - `src/config/seo.ts` → `SEO_CONFIG['/'].title.en` = `Titanium CNC Machining Manufacturer | BOZE`（44 字符）
+  - `src/config/seo.ts` → `SEO_CONFIG['/'].description.en` = `BOZE is a titanium CNC machining manufacturer in Baoji, China, producing precision custom components through 3-, 4- and 5-axis machining, with integrated manufacturing and material traceability.`（192 字符）
+  - `src/config/hero.ts` → `HERO_CONFIG['/'].h1` = `Titanium CNC Machining for Precision Custom Components`
+  - `src/config/hero.ts` → `HERO_CONFIG['/'].subtitle` = `Precision 3-, 4- and 5-axis CNC machining of titanium alloys for custom industrial components, backed by Baoji\'s titanium manufacturing ecosystem and integrated production capabilities.`
+- **实现注记**：副标题中的 `Baoji's` 为 ASCII 撇号，单引号字符串内必须写 `\'`；未转义会导致 esbuild 解析失败（首次构建因此失败一次，已修）。
+- **范围已核实（为何只影响 EN）**：`src/pages/[lang]/index.astro` 优先取 i18n `hero.home.h1` / `hero.home.subtitle`，12 个语言包全部含该 2 键且 `tOrNull` 再回退 `en.json` → `HERO_CONFIG['/']` 对本地化首页为死代码；`SEO_CONFIG['/']` 其余 12 语言字段逐字未动。
+- **同一真源连带同步（dist 实测）**：`<title>` / `meta[name=description]` / `og:title` / `og:description` / `twitter:title` / `twitter:description` / JSON-LD `WebPage.name` + `WebPage.description` 全部一致；`<h1>` 计数 = 1 且文本为新 H1；副标题经 `linkify(...,5)` 后 **0 个自动内链**（无新增链接风险）。
+- **未受影响（dist 实测）**：`/de/` 首页 title 仍 `Boze Titanium Manufacturing Center | Präzisions-Titan-CNC-Bearbeitung & Fertigung`，H1 仍 `Durchgängige Titan-Fertigungskette`。
+- **构建/门禁**：`check-undefined-slugs` 0 issue · build **7/7 exit 0**（HTML Shell 2484 / 文档 2339；移动变体 Referenced 15 / Generated 15 / Missing 0 / Errors 0；mill-products schema 9 页通过）· `check-keyword-map` 0 broken（569 / 529）· `check-dead-links --ci` **DEAD 0** · `check-system-belonging --ci` 无跨系统（changed 5，全 three-path）。
+- **构建环境注记**：`Start-Process -NoNewWindow` 与终端共享控制台，终端内中断会让构建卡在 `Terminate batch job (Y/N)?`；改用 `-WindowStyle Hidden` 独立窗口后正常跑完。
+- **残留提示**：dist 中 `Full-Chain Manufacturing` 仍有 2 处命中，均来自 Services 巨菜单底部条 `Baoji Titanium Valley Full-Chain Manufacturing · From Raw Material & Forging to CNC Machining & Finishing`（`src/config/site.ts` 导航 footer），**非 H1**；本次按范围未改。
+- **临时文件**：`.tmp/hp-check.cjs` / `.tmp/hp-old.cjs` / TEMP 构建日志已删。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（AUTOMOTIVE-RACING-TRINITY-FIX）
 
 **AUTOMOTIVE-RACING-TRINITY-FIX — ✅ 已完成（2026-12-23；build Complete 2396 pages；Trinity 74 → 89；已 commit + push；未部署）**
 
