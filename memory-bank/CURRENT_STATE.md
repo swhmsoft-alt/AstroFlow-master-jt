@@ -3,7 +3,7 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-23 (HOMEPAGE-CERT-GRID 已完成；build 7/7 exit 0；门禁全绿；1440/1024/390 实测通过；待 commit/push；未部署)
+- **Last Updated:** 2026-12-23 (HOMEPAGE-CERT-GRID 已完成并已推送 b5edbd40 → origin/main；build 7/7 exit 0；门禁全绿；未部署)
 - **needs:deep:** no
 
 
@@ -11,7 +11,7 @@
 
 ## 当前 Phase
 
-**HOMEPAGE-CERT-GRID — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；1440×900 / 1024 / 390×844 实测通过；待 commit/push；未部署）**
+**HOMEPAGE-CERT-GRID — ✅ 已完成并已推送（2026-12-23；commit b5edbd40 → origin/main 已同步；build 7/7 exit 0；门禁全绿；1440×900 / 1024 / 390×844 实测通过；未部署）**
 
 - **目标**：首页 `/` 的 Certifications 模块由横向跑马灯改为固定响应式网格（桌面 4 张大卡）+ 原生 `<dialog>` Lightbox。**零新增 URL / 路由**。
 - **唯一代码改动**：`src/components/home/CertificationsMarquee.astro`（文件名保留 → `src/pages/index.astro` 零改动；全仓仅此 1 处调用，12 语言首页不使用该组件）。另有 dead-links 门禁自动刷新的 `_audit/dead-links.{json,md}`（仅时间戳与引用计数）。
@@ -23,7 +23,7 @@
 - **门禁**：undefined-slugs 0 · build 7/7 **exit 0**（2483 HTML）· keyword-map 0 broken（569/529）· dead-links **DEAD 0**（387305 refs / 2340 targets）· system-belonging 无跨系统（three-path 1 + infra 2）。
 - **浏览器实测**：1440 → 4 卡 316×487 等高、元数据栏 y=603 h=89 一致、0 溢出；1024 → 4 卡 218×579、元数据栏 h=137 一致；390 → 0 横向溢出、单列 358、媒体区 288；Lightbox 桌面 920×763 居中、移动 358 居中、证书整幅不裁切；Esc / 遮罩 / 关闭按钮 / 点卡片文字均可开可关并回焦。控制台仅既有 404 `android-chrome-192x192.png` 与既有 vendor-dialog/react 报错（非本次引入）。1024 视口文档级横向溢出为 Header 既有问题（`.cert-section` 内 0 溢出）。
 - **临时文件**：`.tmp/cert-*.webp`、`.tmp/cert-dist-check.txt`、`.tmp/kw-check.txt`、`.tmp/upd-state.mjs`、build/preview 日志已删；preview 进程已终止。
-- **下一门禁**：commit + push（未部署；部署属 Ops）。
+- **下一门禁**：无（已 commit b5edbd40 + push → origin/main；部署属 Ops，不在 Cline 职责内）。
 ### 历史 Phase（IATF-16949-CERT-EVIDENCE）
 
 **IATF-16949-CERT-EVIDENCE — ✅ 已完成（2026-12-22；build 7/7 exit 0；门禁全绿；EN/DE 双视口实测通过；待 commit/push；未部署）**
