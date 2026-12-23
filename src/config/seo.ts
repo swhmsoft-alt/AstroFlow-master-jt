@@ -15,7 +15,7 @@ export interface SeoEntry {
 export const SEO_CONFIG: Record<string, SeoEntry> = {
   '/': {
     title: {
-      en: 'Boze Titanium Manufacturing Center | Precision Titanium CNC Machining & Manufacturing',
+      en: 'Precision Titanium CNC Machining & Full-Chain Factory | BOZE',
       de: 'Boze Titanium Manufacturing Center | Präzisions-Titan-CNC-Bearbeitung & Fertigung',
       zh: 'Boze Titanium Manufacturing Center | 精密钛合金CNC加工与制造',
       ja: 'Boze Titanium Manufacturing Center | 精密チタンCNC加工・製造',
@@ -30,7 +30,7 @@ export const SEO_CONFIG: Record<string, SeoEntry> = {
       ar: 'Boze Titanium Manufacturing Center | التصنيع باستخدام الحاسب الآلي الدقيق للتيتانيوم والتصنيع',
     },
     description: {
-      en: 'Boze Titanium Manufacturing Center, operated by Baoji Boze Metal Products Co., Ltd., provides precision titanium manufacturing services including CNC machining, additive manufacturing, fabrication and finishing under AS9100D quality systems.',
+      en: 'AS9100D & IATF 16949 certified titanium CNC machining in Baoji Titanium Valley. From mill stock & forging to ±0.005mm 5-axis parts. 24h DFM & EN 10204 3.1.',
       de: 'Das Boze Titanium Manufacturing Center, betrieben von der Baoji Boze Metal Products Co., Ltd., bietet Präzisions-Titan-Fertigungsdienstleistungen einschließlich CNC-Bearbeitung, additiver Fertigung, Fügetechnik und Oberflächenbehandlung unter dem AS9100D-Qualitätssystem.',
       zh: 'Boze Titanium Manufacturing Center由宝鸡博泽金属制品有限公司运营，提供精密钛制造服务，包括CNC加工、增材制造、焊接成型和表面处理，符合AS9100D质量体系。',
       ja: 'Boze Titanium Manufacturing Center（Baoji Boze Metal Products Co., Ltd.運営）は、AS9100D品質システムのもと、CNC加工、積層造形、板金加工、表面処理を含む精密チタン製造サービスを提供しています。',
