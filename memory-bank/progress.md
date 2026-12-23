@@ -1,5 +1,25 @@
 # Progress & TODO
 
+## 2026-12-23 — OFFER-NODE-REMOVAL (system: three-path)
+
+**Task**: Remove every `@type: "Offer"` node site-wide (user-authorized Option C) and carry the export service lines as `ItemList` / `Service` entries instead.
+
+**Changes (4 files)**
+- `src/lib/schema.ts`: deleted `Organization.makesOffer`; `OFFER_CATALOG_ID` → `SERVICE_CATALOG_ID` (`#service-catalog`); `buildOfferCatalog()` → `buildServiceCatalog()` returning `@type: ["ItemList","OfferCatalog"]` with `ListItem → Service` (same 9 lines); `buildService()` page-scoped catalog no longer wraps items in `Offer`; removed `tool-detail` `WebApplication.offers`; dropped unused `Offer` / `OfferCatalog` type imports; comments refreshed.
+- `src/pages/rfq.astro`: hand-written inline `OfferCatalog` (2 items) → `ListItem → Service`.
+- `src/pages/capabilities/eco-iteration/index.astro`: same for its 4 items.
+- `tasks/validate_schema.mjs`: Offer policy note updated.
+
+**Verification**
+- dist full scan (2484 HTML): `"@type":"Offer"` = 0, `"offers":` = 0. Before: 10 per page (1 `makesOffer` + 9 catalog items) plus 2 hand-written pages (`rfq` ×2, `eco-iteration` ×4).
+- `#service-catalog` present once per page with 9 Service items; the 8 `serviceOfferCatalog` pages keep their page-level sub-list (rc-parts = 9 + 4 = 13 Service items).
+- Gates: build 7/7 exit 0 (2484 HTML / 2339 documents) · check-duplicate-schema-ids 0 · check-schema-references dangling 0 · keyword-map 0 broken · dead-links DEAD 0 · system-belonging 0 cross-system (6 changed: three-path 3 / infra 3) · `npx tsc --noEmit` 0.
+- Container type kept as `["ItemList","OfferCatalog"]` because `Organization.hasOfferCatalog` is the only schema.org range that accepts such a list; the node contains zero `Offer` items.
+
+**Status**: Awaiting commit + push. Not deployed (deploy is Ops scope).
+
+---
+
 ## 2026-12-23 — AUTOMOTIVE-RACING-HUB + INDUSTRY-HERO-IMAGES + HOMEPAGE-META-UPDATE (system: three-path)
 
 **Task**: Three completed phases committed and pushed to origin/main in one batch.

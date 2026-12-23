@@ -42,20 +42,24 @@ const landingSchema = {
       description:
         'Request a quotation for custom 3/4/5-axis titanium CNC machining of Grade 5, Ti-6Al-4V ELI, aerospace and medical components. Formal quote within 24-48 hours with full material traceability and inspection reports.',
       areaServed: 'Worldwide',
+      // 2026-12-23: Offer wrappers removed site-wide - each ListItem now points
+      // straight at a Service node (no price / availability is claimed).
       hasOfferCatalog: {
-        '@type': 'OfferCatalog',
+        '@type': ['ItemList', 'OfferCatalog'],
         name: 'Titanium Machining RFQ Services',
         itemListElement: [
           {
-            '@type': 'Offer',
-            itemOffered: {
+            '@type': 'ListItem',
+            position: 1,
+            item: {
               '@type': 'Service',
               name: '3/4/5-Axis Titanium Milling & Turning Quotation',
             },
           },
           {
-            '@type': 'Offer',
-            itemOffered: {
+            '@type': 'ListItem',
+            position: 2,
+            item: {
               '@type': 'Service',
               name: 'Aerospace & Medical Titanium Component RFQ',
             },

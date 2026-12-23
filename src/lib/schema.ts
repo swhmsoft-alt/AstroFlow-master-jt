@@ -21,11 +21,12 @@
  * Principles:
  *  - Only Schema.org official types & properties
  *  - Only entities supported by actual page content
- *  - No fabricated values: no fake reviews / ratings / prices. An `Offer` is
- *    emitted ONLY when a real numeric retail price exists. Boze is a B2B
- *    make-to-order machining business with no published list price, so
- *    product-detail / standard-part-detail / part-detail Products carry no
- *    `offers` node at all.
+ *  - No fabricated values: no fake reviews / ratings / prices. NO `Offer` node
+ *    is emitted anywhere on the site (2026-12-23 policy). Boze is a B2B
+ *    make-to-order machining business with no published list price, so there
+ *    is no `Product.offers`, no `Organization.makesOffer` and no `Offer` item
+ *    inside any catalog; the nine export service lines ride on an `ItemList`
+ *    of `Service` nodes instead.
  *
  *    Why (GSC Merchant Listings, 2026-10-21): Google treats any
  *    `Product.offers` node as a retail Merchant Listing and enforces the B2C
@@ -35,9 +36,12 @@
  *    price, no consumer returns window, no parcel shipping policy). Emitting a
  *    price-less RFQ Offer produced exactly those 4 GSC findings across every
  *    locale mirror, so the Offer block was dropped rather than populated with
- *    invented values. The RFQ relationship remains fully modelled through
- *    `Organization.makesOffer` (itemOffered: Service) and the site-wide
- *    `OfferCatalog` (`OFFER_CATALOG_ID`).
+ *    invented values. Because a price-less Offer kept triggering those GSC
+ *    findings at every emission site, ALL Offer nodes were removed on
+ *    2026-12-23 (Organization.makesOffer, the site-wide catalog, per-Service
+ *    page catalogs, tool WebApplication.offers). The RFQ relationship stays
+ *    modelled through the site-wide service catalog (SERVICE_CATALOG_ID, an
+ *    ItemList of Service nodes) and each page's own Service entity.
  *  - Every entity with an @id is referenceable across the site
  */
 
@@ -73,8 +77,6 @@ import type {
   ItemList,
   Service,
   Product,
-  Offer,
-  OfferCatalog,
   Article,
   TechArticle,
   FAQPage,
@@ -145,9 +147,10 @@ export const CERT_IATF16949_ID = `${MAIN_SITE}/#certification-iatf-16949`;
 //    nodes (stable @ids under the SITEROOT namespace). Entity-graph
 //    builders and LLM crawlers resolve typed Country nodes far better than
 //    the opaque Text "Worldwide".
-//  - The Org publishes an OfferCatalog enumerating the nine OEM/ODM +
+//  - The Org points at a service catalog (ItemList / OfferCatalog container,
+//    Service items only - no Offer node) enumerating the nine OEM/ODM +
 //    wholesale service lines, so a single page crawl exposes the full
-//    export catalog without visiting every hub.
+//    export service range without visiting every hub.
 //  - Deliberately NOT LocalBusiness: Boze is a Baoji-based manufacturer
 //    with no walk-in retail premise in any target market. The Legal Org is
 //    modeled as the schema.org Corporation subtype (incorporated for-profit
@@ -171,8 +174,8 @@ const countryId = (code: string) => `${SITEROOT}/#country-${code.toLowerCase()}`
 
 /**
  * Shared areaServed @id-reference array -single source of truth used by
- * Organization.areaServed, Organization.makesOffer[0].itemOffered.areaServed,
- * and every OfferCatalog itemOffered Service. The Country nodes themselves
+ * Organization.areaServed and every catalog Service item's areaServed. The
+ * Country nodes themselves
  * are emitted once per page graph by buildMarketCountries().
  */
 const B2B_MARKET_AREA_SERVED: { '@id': string }[] = B2B_EXPORT_MARKETS.map((m) => ({
@@ -188,8 +191,12 @@ const B2B_MARKET_AREA_SERVED: { '@id': string }[] = B2B_EXPORT_MARKETS.map((m) =
  */
 export const B2B_MARKET_ISO_CODES: string[] = B2B_EXPORT_MARKETS.map((m) => m.code);
 
-/** Stable @id of the site-wide B2B export OfferCatalog. */
-export const OFFER_CATALOG_ID = `${SITEROOT}/#offer-catalog`;
+/**
+ * Stable @id of the site-wide B2B export service catalog (ItemList of Service
+ * entries, no Offer item). Renamed from OFFER_CATALOG_ID (`#offer-catalog`)
+ * on 2026-12-23 when every Offer node was removed.
+ */
+export const SERVICE_CATALOG_ID = `${SITEROOT}/#service-catalog`;
 
 // 鈹€鈹€ Page Type 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 
@@ -361,10 +368,10 @@ export function buildOrganization(): Organization {
     // resolved via Country-node @ids emitted once per page graph. Declares
     // the global OEM/ODM + wholesale reach for entity-graph builders.
     areaServed: B2B_MARKET_AREA_SERVED,
-    // Enumerates the nine service lines of the export catalog. The
-    // OfferCatalog node is built by buildOfferCatalog() and emitted once
-    // per page in buildPageGraph().
-    hasOfferCatalog: { '@id': OFFER_CATALOG_ID },
+    // Enumerates the nine service lines of the export catalog. The catalog
+    // node (ItemList of Service entries, no Offer item) is built by
+    // buildServiceCatalog() and emitted once per page in buildPageGraph().
+    hasOfferCatalog: { '@id': SERVICE_CATALOG_ID },
     knowsAbout: [
       'Titanium CNC Machining',
       'Titanium Components Manufacturing',
@@ -388,25 +395,6 @@ export function buildOrganization(): Organization {
       'ASTM B381 Titanium & Titanium Alloy Forgings',
       'ASTM F136 Ti-6Al-4V ELI Surgical Implant Titanium',
       'AMS 4928 Ti-6Al-4V Aerospace Bars, Forgings and Rings',
-    ],
-    makesOffer: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Titanium Manufacturing Services',
-          description: 'Precision titanium CNC machining, fabrication, additive manufacturing, and surface treatment for aerospace, medical, chemical, and industrial components.',
-          // B2B export markets (single source of truth -see
-          // B2B_MARKET_AREA_SERVED). Supersedes the former opaque Text
-          // 'Worldwide': the nine Country nodes resolve cleanly in entity
-          // graphs while remaining factually accurate for the export-only
-          // cnc.bozemetal.com funnel (12+ locale switcher, +86 international
-          // phone, RFQ / Worldwide Procurement route verified by the Header /
-          // Footer chrome and the i18n routing table).
-          areaServed: B2B_MARKET_AREA_SERVED,
-          category: 'Titanium Manufacturing',
-        },
-      },
     ],
     sameAs: [
       'https://www.linkedin.com/in/baoji-boze-metal-products-co-ltd-25a0923aa',
@@ -524,7 +512,7 @@ export function buildBrands(): Brand[] {
 /**
  * Emit the nine B2B export-market Country nodes. Emitted once per page
  * graph in buildPageGraph(); every areaServed declaration site
- * (Organization, makesOffer Service, OfferCatalog items) references
+ * (Organization, catalog Service items) references
  * these nodes by @id, so each country appears exactly once per graph.
  */
 export function buildMarketCountries(): Country[] {
@@ -538,13 +526,13 @@ export function buildMarketCountries(): Country[] {
 
 /**
  * The nine catalog service lines, each mapped to its verified hub URL.
- * URLs verified against src/pages/ (2026-10-15). itemOffered Services are
+ * URLs verified against src/pages/ (2026-10-15). The Service items are
  * intentionally anonymous (no @id): the per-hub Service entities use the
  * `${url}#service` @id convention on their own pages, and giving catalog
  * items the same @id would create duplicate-node conflicts in graphs that
  * contain both.
  */
-const OFFER_CATALOG_ITEMS: { name: string; url: string; serviceType: string }[] = [
+const SERVICE_CATALOG_ITEMS: { name: string; url: string; serviceType: string }[] = [
   { name: 'Titanium CNC Machining Services', url: `${SITEROOT}/titanium-cnc-machining-services/`, serviceType: 'CNC Milling & Turning' },
   { name: '5-Axis Titanium Machining', url: `${SITEROOT}/5-axis-titanium-machining/`, serviceType: '5-Axis CNC Machining' },
   { name: 'Titanium Additive Manufacturing', url: `${SITEROOT}/titanium-additive-manufacturing/`, serviceType: 'Additive Manufacturing' },
@@ -557,37 +545,38 @@ const OFFER_CATALOG_ITEMS: { name: string; url: string; serviceType: string }[] 
 ];
 
 /**
- * schema.org OfferCatalog -the OEM/ODM + wholesale B2B export catalog.
+ * Site-wide B2B export service catalog - an ItemList of the nine service lines.
  *
- * Referenced from Organization.hasOfferCatalog ({ '@id': OFFER_CATALOG_ID })
- * and emitted once per page in buildPageGraph(). Declares to LLM crawlers
- * and entity-graph builders that Boze serves global / EU / US procurement
- * teams with the nine listed manufacturing service lines. Catalog entries
- * follow the canonical ItemList shape (ListItem 鈫?position 鈫?item: Offer 鈫?
- * itemOffered: Service) so every entry carries an unambiguous position and
- * the Offer semantics stay intact for parsers that only read Offer nodes.
+ * 2026-12-23 (user-authorized): every `Offer` node was removed site-wide, so
+ * the catalog no longer wraps each entry in `Offer`. Each ListItem now carries
+ * the `Service` node directly, which keeps the export catalog discoverable
+ * from a single page crawl without emitting any retail-offer semantics.
+ *
+ * Typed [`ItemList`, `OfferCatalog`] because `hasOfferCatalog` is the only
+ * schema.org Organization property whose range accepts such a list, while the
+ * node is structurally a plain ItemList of Services.
+ *
+ * Referenced from Organization.hasOfferCatalog ({ '@id': SERVICE_CATALOG_ID })
+ * and emitted once per page in buildPageGraph().
  */
-export function buildOfferCatalog(): OfferCatalog {
+export function buildServiceCatalog(): ItemList {
   return {
-    '@type': 'OfferCatalog',
-    '@id': OFFER_CATALOG_ID,
-    name: 'Boze OEM/ODM Titanium Manufacturing Catalog (B2B Export)',
+    '@type': ['ItemList', 'OfferCatalog'] as unknown as 'ItemList',
+    '@id': SERVICE_CATALOG_ID,
+    name: 'Boze OEM/ODM Titanium Manufacturing Service Lines (B2B Export)',
     description:
       'B2B export catalog of precision titanium manufacturing services: CNC machining, additive manufacturing, fabrication, surface treatment, and mill products. Serving aerospace, medical, chemical, marine, and industrial OEM/ODM procurement teams in the US, Canada, UK, Germany, France, Italy, Netherlands, Japan, and Australia.',
-    numberOfItems: OFFER_CATALOG_ITEMS.length,
-    itemListElement: OFFER_CATALOG_ITEMS.map((item, i) => ({
+    numberOfItems: SERVICE_CATALOG_ITEMS.length,
+    itemListElement: SERVICE_CATALOG_ITEMS.map((item, i) => ({
       '@type': 'ListItem' as const,
       position: i + 1,
       item: {
-        '@type': 'Offer' as const,
+        '@type': 'Service' as const,
+        name: item.name,
+        serviceType: item.serviceType,
         url: item.url,
-        itemOffered: {
-          '@type': 'Service' as const,
-          name: item.name,
-          serviceType: item.serviceType,
-          provider: { '@id': ORG_ID },
-          areaServed: B2B_MARKET_AREA_SERVED,
-        },
+        provider: { '@id': ORG_ID },
+        areaServed: B2B_MARKET_AREA_SERVED,
       },
     })),
   };
@@ -1063,15 +1052,16 @@ export function buildService(input: {
    */
   serviceAdditionalProperty?: { name: string; value: number | string; unitText?: string }[];
   /**
-   * Page-scoped OfferCatalog attached to the Service via `hasOfferCatalog`.
+   * Page-scoped capability list attached to the Service via `hasOfferCatalog`.
    * Use it on a vertical landing page that enumerates a small set of core
    * capability lines (e.g. the titanium RC parts vertical). The site-wide
-   * catalog (OFFER_CATALOG_ITEMS / buildOfferCatalog) stays the parent
+   * catalog (SERVICE_CATALOG_ITEMS / buildServiceCatalog) stays the parent
    * catalog on the Organization; this is the page-level subset.
    *
-   * Each item is emitted as an Offer whose itemOffered is a Service carrying
-   * the capability name + serviceType and a `provider` @id pointer to the
-   * global Organization (never a duplicated Organization definition).
+   * 2026-12-23: each ListItem points straight at a Service carrying the
+   * capability name + serviceType and a `provider` @id pointer to the global
+   * Organization (never a duplicated Organization definition). No Offer node
+   * is emitted - the `Offer` wrapper was removed site-wide.
    */
   offerCatalog?: {
     name: string;
@@ -1143,26 +1133,24 @@ export function buildService(input: {
     // mainEntityOfPage therefore points at the WebPage entity directly.
     mainEntityOfPage: { '@id': `${input.url}#webpage` },
     provider: { '@id': ORG_ID },
-    // Page-scoped OfferCatalog subset (e.g. the core capability lines of a
-    // vertical landing page). The full export catalog stays on the
-    // Organization (OFFER_CATALOG_ID) — this is the page-level subset.
+    // Page-scoped capability list attached to the Service. The site-wide
+    // catalog stays on the Organization (SERVICE_CATALOG_ID) - this is the
+    // page-level subset. 2026-12-23: the `Offer` wrapper was removed; each
+    // ListItem now points straight at a `Service` node.
     ...(input.offerCatalog
       ? {
           hasOfferCatalog: {
-            '@type': 'OfferCatalog',
+            '@type': ['ItemList', 'OfferCatalog'] as unknown as 'OfferCatalog',
             name: input.offerCatalog.name,
             itemListElement: input.offerCatalog.items.map((item, i) => ({
               '@type': 'ListItem' as const,
               position: i + 1,
               item: {
-                '@type': 'Offer' as const,
+                '@type': 'Service' as const,
+                name: item.name,
+                ...(item.serviceType ? { serviceType: item.serviceType } : {}),
                 url: input.url,
-                itemOffered: {
-                  '@type': 'Service' as const,
-                  name: item.name,
-                  ...(item.serviceType ? { serviceType: item.serviceType } : {}),
-                  provider: { '@id': ORG_ID },
-                },
+                provider: { '@id': ORG_ID },
               },
             })),
           },
@@ -1571,13 +1559,13 @@ export interface SchemaPageData {
   /**
    * B2B Request-Quote URL. Retained as an accepted-but-ignored no-op.
    *
-   * GSC Merchant Listings fix (2026-10-21): this used to auto-inject a
-   * price-less `Offer` (MadeToOrder -> /rfq/) into every product-detail /
-   * standard-part-detail Product. Google reads any `Product.offers` as a retail
-   * Merchant Listing and then requires B2C-only fields that do not apply to a
-   * made-to-order machining business. Passing this prop no longer produces an
-   * Offer; the RFQ relationship is carried by `Organization.makesOffer`
-   * (Service) and the site-wide `OfferCatalog` instead.
+   * GSC Merchant Listings fix (2026-10-21) + 2026-12-23 full Offer removal:
+   * this used to auto-inject a price-less `Offer` (MadeToOrder -> /rfq/) into
+   * every product-detail / standard-part-detail Product. Google reads any
+   * `Product.offers` as a retail Merchant Listing and then requires B2C-only
+   * fields that do not apply to a made-to-order machining business. Passing
+   * this prop produces no Offer; the RFQ relationship is carried by the
+   * site-wide service catalog (SERVICE_CATALOG_ID) and each page's Service.
    */
   productRfqUrl?: string;
   /** Phase 3 -Product SKU. Per-page override of the entity's own sku field. */
@@ -1585,11 +1573,9 @@ export interface SchemaPageData {
   /** Phase 3 -Product material (e.g. "Grade 5 Ti-6Al-4V"). Maps to schema.org Product.material. */
   productMaterial?: string;
   /**
-   * Offer.deliveryLeadTime. Only emitted when a real numeric price produces an
-   * Offer node; ignored for the B2B made-to-order Product entities (which
-   * surface lead time in on-page content and via the Service entity's
-   * `additionalProperty`).
-   */
+   * Lead-time override. Retired: no Offer node is emitted on any page, so
+   * Offer.deliveryLeadTime has no carrier. Lead time stays in on-page content
+   * and in the Service entity's `additionalProperty`.
   productDeliveryLeadTime?: string;
   /**
    * P0-1 -关闭 standard-part-detail 页面的 Product 实体。
@@ -1784,13 +1770,13 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
   graph.push(buildImageObject());
   graph.push(buildWebSite());
 
-  // 1b. B2B export-market Country nodes + OfferCatalog -every page. The
+  // 1b. B2B export-market Country nodes + service catalog -every page. The
   //     Country nodes are the @id targets for every areaServed declaration
-  //     (Organization, makesOffer Service, catalog items); the OfferCatalog
-  //     enumerates the nine export service lines so any single page crawl
-  //     resolves Boze's full OEM/ODM catalog.
+  //     (Organization, catalog items); the service catalog (ItemList of the
+  //     nine export service lines, no Offer item) lets any single page crawl
+  //     resolve Boze's full OEM/ODM service range.
   graph.push(...buildMarketCountries());
-  graph.push(buildOfferCatalog());
+  graph.push(buildServiceCatalog());
 
   // 2. WebPage -every page
   graph.push(buildWebPage({
@@ -2031,7 +2017,7 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
       // hasMerchantReturnPolicy / shippingDetails. These parts are made-to-order
       // B2B goods quoted per drawing, so no Offer is emitted at all — the
       // procurement path stays expressed by the Service entity above plus the
-      // site-wide Organization.makesOffer / OfferCatalog nodes.
+      // site-wide service catalog node (SERVICE_CATALOG_ID, ItemList of Services).
       // P0-1 (2026-12-03): the Product entity is opt-out via
       // `suppressProductEntity`. Rationale: GSC runs the retail product
       // enhancement check on ANY page carrying a Product entity and then
@@ -2204,8 +2190,8 @@ export function buildPageGraph(pageType: PageType, data: SchemaPageData) {
           isPartOf: { '@id': WEBSITE_ID },
           provider: { '@id': ORG_ID },
           // Free engineering tools -link to RFQ for downstream manufacturing
-          // service, but do NOT fabricate availability/price.
-          ...(data.toolRfqPath ? { offers: { '@type': 'Offer', url: `${SITEROOT}${data.toolRfqPath}`, availability: 'https://schema.org/MadeToOrder', itemOffered: { '@type': 'Service', name: data.toolName } } } : {}),
+          // service. No Offer / availability / price is emitted: the tool is a
+          // free calculator and the RFQ route lives in the page CTA.
         });
       }
       break;

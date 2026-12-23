@@ -51,14 +51,16 @@ const landingSchema = {
         '@type': 'BusinessAudience',
         audienceType: 'Hardware design engineers, mechanical engineering teams, and procurement leads running iterative product development',
       },
+      // 2026-12-23: Offer wrappers removed site-wide - each ListItem now points
+      // straight at a Service node (no price / availability is claimed).
       hasOfferCatalog: {
-        '@type': 'OfferCatalog',
+        '@type': ['ItemList', 'OfferCatalog'],
         name: 'ECO-Controlled Iterative CNC Machining Capabilities',
         itemListElement: [
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Engineer-Reviewed DFM Feedback & Locked Quote', description: '1-on-1 DFM review with a senior mechanical engineer and a price that does not change after revision unless scope changes are explicitly approved.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'ECO Version-Controlled Drawing Iteration', description: 'Every revision is logged, obsolete media physically destroyed and digitally shredded, and the active revision is locked at quote time.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Anodizing & Post-Processing Tolerance Reservation', description: 'Wall thickness, thread fit, and critical interfaces pre-compensated for Type II / Type III anodizing growth.' } },
-          { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Sub-Assembly / Kitting Delivery', description: 'Multi-part kits bagged and labeled per BOM line so your build team can assemble directly from the shipping carton.' } },
+          { '@type': 'ListItem', position: 1, item: { '@type': 'Service', name: 'Engineer-Reviewed DFM Feedback & Locked Quote', description: '1-on-1 DFM review with a senior mechanical engineer and a price that does not change after revision unless scope changes are explicitly approved.' } },
+          { '@type': 'ListItem', position: 2, item: { '@type': 'Service', name: 'ECO Version-Controlled Drawing Iteration', description: 'Every revision is logged, obsolete media physically destroyed and digitally shredded, and the active revision is locked at quote time.' } },
+          { '@type': 'ListItem', position: 3, item: { '@type': 'Service', name: 'Anodizing & Post-Processing Tolerance Reservation', description: 'Wall thickness, thread fit, and critical interfaces pre-compensated for Type II / Type III anodizing growth.' } },
+          { '@type': 'ListItem', position: 4, item: { '@type': 'Service', name: 'Sub-Assembly / Kitting Delivery', description: 'Multi-part kits bagged and labeled per BOM line so your build team can assemble directly from the shipping carton.' } },
         ],
       },
       ...(mentionRefs.length > 0 ? { mentions: mentionRefs } : {}),

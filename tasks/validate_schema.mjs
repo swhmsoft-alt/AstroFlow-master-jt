@@ -25,8 +25,10 @@ import fs from 'fs';
  *    invariant asserted here is: Product MUST have no `offers` key. If a real
  *    numeric price is ever published, the Offer is allowed but MUST carry both
  *    `price` and `priceCurrency` (a half-priced Offer is a FAIL).
- *    The RFQ relationship is carried by Organization.makesOffer (Service) and
- *    the site-wide OfferCatalog instead of a per-Product Offer.
+ *    The RFQ relationship is carried by the site-wide service catalog node
+ *    (SERVICE_CATALOG_ID, an ItemList of Service entries) instead of any Offer.
+ *    2026-12-23 (user-authorized): every Offer node was removed site-wide, so a
+ *    Product-level Offer is now a FAIL rather than a WARN-worthy exception.
  */
 
 const PAGES = [
