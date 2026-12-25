@@ -1,0 +1,52 @@
+---
+/**
+ * /parts/custom-titanium-snowmobile-parts/
+ *
+ * Dedicated Grade 5 / Grade 2 titanium snowmobile landing page for North
+ * American powersports aftermarket brands, distributors and race teams
+ * (BRP Ski-Doo REV Gen4/Gen5 pDrive · Polaris Matryx / Axys / RMK / P22 ·
+ * Arctic Cat Ascender / Catalyst).
+ *
+ * Mirrors the hydrofoil vertical shell:
+ *   /parts/titanium-hydrofoil-fuselage-and-hardware/index.astro
+ *  - BaseLayout pageType="part-detail" emits Product + Service + Breadcrumb.
+ *  - faqItems prop emits FAQPage inside the same @graph (question/answer keys).
+ *  - No supplementary JSON-LD is emitted: this page has no video and no
+ *    credentials beyond what the site-wide Organization graph already carries.
+ *  - No Offer / price / stock nodes (B2B RFQ model, SCHEMA_RULES §1).
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SnowmobileLanding from '../../../components/parts/SnowmobileLanding.astro';
+import { SNOWMOBILE_SEO, SNOWMOBILE_FAQS } from '../../../data/snowmobile-parts';
+
+const SITE = 'https://cnc.bozemetal.com';
+const SLUG = 'custom-titanium-snowmobile-parts';
+const canonicalUrl = `${SITE}/parts/${SLUG}/`;
+const HERO_IMAGE = `${SITE}/images/products/snowmobile/titanium-snowmobile-parts-hero.webp`;
+---
+<BaseLayout
+  title={SNOWMOBILE_SEO.pageTitle}
+  description={SNOWMOBILE_SEO.metaDescription}
+  pageType="part-detail"
+  serviceName={SNOWMOBILE_SEO.breadcrumbName}
+  serviceDescription={SNOWMOBILE_SEO.metaDescription}
+  serviceCategory="Titanium Snowmobile Parts"
+  serviceType="Custom Titanium Snowmobile Parts & OEM Fastener Manufacturing"
+  productName={SNOWMOBILE_SEO.breadcrumbName}
+  productDescription={SNOWMOBILE_SEO.metaDescription}
+  productImage={HERO_IMAGE}
+  ogImage={HERO_IMAGE}
+  productCategory="Titanium Snowmobile Parts"
+  productMaterial="Ti-6Al-4V (Grade 5) / Grade 2 (Commercially Pure Titanium)"
+  canonicalURL={canonicalUrl}
+  alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
+  faqItems={SNOWMOBILE_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
+  faqName="Custom Titanium Snowmobile Parts — Frequently Asked Questions"
+  breadcrumbItems={[
+    { position: 1, name: 'Home', item: `${SITE}/` },
+    { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
+    { position: 3, name: SNOWMOBILE_SEO.breadcrumbName, item: canonicalUrl },
+  ]}
+>
+  <SnowmobileLanding />
+</BaseLayout>

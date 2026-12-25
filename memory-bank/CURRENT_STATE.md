@@ -3,14 +3,52 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-23 (HOMEPAGE-META-H1-UPDATE — EN 首页 `/` Title / H1 / Subtitle / Meta Description 4 项文案更新；仅 2 文件 4 处字符串；零新增 URL / 零 i18n / 零 Schema 类型改动；build 7/7 exit 0（2484 HTML）；门禁全绿；未部署)
-- **Prev Last Updated:** 2026-12-23 (AUTOMOTIVE-RACING-TRINITY-FIX — /industries/automotive-racing/ Trinity 74 → 89（EEAT 62→92 / AI 67→83）；3 个组件纯正文补位；零新增 URL / 零 Schema / 零 i18n 改动；build Complete 2396 pages；门禁全绿；未部署)
+- **Last Updated:** 2026-12-25 (SNOWMOBILE-PRODUCT-SHOWCASE-7 — `/parts/custom-titanium-snowmobile-parts/` 产品矩阵换 7 个已验证 CNC 钛雪地车零件 + 8 张 mmx 生成 WebP（7 产品图 + 1 张新增雪景 Hero）；③ 图本地裁切去字（sharp，零计费，1600×972）；条件渲染 dl/MOQ；`npm run build` 7/7 全绿；门禁全绿；未 commit、未部署)
+- **Prev Last Updated:** 2026-12-23 (HOMEPAGE-META-H1-UPDATE — EN 首页 `/` Title / H1 / Subtitle / Meta Description 4 项文案更新；仅 2 文件 4 处字符串；build 7/7 exit 0（2484 HTML）；门禁全绿；未部署)
 - **needs:deep:** no
 
 
 ---
 
 ## 当前 Phase
+
+**SNOWMOBILE-PRODUCT-SHOWCASE-7 — ✅ 已完成（2026-12-25；`npm run build` 7/7 全绿；未 commit、未部署）**
+
+- **目标**：把 `/parts/custom-titanium-snowmobile-parts/` 的产品矩阵从 5 家族（占位图）换为 **7 个已验证 CNC 钛雪地车零件**并配 7 张官方 `mmx` 生成实拍级 WebP。零 URL / 路由 / 导航 / `global.css` / 既有 Tailwind class 改动。
+- **生图（官方 mmx CLI，唯一通道）**：`node %APPDATA%\npm\node_modules\mmx-cli\dist\mmx.mjs image generate --model MiniMax-H3-Image --size 1600x1200 --output-format webp --output-compression 88 --out public/images/products/snowmobile/<file> --quiet`，**7 次独立调用（n=1）全部成功**（每次 9–15 s；后台 Start-Process Hidden + 日志）。新目录 `public/images/products/snowmobile/`（7 文件 103–222 KB）。授权依据：用户在任务中逐条给出 7 条 prompt 与张数。
+- **代码改动（3 文件）**：`src/data/snowmobile-parts/types.ts`（`SnowmobileProductFamily` 的 grade/standard/processes/customization/moq/leadTime 改可选）· `products.ts`（`families` 5→7，仅填 name/subtitle/grade/image/imageAlt/slug，**未编造**标准·工艺·MOQ·交期；标题/intro 改 7 条口径）· `SnowmobileLanding.astro`（MODULE 3 的 `dl` 四行与 MOQ 行改**条件渲染**，class 与栅格零改；第 1 张仍 `lg:col-span-2` + `lg:aspect-[21/9]`）。
+- **产物核对**：dist 页含 7 条 `/images/products/snowmobile/*.webp`（unique=7，dist 内 7 文件全部存在）· `Get a Custom Quote` ×7 · `>MOQ:<` ×0 · literal `undefined` 0 · h1=1 · `FAQPage` Question ×6 · `"@type":"Offer"` 0。
+- **门禁**：`npm run build` 7/7（2485 HTML / 2340 文档）· `check-dead-links --ci` DEAD 0 · `check-keyword-map` 0 broken（569/529）· `check-system-belonging --ci` **报 7 条 media vs 声明 three-path**（有意为之：本任务同时含用户明确授权的媒体生成 + three-path 改动；未改 `scope-map.json`，未伪造声明）· `check-undefined-slugs` 0。
+- **图片验收（understand_image 逐张）**：①5 轴白底无字（轴承呈密封环状，**肉眼未见滚珠**）②2 个 riser 镂空正确 ③6 件 12 点法兰轴/拉杆螺栓原图左上角带 ≈36% 宽数字文字叠加（用户选方案 A：**本地裁切**，零计费）④5 只套筒 8/10/13/15/17mm 激光字，深灰底 ⑤2 riser 块 + 4 Torx 白底 ⑥6 支六角法兰螺栓（一支带 "Grade 5" 蚀刻）⑦**7 支**（设计为 6-Pc）按钮头 Torx，一支带 "GRADE 5" 蚀刻（用户未要求处理）。
+- **③ 本地修图（sharp，零计费）**：裁掉顶部 16%（1600×1200 → 1600×1008）→ 2 次放大复核发现右上角残留白字碎片（VLM 首报的「左上残字 + 竖缝」经 2×/4× 放大复核为误报）→ 再裁 36px → **1600×972**；终检：**全图无任何文字/水印**，硬件上端为紧裁构图（VLM 判定「可接受、非损伤」）。此前一次 320px 宽背景补片尝试被更优的二次裁切取代，未留残留文件。
+- **Hero 换图（用户追加要求）**：官方 mmx 生成雪景 `public/images/products/snowmobile/titanium-snowmobile-parts-hero.webp`（1600×900, 313 KB；山地雪地车过弯扬雪，骑手深色装备，无品牌/无文字/无水印）→ `hero.ts` 的 `image/imageAlt/imageCaption` 与页面壳 `HERO_IMAGE`（og/product 图）同步替换；dist 核验 hero 引用 4 处、旧 control-arm 图引用 **0**。
+- **临时文件**：`.tmp-gen-*.mjs|log|pid` / `.tmp-crop-3.mjs` / `.tmp-patch-3.mjs` / `.tmp-zoom3*.png` / `.tmp-b*.log|pid` / `.tmp-dl.txt` 已删；`_audit/dead-links.{json,md}` 为门禁自动刷新。
+- **复跑门禁**：`npm run build` 7/7（2485 HTML / 2340 文档）· `check-dead-links --ci` DEAD 0 · dist 核验 h1=1 / FAQ Question 6 / Offer 0。
+- **SEO 文案收紧（2026-12-25，仅 `src/data/snowmobile-parts/hero.ts` 4 个字符串）**：`pageTitle` = `Custom Titanium Snowmobile Parts & OEM Fasteners | BOZE`（55 字符）· `metaDescription` = `OEM CNC machining of custom Grade 5 & Grade 2 titanium snowmobile parts: rolled-thread clutch bolts, jackshafts & mufflers. AS9100D · 24h DFM.`（142 字符）· `h1` = `Custom Titanium Snowmobile Parts & OEM Fasteners`（2–3 行）· `subtitle` = 新 B2B 转化副标题（含 1-piece prototype → seasonal batch + NDA）。零路由/组件/Schema 改动；build 7/7 复跑通过；dist 核验 title / description / h1 逐字命中、h1=1、FAQ 6、Offer 0。（H1/副标题真源在 data 层，页面壳经 `SNOWMOBILE_SEO`/`SNOWMOBILE_HERO` 引用，无需改 `.astro`。）
+- **图片统一化（2026-12-25，用户报「大小/底色不一」；共 11 次计费调用，全部经用户逐轮批准）**：
+  - 先试**零计费本地抠像**（sharp 平面拟合背景 + 闭运算 + 填洞 + 连通域过滤）：仅 01/02/05/06/07 可行；03（浅灰渐变底 + 物件顶框）、04（深色拉丝台面）抠不净 → 用户改选「全部重生成」。
+  - 第二轮 7 张全量重生成（1600x900 + `--no-prompt-enhance`，7 调用）→ 白底达标但**保真下降**（03 变内六角、04 变 6 只 T50/T70、07 只 5 支、02 形似悬挂臂）。
+  - 第三轮只重生成 02/03/04/07（**开 prompt-enhance** + 提示词显式「exactly N」与头型，4 调用）→ 02 双把立块 ✓、03 六支 12 点头 ✓、04 五只六角套筒 ✓、07 6 支 Torx ✓。
+  - 统一后处理（本地 sharp，零计费）：高光拐点推纯白 → 内容 bbox 裁切 → 放到 **1600×900 纯白画布**（物件高 684px / 宽上限 1440px 居中）。
+  - 终态：7 张全部 **1600×900**、四角 255/255/255、顶行 0 非白、无文字水印；**残留提示**：04 套筒激光刻字读作 10/12/14/16/18，与副标题「8,10,13,15,17mm」有出入（已告知，未擅自重试）。
+  - 门禁复跑：`npm run build` 7/7（2485 HTML / 2340 文档）；dist 7 张均 1600×900；临时目录/脚本已删。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（SNOWMOBILE-PARTS-VERTICAL）
+
+**SNOWMOBILE-PARTS-VERTICAL — ✅ 已完成（2026-12-25；`npm run build` 7/7 exit 0；门禁全绿；未 commit、未部署）**
+
+- **目标**：仿 `/parts/titanium-hydrofoil-fuselage-and-hardware/` 架构新建 EN-only 雪地车钛零件垂直页 `/parts/custom-titanium-snowmobile-parts/`（URL 由用户显式指定）。**零新 Schema builder、零 i18n 改动、零新组件依赖、零计费生图**。
+- **新增文件**：`src/data/snowmobile-parts/{types,hero,products,finishes,manufacturing,faqs,index}.ts`（hero 含 SEO/HERO/SCOPE_NOTES/PAINPOINTS/RELATED）· `src/components/parts/SnowmobileLanding.astro`（镜像 HydrofoilLanding：Hero+KPI+信任徽章 → AIO 直答+B2B 护栏 → 4 卡痛点 → 5 家族产品矩阵 → FinishVisualizer 岛 → 4 步流程+6 QA bento → 3 列对比表 → 6 问 FAQ → RFQ 表单 → Related）· `src/pages/parts/custom-titanium-snowmobile-parts/index.astro`（BaseLayout `pageType="part-detail"` + `faqItems` + `breadcrumbItems`，**无 supplementary JSON-LD**）。
+- **复用未改**：`FinishVisualizer.tsx`（3 部件 / 6 finish，swatch id 原样）· HydrofoilLanding 未动 · 全部图片沿用 `public/images/products/` 既有 WebP（hero = `ti-parts-cat-motorsport-suspension-control-arm_min.webp`；另 5 家族图 + 3 配置器图均为已存在文件，alt 取自仓库既有/字面描述）。
+- **注册（5 入站）**：`src/data/parts.ts`（PART_PAGES 卡片 + 3 处 cross-link）· `src/pages/parts/index.astro`（`items[]` +1、`itemCount` +7）· `src/config/site.ts`（Solutions → Industry Solutions +1）· `src/config/route-availability.mjs`（EN_ONLY_PREFIXES +1）· `src/lib/schema.ts`（breadcrumb 标签表 +1，仅追加）。
+- **合规**：无 `Offer` / 无价格 / 无扭矩或摩擦 K-factor 数值（页面与 FAQ 明写「end users must follow the chassis OEM torque specification and anti-seize guidelines」）· B2B-only 声明（无零售/无个人车主）· 6 条 FAQ 与可见 accordion 同源进 `FAQPage`。
+- **产物核对**：`dist/parts/custom-titanium-snowmobile-parts/index.html` 372 KB；title / canonical / description 与用户给定逐字一致（`&`/`·` 仅 HTML 转义）；h1 = 1；`FAQPage` 1 个 / `Question` 6 条；`"@type":"Offer"` 0；sitemap-0 命中 1 条；`/parts/` hub 命中 5 处、EN 首页 2 处（导航）。
+- **门禁**：`check-undefined-slugs` 0 issue · `npm run build` 7/7 全绿（2485 HTML / 2340 文档 / 移动变体 15 Referenced·15 Generated·0 Missing·0 Errors）· `check-keyword-map` 0 broken（569/529）· `check-dead-links --ci` DEAD 0 · `check-system-belonging --ci` 无跨系统（17 changed：three-path 14 / shared 2 / infra 1）。
+- **临时文件**：build*.log / .tmp-*.txt / .tmp-build.pid 已删；`_audit/dead-links.{json,md}` 为门禁自动刷新。仓库另有**非本会话**遗留未跟踪件 `docs/IMPLEMENTATION_PLAN.md` / `docs/SPEC.md`（未动）。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（HOMEPAGE-META-H1-UPDATE）
 
 **HOMEPAGE-META-H1-UPDATE — ✅ 已完成（2026-12-23；build 7/7 exit 0；门禁全绿；未 commit、未部署）**
 

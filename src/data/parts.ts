@@ -331,6 +331,17 @@ export const PARTS_LANDING: PartsLandingData = {
       reviewFactors: ['CNC hole-pattern drilling', 'CMM sealing-land flatness', 'EN 10204 3.1 MTC', 'Triangle · staggered · aligned'],
     },
     {
+      // 2026-12-25 — dedicated titanium snowmobile vertical. Grid card links to
+      // the real route /parts/custom-titanium-snowmobile-parts/ (5-inbound #3).
+      name: 'Custom Titanium Snowmobile Parts',
+      slug: 'custom-titanium-snowmobile-parts',
+      blurb:
+        'Factory-direct CNC machining and TIG welding of custom Grade 5 & Grade 2 titanium snowmobile parts for aftermarket brands and race teams: rolled-thread clutch bolts, jackshafts, torque arms, chassis bolt kits and titanium mufflers.',
+      image: '/images/products/ti-parts-cat-motorsport-suspension-control-arm_min.webp',
+      imageAlt: 'Titanium motorsport suspension control arm with machined lightening pockets and bearing bosses',
+      reviewFactors: ['Swiss turning + cold-rolled threads', '±0.005 mm to ±0.05 mm interface', '1 pc prototype MOQ', 'EN 10204 3.1 MTC'],
+    },
+    {
       name: 'Titanium UAV Components',
       slug: 'titanium-uav-components',
       blurb: 'Lightweight, high-strength titanium precision parts for UAV and drone airframes.',
@@ -554,6 +565,8 @@ export const PARTS_LANDING: PartsLandingData = {
       // chemical & battery recycling cluster (5-inbound #3 hub cross-link)
       { name: 'Titanium Thermowells', href: '/parts/titanium-thermowells/', relation: 'Industry' },
       { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/', relation: 'Industry' },
+      // 2026-12-25 — dedicated titanium snowmobile parts vertical (5-inbound #3 hub cross-link)
+      { name: 'Custom Titanium Snowmobile Parts', href: '/parts/custom-titanium-snowmobile-parts/', relation: 'Industry' },
       { name: 'Technical Capabilities', href: '/capabilities/', relation: 'Capability' },
       { name: 'Standards Compliance', href: '/capabilities/compliance/', relation: 'Standard' },
       { name: 'Request a Quote (RFQ)', href: '/rfq/', relation: 'Commercial' },
@@ -860,6 +873,8 @@ export const PART_PAGES: PartsCategory[] = [
         // chemical & battery recycling cluster (5-inbound #3 parent hub cross-link)
         { name: 'Titanium Thermowells', href: '/parts/titanium-thermowells/', relation: 'industry-vertical' },
         { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/', relation: 'industry-vertical' },
+        // 2026-12-25 — dedicated titanium snowmobile parts vertical (5-inbound #3 parent hub cross-link)
+        { name: 'Custom Titanium Snowmobile Parts', href: '/parts/custom-titanium-snowmobile-parts/', relation: 'industry-vertical' },
       ],
     },
   },
@@ -1190,6 +1205,8 @@ export const PART_PAGES: PartsCategory[] = [
         { name: 'Custom Titanium RC Parts', href: '/parts/custom-titanium-rc-parts/', relation: 'industry-vertical' },
         // 2026-12-08 — dedicated titanium PEM electrolyzer parts vertical (5-inbound #3 parent hub cross-link).
         { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/', relation: 'industry-vertical' },
+        // 2026-12-25 — dedicated titanium snowmobile parts vertical (5-inbound #3 parent hub cross-link).
+        { name: 'Custom Titanium Snowmobile Parts', href: '/parts/custom-titanium-snowmobile-parts/', relation: 'industry-vertical' },
         { name: 'Grade 5 Titanium (Ti-6Al-4V)', href: '/materials/grade-5/', relation: 'material' },
         { name: 'Titanium CNC Parts', href: '/parts/titanium-cnc-parts/', relation: 'process' },
         { name: '5-Axis CNC Machining', href: '/titanium-cnc-machining-services/3-5-axis-cnc-machining/', relation: 'process' },

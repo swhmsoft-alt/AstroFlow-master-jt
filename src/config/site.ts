@@ -551,6 +551,11 @@ export function getNavigation(lang: string): NavItem[] {
             href: '/parts/custom-titanium-rc-parts/',
             description: 'OEM screw kits & CNC parts',
           },
+          {
+            name: 'Custom Titanium Snowmobile Parts',
+            href: '/parts/custom-titanium-snowmobile-parts/',
+            description: 'Powersports clutch bolts & kits',
+          },
         ],
         hub: { name: 'All Industry Solutions', href: '/products/' },
       },

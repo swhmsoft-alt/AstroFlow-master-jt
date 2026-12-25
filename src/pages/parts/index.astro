@@ -86,7 +86,7 @@ const supplementarySchema = {
   pageType="parts-hub"
   collectionName="Titanium Parts Manufacturing"
   collectionDescription={PARTS_LANDING.heroSubtitle}
-  itemCount={PART_PAGES.length + 6}
+  itemCount={PART_PAGES.length + 7}
   items={[
     ...PART_PAGES.map((p) => ({ name: p.navName, url: `${SITE}/parts/${p.slug}/` })),
     // 2026-11-27 — dedicated hydrofoil vertical (dedicated template, not PartsDetail).
@@ -101,6 +101,8 @@ const supplementarySchema = {
     // chemical & battery recycling cluster (dedicated template).
     { name: 'Titanium Thermowells', url: `${SITE}/parts/titanium-thermowells/` },
     { name: 'Titanium Tube Sheets', url: `${SITE}/parts/titanium-tube-sheets/` },
+    // 2026-12-25 — dedicated titanium snowmobile parts vertical (dedicated template).
+    { name: 'Custom Titanium Snowmobile Parts', url: `${SITE}/parts/custom-titanium-snowmobile-parts/` },
   ]}
   alternateLinks={[{ lang: 'en', href: '/parts/' }]}
   mentions={hubMentionsForCategory('service')}
