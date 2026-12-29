@@ -10,6 +10,7 @@
 //   • Sibling pages: compliance/, supplier-evaluation/, lead-time/, logistics/
 // =============================================================================
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { INQUIRY } from '../../../config/inquiry';
 import SubpageHero from '../../../components/ui/SubpageHero.astro';
 import Section from '../../../components/ui/Section.astro';
 import Button from '../../../components/ui/Button.astro';
@@ -342,10 +343,28 @@ const CHEVRON_RIGHT_PATH = 'M9 5l7 7-7 7';
             </p>
           </aside>
 
-          <form id="rfq-form" name="rfq-eco-iterative" method="POST" action="/submit-rfq.php" enctype="multipart/form-data" class="space-y-5 p-6 lg:col-span-3 lg:p-10" style="background: var(--theme-bg);">
-            <p id="tm-form-error" role="status" aria-live="polite" class="hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
+          <form
+            id="rfq-form"
+            name="rfq-eco-iterative"
+            data-inquiry-form
+            data-endpoint={INQUIRY.endpoint}
+            data-upload-endpoint={INQUIRY.uploadEndpoint}
+            data-max-mb={INQUIRY.maxAttachmentMb}
+            data-max-total-mb={INQUIRY.maxTotalMb}
+            data-fallback-email={INQUIRY.fallbackEmail}
+            data-trap-field={INQUIRY.trapField}
+            data-source="eco-iteration"
+            data-page-url={Astro.url?.pathname ?? ''}
+            method="POST"
+            action={INQUIRY.endpoint}
+            enctype="multipart/form-data"
+            novalidate
+            class="space-y-5 p-6 lg:col-span-3 lg:p-10"
+            style="background: var(--theme-bg);"
+          >
+            <p id="tm-form-error" data-inquiry-error role="alert" aria-live="polite" class="hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
 
-            <input type="hidden" name="bot-field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="text" name={INQUIRY.trapField} value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
             <div class="grid gap-4 sm:grid-cols-2">
               <div>
@@ -414,15 +433,12 @@ const CHEVRON_RIGHT_PATH = 'M9 5l7 7-7 7';
               </label>
             </fieldset>
 
-            <!-- CAD attachment advice — files are sent via email to avoid loss (matches HeroRfq pattern) -->
-            <div class="flex items-start gap-2.5 rounded-xl border px-4 py-3" style="border-color: color-mix(in srgb, var(--theme-primary) 25%, transparent); background: color-mix(in srgb, var(--theme-primary) 6%, var(--theme-bg));">
-              <svg class="mt-0.5 h-4 w-4 shrink-0" style="color: var(--primary-strong);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <p class="text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
-                Need to send CAD attachments? Email them directly to
-                <a href="mailto:info@bozemetal.com" class="font-semibold underline underline-offset-2" style="color: var(--primary-strong);">info@bozemetal.com</a>
-                to avoid losing drawings.
+            <!-- CAD attachment — stored server-side, never published -->
+            <div>
+              <label for="rfq-attachment" class="block text-xs font-semibold uppercase tracking-wider" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">Drawing / BOM <span style="text-transform:none; font-weight:400;">(optional)</span></label>
+              <input id="rfq-attachment" name="attachment[]" type="file" multiple accept={INQUIRY.accept} class="mt-2 w-full rounded-lg border px-3 py-2.5 text-sm focus:outline-none focus:ring-2" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 20%, transparent); color: var(--theme-text);" />
+              <p class="mt-2 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+                Up to {INQUIRY.maxAttachmentMb} MB per file, {INQUIRY.maxTotalMb} MB in total. Files are stored in a non-public location and never published.
               </p>
             </div>
 
@@ -446,39 +462,10 @@ const CHEVRON_RIGHT_PATH = 'M9 5l7 7-7 7';
   </Section>
 
   <script>
-    // ============================================================
-    // RFQ form client-side enhancement (vanilla JS, no React island).
-    // Mirrors HeroRfq.astro pattern:
-    //   1. "Submitting…" state to prevent double submission
-    //   2. Error banner when PHP redirects back with ?rfq=error
-    // ============================================================
-    (() => {
-      const form = document.getElementById('rfq-form');
-      const errBox = document.getElementById('tm-form-error');
-      const submitBtn = form ? form.querySelector<HTMLButtonElement>('button[type="submit"]') : null;
-      let toastTimer = 0;
+    // Submission logic lives in rfq/inquiry-client.ts (shared by every form).
+    import { bindInquiryForms } from '../../../components/rfq/inquiry-client';
 
-      // PHP handler failed → redirected back with ?rfq=error
-      if (new URLSearchParams(window.location.search).get('rfq') === 'error') {
-        showToast('Sorry, your RFQ could not be sent. Please try again or email us directly at info@bozemetal.com.');
-      }
-
-      function showToast(msg: string) {
-        if (!errBox) return;
-        errBox.textContent = msg;
-        errBox.classList.remove('hidden');
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => errBox.classList.add('hidden'), 8000);
-      }
-
-      if (form && submitBtn) {
-        form.addEventListener('submit', () => {
-          // Prevent double-submission while the PHP handler processes the request.
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Submitting…';
-        });
-      }
-    })();
+    bindInquiryForms();
   </script>
 
   <!-- ==================== CLOSING CTA ==================== -->

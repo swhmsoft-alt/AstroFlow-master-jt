@@ -2,9 +2,9 @@
 // =============================================================================
 // HeroRfq.astro — Above-the-fold hero + inline RFQ form container.
 // Conversion strategy: value props on the left, quote form on the right.
-// The form natively POSTs to /submit-rfq.php — a cPanel PHP handler that
-// emails the RFQ to the Boze inbox, then redirects to /thank-you/ (Google Ads
-// conversion page). CAD attachments are handled by email to avoid loss.
+// The form is the shared RfqFormCard; submission is handled client-side by
+// rfq/inquiry-client.ts against /api/submit-inquiry.php (JSON or multipart),
+// with an in-place receipt card and the Google Ads conversion fired inline.
 // =============================================================================
 import RfqFormCard from '../rfq/RfqFormCard.astro';
 

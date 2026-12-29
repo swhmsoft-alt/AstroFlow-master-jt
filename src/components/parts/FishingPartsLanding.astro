@@ -12,7 +12,7 @@
  *   7. Drawing-to-shipment workflow
  *   8. FAQ accordion (same array as the FAQPage JSON-LD)
  *   9. Related manufacturing pages
- *  10. #rfq-form B2B inquiry form (POST /submit-rfq.php)
+ *  10. #fishing-rfq-form B2B inquiry form (POST /api/submit-inquiry.php)
  *
  * Style discipline: compact padding, theme CSS variables only (no parallel
  * colour tokens), no retail pricing / "Buy Now" language, no unverified
@@ -31,6 +31,7 @@ import {
   FISHING_WORKFLOW,
 } from '../../data/fishing-parts';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import { INQUIRY } from '../../config/inquiry';
 
 const currentLang = getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
@@ -361,13 +362,28 @@ const muted = 'color: color-mix(in srgb, var(--theme-text) 78%, transparent);';
       24 hours. MOQ, lead time and price are confirmed per RFQ after drawing review.
     </p>
 
-    <p id="fishing-form-error" role="status" aria-live="polite" class="mb-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
+    <p id="fishing-form-error" data-inquiry-error role="alert" aria-live="polite" class="mb-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
 
-    <form id="fishing-rfq-form" method="POST" action="/submit-rfq.php" enctype="multipart/form-data" class="rounded-2xl border p-5" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+    <form
+      id="fishing-rfq-form"
+      data-inquiry-form
+      data-endpoint={INQUIRY.endpoint}
+      data-upload-endpoint={INQUIRY.uploadEndpoint}
+      data-max-mb={INQUIRY.maxAttachmentMb}
+      data-max-total-mb={INQUIRY.maxTotalMb}
+      data-fallback-email={INQUIRY.fallbackEmail}
+      data-trap-field={INQUIRY.trapField}
+      data-source="fishing-parts-landing"
+      data-page-url={Astro.url?.pathname ?? ''}
+      method="POST"
+      action={INQUIRY.endpoint}
+      enctype="multipart/form-data"
+      novalidate
+      class="rounded-2xl border p-5"
+      style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);"
+    >
       <!-- Honeypot anti-spam field (bots fill hidden inputs; humans don't) -->
-      <input type="hidden" name="bot-field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <!-- Same-origin return path so a server-side validation error comes back here -->
-      <input type="hidden" name="return_to" value="/parts/custom-titanium-fishing-parts/" />
+      <input type="text" name={INQUIRY.trapField} value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
@@ -426,10 +442,11 @@ const muted = 'color: color-mix(in srgb, var(--theme-text) 78%, transparent);';
 
       <div class="mt-4">
         <label for="fp-drawing" class={labelStyle} style={labelVars}>Drawing / BOM Attachment</label>
-        <input id="fp-drawing" name="drawing_attachment" type="file" accept=".step,.stp,.igs,.iges,.pdf,.zip" class="w-full text-sm" style={muted} />
+        <input id="fp-drawing" name="attachment[]" type="file" multiple accept={INQUIRY.accept} class="w-full text-sm" style={muted} />
         <p class="mt-1.5 text-sm leading-relaxed" style={muted}>
-          STEP, IGES, PDF or ZIP (max 25 MB). DWG / DXF files, or any drawing you prefer to keep out of the mail path? Send them to
-          <a href="mailto:info@bozemetal.com" class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">info@bozemetal.com</a> instead.
+          STEP, IGES, PDF, DWG, DXF, ZIP or spreadsheet (max {INQUIRY.maxAttachmentMb} MB per file, {INQUIRY.maxTotalMb} MB in total).
+          Files are stored in a non-public location and never published. Larger archives:
+          <a href="mailto:info@bozemetal.com" class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">info@bozemetal.com</a>.
         </p>
       </div>
 
@@ -444,42 +461,16 @@ const muted = 'color: color-mix(in srgb, var(--theme-text) 78%, transparent);';
 </section>
 
 <script>
-  // RFQ form client-side enhancement (vanilla JS, no React island).
-  // The form natively POSTs to /submit-rfq.php; JS only:
-  //   1. "Submitting…" state to prevent double submission
-  //   2. Error banner when the handler redirects back with ?rfq=error
-  //   3. Pre-selects "OEM sample parts" when the secondary hero CTA is used
-  (() => {
-    const form = document.getElementById('fishing-rfq-form');
-    const errBox = document.getElementById('fishing-form-error');
-    const submitBtn = form ? form.querySelector<HTMLButtonElement>('button[type="submit"]') : null;
-    let toastTimer = 0;
+  // Submission logic lives in rfq/inquiry-client.ts (shared by every form).
+  import { bindInquiryForms } from '../rfq/inquiry-client';
 
-    function showToast(msg: string) {
-      if (!errBox) return;
-      errBox.textContent = msg;
-      errBox.classList.remove('hidden');
-      window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => errBox.classList.add('hidden'), 10000);
-    }
+  bindInquiryForms();
 
-    if (new URLSearchParams(window.location.search).get('rfq') === 'error') {
-      showToast('Sorry, your inquiry could not be sent. Please check the required fields and try again, or email us directly at info@bozemetal.com.');
-    }
-
-    if (form && submitBtn) {
-      form.addEventListener('submit', () => {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting…';
-      });
-    }
-
-    const sampleCta = document.getElementById('fishing-sample-cta');
-    const categorySelect = document.getElementById('fp-part-category') as HTMLSelectElement | null;
-    if (sampleCta && categorySelect) {
-      sampleCta.addEventListener('click', () => {
-        categorySelect.value = 'OEM sample parts';
-      });
-    }
-  })();
+  const sampleCta = document.getElementById('fishing-sample-cta');
+  const categorySelect = document.getElementById('fp-part-category') as HTMLSelectElement | null;
+  if (sampleCta && categorySelect) {
+    sampleCta.addEventListener('click', () => {
+      categorySelect.value = 'OEM sample parts';
+    });
+  }
 </script>

@@ -22,6 +22,7 @@
  *   8 Related titanium capabilities
  */
 import FinishVisualizer from '../react/FinishVisualizer';
+import { INQUIRY } from '../../config/inquiry';
 import {
   SNOWMOBILE_HERO,
   SNOWMOBILE_SCOPE_NOTES,
@@ -448,11 +449,26 @@ const t = useTranslations(currentLang);
             — no retail sales to individual riders.
           </p>
         </div>
-        <!-- Inquiry form — site-standard RFQ contract (POST /submit-rfq.php) + CAD attachment -->
+        <!-- Inquiry form — site-standard RFQ contract (POST /api/submit-inquiry.php) + CAD attachment -->
         <div class="rounded-2xl p-6 lg:p-8" style="background: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 22%, transparent);">
-          <form id="tm-rfq-form" method="POST" action="/submit-rfq.php" enctype="multipart/form-data">
-            <p id="tm-form-error" role="status" aria-live="polite" class="mb-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
-            <input type="hidden" name="bot-field" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <form
+            id="tm-rfq-form"
+            data-inquiry-form
+            data-endpoint={INQUIRY.endpoint}
+            data-upload-endpoint={INQUIRY.uploadEndpoint}
+            data-max-mb={INQUIRY.maxAttachmentMb}
+            data-max-total-mb={INQUIRY.maxTotalMb}
+            data-fallback-email={INQUIRY.fallbackEmail}
+            data-trap-field={INQUIRY.trapField}
+            data-source="snowmobile-landing"
+            data-page-url={Astro.url?.pathname ?? ''}
+            method="POST"
+            action={INQUIRY.endpoint}
+            enctype="multipart/form-data"
+            novalidate
+          >
+            <p id="tm-form-error" data-inquiry-error role="alert" aria-live="polite" class="mb-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
+            <input type="text" name={INQUIRY.trapField} value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
 
             <div class="grid gap-4 sm:grid-cols-2">
               <div>
@@ -503,12 +519,13 @@ const t = useTranslations(currentLang);
               <label for="rfq-attachment" class="block text-xs font-semibold uppercase tracking-wider mb-2" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
                 Drawing Attachment
               </label>
-              <input id="rfq-attachment" name="drawing_attachment" type="file"
-                accept=".step,.stp,.igs,.iges,.pdf,.zip"
+              <input id="rfq-attachment" name="attachment[]" type="file" multiple
+                accept={INQUIRY.accept}
                 class="w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2 file:mr-3 file:rounded-md file:border-0 file:bg-transparent file:px-3 file:py-1.5 file:text-xs file:font-semibold file:cursor-pointer"
                 style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-text) 25%, transparent); color: color-mix(in srgb, var(--theme-text) 70%, transparent);" />
               <p class="mt-2 text-xs" style="color: color-mix(in srgb, var(--theme-text) 58%, transparent);">
-                Accepted: STEP, STP, IGES, IGS, PDF, ZIP · max 25&nbsp;MB · one file per inquiry.
+                STEP, STP, IGES, IGS, PDF, DWG, DXF, ZIP or spreadsheet · max {INQUIRY.maxAttachmentMb}&nbsp;MB per file,
+                {INQUIRY.maxTotalMb}&nbsp;MB in total. Files are stored in a non-public location and never published.
               </p>
             </div>
 
@@ -527,35 +544,10 @@ const t = useTranslations(currentLang);
   </section>
 
   <script>
-    // RFQ form client-side enhancement (vanilla JS, no React island).
-    // The form natively POSTs to /submit-rfq.php; JS only:
-    //   1. "Sending…" state to prevent double submission
-    //   2. Error banner when the PHP handler redirects back with ?rfq=error
-    (() => {
-      const form = document.getElementById('tm-rfq-form');
-      const errBox = document.getElementById('tm-form-error');
-      const submitBtn = form ? form.querySelector<HTMLButtonElement>('button[type="submit"]') : null;
-      let toastTimer = 0;
+    // Submission logic lives in rfq/inquiry-client.ts (shared by every form).
+    import { bindInquiryForms } from '../rfq/inquiry-client';
 
-      function showToast(msg: string) {
-        if (!errBox) return;
-        errBox.textContent = msg;
-        errBox.classList.remove('hidden');
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => errBox.classList.add('hidden'), 8000);
-      }
-
-      if (new URLSearchParams(window.location.search).get('rfq') === 'error') {
-        showToast('Sorry, your inquiry could not be sent. Please try again or email us directly at info@bozemetal.com.');
-      }
-
-      if (form && submitBtn) {
-        form.addEventListener('submit', () => {
-          submitBtn.disabled = true;
-          submitBtn.textContent = 'Sending…';
-        });
-      }
-    })();
+    bindInquiryForms();
   </script>
 
   <!-- Related entities -->

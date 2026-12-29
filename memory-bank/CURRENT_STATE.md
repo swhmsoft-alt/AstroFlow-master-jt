@@ -3,7 +3,8 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-25 (SNOWMOBILE-PRODUCT-SHOWCASE-7 — `/parts/custom-titanium-snowmobile-parts/` 产品矩阵换 7 个已验证 CNC 钛雪地车零件 + 8 张 mmx 生成 WebP（7 产品图 + 1 张新增雪景 Hero）；③ 图本地裁切去字（sharp，零计费，1600×972）；条件渲染 dl/MOQ；`npm run build` 7/7 全绿；门禁全绿；未 commit、未部署)
+- **Last Updated:** 2026-12-29 (INQUIRY-MODULE-REPLACEMENT — 全量替换询盘模块：新增 `/api/submit-inquiry.php` + `/api/inquiry-admin.php` + `.secure-data/` 落盘 + `check:php` 门禁；6 处表单迁到共享原生 JS 提交（JSON/multipart + 回执卡 + 内联 Ads 转化）；`npm run build` 7/7 全绿；未 commit、未部署)
+- **Prev Last Updated:** 2026-12-25 (SNOWMOBILE-PRODUCT-SHOWCASE-7 — `/parts/custom-titanium-snowmobile-parts/` 产品矩阵换 7 个已验证 CNC 钛雪地车零件 + 8 张 mmx 生成 WebP（7 产品图 + 1 张新增雪景 Hero）；③ 图本地裁切去字（sharp，零计费，1600×972）；条件渲染 dl/MOQ；`npm run build` 7/7 全绿；门禁全绿；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-23 (HOMEPAGE-META-H1-UPDATE — EN 首页 `/` Title / H1 / Subtitle / Meta Description 4 项文案更新；仅 2 文件 4 处字符串；build 7/7 exit 0（2484 HTML）；门禁全绿；未部署)
 - **needs:deep:** no
 
@@ -11,6 +12,22 @@
 ---
 
 ## 当前 Phase
+
+**INQUIRY-MODULE-REPLACEMENT — ✅ 已完成（2026-12-29；`npm run build` 7/7 全绿；未 commit、未部署）**
+
+- **目标（用户批准「全量替换」）**：按 `docs/inquiry-module-porting.md` 1:1 落盘询盘模块，替换旧 `public/submit-rfq.php`（302 跳转 + `.htaccess` 保护的 `rfq-files/` + 无后台）。
+- **D1–D9 决策（用户逐条答复）**：D1 同意 6 项路径/依赖；D2 回执卡内联 `window.gtagReportConversion()`（`/thank-you/` 文件保留、转化脚本删除，避免双计）；D3 蜜罐 `website`（PHP 兼容旧 `bot-field`）；D4 附件 25 MB / 累计 30 MB（`.htaccess` 已 32M/30M）；D5 电话保留必填；D6 8 个扩展字段全留（进 `record.extra`）；D7 本轮不补 12 语言；D8 口令方案 B（自动生成，仓库只存 SHA-256）；D9 无需改 cPanel。
+- **新增（6 文件）**：`public/api/submit-inquiry.php`（方法闸 → CONTENT_LENGTH 闸 → JSON/multipart → 蜜罐静默 200 → 字段校验 → 扩展名+真实 MIME 双白名单 → 随机 hex + PHP 前缀落盘 → `flock(LOCK_EX)` 追加 + **锁内写后复核** → `mail()` → `{ok,msg,id,files,mailed}`）· `public/api/inquiry-admin.php`（口令双路 `hash_equals` + 会话 `SameSite=Strict` + CSRF + 列表 + 附件还原下载/预览 + **纯 PHP store 模式 ZIP**（不依赖 ext-zip）+ 已处理标记）· `src/config/inquiry.ts`（`INQUIRY` 唯一配置）· `src/components/rfq/inquiry-client.ts`（全站唯一提交逻辑，原生 JS，零 hydration）· `scripts/check-php.mjs`（php-parser 门禁 + `PHP_STUB` 跨文件一致性校验）· `public/api/` 目录。
+- **改动（10 文件）**：`RfqFormCard.astro`（唯一共享卡：加 `attachment[]` 多文件 + `data-inquiry-*` + 换 binder 脚本）· `HeroRfq` / `rfq.astro` / `thank-you.astro`（注释与转化脚本）· 4 个 parts landing + `capabilities/eco-iteration`（表单迁到 `data-inquiry-form`，`drawing_attachment` → `attachment[]` multiple，脚本换 binder，保留各自的 CTA 预选逻辑）· `PrivacyPolicy.astro`（新增附件存储段落 + Last updated → December 29, 2026）· `package.json`（`check:php` + 接进 `prebuild`）· `.gitignore`（`.secure-data/`）· **删除** `public/submit-rfq.php`。
+- **契约**：`attachment[]` 字段名 / `ok,msg,id,files,mailed` / `PHP_STUB` 逐字节一致 / 蜜罐两侧一致 / 构建期注入（无运行时抓 DOM）/ 落盘 `.php` + 32 hex / `flock(LOCK_EX)` / `.secure-data/` 不进库。
+- **门禁**：`npm run build` **7/7 exit 0**（2485 HTML / 2340 文档）· `check-php` 2/2 + PHP_STUB 一致 · `check-undefined-slugs` 0 · `check-keyword-map` 0 broken（569/529）· `npx tsc --noEmit` 0 · dist 实测 9 个入口页 `data-inquiry-form`=1 / `attachment[]`=1 / 旧端点=0 / `name="website"`=1 · dist 全库 `submit-rfq` 命中 0 · 客户端产物 `_astro/inquiry-client.*.js`。
+- **两条预存问题（非本次引入）**：`check-dead-links --ci` DEAD 11（全为 `/xx/industries/automotive-racing/` 11 个非英语 locale，来自 EN-only 行业 hub，与询盘无关）· `check-system-belonging --ci` 报 12 条 three-path 越界（本任务经用户批准同时含 three-path 12 / infra 7 / shared 3；未改 `scope-map.json`、未伪造声明）。
+- **上线后必做（本机无 PHP 运行时）**：§9.2 的 11 项人工验证 · 确认 `.secure-data/` 可创建可写 · 确认 `flock` 在本机 LiteSpeed 生效（已在 `appendRecord` 加锁内复核兜底）。
+- **后台口令**：自动生成的明文只在会话中交付一次（不入库）；可用 `.secure-data/admin.key.php` 覆盖内置口令。
+- **临时文件**：`.tmp/gen-pass.mjs` / `build.log` / `build.err.log` / `.tmp/build.pid` 已删。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（SNOWMOBILE-PRODUCT-SHOWCASE-7）
 
 **SNOWMOBILE-PRODUCT-SHOWCASE-7 — ✅ 已完成（2026-12-25；`npm run build` 7/7 全绿；未 commit、未部署）**
 

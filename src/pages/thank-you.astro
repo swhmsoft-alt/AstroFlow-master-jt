@@ -1,9 +1,13 @@
 ---
 // =============================================================================
-// thank-you.astro — Conversion page for the Google Ads landing page RFQ form.
-// The PHP handler (public/submit-rfq.php) redirects here after a successful
-// submission. Paste your Google Tag Manager / Google Ads conversion snippet
-// inside the placeholder comment at the bottom of this page.
+// thank-you.astro — Legacy conversion page (kept so inbound links never 404).
+//
+// Since the inquiry module migration the form no longer redirects here: the
+// Google Ads conversion is fired inline by src/components/rfq/inquiry-client.ts
+// via BaseLayout's gtagReportConversion() right after a successful submit, and
+// a receipt card replaces the form in place. The conversion script that used to
+// live on this page was therefore removed to avoid double counting.
+//
 // noindex: conversion pages should never appear in search results.
 // =============================================================================
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -50,19 +54,4 @@ const pageDescription =
       </p>
     </div>
   </section>
-
-  <!-- Google Ads conversion — RFQ submit (fires on this thank-you page) -->
-  <script is:inline>
-    // ═══ Google Ads Conversion — RFQ Submit ═══
-    // Tag: AW-18359358390 · Conversion action: u_IbCPfX6tgcELantrJE
-    // Respects Consent Mode v2 — fires only if the visitor accepted cookies
-    // (same localStorage key/value as the site cookie banner).
-    if (localStorage.getItem('ad_consent') === 'granted') {
-      gtag('event', 'conversion', {
-        'send_to': 'AW-18359358390/u_IbCPfX6tgcELantrJE',
-        'value': 1.0,
-        'currency': 'TWD'
-      });
-    }
-  </script>
 </BaseLayout>

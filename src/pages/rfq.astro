@@ -2,8 +2,9 @@
 // =============================================================================
 // Engineering RFQ Page — "Request a Quote | Titanium CNC Machining"
 // Conversion-focused B2B inquiry page.
-// Inquiry module: HeroRfq form (tested & live) — native POST to /submit-rfq.php
-// (cPanel PHP handler → email + server-side file archive → redirect /thank-you/).
+// Inquiry module: HeroRfq → RfqFormCard, submitted by rfq/inquiry-client.ts to
+// /api/submit-inquiry.php (JSON or multipart; record + attachments stored
+// server-side under .secure-data/, notification mail, receipt card in place).
 // Localized /[lang]/rfq/ mirrors this English landing structure (English-only).
 // =============================================================================
 import BaseLayout from '../layouts/BaseLayout.astro';

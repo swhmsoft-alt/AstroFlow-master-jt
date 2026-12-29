@@ -16,7 +16,7 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl);
     <div class="max-w-4xl mx-auto">
       <h1 class="text-4xl font-bold mb-4" style="color: var(--theme-text);">{t('legal.privacy.title')}</h1>
       <p class="text-sm mb-8" style="color: var(--text-muted);">
-        <strong>{t('legal.lastUpdated')}:</strong> July 1, 2026 &nbsp;|&nbsp; <strong>{t('legal.effectiveDate')}:</strong> July 1, 2026
+        <strong>{t('legal.lastUpdated')}:</strong> December 29, 2026 &nbsp;|&nbsp; <strong>{t('legal.effectiveDate')}:</strong> July 1, 2026
       </p>
       <div class="w-24 h-1 mb-8" style="background-color: var(--theme-primary);"></div>
       <p class="text-base leading-relaxed mb-6" style="color: var(--text-muted);">{t('legal.privacy.intro')}</p>
@@ -50,6 +50,16 @@ const canonicalURL = new URL(Astro.url.pathname, siteUrl);
             <tr><td class="p-3 border-b"><strong>{t('legal.privacy.catComms')}</strong></td><td class="p-3 border-b">{t('legal.privacy.catCommsEg')}</td><td class="p-3 border-b">{t('legal.privacy.catCommsPurp')}</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <!-- 2b. Storage of uploaded drawings / attachments (inquiry forms) -->
+      <div class="p-4 mb-8 rounded-lg text-sm leading-relaxed" style="background-color: var(--theme-surface); border-left: 4px solid var(--theme-primary); color: var(--text-muted);">
+        <strong>Uploaded drawings and attachments (inquiry forms)</strong><br />
+        Files you attach to an inquiry form (CAD models, drawings, BOMs, spreadsheets, images) are stored on this
+        site's own server in a non-public location that is not reachable by any public URL, and are never published.
+        They are used only to prepare your quotation, review manufacturability and, if you place an order, to
+        manufacture the parts. They are not shared with third parties, are never attached to notification e-mails,
+        and are deleted together with the inquiry message if no order follows.
       </div>
 
       <!-- 3 -->
