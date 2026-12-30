@@ -1,0 +1,148 @@
+---
+// =============================================================================
+// BottomRfqSection.astro — site-wide bottom conversion band (2026-12-30).
+//
+// Layout: left column = the same value propositions + trust stats the /rfq/
+// hero renders; right column = the shared <RfqFormCard />. It is injected by
+// src/layouts/BaseLayout.astro above <Footer /> on every commercial page whose
+// path passes the whitelist, so no page file has to be edited.
+//
+// Zero new colours / widths: the wrapper reuses `container mx-auto px-4
+// sm:px-6 lg:px-8`, the /rfq/ grid (`lg:grid-cols-[1.08fr_0.92fr] lg:gap-14`)
+// and the existing `--theme-*` tokens via color-mix().
+//
+// The in-page anchor `#rfq-section` is the RfqFormCard wrapper id, so an
+// existing "Request a Quote" button can jump straight here when a page has a
+// secondary trigger. No existing CTA link is rewritten.
+// =============================================================================
+import RfqFormCard from './RfqFormCard.astro';
+
+interface Props {
+  sectionId?: string;
+  idPrefix?: string;
+  fieldPrefix?: string;
+  source?: string;
+  customHeading?: string;
+  customDescription?: string;
+  projectPlaceholder?: string;
+}
+
+const {
+  sectionId = 'rfq-section',
+  idPrefix = 'brq',
+  fieldPrefix = 'brq',
+  source = 'bottom-rfq-section',
+  customHeading = '',
+  customDescription = '',
+  projectPlaceholder = '',
+} = Astro.props;
+
+/** Same three value propositions the /rfq/ hero renders. */
+const valueProps = [
+  { text: 'Tier-1 Material Certification (Grade 5 / Ti-6Al-4V ELI)' },
+  { text: 'Rapid Prototyping & High-Volume Production' },
+  { text: 'NDA Signed Upon Request' },
+];
+
+/** Same three trust stats the /rfq/ hero renders. */
+const stats = [
+  { value: '120+', label: 'CNC Machining Centers' },
+  { value: '< 48h', label: 'DFM & RFQ Response' },
+  { value: '500+', label: 'Global Clients' },
+];
+
+const description =
+  customDescription ||
+  'Custom medical, aerospace, and defense titanium components with tight tolerances up to ±0.005 mm to ±0.05 mm. 100% quality inspection & fast global shipping.';
+---
+
+<section
+  data-bottom-rfq
+  class="relative overflow-hidden border-t"
+  style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <!-- Ambient background — identical treatment to the /rfq/ hero -->
+  <div class="absolute inset-0" aria-hidden="true"
+    style="background: linear-gradient(135deg, var(--theme-bg) 0%, color-mix(in srgb, var(--theme-primary) 10%, var(--theme-bg)) 55%, var(--theme-surface) 100%);">
+  </div>
+
+  <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+    <div class="grid items-start gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14">
+      <!-- ============ LEFT: value proposition + trust stats ============ -->
+      <div>
+        <div
+          class="inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-wider mb-6"
+          style="border-color: color-mix(in srgb, var(--theme-primary) 30%, transparent); background: color-mix(in srgb, var(--theme-primary) 10%, transparent); color: var(--theme-primary); letter-spacing: 0.06em;"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+          </svg>
+          AS9100D Certified · Baoji, China
+        </div>
+
+        <h2 class="text-2xl md:text-3xl xl:text-4xl font-bold leading-[1.15]">
+          <span style="color: var(--theme-text);">{customHeading || 'Engineer-Led DFM & Quote'}</span>
+        </h2>
+
+        <p class="mt-5 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 75%, transparent);">
+          {description}
+        </p>
+
+        <ul class="mt-7 space-y-3.5">
+          {
+            valueProps.map((item) => (
+              <li class="flex items-start gap-3">
+                <span
+                  class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+                  style="background: color-mix(in srgb, var(--theme-accent) 18%, transparent); color: var(--theme-accent);"
+                >
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                  </svg>
+                </span>
+                <span class="text-base font-medium" style="color: var(--theme-text);">{item.text}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <dl class="mt-8 grid grid-cols-3 gap-4 border-t pt-6" style="border-color: color-mix(in srgb, var(--theme-text) 12%, transparent);">
+          {
+            stats.map((s) => (
+              <div>
+                <dt class="sr-only">{s.label}</dt>
+                <dd class="text-2xl md:text-3xl font-bold" style="color: var(--theme-primary);">{s.value}</dd>
+                <dd class="mt-1 text-xs md:text-sm leading-snug" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">{s.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <!-- ============ RIGHT: shared RFQ form card ============ -->
+      <RfqFormCard
+        sectionId={sectionId}
+        idPrefix={idPrefix}
+        fieldPrefix={fieldPrefix}
+        titleTag="h3"
+        source={source}
+        customHeading={customHeading}
+        customDescription={customDescription}
+        projectPlaceholder={projectPlaceholder}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Smooth in-page jump to #rfq-section (only on pages that render this band).
+     The fixed Header is compensated by the `scroll-mt-24` utility on the anchor
+     wrapper inside RfqFormCard.astro. */
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+  }
+</style>

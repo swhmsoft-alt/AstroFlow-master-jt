@@ -38,12 +38,42 @@ interface InquiryResponse {
   mailed?: boolean;
 }
 
+/**
+ * Hidden context fields written in the browser (SSG pages cannot know the real
+ * URL / title / campaign at build time). Every form that carries these inputs
+ * gets them stamped on load and again right before the payload is built.
+ */
+const CONTEXT_FIELDS = [
+  'source_page_url',
+  'source_page_title',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+] as const;
+
+export function stampInquiryContext(form: HTMLFormElement): void {
+  if (typeof window === 'undefined') return;
+  const params = new URLSearchParams(window.location.search);
+  const values: Record<string, string> = {
+    source_page_url: window.location.href,
+    source_page_title: document.title,
+    utm_source: params.get('utm_source') ?? '',
+    utm_medium: params.get('utm_medium') ?? '',
+    utm_campaign: params.get('utm_campaign') ?? '',
+  };
+  for (const name of CONTEXT_FIELDS) {
+    const field = form.elements.namedItem(name);
+    if (field instanceof HTMLInputElement) field.value = values[name] ?? '';
+  }
+}
+
 /** Registration hook used by every form component. */
 export function bindInquiryForms(): void {
   const forms = Array.from(document.querySelectorAll<HTMLFormElement>('form[data-inquiry-form]'));
   forms.forEach((form) => {
     if (form.dataset.inquiryBound === '1') return;
     form.dataset.inquiryBound = '1';
+    stampInquiryContext(form);
     form.addEventListener('submit', (event) => {
       void handleSubmit(event, form);
     });
@@ -168,6 +198,8 @@ async function handleSubmit(event: SubmitEvent, form: HTMLFormElement): Promise<
   clearError(form);
 
   const cfg = readConfig(form);
+  /* Re-stamp so a URL / title change (or a client-side route) is never stale. */
+  stampInquiryContext(form);
   const data = new FormData(form);
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   const originalLabel = submitBtn ? submitBtn.textContent ?? '' : '';
@@ -276,6 +308,11 @@ async function handleSubmit(event: SubmitEvent, form: HTMLFormElement): Promise<
       anodizing_tolerance: fieldValue(data, 'anodizing_tolerance'),
       kitting: fieldValue(data, 'kitting'),
       pageUrl: cfg.pageUrl,
+      source_page_url: fieldValue(data, 'source_page_url'),
+      source_page_title: fieldValue(data, 'source_page_title'),
+      utm_source: fieldValue(data, 'utm_source'),
+      utm_medium: fieldValue(data, 'utm_medium'),
+      utm_campaign: fieldValue(data, 'utm_campaign'),
     };
 
     /* ── Branch A: attachments → multipart ─────────────────────────────── */
@@ -297,6 +334,11 @@ async function handleSubmit(event: SubmitEvent, form: HTMLFormElement): Promise<
       fd.append('kitting', payload.kitting);
       fd.append('requirement', payload.requirement);
       fd.append('pageUrl', payload.pageUrl);
+      fd.append('source_page_url', payload.source_page_url);
+      fd.append('source_page_title', payload.source_page_title);
+      fd.append('utm_source', payload.utm_source);
+      fd.append('utm_medium', payload.utm_medium);
+      fd.append('utm_campaign', payload.utm_campaign);
       fd.append('product', JSON.stringify(payload.product));
       if (cfg.trapField) fd.append(cfg.trapField, '');
       /* Field name MUST carry the brackets — PHP keeps only the last file otherwise. */

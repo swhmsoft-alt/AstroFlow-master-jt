@@ -3,7 +3,8 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-30 (AS9100D-ANCHOR-LINK-UPDATE — 共享 `BrandAbout.astro` 的 `AS9100D` 锚点改指向 `/capabilities/certifications/`（原 `https://www.bozemetal.com/` 外链），同步移除 `target`/`rel` 对齐站内链接约定；1 文件 1 行；`npm run build` 7/7 exit 0；未 commit、未部署)
+- **Last Updated:** 2026-12-30 (BOTTOM-RFQ-SECTION-ROLLOUT — 新增全站底部询盘区块 `BottomRfqSection.astro`，经 `BaseLayout` 白名单注入到 1680 个商业页（含 12 语言）；`RfqFormCard` 加可选上下文 Props + 英文自定义上传按钮；`inquiry-client.ts` 客户端写入 `source_page_url` / `source_page_title` / `utm_*` 并由 `submit-inquiry.php` 入 `extra`；`npm run build` 7/7 全绿；未 commit、未部署)
+- **Prev Last Updated:** 2026-12-30 (AS9100D-ANCHOR-LINK-UPDATE — 共享 `BrandAbout.astro` 的 `AS9100D` 锚点改指向 `/capabilities/certifications/`（原 `https://www.bozemetal.com/` 外链），同步移除 `target`/`rel` 对齐站内链接约定；1 文件 1 行；`npm run build` 7/7 exit 0；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-29 (INQUIRY-MODULE-REPLACEMENT — 全量替换询盘模块：新增 `/api/submit-inquiry.php` + `/api/inquiry-admin.php` + `.secure-data/` 落盘 + `check:php` 门禁；6 处表单迁到共享原生 JS 提交（JSON/multipart + 回执卡 + 内联 Ads 转化）；`npm run build` 7/7 全绿；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-25 (SNOWMOBILE-PRODUCT-SHOWCASE-7 — `/parts/custom-titanium-snowmobile-parts/` 产品矩阵换 7 个已验证 CNC 钛雪地车零件 + 8 张 mmx 生成 WebP（7 产品图 + 1 张新增雪景 Hero）；③ 图本地裁切去字（sharp，零计费，1600×972）；条件渲染 dl/MOQ；`npm run build` 7/7 全绿；门禁全绿；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-23 (HOMEPAGE-META-H1-UPDATE — EN 首页 `/` Title / H1 / Subtitle / Meta Description 4 项文案更新；仅 2 文件 4 处字符串；build 7/7 exit 0（2484 HTML）；门禁全绿；未部署)
@@ -13,6 +14,25 @@
 ---
 
 ## 当前 Phase
+
+**BOTTOM-RFQ-SECTION-ROLLOUT — ✅ 已完成（2026-12-30；`npm run build` 7/7 全绿；未 commit、未部署）**
+
+- **目标**：把 `/rfq/` 的「左信任卡 + 右 RfqFormCard」询盘组件升级为全站底部转化区块，批量部署到商业页面 `<Footer />` 上方（用户决策：BaseLayout 统一注入 / 12 语言全量 / 保留 `/rfq/` 主内链 / 纳入 equipment·facilities·use-cases·as9100·case-studies，排除 blog·resources·tools·author·法务页）。
+- **新增 1 文件**：`src/components/rfq/BottomRfqSection.astro`（左 = `/rfq/` 同款 3 条 valueProps + 3 个 stats 信任卡 + h2 `Engineer-Led DFM & Quote`；右 = `<RfqFormCard />`（`titleTag="h3"`）；复用 `container mx-auto px-4 sm:px-6 lg:px-8` 与 `lg:grid-cols-[1.08fr_0.92fr] lg:gap-14`；零新色值；组件内 `:global(html){scroll-behavior:smooth}` 仅在本区块页面生效 + `prefers-reduced-motion` 降级）。
+- **改动 4 文件**：
+  - `src/components/rfq/RfqFormCard.astro`：新增可选 Props `sectionId`(默认 `rfq-section`，渲染为 `scroll-mt-24` 锚点包装 `<div>`) / `customHeading` / `customDescription` / `projectPlaceholder`（默认值逐字 = 原有 `/rfq/` 输出；卡片/表单/错误框 id 仍为 `tm-quote` / `tm-rfq-form` / `tm-form-error`）· 原生 `<input type=file>` 改 `sr-only peer`（`name="attachment[]"` / `multiple` / `accept` 不变）＋英文 `Choose File` 按钮与 `No file chosen` 状态文本（选后显示文件名+大小，`data-rfq-file-status`）· 新增 5 个隐藏域 `source_page_url` / `source_page_title` / `utm_source` / `utm_medium` / `utm_campaign`。
+  - `src/components/rfq/inquiry-client.ts`：新增导出 `stampInquiryContext(form)`（`location.href` / `document.title` / `URLSearchParams`），`bindInquiryForms()` 绑定时 + `handleSubmit()` 取 FormData 前各盖一次；JSON payload 与 multipart `fd.append` 同步新增 5 字段（其它表单无这些隐藏域 → 空串，PHP 侧跳过）。
+  - `public/api/submit-inquiry.php`：`$extra` 追加 5 键白名单（url/title 300 字符、utm 200 字符）→ 存档 + 通知邮件可见；**未改端点 / 未改 URL / 未动 `PHP_STUB`**。
+  - `src/layouts/BaseLayout.astro`：`import BottomRfqSection` + `BOTTOM_RFQ_ALLOW_PREFIXES` / `BOTTOM_RFQ_ALLOW_EXACT` / `BOTTOM_RFQ_EXCLUDE_PREFIXES` / `BOTTOM_RFQ_PLACEHOLDERS`；`canonicalPath`（已去语言前缀）判定；`idPrefix`/`fieldPrefix` = `brq-<slug>` 逐页唯一；`source` = `bottom-rfq:<canonicalPath>`；渲染位置 = `<BrandAbout />` 之后、`</main>` 之前（紧贴 `<Footer />`）。
+- **排除（单页双表单零容忍）**：`/rfq` · 首页 `canonicalPath === '/'` · `/thank-you` · `/titanium-machining`（HeroRfq）· `/products/product-entities` · `/capabilities/eco-iteration` · 4 个 parts landing · `/blog` `/resources` `/tools` `/author` `/image-catalog` `/dev-dashboard` `/about` `/privacy-policy` `/cookie-policy` `/terms-of-service` · `404`。
+- **差异化 placeholder**：materials 牌号 vs 标准（`^(astm|ams|iso|mil)-`）分流；standard-parts/mill-products 走 stock；parts/products 走 parts；capabilities/equipment/case-studies/facilities/use-cases/as9100 走 capability；industries 走 industry；services 及 `titanium-*` 走 services。
+- **产物核对（dist 2484 HTML 全量扫描）**：含 `data-bottom-rfq` = **1680 页**（含 `/de/materials/grade-5/`、`/ja/industries/aerospace/` 等 12 语言）；**`>1` 个 `data-inquiry-form` 的页面 = 0**；区块页面缺 `#rfq-section` 锚点 = 0；含 `id="rfq-section"` 共 1705 页（额外 25 = `/rfq/`+`/xx/rfq/`+`/titanium-machining/`+首页 12，来自 RfqFormCard 默认 sectionId 包装，属增强非冲突）。`/rfq/`、`/`、`/thank-you/`、`/titanium-machining/`、4 个 parts landing、`/products/product-entities/`、`/capabilities/eco-iteration/`、`/blog/`、`/tools/…`、`/resources/faq/`、`/about/`、`/privacy-policy/`、`/404.html` 均 band=N。
+- **门禁**：`npm run build` **7/7 exit 0**（prebuild undefined-slugs `Issues found: 0` · check-php 2/2 + PHP_STUB 一致 · astro build `Complete!` · 移动变体 Referenced 15 / Generated 15 / Missing 0 / Errors 0 · HTML Shell 2485 / 文档 2340 · mill-products schema 9 页通过）· `check-keyword-map` 0 broken（569/529）· `check-dead-links --ci` **DEAD 11**（与 INQUIRY-MODULE-REPLACEMENT 记录完全一致的 11 个 `/xx/industries/automotive-racing/` 预存项，非本次引入）· `check-system-belonging --ci` 无跨系统（11 changed：three-path 4 / shared 2 / infra 5）。
+- **CTA 策略（用户决策）**：现有指向 `/rfq/` 的主 CTA **一处未改**；`#rfq-section` 锚点 + 平滑滚动已就绪，供后续页内次级触发点复用。
+- **临时文件**：`.tmp-verify-bottom-rfq.mjs` / `.tmp-build*.log|pid` / `.tmp-full-build*.log` 已删；`_audit/dead-links.{json,md}` 为门禁自动刷新。另见**非本会话**改动 `.gitignore`(M) / `docs/IMPLEMENTATION_PLAN.md`(??) / `docs/SPEC.md`(??)，未触碰。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（AS9100D-ANCHOR-LINK-UPDATE）
 
 **AS9100D-ANCHOR-LINK-UPDATE — ✅ 已完成（2026-12-30；`npm run build` 7/7 全绿；未 commit、未部署）**
 

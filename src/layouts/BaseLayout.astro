@@ -14,6 +14,7 @@ import { detectPageType, buildBreadcrumbItems, buildPageGraph, type PageType, ty
 import { pageNeedsMath } from '../lib/page-features';
 import { ACTIVE_THEME_ID } from '../config/themes';
 import BrandAbout from '@components/home/BrandAbout.astro';
+import BottomRfqSection from '@components/rfq/BottomRfqSection.astro';
 import CookieConsent from '@components/CookieConsent.astro';
 
 // Build path to label map from NAVIGATION for better breadcrumb names
@@ -415,6 +416,89 @@ const FAVORITES_BADGE_PAGE_TYPES = new Set<PageType>([
 
 const showFavoritesBadge = FAVORITES_BADGE_PAGE_TYPES.has(pageType) && !hasInlineFavorites;
 
+/**
+ * ── Bottom RFQ conversion band (2026-12-30) ────────────────────────────
+ *
+ * The band is rendered once per commercial page right above <Footer /> so no
+ * page file has to mount it. `canonicalPath` is already language-stripped (so
+ * /de/materials/grade-5/ resolves to /materials/grade-5) while the form itself
+ * stamps the REAL browser URL at runtime (see inquiry-client.ts), which keeps
+ * the locale prefix in the stored record.
+ *
+ * Pages that already carry their own inquiry form are excluded — a page must
+ * never show two forms: /rfq/, the homepage, the four parts landings that use
+ * a *PartsLanding component, /products/product-entities/ (RichEntityContent),
+ * /capabilities/eco-iteration/ and /titanium-machining/ (HeroRfq).
+ */
+const BOTTOM_RFQ_ALLOW_PREFIXES = [
+  '/parts', '/standard-parts', '/mill-products', '/products',
+  '/services',
+  '/titanium-cnc-machining-services', '/titanium-fabrication-services',
+  '/titanium-forming-heavy-manufacturing', '/titanium-surface-treatment',
+  '/titanium-additive-manufacturing',
+  '/materials', '/capabilities', '/industries',
+  '/equipment', '/case-studies',
+];
+const BOTTOM_RFQ_ALLOW_EXACT = [
+  '/5-axis-titanium-machining',
+  '/titanium-cnc-machining-manufacturer',
+  '/branded-custom-packaging-services',
+  '/laser-marking-custom-logo',
+  '/facilities', '/use-cases', '/as9100-titanium-supplier',
+];
+const BOTTOM_RFQ_EXCLUDE_PREFIXES = [
+  // pages that already render an inquiry form
+  '/rfq', '/thank-you', '/titanium-machining',
+  '/products/product-entities',
+  '/capabilities/eco-iteration',
+  '/parts/custom-titanium-fishing-parts',
+  '/parts/custom-titanium-rc-parts',
+  '/parts/custom-titanium-snowmobile-parts',
+  '/parts/titanium-hydrofoil-fuselage-and-hardware',
+  // content / tool / legal pages
+  '/blog', '/resources', '/tools', '/author',
+  '/image-catalog', '/dev-dashboard',
+  '/about', '/privacy-policy', '/cookie-policy', '/terms-of-service',
+];
+const BOTTOM_RFQ_PLACEHOLDERS = {
+  grade: 'Grade / specification (e.g. Gr.5, Ti-6Al-4V ELI), product form, dimensions, quantity, and whether you need an EN 10204 3.1 MTR…',
+  standard: 'Standard (ASTM / ISO / AMS / MIL), grade, dimensions, quantity, and MTR or test-report requirements…',
+  parts: 'Material, tolerances, quantity, surface finish, and target delivery date. Attach STEP / IGES / PDF drawings if available…',
+  stock: 'Part standard or product form, size range, grade, quantity, and required certification…',
+  services: 'Material, tolerances, quantity, surface treatment, and delivery lead time. Attach drawings or a BOM for DFM review…',
+  capability: 'Part type, material, tolerances, quantity, and inspection or certification requirements (e.g. FAIR, CMM report, MTR)…',
+  industry: 'Application, material, tolerances, quantity, and any industry-specific compliance or documentation needs…',
+};
+const matchesPathPrefix = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
+const bottomRfqExcluded = BOTTOM_RFQ_EXCLUDE_PREFIXES.some((p) => matchesPathPrefix(canonicalPath, p));
+const bottomRfqAllowed =
+  canonicalPath !== '/' &&
+  (BOTTOM_RFQ_ALLOW_EXACT.includes(canonicalPath) ||
+    BOTTOM_RFQ_ALLOW_PREFIXES.some((p) => matchesPathPrefix(canonicalPath, p)));
+const showBottomRfq = bottomRfqAllowed && !bottomRfqExcluded;
+const bottomRfqPlaceholder = (() => {
+  if (matchesPathPrefix(canonicalPath, '/materials')) {
+    const seg = canonicalPath.split('/').filter(Boolean)[1] ?? '';
+    return /^(astm|ams|iso|mil)-/.test(seg) ? BOTTOM_RFQ_PLACEHOLDERS.standard : BOTTOM_RFQ_PLACEHOLDERS.grade;
+  }
+  if (matchesPathPrefix(canonicalPath, '/standard-parts') || matchesPathPrefix(canonicalPath, '/mill-products')) return BOTTOM_RFQ_PLACEHOLDERS.stock;
+  if (matchesPathPrefix(canonicalPath, '/parts') || matchesPathPrefix(canonicalPath, '/products')) return BOTTOM_RFQ_PLACEHOLDERS.parts;
+  if (matchesPathPrefix(canonicalPath, '/capabilities')) return BOTTOM_RFQ_PLACEHOLDERS.capability;
+  if (matchesPathPrefix(canonicalPath, '/industries')) return BOTTOM_RFQ_PLACEHOLDERS.industry;
+  if (
+    matchesPathPrefix(canonicalPath, '/equipment') ||
+    matchesPathPrefix(canonicalPath, '/case-studies') ||
+    canonicalPath === '/facilities' ||
+    canonicalPath === '/use-cases' ||
+    canonicalPath === '/as9100-titanium-supplier'
+  ) return BOTTOM_RFQ_PLACEHOLDERS.capability;
+  return BOTTOM_RFQ_PLACEHOLDERS.services;
+})();
+/** Per-page unique DOM id prefix (slug derived) so two forms can never collide. */
+const bottomRfqIdPrefix = `brq-${(canonicalPath.replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '') || 'home').slice(0, 60)}`;
+/** Attribution label: tells sales which page generated the inquiry. */
+const bottomRfqSource = `bottom-rfq:${canonicalPath}`.slice(0, 110);
+
 const resolvedServiceName = serviceName ?? ((pageType === 'service-detail' || pageType === 'services-hub') ? title : undefined);
 // Phase 2C — case-study pages now use Article (not BlogPosting). Default
 // the Article headline to the page title when no explicit headline is passed,
@@ -651,6 +735,16 @@ const ldJson = JSON.stringify(pageGraph);
 <slot />
 
 <BrandAbout showFavorites={showFavoritesBadge} />
+
+{showBottomRfq && (
+  <BottomRfqSection
+    sectionId="rfq-section"
+    idPrefix={bottomRfqIdPrefix}
+    fieldPrefix={bottomRfqIdPrefix}
+    source={bottomRfqSource}
+    projectPlaceholder={bottomRfqPlaceholder}
+  />
+)}
 
 </main>
 <Footer />

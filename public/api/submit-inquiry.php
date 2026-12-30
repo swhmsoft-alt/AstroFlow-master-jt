@@ -443,6 +443,22 @@ foreach (['quantity', 'material', 'eco_control', 'anodizing_tolerance', 'kitting
     }
 }
 
+/* Page-origin context written by inquiry-client.ts in the browser (real URL,
+ * page title, campaign parameters). Stored under `extra` so the archive and
+ * the notification mail show which page the inquiry came from. */
+foreach ([
+    'source_page_url'   => 300,
+    'source_page_title' => 300,
+    'utm_source'        => 200,
+    'utm_medium'        => 200,
+    'utm_campaign'      => 200,
+] as $key => $maxLength) {
+    $value = cleanText($fields[$key] ?? '', $maxLength);
+    if ($value !== '') {
+        $extra[$key] = $value;
+    }
+}
+
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(400, ['ok' => false, 'msg' => 'A valid work e-mail address is required.']);
 }

@@ -10,10 +10,15 @@
 // Consumers:
 //   • /rfq/ + /[lang]/rfq/  → src/components/landing/HeroRfq.astro
 //   • Homepage bottom CTA    → src/components/home/PremiumCTA.astro
+//   • Bottom conversion band → src/components/rfq/BottomRfqSection.astro
 //
 // idPrefix    → card / form / error-box ids   (default 'tm'  → tm-quote,
 //               tm-rfq-form, tm-form-error — the historical /rfq/ DOM ids)
 // fieldPrefix → input / textarea ids          (default 'rfq' → rfq-name, …)
+//
+// 2026-12-30 — optional context props added (sectionId / customHeading /
+// customDescription / projectPlaceholder). Every default reproduces the
+// pre-existing /rfq/ output verbatim, so existing consumers are unaffected.
 // =============================================================================
 import { INQUIRY } from '../../config/inquiry';
 
@@ -24,6 +29,14 @@ interface Props {
   tone?: 'hero' | 'embedded';
   source?: string;
   returnTo?: string;
+  /** Anchor id for in-page CTAs (`#rfq-section` by default). */
+  sectionId?: string;
+  /** Replaces the default card heading ("Get an Instant Quote Within 24 Hours"). */
+  customHeading?: string;
+  /** Replaces the default card description paragraph. */
+  customDescription?: string;
+  /** Replaces the default Project Details placeholder. */
+  projectPlaceholder?: string;
 }
 
 const {
@@ -33,6 +46,10 @@ const {
   tone = 'hero',
   source = '',
   returnTo = '',
+  sectionId = 'rfq-section',
+  customHeading = '',
+  customDescription = '',
+  projectPlaceholder = '',
 } = Astro.props;
 
 const cardId = `${idPrefix}-quote`;
@@ -48,6 +65,12 @@ const pageUrl = Astro.url?.pathname ?? '';
 /** Attribution label sent with the inquiry. */
 const formSource = source || 'rfq-card';
 
+const headingText = customHeading || 'Get an Instant Quote';
+const descriptionText =
+  customDescription ||
+  'Submit your project requirements and our processing engineers will respond with a competitive quotation within 24 hours.';
+const detailsPlaceholder = projectPlaceholder || 'Material, quantity, tolerances, delivery target…';
+
 const labelClass = 'mb-1.5 block text-xs font-semibold uppercase tracking-wider';
 const labelStyle = 'color: color-mix(in srgb, var(--theme-text) 65%, transparent);';
 const inputClass = 'w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2';
@@ -55,148 +78,211 @@ const inputStyle = 'background: var(--theme-bg); border-color: color-mix(in srgb
 const asteriskStyle = 'color: var(--theme-primary);';
 ---
 
-<div
-  id={cardId}
-  data-rfq-card
-  class:list={['border', cardToneClass]}
-  style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent);"
->
-  {titleTag === 'h2' ? (
-    <h2 class="text-xl lg:text-2xl font-bold leading-tight" style="color: var(--theme-text);">
-      Get an Instant Quote
-      <span style={asteriskStyle}>Within 24 Hours</span>
-    </h2>
-  ) : (
-    <h3 class="text-lg lg:text-xl font-bold leading-tight" style="color: var(--theme-text);">
-      Get an Instant Quote
-      <span style={asteriskStyle}>Within 24 Hours</span>
-    </h3>
-  )}
-  <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
-    Submit your project requirements and our processing engineers will respond with a competitive quotation within 24 hours.
-  </p>
-
-  <!-- Error / info toast -->
-  <p id={errorId} data-rfq-error data-inquiry-error role="alert" aria-live="polite" class="mt-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
-
-  <form
-    id={formId}
-    data-rfq-form
-    data-inquiry-form
-    data-endpoint={INQUIRY.endpoint}
-    data-upload-endpoint={INQUIRY.uploadEndpoint}
-    data-max-mb={INQUIRY.maxAttachmentMb}
-    data-max-total-mb={INQUIRY.maxTotalMb}
-    data-fallback-email={INQUIRY.fallbackEmail}
-    data-trap-field={INQUIRY.trapField}
-    data-source={formSource}
-    data-page-url={pageUrl}
-    method="POST"
-    action={INQUIRY.endpoint}
-    enctype="multipart/form-data"
-    novalidate
-    class="mt-6"
+<div id={sectionId} class="scroll-mt-24">
+  <div
+    id={cardId}
+    data-rfq-card
+    class:list={['border', cardToneClass]}
+    style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 22%, transparent);"
   >
-    <!-- Honeypot anti-spam field (bots fill hidden inputs; humans don't) -->
-    <input type="text" name={INQUIRY.trapField} value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-    <input type="hidden" name="source" value={formSource} />
-    <div class="grid gap-4 sm:grid-cols-2">
-      <div>
-        <label for={`${fieldPrefix}-name`} class={labelClass} style={labelStyle}>
-          Name <span style={asteriskStyle}>*</span>
-        </label>
-        <input
-          id={`${fieldPrefix}-name`} name="name" type="text" required autocomplete="name"
-          placeholder="John Carter"
-          class={inputClass} style={inputStyle}
-        />
-      </div>
-      <div>
-        <label for={`${fieldPrefix}-email`} class={labelClass} style={labelStyle}>
-          Corporate Email <span style={asteriskStyle}>*</span>
-        </label>
-        <input
-          id={`${fieldPrefix}-email`} name="email" type="email" required autocomplete="email"
-          placeholder="name@company.com"
-          class={inputClass} style={inputStyle}
-        />
-      </div>
-      <div>
-        <label for={`${fieldPrefix}-phone`} class={labelClass} style={labelStyle}>
-          Phone <span style={asteriskStyle}>*</span>
-        </label>
-        <input
-          id={`${fieldPrefix}-phone`} name="phone" type="tel" required autocomplete="tel"
-          placeholder="+1 555 000 1234"
-          class={inputClass} style={inputStyle}
-        />
-      </div>
-      <div>
-        <label for={`${fieldPrefix}-company`} class={labelClass} style={labelStyle}>
-          Company
-        </label>
-        <input
-          id={`${fieldPrefix}-company`} name="company" type="text" autocomplete="organization"
-          placeholder="AeroTech Industries"
-          class={inputClass} style={inputStyle}
-        />
-      </div>
-    </div>
-
-    <div class="mt-4">
-      <label for={`${fieldPrefix}-details`} class={labelClass} style={labelStyle}>
-        Project Details <span style={asteriskStyle}>*</span>
-      </label>
-      <textarea
-        id={`${fieldPrefix}-details`} name="details" rows="4" required
-        placeholder="Material, quantity, tolerances, delivery target…"
-        class="w-full resize-none rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
-        style={inputStyle}
-      ></textarea>
-    </div>
-
-    <!-- CAD attachment — stored server-side, never published (see privacy policy) -->
-    <div class="mt-4">
-      <label for={`${fieldPrefix}-attachment`} class={labelClass} style={labelStyle}>
-        Drawing / BOM <span style="text-transform:none; font-weight:400;">(optional)</span>
-      </label>
-      <input
-        id={`${fieldPrefix}-attachment`}
-        name="attachment[]"
-        type="file"
-        multiple
-        accept={INQUIRY.accept}
-        class="w-full rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
-        style={inputStyle}
-      />
-      <p class="mt-2 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
-        Up to {INQUIRY.maxAttachmentMb} MB per file, {INQUIRY.maxTotalMb} MB in total. Files are stored in a
-        non-public location and never published. Larger files or pre-NDA drawings:
-        <a href={`mailto:${INQUIRY.fallbackEmail}`} class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">{INQUIRY.fallbackEmail}</a>.
-      </p>
-    </div>
-
-    <button
-      type="submit"
-      class="mt-6 w-full rounded-xl px-8 py-4 text-base font-bold text-white shadow-lg transition-all duration-200 hover:shadow-xl hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BAE6FD] active:scale-[0.99]"
-      style="background: linear-gradient(135deg, #0369A1 0%, #075985 100%);"
-    >
-      Get an Instant Quote Within 24 Hours
-    </button>
-    <p class="mt-4 flex items-center justify-center gap-1.5 text-center text-xs" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
-      <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-      </svg>
-      100% confidential · Your designs are safe — NDA available on request
+    {titleTag === 'h2' ? (
+      <h2 class="text-xl lg:text-2xl font-bold leading-tight" style="color: var(--theme-text);">
+        {headingText}
+        {!customHeading && <span style={asteriskStyle}>Within 24 Hours</span>}
+      </h2>
+    ) : (
+      <h3 class="text-lg lg:text-xl font-bold leading-tight" style="color: var(--theme-text);">
+        {headingText}
+        {!customHeading && <span style={asteriskStyle}>Within 24 Hours</span>}
+      </h3>
+    )}
+    <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+      {descriptionText}
     </p>
-  </form>
+
+    <!-- Error / info toast -->
+    <p id={errorId} data-rfq-error data-inquiry-error role="alert" aria-live="polite" class="mt-4 hidden rounded-lg px-4 py-3 text-sm font-medium" style="background: color-mix(in srgb, #ef4444 15%, transparent); color: #fca5a5;"></p>
+
+    <form
+      id={formId}
+      data-rfq-form
+      data-inquiry-form
+      data-endpoint={INQUIRY.endpoint}
+      data-upload-endpoint={INQUIRY.uploadEndpoint}
+      data-max-mb={INQUIRY.maxAttachmentMb}
+      data-max-total-mb={INQUIRY.maxTotalMb}
+      data-fallback-email={INQUIRY.fallbackEmail}
+      data-trap-field={INQUIRY.trapField}
+      data-source={formSource}
+      data-page-url={pageUrl}
+      method="POST"
+      action={INQUIRY.endpoint}
+      enctype="multipart/form-data"
+      novalidate
+      class="mt-6"
+    >
+      <!-- Honeypot anti-spam field (bots fill hidden inputs; humans don't) -->
+      <input type="text" name={INQUIRY.trapField} value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+      <input type="hidden" name="source" value={formSource} />
+
+      <!-- Page-origin context — filled in the browser by inquiry-client.ts
+           (SSG pages cannot know the real URL / title / campaign at build time). -->
+      <input type="hidden" name="source_page_url" value="" />
+      <input type="hidden" name="source_page_title" value="" />
+      <input type="hidden" name="utm_source" value="" />
+      <input type="hidden" name="utm_medium" value="" />
+      <input type="hidden" name="utm_campaign" value="" />
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for={`${fieldPrefix}-name`} class={labelClass} style={labelStyle}>
+            Name <span style={asteriskStyle}>*</span>
+          </label>
+          <input
+            id={`${fieldPrefix}-name`} name="name" type="text" required autocomplete="name"
+            placeholder="John Carter"
+            class={inputClass} style={inputStyle}
+          />
+        </div>
+        <div>
+          <label for={`${fieldPrefix}-email`} class={labelClass} style={labelStyle}>
+            Corporate Email <span style={asteriskStyle}>*</span>
+          </label>
+          <input
+            id={`${fieldPrefix}-email`} name="email" type="email" required autocomplete="email"
+            placeholder="name@company.com"
+            class={inputClass} style={inputStyle}
+          />
+        </div>
+        <div>
+          <label for={`${fieldPrefix}-phone`} class={labelClass} style={labelStyle}>
+            Phone <span style={asteriskStyle}>*</span>
+          </label>
+          <input
+            id={`${fieldPrefix}-phone`} name="phone" type="tel" required autocomplete="tel"
+            placeholder="+1 555 000 1234"
+            class={inputClass} style={inputStyle}
+          />
+        </div>
+        <div>
+          <label for={`${fieldPrefix}-company`} class={labelClass} style={labelStyle}>
+            Company
+          </label>
+          <input
+            id={`${fieldPrefix}-company`} name="company" type="text" autocomplete="organization"
+            placeholder="AeroTech Industries"
+            class={inputClass} style={inputStyle}
+          />
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label for={`${fieldPrefix}-details`} class={labelClass} style={labelStyle}>
+          Project Details <span style={asteriskStyle}>*</span>
+        </label>
+        <textarea
+          id={`${fieldPrefix}-details`} name="details" rows="4" required
+          placeholder={detailsPlaceholder}
+          class="w-full resize-none rounded-lg border px-4 py-3 text-sm outline-none transition focus:ring-2"
+          style={inputStyle}
+        ></textarea>
+      </div>
+
+      <!-- CAD attachment — stored server-side, never published (see privacy policy).
+           The native input stays in the DOM (name / multiple / accept unchanged, so
+           inquiry-client.ts keeps reading it) but is visually hidden: its browser
+           chrome is localized by the OS, which produced mixed Chinese/English
+           ("选择文件 / 未选择任何文件") on zh-CN systems. -->
+      <div class="mt-4">
+        <label for={`${fieldPrefix}-attachment`} class={labelClass} style={labelStyle}>
+          Drawing / BOM <span style="text-transform:none; font-weight:400;">(optional)</span>
+        </label>
+        <div class="flex flex-wrap items-center gap-3">
+          <input
+            id={`${fieldPrefix}-attachment`}
+            name="attachment[]"
+            type="file"
+            multiple
+            accept={INQUIRY.accept}
+            data-rfq-file-input
+            class="sr-only peer"
+          />
+          <label
+            for={`${fieldPrefix}-attachment`}
+            class="inline-flex cursor-pointer items-center rounded-lg border px-4 py-2.5 text-sm font-semibold transition peer-focus-visible:ring-2"
+            style={inputStyle}
+          >
+            Choose File
+          </label>
+          <span
+            data-rfq-file-status
+            class="text-xs leading-relaxed"
+            style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);"
+          >No file chosen</span>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+          Up to {INQUIRY.maxAttachmentMb} MB per file, {INQUIRY.maxTotalMb} MB in total. Files are stored in a
+          non-public location and never published. Larger files or pre-NDA drawings:
+          <a href={`mailto:${INQUIRY.fallbackEmail}`} class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">{INQUIRY.fallbackEmail}</a>.
+        </p>
+      </div>
+
+      <button
+        type="submit"
+        class="mt-6 w-full rounded-xl px-8 py-4 text-base font-bold text-white shadow-lg transition-all duration-200 hover:shadow-xl hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#BAE6FD] active:scale-[0.99]"
+        style="background: linear-gradient(135deg, #0369A1 0%, #075985 100%);"
+      >
+        Get an Instant Quote Within 24 Hours
+      </button>
+      <p class="mt-4 flex items-center justify-center gap-1.5 text-center text-xs" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+        <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        100% confidential · Your designs are safe — NDA available on request
+      </p>
+    </form>
+  </div>
 </div>
 
 <script>
   // All submission logic (validation, attachment gates, JSON/multipart
-  // transport, receipt card, Ads conversion) lives in inquiry-client.ts so
-  // every form on the site behaves identically.
+  // transport, receipt card, Ads conversion, page-origin context) lives in
+  // inquiry-client.ts so every form on the site behaves identically.
   import { bindInquiryForms } from './inquiry-client';
 
   bindInquiryForms();
+
+  /* Custom English file picker: the native control is hidden, so the file name
+   * and size are mirrored into a status span. Size limits are NOT enforced
+   * here — inquiry-client.ts keeps the 25 MB / 30 MB gates. */
+  function formatSize(bytes: number): string {
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function bindFilePickers(): void {
+    document.querySelectorAll<HTMLInputElement>('input[data-rfq-file-input]').forEach((input) => {
+      if (input.dataset.rfqFileBound === '1') return;
+      input.dataset.rfqFileBound = '1';
+      const scope = input.closest('form') ?? input.parentElement;
+      const status = scope?.querySelector<HTMLElement>('[data-rfq-file-status]');
+      if (!status) return;
+      input.addEventListener('change', () => {
+        const files = input.files ? Array.from(input.files) : [];
+        if (files.length === 0) {
+          status.textContent = 'No file chosen';
+          return;
+        }
+        if (files.length === 1) {
+          status.textContent = files[0].name + ' (' + formatSize(files[0].size) + ')';
+          return;
+        }
+        const total = files.reduce((sum, file) => sum + file.size, 0);
+        status.textContent = files.length + ' files selected (' + formatSize(total) + ')';
+      });
+    });
+  }
+
+  bindFilePickers();
 </script>
