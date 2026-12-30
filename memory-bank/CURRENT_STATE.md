@@ -3,7 +3,8 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-29 (INQUIRY-MODULE-REPLACEMENT — 全量替换询盘模块：新增 `/api/submit-inquiry.php` + `/api/inquiry-admin.php` + `.secure-data/` 落盘 + `check:php` 门禁；6 处表单迁到共享原生 JS 提交（JSON/multipart + 回执卡 + 内联 Ads 转化）；`npm run build` 7/7 全绿；未 commit、未部署)
+- **Last Updated:** 2026-12-30 (AS9100D-ANCHOR-LINK-UPDATE — 共享 `BrandAbout.astro` 的 `AS9100D` 锚点改指向 `/capabilities/certifications/`（原 `https://www.bozemetal.com/` 外链），同步移除 `target`/`rel` 对齐站内链接约定；1 文件 1 行；`npm run build` 7/7 exit 0；未 commit、未部署)
+- **Prev Last Updated:** 2026-12-29 (INQUIRY-MODULE-REPLACEMENT — 全量替换询盘模块：新增 `/api/submit-inquiry.php` + `/api/inquiry-admin.php` + `.secure-data/` 落盘 + `check:php` 门禁；6 处表单迁到共享原生 JS 提交（JSON/multipart + 回执卡 + 内联 Ads 转化）；`npm run build` 7/7 全绿；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-25 (SNOWMOBILE-PRODUCT-SHOWCASE-7 — `/parts/custom-titanium-snowmobile-parts/` 产品矩阵换 7 个已验证 CNC 钛雪地车零件 + 8 张 mmx 生成 WebP（7 产品图 + 1 张新增雪景 Hero）；③ 图本地裁切去字（sharp，零计费，1600×972）；条件渲染 dl/MOQ；`npm run build` 7/7 全绿；门禁全绿；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-23 (HOMEPAGE-META-H1-UPDATE — EN 首页 `/` Title / H1 / Subtitle / Meta Description 4 项文案更新；仅 2 文件 4 处字符串；build 7/7 exit 0（2484 HTML）；门禁全绿；未部署)
 - **needs:deep:** no
@@ -12,6 +13,19 @@
 ---
 
 ## 当前 Phase
+
+**AS9100D-ANCHOR-LINK-UPDATE — ✅ 已完成（2026-12-30；`npm run build` 7/7 全绿；未 commit、未部署）**
+
+- **目标**：共享模块 "About Boze Titanium Manufacturing Center"（全站经 `BaseLayout.astro` 注入）里 `AS9100D` 锚点由外部 `https://www.bozemetal.com/` 改为站内 `/capabilities/certifications/`。
+- **唯一代码改动（1 文件 1 行）**：`src/components/home/BrandAbout.astro` L68 —— `href` 改根相对 `/capabilities/certifications/`，同步移除 `target="_blank"` + `rel="noopener noreferrer"`（对齐同模块 `Learn About Us` 的 `href="/about/"` 站内链接约定）。
+- **真源性核实**：该段落为组件内硬编码，**i18n 无副本**（12 语言共用同一组件）→ 改一次全语言生效，无其他语言包需同步。
+- **零改动**：`ASTM International` 外链、全部文案、徽章、按钮、class/style、其他组件与页面。
+- **URL 合法性**：`/capabilities/certifications/` 存在于 `src/pages/capabilities/certifications.astro`、`dist/capabilities/certifications/index.html`，并命中 `dist/sitemap-0.xml`。
+- **门禁**：`npm run build` 7/7 **exit 0**（`Issues found: 0` · HTML Shell 2485 / 文档 2340 · 移动变体 Referenced 15 / Generated 15 / Missing 0 / Errors 0 · mill-products schema 9 页通过）· `check-system-belonging --ci` 无跨系统（4 changed：three-path 1 / shared 2 / infra 1）· dist 实测渲染 `<a href="/capabilities/certifications/" class="underline hover:no-underline" style="color: var(--theme-primary);">AS9100D</a>`（无 target/rel）。
+- **临时文件**：`.tmp-build.log` / `.tmp-build.err.log` 已删；`git status --short` 另见**非本会话**改动 `.gitignore`(M) / `docs/IMPLEMENTATION_PLAN.md`(??) / `docs/SPEC.md`(??)，未触碰。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（INQUIRY-MODULE-REPLACEMENT）
 
 **INQUIRY-MODULE-REPLACEMENT — ✅ 已完成（2026-12-29；`npm run build` 7/7 全绿；未 commit、未部署）**
 
