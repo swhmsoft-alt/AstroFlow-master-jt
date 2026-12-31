@@ -348,9 +348,9 @@ export const PARTS_LANDING: PartsLandingData = {
       slug: 'titanium-sensor-housings',
       blurb:
         'Drawing-based CNC machining of custom titanium sensor housings and precision enclosures for subsea and industrial sensing: housing bodies, threaded end caps, internal bores, O-ring grooves, sealing surfaces and connector interfaces in Grade 2 or Grade 5 titanium.',
-      image: '/images/hreo/hero-precision-cnc-titanium-components-library.webp',
+      image: '/images/titanium-sensor-housings/custom-cnc-titanium-sensor-housing-o-ring-grooves.webp',
       imageAlt:
-        'Machined titanium components on a black inspection bench — cylindrical housings, flanges, rings, shafts and threaded fittings with visible bores, stepped diameters and bolt holes — with an inspector holding one part in both hands',
+        'Two engineers in navy lab coats and blue nitrile gloves measuring machined cylindrical housings on a black granite surface plate — stepped bores, counterbores, an external thread and a circumferential O-ring groove — with a coordinate measuring machine probe and a dial indicator on the bench',
       reviewFactors: ['CNC turning + multi-axis milling', 'CTQ-driven dimensional inspection', 'Bore / thread / groove metrology', 'EN 10204 3.1 MTC'],
     },
     {

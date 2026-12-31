@@ -17,11 +17,11 @@ export const SENSOR_HOUSING_HERO = {
   h1: 'Custom Titanium Sensor Housings for Subsea and Industrial Sensors',
   subtitle:
     'BOZE manufactures custom titanium sensor housings and precision-machined enclosures based on customer drawings and engineering specifications. From cylindrical housings and threaded end caps to sensor mounting bores, sealing grooves and connector interfaces, we machine titanium components for subsea, marine and industrial sensing applications.',
-  image: '/images/hreo/hero-precision-cnc-titanium-components-library.webp',
+  image: '/images/titanium-sensor-housings/custom-cnc-titanium-sensor-housing-o-ring-grooves.webp',
   imageAlt:
-    'Machined titanium components laid out on a black inspection bench — cylindrical housings, flanges, rings, shafts and threaded fittings with visible bores, stepped diameters and bolt holes — with an inspector holding one part in both hands',
+    'Two engineers in navy lab coats and blue nitrile gloves measuring machined cylindrical housings on a black granite surface plate — stepped bores, counterbores, an external thread and a circumferential O-ring groove — with a coordinate measuring machine probe, a dial indicator on a stand and a digital micrometer on the bench',
   imageCaption:
-    'Illustrative of BOZE titanium CNC machining capability. The parts shown are machined titanium components from the BOZE library, not a specific customer sensor housing and not a pressure-qualified assembly.',
+    'Illustrative of the machining and metrology environment these housings are produced in. The components shown are machined metal parts photographed in a metrology laboratory — not a specific customer sensor housing and not a pressure-qualified assembly.',
   stats: [
     { value: 'Gr.2 / Gr.5', label: 'Titanium grades quoted' } as SensorHousingStat,
     { value: '3–5 axis', label: 'CNC turning & milling' } as SensorHousingStat,

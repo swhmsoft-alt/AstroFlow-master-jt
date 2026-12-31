@@ -25,11 +25,11 @@ export const SENSOR_HOUSING_OVERVIEW = {
   ],
   basisNote:
     'BOZE manufactures these components according to customer-supplied drawings, specifications and approved revisions.',
-  image: '/images/titanium-thermowells/titanium-thermowell-body.webp',
+  image: '/images/titanium-sensor-housings/cnc-machined-titanium-sensor-enclosure-flange-threads.webp',
   imageAlt:
-    'Machined titanium body: a long stepped cylindrical shaft with a wide flange on top, six countersunk bolt holes around the flange face and a short threaded stud projecting from the centre',
+    'CNC machined cylindrical sensor enclosure on a brushed metal bench: a stepped body with a broad circular flange drilled with axial mounting holes, a raised concentric boss on top, turned grooves around the lower body and a central axial bore with internal threads, all edges chamfered',
   imageCaption:
-    'Illustrative of the machined feature set a housing body can carry — flange face, bolt pattern, stepped cylindrical body, threaded interface. This is a BOZE library titanium component, not a specific customer sensor housing.',
+    'Illustrative of the machined feature set a sensor housing body can carry — flange with mounting holes, stepped cylindrical body, turned grooves and a threaded axial bore. Not a specific customer housing and not a part drawing.',
 };
 
 export const SENSOR_HOUSING_TYPES = {
