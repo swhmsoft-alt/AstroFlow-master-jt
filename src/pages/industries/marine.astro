@@ -1,5 +1,9 @@
 ---
 // src/pages/industries/marine.astro
+// Buyer-intent anchor (page purpose, EN entry only): a procurement engineer looking for
+// titanium parts for marine and subsea service — Grade 2 / Grade 5 subsea housings, ROV
+// connector blocks, Grade 12 crevice-exposed fasteners — lands here. The grade, standard and
+// inspection evidence required for that decision are stated in the selection matrix below.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SubpageHero from '../../components/ui/SubpageHero.astro';
 import { HERO_CONFIG } from '../../config/hero';
@@ -77,6 +81,121 @@ const t = useTranslations(lang);
   <MarineValidationSection />
   <MarineComplianceSection />
   <AudienceHub industry="marine" />
+
+  <!--
+    EN-only inline section — rendered exclusively by /industries/marine/ (EN entry).
+    Localized /xx/industries/marine/ pages are built from the i18n-keyed Marine*Section
+    components and never render this block, so no English leaks into the other 11 locales.
+    Every fact below is reused verbatim from this page's existing copy (Grade 2 / 5 / 12,
+    EN 10204 3.1, SAE AS568 ±0.05 mm, Ra ≤ 0.4 µm, ±0.01 mm pin-to-pin, API 5B, ASME B1.20.1,
+    ASME Y14.5, ZEISS CMM ±1.9 µm, 1.5× hydrostatic, NACE SP0198) or from /industries/
+    (Titanium-only since 2011 ← src/lib/schema.ts ORG foundingDate). No new capacity,
+    lead-time, price or design-authority claims.
+  -->
+  <section class="relative py-24" style="background-color: var(--theme-bg);" aria-labelledby="marine-grade-selection-matrix">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <div class="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold rounded-full border" style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);">
+          Selection Matrix
+        </div>
+        <h2 id="marine-grade-selection-matrix" class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--theme-text);">
+          Marine titanium <span style="color: var(--theme-primary);">grade selection matrix</span>
+        </h2>
+        <p class="text-xl leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          For seawater, splash-zone and subsea components the grade decision is a corrosion decision before it is a machining decision. The matrix below maps each marine titanium grade we turn and mill to the standard it is bought against and to the inspection evidence that ships with the lot — first-hand ZEISS CMM data, not a vendor summary. Titanium-only since 2011.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl" style="border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+        <table class="w-full text-sm text-left border-collapse" style="min-width: 760px;">
+          <thead>
+            <tr style="background-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+              <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+              <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Governing standard</th>
+              <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Typical marine service</th>
+              <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Inspection evidence shipped</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 2</td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM B265 / ASTM B348</td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Subsea instrumentation housings, deep-sea pressure vessel bodies, through-hull fittings</td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">EN 10204 3.1 MTR with deep-etched heat number · O-ring groove to SAE AS568, ±0.05 mm · sealing surface Ra ≤ 0.4 µm · CMM report per ASME Y14.5</td>
+            </tr>
+            <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 5</td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM B265 / ASTM B348</td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Load-bearing brackets, ROV connector blocks, multi-pin through-hull hardware</td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">EN 10204 3.1 MTR · pin-to-pin spacing ±0.01 mm · through-hole positioning ±0.02 mm · CMM report per ASME Y14.5</td>
+            </tr>
+            <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 12 <span class="font-normal" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">(Ti-0.3Mo-0.8Ni)</span></td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM B265 / ASTM B348, Fe ≤ 0.20%</td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Crevice-exposed fasteners and subsea valve blocks where standard titanium alloys may suffer crevice corrosion</td>
+              <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">100% dimensional and surface finish inspection · thread finish Ra ≤ 0.4 µm · dye penetrant inspection on sealing surfaces · NPT / API thread forms per ASME B1.20.1 and API 5B</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+        Reference: ASTM B265, ASTM B348, SAE AS568, ASME Y14.5, ASME B1.20.1, API 5B, NACE SP0198, EN 10204 3.1 — each already cited on this page. Tolerance and surface finish values above are the limits held on the drawing, not a guarantee for an unspecified geometry.
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12">
+        <div class="rounded-xl p-6" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Best for / Not for</h3>
+          <p class="text-sm font-semibold mb-2" style="color: var(--theme-primary);">Best for:</p>
+          <ul class="space-y-2 mb-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            <li>Grade 2 / Grade 5 subsea housings and pressure vessel bodies machined to a customer drawing</li>
+            <li>ROV connector blocks and through-hull fittings with ±0.01 mm pin-to-pin alignment</li>
+            <li>Grade 12 fasteners and valve blocks in crevice-forming joints</li>
+          </ul>
+          <p class="text-sm font-semibold mb-2" style="color: var(--theme-primary);">Not for:</p>
+          <ul class="space-y-2 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            <li>Setting the pressure rating, wall thickness or rated depth — the design authority and the rating stay with your engineering team</li>
+            <li>Parts with no defined drawing geometry: every quoted lot is inspected against your drawing</li>
+          </ul>
+        </div>
+
+        <div class="rounded-xl p-6" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Titanium vs. stainless steel in seawater</h3>
+          <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            In seawater titanium is noble relative to stainless steel, copper and aluminium, so in a mixed couple the less noble partner corrodes first while the titanium side stays intact. The specification question is therefore usually which metal the titanium part is bolted to, compared with whether the chosen grade is itself crevice-resistant: Grade 12 (Ti-0.3Mo-0.8Ni) is specified where threads and sealing faces sit inside a crevice-forming joint, and iron contamination is controlled per NACE SP0198 with dedicated tooling and coolant lines for marine-grade titanium.
+          </p>
+        </div>
+
+        <div class="rounded-xl p-6" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Capacity and production volume</h3>
+          <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            Capacity for marine and subsea lots is allocated per part number and per batch, with dedicated tooling and coolant lines reserved for marine-grade titanium. Monthly production volume and delivery dates are confirmed in the quotation once the drawing, the material grade and the quantity are known — we do not publish a fixed monthly volume figure, and no delivery date is promised before the drawing has been reviewed.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12 rounded-xl p-8" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+        <h3 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">How the first marine order runs</h3>
+        <ol class="space-y-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+          <li class="flex items-start">
+            <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 1:</span>
+            <span>Send the drawing in STEP, IGES or STL, with the titanium grade, the standard it is bought against and any sealing-face or thread callout.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 2:</span>
+            <span>DFM analysis and quotation — engineering response within 24 hours; capacity, batch size and production volume confirmed for the quantity you request.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 3:</span>
+            <span>First article — CMM report per ASME Y14.5 built on first-hand ZEISS CMM inspection data (±1.9 µm), EN 10204 3.1 MTR with deep-etched heat number, and hydrostatic pressure testing to 1.5× rated depth on every subsea component, with helium leak testing available for critical assemblies.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 4:</span>
+            <span>Batch production — Grade 12 fastener and valve-block lots ship with 100% dimensional and surface finish inspection, Ra ≤ 0.4 µm thread finish, and dye penetrant inspection on all sealing surfaces.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
   <MarineCtaSection />
 </BaseLayout>
