@@ -143,7 +143,7 @@ export const SEO_CONFIG: Record<string, SeoEntry> = {
   },
   '/industries': {
     title: {
-      en: 'Industry Solutions | Aerospace Medical & Industrial Titanium Applications',
+      en: 'Titanium CNC Machining Industries | Aerospace, Medical & OEM',
       de: 'Branchenlösungen | Luftfahrt, Medizin & Industrie Titananwendungen',
       zh: '行业解决方案 | 航空航天、医疗及工业钛合金应用',
       ja: '産業ソリューション | 航空宇宙・医療・産業用チタン用途',
@@ -158,7 +158,7 @@ export const SEO_CONFIG: Record<string, SeoEntry> = {
       ar: 'حلول صناعية | تطبيقات التيتانيوم في الطيران والطب والصناعة',
     },
     description: {
-      en: 'Engineered titanium solutions for aerospace, medical, UAV/drones, marine, semiconductor, and energy industries. AS9100D certified precision components.',
+      en: 'Precision titanium CNC machining & custom components for Aerospace, Medical, AI Infrastructure, Semiconductor & Energy OEMs. AS9100D & IATF 16949 certified.',
       de: 'Maßgeschneiderte Titanlösungen für Luftfahrt, Medizin, UAV/Drohnen, Marine, Halbleiter und Energiebranche. AS9100D-zertifizierte Präzisionskomponenten.',
       zh: '为航空航天、医疗、无人机、船舶、半导体及能源行业定制的钛合金解决方案。AS9100D认证精密部件。',
       ja: '航空宇宙、医療、UAV/ドローン、海洋、半導体、エネルギー産業向けのエンジニアリングチタンソリューション。AS9100D認証取得の精密部品。',

@@ -421,7 +421,7 @@ export const HERO_CONFIG: Record<string, HeroEntry> = {
     ]
   },
   '/industries': {
-    h1: 'Industry Solutions',
+    h1: 'Titanium CNC Machining Solutions by Industry',
     subtitle: 'Engineered titanium solutions for the world\'s most demanding industries — from aerospace structural components to AI infrastructure thermal management systems.',
     badge: 'Precision Manufacturing Verticals',
 

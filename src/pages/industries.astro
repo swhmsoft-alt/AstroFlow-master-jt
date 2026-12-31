@@ -1,4 +1,15 @@
 ---
+/**
+ * /industries/ — EN hub page for a buyer looking for titanium parts by industry.
+ *
+ * The buyer question this page answers first: which standard governs the
+ * industry, which titanium grade we machine, and what inspection evidence is
+ * required with the shipment. That answer lives in the inline "procurement
+ * matrix" section near the bottom of this file (table + Best for / Not for +
+ * Step 1-4 + visible FAQ). Localized hubs are rendered by
+ * src/pages/[lang]/[...slug].astro with their own component map — this page
+ * file is EN-only, so its English blocks never reach another locale.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SubpageHero from '../components/ui/SubpageHero.astro';
 import { HERO_CONFIG } from '../config/hero';
@@ -9,9 +20,117 @@ import PartsPromoBanner from '../components/parts/PartsPromoBanner.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 const currentLang = getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
+
+// ── 2026-12-31 · Industry hub procurement matrix (EN-only) ─────────────────
+// Every statement below restates a claim that ALREADY exists elsewhere on the
+// site — no new capacity, lead-time, price or design-authority claim:
+//   "since 2011"          → src/lib/schema.ts ORG foundingDate: '2011'
+//   ±0.005 mm / ±0.05 mm  → BuyerIntentBlock (aerospace) positioning accuracy
+//   0.60 mm thin wall     → /case-studies/aerospace-thin-wall-housing/
+//   Ra 0.4 μm / ISO 14644-1 → IndustryComplianceDashboard (Semiconductor & AI)
+//   345 / 275 / 895 MPa   → ASTM B348 Grade 2 / Grade 5 minimum values
+// Kept inline (not a new component, not an i18n key) because
+// src/pages/industries.astro is the EN-only page; the localized hubs are
+// rendered by
+// src/pages/[lang]/[...slug].astro with their own component map, so this
+// English block never reaches a non-EN locale.
+const SITE = 'https://cnc.bozemetal.com';
+
+const industryRows = [
+  {
+    industry: 'Aerospace & UAV',
+    standards: 'AS9100D · AMS 4928 · AS9102 FAIR',
+    grade: 'Grade 5 (Ti-6Al-4V)',
+    evidence: 'AS9102 FAIR + CMM report; 0.60 mm thin-wall capability demonstrated, seat tolerances held to ±0.005 mm within a ±0.05 mm positioning envelope',
+  },
+  {
+    industry: 'Medical',
+    standards: 'ASTM F136 (Grade 23 ELI) · ISO 10993',
+    grade: 'Grade 23 ELI',
+    evidence: 'EN 10204 Type 3.1 mill certificate with heat number + validated cleaning protocol records',
+  },
+  {
+    industry: 'Semiconductor & AI hardware',
+    standards: 'ISO 14644-1 Class 7 · UHV-compatible',
+    grade: 'Grade 2 / Grade 5',
+    evidence: 'Ra 0.4 μm micro-finish records + cleanroom assembly & packaging per ISO 14644-1',
+  },
+  {
+    industry: 'Marine',
+    standards: 'ASTM B348',
+    grade: 'Grade 2 (min. 345 MPa tensile / 275 MPa yield)',
+    evidence: 'Mill certificate + CMM dimensional report per drawing',
+  },
+  {
+    industry: 'Energy',
+    standards: 'ASTM B348 · AMS 4911',
+    grade: 'Grade 5 (min. 895 MPa tensile)',
+    evidence: 'EN 10204 3.1 MTR + CMM dimensional report + AS9102 FAIR on request',
+  },
+  {
+    industry: 'Automotive & motorsport',
+    standards: 'IATF 16949:2016 · AS9100D',
+    grade: 'Grade 5 (Ti-6Al-4V)',
+    evidence: 'PPAP-style documentation pack + CMM dimensional report per part number',
+  },
+];
+
+const industryItems = [
+  { name: 'Aerospace & UAV', path: '/industries/aerospace/' },
+  { name: 'Medical', path: '/industries/medical/' },
+  { name: 'UAV Drones', path: '/industries/uav-drones/' },
+  { name: 'AI Infrastructure', path: '/industries/ai-infrastructure/' },
+  { name: 'Semiconductor', path: '/industries/semiconductor/' },
+  { name: 'Marine', path: '/industries/marine/' },
+  { name: 'Energy', path: '/industries/energy/' },
+  { name: 'Industrial Equipment', path: '/industries/industrial-equipment/' },
+  { name: 'Chemical', path: '/industries/chemical/' },
+  { name: 'Luxury Hardware & Displays', path: '/industries/luxury-hardware-and-displays/' },
+  { name: 'Automotive Racing', path: '/industries/automotive-racing/' },
+];
+
+// Visible FAQ. The same array feeds BaseLayout `faqItems` → FAQPage in the
+// page @graph, so JSON-LD and the rendered <details> can never drift (F3).
+const faqItems = [
+  {
+    question: 'Which titanium grades are typical for industry applications?',
+    answer: 'Grade 2 commercially pure titanium (ASTM B348) for corrosion-led marine and chemical work, Grade 5 Ti-6Al-4V (AMS 4928 / AMS 4911) for structural aerospace and energy parts, and Grade 23 ELI (ASTM F136) for implantable medical components.',
+  },
+  {
+    question: 'Which standards and certifications apply per industry?',
+    answer: 'AS9100D quality management system and Nadcap-accredited special processes for aerospace and UAV; ASTM F136 and ISO 10993 readiness for medical; ISO 14644-1 Class 7 cleanroom packaging for semiconductor and AI hardware; IATF 16949:2016 for automotive programs.',
+  },
+  {
+    question: 'What drawing formats do you need for a quote?',
+    answer: 'STEP, IGES, DWG or DXF, or a fully dimensioned PDF. Include the material grade with its ASTM / AMS specification, critical tolerances, surface finish, and quantity so the DFM review and quote can be issued on the first pass.',
+  },
+  {
+    question: 'What inspection documentation ships with the parts?',
+    answer: 'Every shipment carries an EN 10204 Type 3.1 mill certificate. New part numbers receive an AS9102 first-article inspection report built on first-hand CMM inspection data, and PPAP-style documentation packs are available where the program requires them.',
+  },
+  {
+    question: 'Do you act as design authority or certify pressure vessels?',
+    answer: 'No. We machine to your drawing and provide DFM feedback. Design authority, pressure-vessel certification and buckling analysis stay with the customer or their design house — we do not issue design certification.',
+  },
+];
+
+const industryFaqTitle = 'Titanium Machining by Industry — Frequently Asked Questions';
 ---
 
-<BaseLayout>
+<BaseLayout
+  pageType="industry-detail"
+  serviceName="Precision Titanium CNC Machining for Industry Applications"
+  serviceCategory="Precision CNC Machining"
+  serviceType="Precision CNC Machining"
+  serviceHubKey="cnc-machining"
+  serviceHasCertification={[{ name: 'AS9100D' }]}
+  collectionName="Industries Served"
+  collectionDescription="Precision titanium components machined for aerospace, medical, semiconductor, marine, energy and automotive programs."
+  itemCount={industryItems.length}
+  items={industryItems.map((i) => ({ name: i.name, url: `${SITE}${i.path}` }))}
+  faqItems={faqItems}
+  faqName={industryFaqTitle}
+>
   <!-- Breadcrumb -->
   <nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -49,6 +168,128 @@ const t = useTranslations(currentLang);
 
   <!-- Compliance Dashboard -->
   <IndustryComplianceDashboard />
+
+  <!-- ── 2026-12-31 · Industry procurement matrix (EN-only) ── -->
+  <section class="relative py-24 overflow-hidden" style="background-color: var(--theme-bg);" aria-labelledby="industry-procurement-matrix">
+    <div class="absolute inset-0 opacity-[0.03]">
+      <div class="absolute inset-0" style="background-image: linear-gradient(color-mix(in srgb, var(--theme-text) 42%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--theme-text) 42%, transparent) 1px, transparent 1px); background-size: 60px 60px;"></div>
+    </div>
+
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 max-w-6xl">
+      <div class="text-center mb-14">
+        <div class="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold rounded-full border" style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);">
+          Procurement Matrix
+        </div>
+        <h2 id="industry-procurement-matrix" class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--theme-text);">
+          Industry <span class="gradient-text-accent">procurement matrix</span>
+        </h2>
+        <p class="text-xl max-w-3xl mx-auto leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+          Titanium-only since 2011. This selection matrix maps each industry to the standards that govern it, the reference grade we machine, and the inspection evidence that ships with the parts — first-hand CMM inspection data, not a vendor summary.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border overflow-x-auto" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); background-color: var(--theme-surface);">
+        <table class="w-full text-left border-collapse min-w-[900px]">
+          <caption class="sr-only">Titanium standards, reference grades and inspection evidence by industry</caption>
+          <thead>
+            <tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+              <th scope="col" class="px-5 py-4 text-xs font-bold uppercase tracking-wider" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">Industry</th>
+              <th scope="col" class="px-5 py-4 text-xs font-bold uppercase tracking-wider" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">Governing standards</th>
+              <th scope="col" class="px-5 py-4 text-xs font-bold uppercase tracking-wider" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">Reference grade</th>
+              <th scope="col" class="px-5 py-4 text-xs font-bold uppercase tracking-wider" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">Inspection evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            {industryRows.map((row) => (
+              <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <th scope="row" class="px-5 py-4 align-top text-sm font-bold" style="color: var(--theme-text);">{row.industry}</th>
+                <td class="px-5 py-4 align-top text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.standards}</td>
+                <td class="px-5 py-4 align-top text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.grade}</td>
+                <td class="px-5 py-4 align-top text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{row.evidence}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">
+        Reference: AS9100D, AS9102, AMS 4928, AMS 4911, ASTM B348, ASTM F136, ISO 10993, ISO 14644-1, IATF 16949:2016. Tensile / yield values quoted above are the standard minimums for the grade (Grade 2: 345 MPa tensile, 275 MPa yield; Grade 5: 895 MPa tensile) and are not a guarantee for a specific part geometry.
+      </p>
+
+      <!-- Best for / Not for — honest positioning -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+        <article class="rounded-2xl border p-6 lg:p-8" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <h3 class="text-xl font-bold mb-4" style="color: var(--theme-text);">Best for</h3>
+          <ul class="space-y-3">
+            <li class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Programs that need one titanium-only partner from prototype through production volume.</li>
+            <li class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Buyers who must receive an EN 10204 3.1 mill certificate and first-article documentation with the parts.</li>
+            <li class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Drawings that already name an ASTM / AMS specification, critical tolerances and a surface-finish requirement.</li>
+            <li class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Engineering teams that want DFM feedback before the first cut rather than after a failed first article.</li>
+          </ul>
+        </article>
+
+        <article class="rounded-2xl border p-6 lg:p-8" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <h3 class="text-xl font-bold mb-4" style="color: var(--theme-text);">Not for</h3>
+          <ul class="space-y-3">
+            <li class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Pressure-vessel design approval, design certification or buckling analysis — that responsibility stays with your design authority.</li>
+            <li class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Retail or one-off consumer orders; we quote B2B programs against a drawing.</li>
+            <li class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Requirements that cannot be backed by a mill certificate and a traceable heat number.</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Step 1-4 -->
+      <div class="mt-16">
+        <h3 class="text-2xl md:text-3xl font-bold mb-2" style="color: var(--theme-text);">How a first industry order runs</h3>
+        <p class="text-base mb-6 max-w-3xl" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+          Four steps, the same for a single prototype and for a recurring production program.
+        </p>
+        <ol class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <li class="rounded-xl border p-5" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <p class="text-sm font-bold mb-1" style="color: var(--theme-primary);">Step 1:</p>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Send the drawing — STEP, IGES, DWG, DXF or a dimensioned PDF — with grade, ASTM / AMS specification, tolerance, finish and quantity.</p>
+          </li>
+          <li class="rounded-xl border p-5" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <p class="text-sm font-bold mb-1" style="color: var(--theme-primary);">Step 2:</p>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">DFM review and quote — an engineer reviews tolerance stack-up, grade selection and the inspection plan before price is confirmed.</p>
+          </li>
+          <li class="rounded-xl border p-5" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <p class="text-sm font-bold mb-1" style="color: var(--theme-primary);">Step 3:</p>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">First article — AS9102 FAIR built on first-hand CMM inspection data, shipped with the EN 10204 3.1 mill certificate.</p>
+          </li>
+          <li class="rounded-xl border p-5" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <p class="text-sm font-bold mb-1" style="color: var(--theme-primary);">Step 4:</p>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Production — machine capacity and the quoted production volume are confirmed before the purchase order is accepted; PPAP-style documentation packs are available on request.</p>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Comparison -->
+      <div class="mt-16 rounded-2xl border p-6 lg:p-8" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+        <h3 class="text-2xl font-bold mb-4" style="color: var(--theme-text);">How we are different from a general job shop</h3>
+        <p class="text-base leading-relaxed mb-4" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+          Titanium is the only material on our shop floor, so chip control, heat management and workholding are decided for titanium on every job — compared with a general job shop where titanium is an occasional material that has to share tooling strategies with steel and aluminium.
+        </p>
+        <p class="text-base leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+          A general machine shop is a legitimate alternative for simple geometry. When you compare quotes, compare the documentation as well as the price: ask for the mill certificate, the heat number and the CMM report before you decide.
+        </p>
+      </div>
+
+      <!-- FAQ (visible <details>; the same array feeds FAQPage via BaseLayout) -->
+      <div class="mt-16">
+        <h3 class="text-2xl md:text-3xl font-bold mb-6" style="color: var(--theme-text);">Industry titanium machining — frequently asked questions</h3>
+        <div class="space-y-3">
+          {faqItems.map((item) => (
+            <div class="rounded-xl border p-5" style="background-color: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+              <details>
+                <summary class="cursor-pointer text-base font-semibold" style="color: var(--theme-text);">{item.question}</summary>
+                <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{item.answer}</p>
+              </details>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- CTA Section -->
   <IndustryCtaSection />
