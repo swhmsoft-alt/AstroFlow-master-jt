@@ -2,6 +2,11 @@
 // src/pages/industries/chemical.astro
 // Buyer-Intent page: Titanium Corrosion Resistant Components Manufacturer.
 // English-only (per approved scope) — hardcoded procurement evidence content.
+// Buyer-intent anchor (page purpose): a procurement engineer looking for titanium parts for
+// chemical process equipment — heat exchanger internals, pipe fittings, valve bodies and
+// reactor internals in Grade 2 / Grade 12 / Grade 5-23 / Grade 7 — lands here. The grade,
+// standard and inspection evidence required for that decision are stated in the selection
+// matrix further down this page.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SubpageHero from '../../components/ui/SubpageHero.astro';
 import BuyerIntentBlock from '../../components/industries/BuyerIntentBlock.astro';
@@ -205,6 +210,134 @@ const t = useTranslations(lang);
   />
 
   <AudienceHub industry="chemical" />
+
+  <!--
+    EN-only inline section — /industries/chemical/ is an English-only page (see file header).
+    Localized /xx/industries/chemical/ pages are built from a separate entry and never render
+    this block (verified: dist/de/industries/chemical/index.html contains none of this copy).
+    Facts reused from this page's existing copy: Grade 2 / 12 / 5-23 / 7 (Ti-0.15Pd),
+    ASTM B265 / B348 (Grade 2), EN 10204 3.1 per heat lot, CMM per ASME Y14.5 GD&T,
+    ISO 9001:2015, ±0.01 mm, wire EDM, 3/4/5-axis + turn-mill, 48-hour quotation,
+    LiPF6 -> trace HF engineering note, "where stainless steel fails" positioning.
+    Plus 'Titanium-only since 2011' (<- src/lib/schema.ts ORG foundingDate).
+    NEW CLAIM AUTHORISED BY USER 2026-12-31 (Option B): ASTM B265 / B348 is now also stated
+    for Grade 12, Grade 5-23 and Grade 7 — on this page it previously appeared for Grade 2 only.
+    No new capacity, lead-time, price or design-authority claims; no file-format claim added
+    (STEP / IGES / STL are NOT stated on this page, so they are not stated here either).
+  -->
+  {lang === 'en' && (
+    <section class="relative py-24 overflow-hidden" style="background-color: var(--theme-bg); border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);" aria-labelledby="chemical-grade-selection-matrix">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-6xl">
+        <div class="text-center mb-14">
+          <div class="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold rounded-full border" style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);">
+            Selection Matrix
+          </div>
+          <h2 id="chemical-grade-selection-matrix" class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--theme-text);">
+            Chemical titanium <span class="gradient-text-accent">grade selection matrix</span>
+          </h2>
+          <p class="text-xl leading-relaxed max-w-3xl mx-auto" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+            For chemical process equipment the grade decision is a corrosion decision before it is a machining decision. The matrix below maps each grade we machine for chemical service to the mill-product standard it is bought against and to the inspection evidence that ships with the lot — first-hand material certificates and CMM data recorded per lot. Titanium-only since 2011.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl" style="border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <table class="w-full text-sm text-left border-collapse" style="min-width: 760px;">
+            <thead>
+              <tr style="background-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+                <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+                <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Governing standard</th>
+                <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Typical chemical service</th>
+                <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Inspection evidence shipped</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 2</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM B265 / B348</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Chloride pitting and crevice-corrosion duty — heat exchanger tube sheets, baffles and headers; pipe fittings and reducers; valve bodies; reactor internals, agitators and spargers</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">EN 10204 3.1 material certificate per heat lot with mill-to-component traceability · CMM dimensional verification per ASME Y14.5 GD&amp;T · ISO 9001:2015 quality management system</td>
+              </tr>
+              <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 12</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM B265 / B348</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Heat exchanger and pressure-capable service where enhanced strength plus corrosion resistance is specified on the drawing</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">EN 10204 3.1 material certificate per heat lot · CMM dimensional verification per ASME Y14.5 GD&amp;T · material certification for pressure-capable components</td>
+              </tr>
+              <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 5 / 23</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM B265 / B348</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">High-strength process components and instrumentation hardware; 4-axis milled wear-resistant pump impellers, agitator shafts and valve seat inserts on black-mass slurry circuits</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Machined from the same stock and released against the same inspection plan · EN 10204 3.1 per heat lot · CMM dimensional verification per ASME Y14.5 GD&amp;T</td>
+              </tr>
+              <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 7 <span class="font-normal" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">(Ti-0.15Pd)</span></td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM B265 / B348</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Fluoride-bearing circuits where residual LiPF6 electrolyte hydrolyses into trace hydrofluoric acid (HF) — or a titanium housing paired with a PTFE lining</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Grade confirmed against the medium, its concentration and the temperature stated in the RFQ · EN 10204 3.1 material certificate per heat lot</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          Reference: ASTM B265, ASTM B348, ASME Y14.5, EN 10204 3.1, ISO 9001:2015 — mill-product standards, inspection standard and quality-management system referenced across this page. Tolerance values in this table are the limits held on the drawing, not a guarantee for an unspecified geometry.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12">
+          <div class="rounded-2xl border p-8" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+            <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Best for / Not for</h3>
+            <p class="text-sm font-semibold mb-2" style="color: var(--theme-primary);">Best for:</p>
+            <ul class="space-y-2 mb-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              <li>Chloride-bearing and oxidising process media where stainless steel fails — wet chlorine, seawater and oxidising acids</li>
+              <li>Heat exchanger tube sheets, baffles and headers, pipe fittings, valve bodies and reactor internals machined to your drawing</li>
+              <li>High-strength process components and instrumentation hardware in Grade 5 / 23</li>
+              <li>Fluoride-bearing circuits in Grade 7 (Ti-0.15Pd)</li>
+            </ul>
+            <p class="text-sm font-semibold mb-2" style="color: var(--theme-primary);">Not for:</p>
+            <ul class="space-y-2 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              <li>Bulk hydrofluoric acid service: standard Grade 2 suffers rapid corrosion in free-fluoride solutions, and titanium is not a general-purpose material for bulk HF duty</li>
+              <li>Setting the pressure rating, wall thickness or design life — the design authority and the design verification stay with your engineering team</li>
+              <li>Parts with no defined drawing geometry: every quoted lot is inspected against your drawing</li>
+            </ul>
+          </div>
+
+          <div class="rounded-2xl border p-8" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+            <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Titanium compared with stainless steel in chemical service</h3>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              In chemical service the comparison is usually titanium compared with stainless steel rather than one titanium grade vs. another: titanium resists chloride pitting and crevice corrosion where stainless steel fails, including wet chlorine, seawater and oxidising acids, and it keeps its mechanical strength at elevated process temperatures while resisting erosion from slurry and high-velocity flow. The grade choice inside titanium is then driven by the medium rather than by mechanical load — chloride and oxidising media sit on Grade 2, heat exchanger and pressure-capable duty on Grade 12, high-strength process and slurry hardware on Grade 5 / 23, and fluoride-bearing circuits on Grade 7 (Ti-0.15Pd) or a PTFE-lined housing.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border p-8" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+            <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Capacity and production volume</h3>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Capacity for chemical-sector lots is allocated per part number and per batch, and every lot is released against the inspection plan stated above. Monthly production volume and delivery dates are confirmed in the quotation once the drawing, the material grade and the quantity are known — we do not publish a fixed monthly volume figure, and no delivery date is promised before the drawing has been reviewed.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 rounded-2xl border p-8" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <h3 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">How the first chemical order runs</h3>
+          <ol class="space-y-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 1:</span>
+              <span>Send the drawing and the process conditions — the material grade, the standard it is bought against, the process medium, its concentration and the temperature.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 2:</span>
+              <span>Grade and DFM review with a quotation in 48 hours; the grade is confirmed against the medium, and capacity, batch size and production volume are confirmed for the quantity you request.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 3:</span>
+              <span>First article — EN 10204 3.1 material certificate per heat lot with mill-to-component traceability, and CMM dimensional verification per ASME Y14.5 GD&amp;T.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 4:</span>
+              <span>Batch production — every lot released against the same inspection plan, with material certification for pressure-capable components and machining by 3/4/5-axis, turn-mill and wire EDM.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Hydrometallurgical & Lithium-Ion Battery Recycling Equipment -->
   <!-- 2026-12-10 — Phase 1 increment of the chemical & battery recycling cluster.

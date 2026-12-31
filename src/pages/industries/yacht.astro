@@ -4,6 +4,13 @@
 // (Ti-6Al-4V) titanium machining for superyacht / luxury motor yacht and
 // performance sailing-yacht refit and repair parts.
 //
+// BUYER-INTENT ANCHOR (page purpose): a refit yard buyer or yacht technical
+// manager looking for titanium parts that must pass the next class survey —
+// seacocks, through-hull fittings, impellers, shaft sleeves, tube plates and
+// rigging terminals — lands here. The grade, the certificate level and the
+// failure mode a surveyor looks for are required reading before an order, and
+// they are stated in the refit decision matrix further down this page.
+//
 // -- Editorial decisions (auditable) ----------------------------------------
 // 1. SOURCE DISCIPLINE: an internal market study (2026-10) covering this
 //    vertical quoted three mutually inconsistent "refit market size" figures
@@ -417,5 +424,137 @@ const hero = HERO_CONFIG['/industries/yacht'];
     showCta={false}
   />
 
+  <!--
+    EN-only inline section — /industries/yacht/ is an English-only page (file header item 6:
+    registered in EN_ONLY_PREFIXES), so no localised route renders this block.
+    Facts reused from this page's existing copy: Grade 2 (CP-Ti) / Grade 5 (Ti-6Al-4V),
+    ±0.005 mm to ±0.05 mm on seat faces and thread-machined interfaces, ASTM B338 (Grade 2
+    tube), ISO 1940 G2.5 balance with a report per impeller, EN 10204 3.1 routine / 3.2 with
+    third-party witness for load-bearing and pressure-retaining parts, liquid penetrant /
+    ultrasonic / eddy current / positive material identification (titanium is non-magnetic),
+    300 °C Grade 2 continuous service limit, prototype MOQ 1 piece, series from 10 pieces with
+    setup amortised above 200, dynamic balance + post-weld penetrant inspection, full
+    heat-number traceability.
+    NO new standard numbers, NO fleet counts, NO market sizes, NO capacity, lead-time or
+    price claims, NO third-party names (file header items 1, 2 and 4).
+  -->
+  {lang === 'en' && (
+    <section class="relative py-20 overflow-hidden" style="background-color: var(--theme-surface);" aria-labelledby="yacht-refit-decision-matrix">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl mb-12">
+          <div class="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold rounded-full border" style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);">
+            Decision Matrix
+          </div>
+          <h2 id="yacht-refit-decision-matrix" class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--theme-text);">
+            Yacht refit <span class="gradient-text-accent">decision matrix</span>
+          </h2>
+          <p class="text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+            A refit part is accepted on paperwork, not on appearance. The matrix below maps each refit part family to the grade that governs it, the certificate level a surveyor expects and the failure mode that sends the part back to the yard — first-hand material certificates, heat numbers and inspection records recorded per lot, not a summary sheet.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl" style="border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <table class="w-full text-left border-collapse text-sm" style="min-width: 860px;">
+            <thead>
+              <tr style="background: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+                <th scope="col" class="px-4 py-3 font-bold" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Part family</th>
+                <th scope="col" class="px-4 py-3 font-bold" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Grade that governs</th>
+                <th scope="col" class="px-4 py-3 font-bold" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Certificate level</th>
+                <th scope="col" class="px-4 py-3 font-bold" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Failure mode the survey looks for</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold align-top" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Seacocks, through-hull fittings and sea chests</th>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Grade 2 (CP-Ti) — the normal selection; the design limit here is corrosion containment, not strength</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">EN 10204 3.1 routine; 3.2 with third-party witness specified for load-bearing and pressure-retaining parts such as seacock bodies</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Pitting, wall thinning or a failed seat found at the in-water survey</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold align-top" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Seawater pump and waterjet impellers</th>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Grade 5 (Ti-6Al-4V) — sustained cavitation erosion and rotating bending fatigue demand the strength of Ti-6Al-4V</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">EN 10204 3.2 with third-party witness normally specified; dynamic balance report supplied for each impeller</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Cavitation erosion of the blade profile; balance verified to ISO 1940 G2.5</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold align-top" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Shaft sleeves, rudder stocks and steering gear</th>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Grade 5 (Ti-6Al-4V) for fatigue- and wear-critical stock hardware; Grade 2 machined sleeves as the sacrificial wear layer, with an optional thermally sprayed hard carbide coating</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">EN 10204 3.1 routine; 3.2 with third-party witness for load-bearing shafts</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Crevice corrosion at the stock sleeve joint initiating fatigue cracking; wear on the sleeve bearing face</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold align-top" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Heat exchanger tube and tube plates, wet exhaust mixers and risers</th>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Grade 2 — tube to ASTM B338; continuous service below 300 °C on wet exhaust duty</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">EN 10204 3.1 routine; weld procedure qualification with post-weld penetrant inspection on retained seams</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Acidic condensation from wet exhaust; pitting and wall thinning in continuous seawater cooling</td>
+              </tr>
+              <tr>
+                <th scope="row" class="px-4 py-3 font-semibold align-top" style="color: var(--theme-text); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Standing rigging terminals, mast steps, shackles and refit fasteners</th>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Grade 5 (Ti-6Al-4V) — specific strength at the masthead and a corrosion potential close to carbon fibre; Grade 2 is too soft for threaded structural fixings</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">EN 10204 3.2 with third-party witness for load-bearing rig terminals; insulating washers supplied at the carbon-fibre contact face</td>
+                <td class="px-4 py-3 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">Galvanic current at the carbon-fibre interface; pin bore condition; galling on titanium-on-titanium pivots</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          Reference: EN 10204 3.1 and 3.2, ASTM B338, ISO 1940 G2.5, and the ±0.005 mm to ±0.05 mm tolerance held on seat faces and thread-machined interfaces — each already stated in the sections above. Tolerances quoted are the limits held on the drawing, not a guarantee for an unspecified geometry, and the certification level should be confirmed with the surveyor or class society before ordering.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12">
+          <div class="rounded-xl p-6" style="background-color: var(--theme-bg); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <h3 class="text-xl font-bold mb-4" style="color: var(--theme-text);">Best for / Not for</h3>
+            <p class="text-sm font-semibold mb-2" style="color: var(--theme-primary);">Best for:</p>
+            <ul class="space-y-2 mb-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 66%, transparent);">
+              <li>Below-the-waterline corrosion containment in Grade 2 — seacocks, through-hull fittings, sea chests and ballast valve bodies</li>
+              <li>Cavitation- and fatigue-governed rotating parts in Grade 5 — seawater pump and waterjet impellers, shaft sleeves, rudder stocks</li>
+              <li>Seawater cooling and wet exhaust parts where the medium, not the load, sets the limit</li>
+              <li>Refit fasteners and rigging hardware in Grade 5, where stainless fixings would suffer stress-corrosion cracking in chlorinated service</li>
+            </ul>
+            <p class="text-sm font-semibold mb-2" style="color: var(--theme-primary);">Not for:</p>
+            <ul class="space-y-2 text-sm" style="color: color-mix(in srgb, var(--theme-text) 66%, transparent);">
+              <li>Designing the part or setting its load case — the design authority and the class-society submission stay with your engineering team and the surveyor</li>
+              <li>Certifying a part as class-approved: we supply the mill certificate, the heat number and the inspection records that a surveyor reviews</li>
+              <li>Re-specifying the grade that was fitted last time rather than the grade the duty calls for — a drawing copied from the removed part is the wrong starting point</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl p-6" style="background-color: var(--theme-bg); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <h3 class="text-xl font-bold mb-4" style="color: var(--theme-text);">Titanium compared with stainless steel, bronze and aluminium in seawater</h3>
+            <p class="leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 66%, transparent);">
+              In seawater the comparison is usually titanium compared with stainless steel, nickel brass or aluminium bronze rather than one titanium grade vs. another. Titanium sits close to bronze and composite in corrosion potential, so it avoids the galvanic coupling that condemns fittings at the joints; stainless fixings in chlorinated service suffer the stress-corrosion cracking that titanium does not; nickel brass and steel tube alternatives are replaced far sooner; and aluminium fittings at the mast step corrode measurably faster than the surrounding spar. The reverse trap matters as much: specifying the grade that was fitted previously instead of the grade the duty calls for is the most common reason a part fails again at the next survey.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-6" style="background-color: var(--theme-bg); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+            <h3 class="text-xl font-bold mb-4" style="color: var(--theme-text);">Capacity and production volume</h3>
+            <p class="leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 66%, transparent);">
+              Capacity for refit work is allocated per part number and per batch, and every lot ships with the mill certificate, the heat number and the inspection records the surveyor reviews. A prototype minimum order quantity of one piece is standard for a single failed component; series production is typically from 10 pieces, with setup amortised above 200. We do not publish a fixed monthly volume figure, and no delivery date is promised before the drawing has been reviewed.
+            </p>
+          </div>
+        </div>
+        <div class="mt-12 rounded-xl p-6" style="background-color: var(--theme-bg); border: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+          <h3 class="text-xl font-bold mb-6" style="color: var(--theme-text);">How the first refit order runs</h3>
+          <ol class="space-y-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 66%, transparent);">
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 1:</span>
+              <span>Send a STEP or IGES file if one exists, or the drawing of the part that was removed — and state the duty the part actually sees (seawater, wet exhaust, rig load) rather than only the grade that was fitted last time.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 2:</span>
+              <span>Manufacturability assessment before quoting — engineers review the drawing, flag anything that will not machine cleanly, and confirm the certification level (EN 10204 3.1 routine, or 3.2 with third-party witness for load-bearing and pressure-retaining parts) with your surveyor or class society.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 3:</span>
+              <span>First article — seat faces and thread-machined interfaces held to ±0.005 mm to ±0.05 mm, positive material identification against the mill certificate on every part, and inspection by liquid penetrant, ultrasonic or eddy current as the geometry requires. Magnetic particle inspection must not be specified, because titanium is non-magnetic.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 4:</span>
+              <span>Batch production — full heat-number traceability from raw bar or plate through to the delivered part, dynamic balance reports at ISO 1940 G2.5 for impellers, and post-weld penetrant inspection on retained TIG welds.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  )}
   <IndustryCtaSection />
 </BaseLayout>

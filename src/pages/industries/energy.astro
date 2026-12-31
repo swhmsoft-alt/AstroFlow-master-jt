@@ -1,6 +1,11 @@
 ---
 // src/pages/industries/energy.astro
 // Google AIO Entity-Aligned Page: Precision CNC machining for Grade 5 titanium hydrogen compressor impellers and nuclear CRDM components with H2 embrittlement mitigation
+// Buyer-intent anchor (page purpose, EN entry only): a procurement engineer looking for
+// titanium parts for hydrogen compression, PEM electrolyzer stacks and nuclear SMR internals —
+// Grade 2 / Grade 5 impellers, diffusers, CRDM housings and sealing hardware — lands here.
+// The grade, standard and inspection evidence required for that decision are stated in the
+// selection matrix further down this page.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SubpageHero from '../../components/ui/SubpageHero.astro';
 import { HERO_CONFIG } from '../../config/hero';
@@ -112,5 +117,124 @@ const t = useTranslations(lang);
   <!-- Section 5: CTA -->
   <AudienceHub industry="energy" />
 
+  <!--
+    EN-only inline section — rendered exclusively by /industries/energy/ (EN entry).
+    Localized /xx/industries/energy/ pages are built from a separate i18n-keyed entry and
+    never render this block, so no English leaks into the other 11 locales.
+    Every fact below is reused verbatim from this page's existing copy (EN 10204 3.1,
+    ASTM E1447, ASTM B594, SAE J443, ASTM E466, ASME BPVC Section III, H <= 0.0125%,
+    Ra <= 0.4 um, +/-0.01 mm, +/-0.005 mm to +/-0.05 mm, 1,000+ bar, 250 bar, 300 C,
+    20,000+ RPM, 0.2-0.5 mm compressive layer, 700-785 C vacuum anneal) or from /industries/
+    (Titanium-only since 2011 <- src/lib/schema.ts ORG foundingDate). No new capacity,
+    lead-time, price or design-authority claims.
+  -->
+  {lang === 'en' && (
+    <section class="relative py-24" style="background-color: var(--theme-bg);" aria-labelledby="energy-grade-selection-matrix">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center mb-14">
+          <div class="inline-flex items-center px-4 py-2 mb-4 text-sm font-semibold rounded-full border" style="background-color: color-mix(in srgb, var(--theme-primary) 10%, transparent); border-color: var(--theme-primary); color: var(--theme-primary);">
+            Selection Matrix
+          </div>
+          <h2 id="energy-grade-selection-matrix" class="text-4xl md:text-5xl font-bold mb-6" style="color: var(--theme-text);">
+            Energy titanium <span style="color: var(--theme-primary);">grade selection matrix</span>
+          </h2>
+          <p class="text-xl leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+            For hydrogen compression, PEM electrolyzer stacks and nuclear primary-coolant hardware the grade decision is a hydrogen-content and creep decision before it is a machining decision. The matrix below maps each energy titanium grade we turn and mill to the standards it is bought against and to the inspection evidence that ships with the lot — first-hand test data recorded per lot. Titanium-only since 2011.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl" style="border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <table class="w-full text-sm text-left border-collapse" style="min-width: 760px;">
+            <thead>
+              <tr style="background-color: color-mix(in srgb, var(--theme-primary) 8%, transparent);">
+                <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Grade</th>
+                <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Governing standard</th>
+                <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Typical energy service</th>
+                <th scope="col" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">Inspection evidence shipped</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 2</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM E1447 / ASTM B594 / EN 10204 3.1</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Sealing faces and containment hardware in BWR/PWR primary coolant chemistry; supercritical fluid containment up to 250 bar; PEM electrolyzer end plates</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Hydrogen content H ≤ 0.0125% verified per ASTM E1447 · ultrasonic inspection per ASTM B594 · vacuum annealed, zero alpha-case · digital heat-signature mapping with 10+ year archival</td>
+              </tr>
+              <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 5 <span class="font-normal" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">(Ti-6Al-4V)</span></td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">ASTM E1447 / EN 10204 3.1 / ASME BPVC Section III</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Hydrogen compressor impellers and diffuser rings at 20,000+ RPM; CRDM guide tubes, drive shafts and dashpot housings; Grade 5 tie rods for PEM electrolyzer stacks</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">3/4/5-axis blisk milling in a single setup · O-ring groove accuracy ±0.01 mm for 1,000+ bar hydrogen service · 100% helium leak testing to &lt; 1×10⁻⁹ mbar·L/s · CRDM straightness ≤ 0.005 mm over 1 m length</td>
+              </tr>
+              <tr style="border-top: 1px solid color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+                <td class="px-5 py-4 font-semibold align-top" style="color: var(--theme-text);">Grade 5, shot-peened</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">SAE J443 / ASTM E466</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Parts under cyclic pressure or thermal cycling — CRDM drive shafts across reactor power changes, impeller hubs under pressure spikes (Grade 5 dimensional stability at 300°C+ coolant temperatures)</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">Compressive layer 0.2–0.5 mm · Almen strip intensity verification documented per component lot · rotating beam fatigue testing per ASTM E466 · XRD residual stress measurement available</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          Reference: EN 10204 3.1, ASTM E1447, ASTM B594, SAE J443, ASTM E466, ASME BPVC Section III — each already cited in the sections above. Tolerance, surface-finish and temperature values in this table are the limits specified on the drawing and in the referenced standards, not a guarantee for an unspecified geometry.
+        </p>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-12">
+          <div class="rounded-xl p-6" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+            <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Best for / Not for</h3>
+            <p class="text-sm font-semibold mb-2" style="color: var(--theme-primary);">Best for:</p>
+            <ul class="space-y-2 mb-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              <li>Hydrogen compressor impellers and diffuser rings milled 3/4/5-axis from Grade 5 titanium to a customer drawing</li>
+              <li>CRDM guide tubes, drive shafts and dashpot housings held to ±0.005 mm to ±0.05 mm</li>
+              <li>Grade 2 sealing faces and containment hardware for BWR/PWR primary coolant chemistry and supercritical fluid duty up to 250 bar</li>
+              <li>Shot-peened lots where a documented compressive residual stress layer is specified</li>
+            </ul>
+            <p class="text-sm font-semibold mb-2" style="color: var(--theme-primary);">Not for:</p>
+            <ul class="space-y-2 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              <li>Setting the pressure rating, wall thickness, design life or fatigue design curve — the design authority and the design verification stay with your engineering team</li>
+              <li>Acting as the ASME code certifying body: we machine the parts and supply the documentation listed above</li>
+              <li>Parts with no defined drawing geometry: every quoted lot is inspected against your drawing</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl p-6" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+            <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Titanium compared with stainless steel in energy service</h3>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              In a reactor coolant loop the material question is usually titanium compared with stainless steel rather than titanium grade vs. titanium grade: Grade 2 titanium gives zero corrosion in BWR/PWR primary coolant chemistry, and titanium's low neutron absorption cross-section minimises the reactivity penalty versus stainless steel. In hydrogen service the equivalent comparison is bought-in hydrogen content, because base-material hydrogen above 0.0125% can initiate hydrogen embrittlement under service conditions — so every heat lot is verified to H ≤ 0.0125% maximum per ASTM E1447, and residual tensile stress that attracts hydrogen atoms is removed by stress-relief vacuum annealing at 700–785°C.
+            </p>
+          </div>
+
+          <div class="rounded-xl p-6" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+            <h3 class="text-lg font-bold mb-4" style="color: var(--theme-text);">Capacity and production volume</h3>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+              Capacity for energy-sector lots is allocated per part number and per batch, and the stress-relief vacuum anneal (700–785°C) and controlled shot peening are documented per component lot, as described in the sections above. Monthly production volume and delivery dates are confirmed in the quotation once the drawing, the material grade and the quantity are known — we do not publish a fixed monthly volume figure, and no delivery date is promised before the drawing has been reviewed.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-12 rounded-xl p-8" style="background-color: var(--theme-surface); border: 1px solid color-mix(in srgb, var(--theme-primary) 15%, transparent);">
+          <h3 class="text-2xl font-bold mb-6" style="color: var(--theme-text);">How the first energy order runs</h3>
+          <ol class="space-y-5 text-sm" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 1:</span>
+              <span>Send the drawing in STEP, IGES or STL, with the titanium grade, the standard it is bought against, and any hydrogen-content, sealing-face or shot-peening callout.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 2:</span>
+              <span>DFM analysis and quotation — engineering response within 24 hours; capacity, batch size and production volume confirmed for the quantity you request.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 3:</span>
+              <span>First article — EN 10204 3.1 MTR with documented hydrogen analysis per ASTM E1447 (H ≤ 0.0125% maximum), ultrasonic inspection per ASTM B594, and a dimensional report against your drawing held to ±0.005 mm to ±0.05 mm as specified.</span>
+            </li>
+            <li class="flex items-start">
+              <span class="font-semibold mr-2 shrink-0" style="color: var(--theme-primary);">Step 4:</span>
+              <span>Batch production — O-ring grooves held to ±0.01 mm, sealing and flow-channel surfaces at Ra ≤ 0.4 µm, 100% helium leak testing to &lt; 1×10⁻⁹ mbar·L/s on hydrogen containment parts, and Almen strip intensity records on shot-peened lots.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  )}
+  <EnergyCtaSection />
   <EnergyCtaSection />
 </BaseLayout>
