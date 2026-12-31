@@ -3,7 +3,12 @@
 > **会话启动时唯一必须读的状态文件。** 详细历史见 `memory-bank/activeContext.md`（档案）、`memory-bank/progress.md`（任务清单）。
 > 本文件每次任务收尾更新；`needs:deep: yes` 时需额外读 `activeContext.md` 顶部 40 行。
 
-- **Last Updated:** 2026-12-30 (BOTTOM-RFQ-SECTION-ROLLOUT — 新增全站底部询盘区块 `BottomRfqSection.astro`，经 `BaseLayout` 白名单注入到 1680 个商业页（含 12 语言）；`RfqFormCard` 加可选上下文 Props + 英文自定义上传按钮；`inquiry-client.ts` 客户端写入 `source_page_url` / `source_page_title` / `utm_*` 并由 `submit-inquiry.php` 入 `extra`；`npm run build` 7/7 全绿；未 commit、未部署)
+- **Last Updated:** 2026-12-31 (EN-HUB-HERO-IMAGES — 6 大核心 EN hub 页 Hero 配图替换：products / services / materials / capabilities / industries / resources 各 +2 prop（backgroundImage + mediaAlt）指向 `public/images/hreo/` 6 张 1344×756 webp；**零 mmx 计费**（图片已存在）；build 7/7 Complete · 6 页旧默认厂区图引用 0 · 6 份 alt 逐字命中 · 6 个 -750w 变体生成 · 4:3 裁切 6/6 视觉 OK；system-belonging 报跨系统（three-path 6 页 + media 6 图，有意为之，未改 scope-map）；未 commit、未部署)
+- **Prev Last Updated:** 2026-12-30 (SEO-AUDIT-PACKAGE — 打包可复刻 zip：`tools/seo-audit/` 加 `version 2.0.0` + `engines.node>=22.6` + `check:portable` / `package` 脚本；UA 中性化 `Internal-SEO-Audit/2.0`；新增 `config/sites.example.ts`、`docs/PORTING.md`、`scripts/check-portable.mjs`、`scripts/package.mjs`（零依赖 store zip + MANIFEST + PACKAGE_INFO + sha256）；产物 `dist-package/seo-audit-tool-v2.0.0.zip`（47 源文件 + MANIFEST + INFO，688.5 KB，sha256 `e4dcea2f…6f742`）；**解包到临时目录 `npm ci` + check:portable + tsc + 91 测试 + build + CLI 冒烟全通过**；宿主 `.gitignore` 增 `tools/*/dist-package/`；**未 commit、未部署**)
+- **Prev Last Updated:** 2026-12-30 (SEO-AUDIT-V2-CALIBRATION — 基于 `/parts/` 真实报告反向校准 V2.0：Organization 区分声明/引用+父子关系不判重复；意图证据改为内容单元（来源位置+证据类型+不可无条件复用）；相似段落识别包含关系（不判重复，near-dup 降 P2+需人工确认）；内链重复按区块/锚文本/模板分类（只同区块计分）；锚文本按可访问名称（img alt/aria-label/svg title）；TOC 降为可选 UX（权重 0）；体积建议只基于重复 SVG/CSS 重复声明块；FAQ 逐条比对问题+答案；评分精度全程原始精度（只最终 round1）；`typecheck` 0 · `vitest` **16 文件 / 91 用例全绿** · `astro build` Complete · `/parts/` 复检 raw 97.558→97.6、mustFix 0、Organization `multiple-entities-related`、FAQ 11/11 逐条匹配、相似段落判 containment、同区块重复 2（跨区块 24/模板 33 不计）；**未 commit、未部署**)
+- **Prev Last Updated:** 2026-12-30 (SEO-AUDIT-V2 — `tools/seo-audit/` 升级 V2.0：7 模块加权 100 分制 · N/A 不进分母 · **仅 P0 可封顶** · 密度榜/唯一词占比/HTML 绝对体积降为参考指标 · 新增 `lib/{tokenize,doc-model,scoring,schema-audit,intent,size-profile}.ts` · 内链 9 分类 + 跨子域 · JSON-LD 质量（语法/实体/内容一致/FAQ 一致）· 内容重复（句子/段落/模板）· 图片角色分类 · HTML 体积构成（含 gzip/brotli 本地估算）· 搜索意图诊断（规则化，不接模型）· 报告 6 字段 + 三汇总；`typecheck` 0 · `vitest` **14 文件 / 77 用例全绿** · `astro build` Complete · 真实页面 `/parts/` POST 200 含全部 V2 区块（V2 总分 94.6）；**未 commit、未部署**)
+- **Prev Last Updated:** 2026-12-30 (SEO-AUDIT-TOOL-B — 落位决策 = B：新增自含子项目 `tools/seo-audit/`（内部 On Page SEO 体检工具，阶段 1–4 全量）；主站仅 3 处最小排除（`tsconfig.json` exclude `tools` / `scope-map.json` `tools/`→infra / `.gitignore` 工具产物）；工具内 `typecheck` 0 · `vitest` 55/55 绿（T1–T10）· `astro build` OK · 7 项手工 POST 全 PASS；**未 commit、未部署**)
+- **Prev Last Updated:** 2026-12-30 (BOTTOM-RFQ-SECTION-ROLLOUT — 新增全站底部询盘区块 `BottomRfqSection.astro`，经 `BaseLayout` 白名单注入到 1680 个商业页（含 12 语言）；`RfqFormCard` 加可选上下文 Props + 英文自定义上传按钮；`inquiry-client.ts` 客户端写入 `source_page_url` / `source_page_title` / `utm_*` 并由 `submit-inquiry.php` 入 `extra`；`npm run build` 7/7 全绿；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-30 (AS9100D-ANCHOR-LINK-UPDATE — 共享 `BrandAbout.astro` 的 `AS9100D` 锚点改指向 `/capabilities/certifications/`（原 `https://www.bozemetal.com/` 外链），同步移除 `target`/`rel` 对齐站内链接约定；1 文件 1 行；`npm run build` 7/7 exit 0；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-29 (INQUIRY-MODULE-REPLACEMENT — 全量替换询盘模块：新增 `/api/submit-inquiry.php` + `/api/inquiry-admin.php` + `.secure-data/` 落盘 + `check:php` 门禁；6 处表单迁到共享原生 JS 提交（JSON/multipart + 回执卡 + 内联 Ads 转化）；`npm run build` 7/7 全绿；未 commit、未部署)
 - **Prev Last Updated:** 2026-12-25 (SNOWMOBILE-PRODUCT-SHOWCASE-7 — `/parts/custom-titanium-snowmobile-parts/` 产品矩阵换 7 个已验证 CNC 钛雪地车零件 + 8 张 mmx 生成 WebP（7 产品图 + 1 张新增雪景 Hero）；③ 图本地裁切去字（sharp，零计费，1600×972）；条件渲染 dl/MOQ；`npm run build` 7/7 全绿；门禁全绿；未 commit、未部署)
@@ -14,6 +19,74 @@
 ---
 
 ## 当前 Phase
+
+**EN-HUB-HERO-IMAGES — ✅ 已完成（2026-12-31；build 7/7 Complete；未 commit、未部署）**
+
+- **目标**：替换 6 大核心 EN hub 页共用的 Hero 配图（根因：`SubpageHero.astro:66` 默认 `backgroundImage = '/uploads/titanium-cnc-machining-manufacturing-facility.webp'`，6 页均未传 `backgroundImage`/`mediaAlt` → 全部落到同一张厂区图）。**零计费**：6 张图用户已放入 `public/images/hreo/`（1344×756 webp，60–79 KB），本轮未调用 mmx。
+- **改动（6 文件，每页仅 +2 prop，共 12 行）**：`src/pages/products/index.astro`(L148-149) · `services.astro`(L136-137) · `materials.astro`(L57-58) · `capabilities.astro`(L48-49) · `industries.astro`(L43-44) · `resources.astro`(L42-43) —— 各加 `backgroundImage="/images/hreo/<对应图>.webp"` + `mediaAlt="<用户给定 alt 逐字>"`。
+- **范围（用户决策）**：仅 EN 6 页；12 语言本地化页保持现状。alt 按给定文案**逐字**写入（4 条含画面无法证实的声明：钛牌号 / PMI 光谱仪 / 微米公差 / 桥式 CMM / 5 轴 / 阳极氧化 —— 用户明确「原文不改」，已如实告知）。
+- **零改动**：URL / 路由 / 导航 / `SubpageHero.astro` / `HERO_CONFIG`（含 `HeroEntry` 类型）/ `BaseLayout` / `og:image` / i18n / Schema / `global.css` / 任何图片文件。
+- **产物核对（dist）**：6 页各命中 1 张新图 + 1 个 `-750w` 移动变体（postbuild:images `Referenced 21 | Generated 21 | Missing base 0 | Errors 0`）；6 页 `titanium-cnc-machining-manufacturing-facility.webp` 引用 = **0**；`dist/images/hreo/` 实存 12 文件（6 原图 + 6 750w）；`mediaAlt` 生效后 img 不再 `aria-hidden`；`/resources/` 的 `R&D` 被 Astro 转义为 `R&#38;D`（渲染即原字符）。
+- **视觉核验（零计费）**：6 图逐张 `understand_image` —— 主题全部对位、**无文字/水印/品牌 Logo**；`aspect-[4/3]` + `object-cover` 对 16:9 图实际是**左右各裁约 12.5%、上下不裁**（sharp 模拟 1344×1008 后 6/6 复核 = OK，人物与零件完整、构图未破坏）。
+- **门禁**：`npm run build` **7/7 Complete**（2340 文档 · HTML shell 全通过 · mill-products schema 9 页通过）· `check-undefined-slugs` 0 · `check-keyword-map` 0 broken（569/529）· `check-dead-links --ci` **DEAD 11**（与历史记录完全一致的 `/xx/industries/automotive-racing/` 预存项，非本轮引入）· `check-system-belonging --ci` **报跨系统（6 页 three-path + `public/images/hreo/` 6 图 media）—— 有意为之（用户提供的媒体资产 + 页面改动同轮），未改 `scope-map.json`、未伪造声明**。
+- **临时文件**：`.tmp-crop-sim.mjs` / `.tmp-crop/` / `.tmp-build.log|err.log|pid` 已删；`git status` 仅见 6 个 `.astro` + 门禁自动刷新的 `_audit/dead-links.{json,md}` + 用户未跟踪的 `public/images/hreo/`。
+- **下一门禁**：commit + push（部署属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（SEO-AUDIT-PACKAGE）
+
+**SEO-AUDIT-PACKAGE — ✅ 已完成（2026-12-30；check:portable 0 · typecheck 0 · vitest 91 绿 · astro build Complete · 解包复刻验证通过；未 commit、未部署）**
+
+- **目标**：把 `tools/seo-audit/` 打成可整目录复刻到其它 Astro SSG 项目的分发包（源码 + 开发文档 + 测试 + 锁文件）。
+- **追加（2026-12-30 · Cline 交接文档）**：新增 `docs/CLINE_HANDOFF.md`（564 行 / 11 节：可直接贴给 Cline 的开发指令 = 红线 R1–R10 · 5 轮迭代史 · 真实模块表与导出行数 · 11 段可复制真实代码骨架（package.json / astro.config / tsconfig / vitest / sites / seo-rules / AuditInput&AuditReport / index.astro POST / CLI 参数 / 评分不变量 / 测试模板）· 任务票 T1–T12 · 踩坑 K1–K12 · 门禁命令 · 复刻 6 步 · 交接清单）；`check-portable.mjs` REQUIRED_FILES 增 `docs/CLINE_HANDOFF.md`；`README.md`（第 5 行指引 + §4 目录契约补 PORTING/CLINE_HANDOFF）与 `docs/PORTING.md` 目录契约同步。**重新打包：48 源文件 + MANIFEST + INFO，zip 723.1 KB，sha256 `61806c8e4a2acfe7a26b7b4f3f7faf36d8584adca24f9decde7c41c2785a7363`（覆盖旧 sha `e4dcea2f…6f742`）**；门禁：check:portable 0（48 文件）· tsc 0 · vitest 16/91 · astro build Complete。
+- **新增 4 文件**：`config/sites.example.ts`（中性站点模板，不改现有 `sites.ts` 行为）· `docs/PORTING.md`（复刻 3 步 / 宿主排除清单 / 环境变量与 `distDir` 规则 / 验证命令 / 目录契约 / 常见问题）· `scripts/check-portable.mjs`（可移植性自检）· `scripts/package.mjs`（零依赖 store-zip 打包 + MANIFEST + PACKAGE_INFO + sha256）。
+- **改动 4 文件**：`config` 无 · `lib/page-source.ts`（UA → `Internal-SEO-Audit/2.0 (+internal)`）· `package.json`（`version 2.0.0`、`engines.node >=22.6`、`check:portable` / `package` 脚本）· `README.md`（§2 加两条命令、§5 指向 PORTING 与 zip）· 宿主 `.gitignore`（加 `tools/*/dist-package/`，1 行）。
+- **产物**：`tools/seo-audit/dist-package/seo-audit-tool-v2.0.0.zip`（**47 源文件 + MANIFEST.txt + PACKAGE_INFO.json**，688.5 KB，zip sha256 `e4dcea2f558fe87fb355ab7232b8dc31015054823143ba244d32c1244136f742`）；同时输出 `MANIFEST.txt`（逐文件 sha256+字节）· `PACKAGE_INFO.json` · `*.zip.sha256`。排除 `node_modules/ dist/ .astro/ .vite/ dist-package/ *.log .tmp* .env* *.pid`。
+- **复刻验证（解包到 `%TEMP%`）**：`Expand-Archive` → 49 文件 → `npm ci`（367 包 / 21s）→ `check:portable` portable → `tsc --noEmit` 0 → `vitest` **16 文件 / 91 用例全绿** → `astro build` Complete → CLI `--file smoke.html --json` exit 0（46 KB JSON）；临时目录已删。
+- **门禁**：源仓库 `check:portable` 0 · `tsc` 0 · `vitest` 91 · `astro build` Complete；`git status` 无临时文件（`dist-package/` 已 gitignore）。
+- **下一门禁**：分发/commit + push 需另行授权。
+
+### 历史 Phase（SEO-AUDIT-V2-CALIBRATION）
+
+**SEO-AUDIT-V2-CALIBRATION — ✅ 已完成（2026-12-30；typecheck 0 / vitest 91 绿 / astro build Complete / `/parts/` 复检通过；未 commit、未部署）**
+
+- **范围**：按用户第二轮指令做**反向校准**，不加功能、不重建、不动宿主 AstroFlow。
+- **改动文件**：`config/seo-rules.ts`（`optional` 字段 · TOC 可选 · `CAPABILITY_RULES` 词表收紧 · `CAPABILITY_EVIDENCE_POLICY` · `DUPLICATION_RULE` 增字段 · paragraph-similarity 降 P2）· `lib/doc-model.ts`（链接 `accessibleName/nameSource/blockKey` · `contentUnits` · `faqItems`（问题+答案）· `measureSizes` 增 `cssDuplicateBytes/svgCount/svgDuplicateBytes`）· `lib/schema-audit.ts`（声明/引用分离 · `organizationFinding/Relations` · `faqDetail` 逐条 · `jsonLdNodeCount/duplicateNodeIds/duplicateEntityKeys`）· `lib/intent.ts`（`evaluateCapabilities` 单元取证 + 弱证据 + 来源/类型 + 复用条件；`weak` 计数；覆盖率=covered+weak×0.5）· `lib/scoring.ts`（精度去 round2 · 相似段落 containment/P2/needsReview/完整原文 · 内链重复分类 · FAQ 逐条 · jsonld-entities 用新判定 · intent-coverage 展示证据）· `lib/demand.ts`（`sameBlock/crossBlock/differentAnchor/templateRepeats`）· `lib/size-profile.ts`（建议只基于重复）· `lib/audit-engine.ts`（needsReview 入 review 组；impact 'none' → '待确认'）· `lib/matrix.ts` + `ReportView.astro` + `audit-cli.ts`（数值格式化与新字段展示）。
+- **新增测试**：`t17-calibration`（精度·TOC 可选·包含关系·内链重复分类·可访问名称）· `t18-intent-evidence`（证据来源/类型·弱证据·材料牌号门槛·复用条件·external）；`t13` 增补 4 个 Organization 用例 + FAQ 逐条用例。
+- **复检对比（`/parts/` guide `Custom Titanium Parts`）**：Organization 由「重复 Organization（P1 进 mustFix）」→ `multiple-entities-related`（检测到 `parentOrganization`；声明 4 / 引用 16 / 缺 @id 2 项 = 证书签发机构 Bureau Veritas · CQC，只作提示不计问题）；mustFix 2 → **0**；相似段落由「P1 相似 0.89」→ `containment`（dice 0.89 / containment 1 / lenRatio 0.81）→ 不判重复；内链重复「26 次」→ 同区块 2（跨区块 24 · 不同锚文本 14 · 模板 33 不计）；无语义锚文本 3 → 2（可访问名称生效）；FAQ 11 问/12 条 → 逐条匹配 11/11 + visibleOnly 1；TOC 缺失不再扣分（F 模块 max 64 → 58）；原始分 97.558 → 展示 97.6（旧版先舍入得 94.6/94.4 不一致已修）；optimize 9 · review 1（intent-coverage 待确认）。
+- **门禁**：`npx tsc --noEmit` 0 · `npx vitest run` **16 文件 / 91 用例全绿** · `npx astro build` Complete · 临时脚本与日志已删。
+- **文档**：`tools/seo-audit/README.md` 新增 §6.7 校准表；`docs/SPEC.md` + 工具副本追加「附录 B · V2.0 校准轮」。
+- **下一门禁**：按用户决定冻结 V2.0；commit + push 需另行授权。
+
+### 历史 Phase（SEO-AUDIT-V2）
+
+**SEO-AUDIT-V2 — ✅ 已完成（2026-12-30；工具内 typecheck 0 / vitest 77 绿 / astro build Complete / 真实页 POST 200；未 commit、未部署）**
+
+- **目标**：按需求侧 V2.0 改进清单升级 `tools/seo-audit/`（不是重建）：纠正误判规则 → 体积拆解 → 意图诊断 → 新评分体系 → 6 字段报告。
+- **新增 6 文件**：`lib/tokenize.ts`（词法层外提）· `lib/doc-model.ts`（DOM + 链接 9 分类 + 图片角色 + 体积实测）· `lib/scoring.ts`（重复检测 + 关键词分析 + 逐项判分 + 模块装配）· `lib/schema-audit.ts` · `lib/intent.ts` · `lib/size-profile.ts`（含 zlib 压缩估算）。
+- **重写 5 文件**：`config/seo-rules.ts`（7 模块权重 + P0_CAPS + Schema/意图规则）· `lib/audit-engine.ts`（P0 封顶 + 报告组装）· `lib/demand.ts`（正文内链口径）· `lib/matrix.ts`（V2 指标行）· `scripts/audit-cli.ts`（V2 文本/`--json`/`--detail`）。
+- **改 UI 3 文件**：`src/components/ReportView.astro`（V2 报告 + 体积/内链/Schema/重复/意图区块 + 三汇总）· `src/pages/index.astro`（V2 + payload + 复制 Markdown V2）· `MatrixView` 适配。
+- **配置增补**：`config/keyword-rules.ts` 增 `SEMANTIC_VARIANTS`（本地同义词表）与 `DUP_ALLOWLIST`（术语白名单）。
+- **规则纠正**：密度榜/唯一词占比/HTML 绝对体积/Title 字符数/图片待确认数/导航占比 → `referenceOnly`（不计分）；封顶只留 noindex(60)/canonical 他页(70)/JSON-LD 语法(85)；词数与聚焦度降级为模块内警告。
+- **真实页面验收（`/parts/`，guide 档，关键词 `Custom Titanium Parts`）**：POST 200，页面含全部区块（V2.0 / 7 模块得分 / 真实问题 / 优化建议 / 需人工确认 / HTML 体积构成 / 内链分类 / Schema 实体关系 / 内容重复检测 / 搜索意图诊断）；**V2 总分 94.6**（无封顶）；模块 20/20 · 33.6/36 · 62/64 · 28/28 · 18.73/20 · 56.01/64 · 38.5/44；mustFix 2（paragraph-similarity P1 · jsonld-entities P1 重复 Organization）· optimize 9 · review 1（产能/现场核验无法确认）；体积 519,983 B（CSS 148,071 / JS 9,677 / SVG 41,977 / JSON-LD 37,662 / base64 0 / main 234,443 / gzip 77,496 / brotli 65,161）；内链 233（导航 136 · 页脚 28 · 正文内链去重 41 · 重复 26 · 无语义锚文本 3）；Schema 2 块合法、Organization 两个不同 @id、FAQ 11 问 vs 可见 12 条 ok。
+- **门禁**：`npx tsc --noEmit` 0 · `npx vitest run` **14 文件 / 77 用例全绿** · `npx astro build` Complete · 临时文件（`.tmp-debug.mjs` / `.tmp-accept.mjs` / server 日志）已删 · 主站 `src/**` 一字未改。
+- **文档**：`docs/SPEC.md` + `tools/seo-audit/docs/SPEC.md` 追加「附录 A · V2.0 变更」；`tools/seo-audit/README.md` 第 6/7 节改写为 V2 口径。
+- **下一门禁**：commit + push（需授权；部署属 Ops）。
+
+### 历史 Phase（SEO-AUDIT-TOOL-B）
+
+**SEO-AUDIT-TOOL-B — ✅ 已完成（2026-12-30；工具内 typecheck 0 / vitest 55 绿 / build OK / 7 项 POST PASS；未 commit、未部署）**
+
+- **目标**：按 `docs/SPEC.md` + `docs/IMPLEMENTATION_PLAN.md` 全量落地内部 On Page SEO 体检工具，落位 = **B（仓库内自含子项目 `tools/seo-audit/`）**，整目录可复刻到其它项目。
+- **新增 31 文件（全在 `tools/seo-audit/`）**：`package.json` `astro.config.mjs`（`output:'server'` + `@astrojs/node` + `security.checkOrigin:false`，理由已注明）`tsconfig.json` `vitest.config.ts` `README.md` · `docs/{SPEC,IMPLEMENTATION_PLAN}.md`（副本）· `config/{sites,seo-rules,keyword-rules}.ts` · `lib/{audit-engine,page-source,brand,demand,matrix}.ts` · `scripts/audit-cli.ts` · `src/pages/index.astro` · `src/components/{ReportView,MatrixView}.astro` · `src/styles/global.css` · `tests/t1..t10`（10 文件 55 用例）。
+- **主站最小改动（3 行级）**：`tsconfig.json` exclude 加 `"tools"` · `data/systems/scope-map.json` rules 加 `{ "prefix": "tools/", "system": "infra" }` · `.gitignore` 加 `tools/*/node_modules|dist|.astro|.vite|*.log`。
+- **落盘决策/计划**：`docs/IMPLEMENTATION_PLAN.md` §0 记录位已填（B / 2026-12-30 / 用户）、§7 checklist 全勾（vitest 3 / `tsc --noEmit`）。
+- **验收（全部实跑）**：工具内 `npx tsc --noEmit` exit 0 · `npx vitest run` **10 文件 / 55 用例全绿**（T1 档位封顶 · T2 聚焦度封顶 · T3 密度 · T4 标准号保留 5 例 · T5 品牌词站点隔离 · T6 需求承接含红牌 · T7 读取失败 5 种降级 · T8 引擎纯度与可复现 · T9 矩阵标绿 · T10 中文 Segmenter）· `npx astro build` Complete · `node dist/server/entry.mjs` 起服务后 7 项手工 POST 全 PASS（单页成功 / 单页读取失败 / 对比 2 页 / 对比 1 页失败 / 关键词空 / 关键词 6 个 / 档位 guide）。
+- **CLI 实测**：`node scripts/audit-cli.ts --site cnc --path /materials/grade-5/ --keywords "grade 5 titanium"` 出完整报告（读本地 `../../dist`），总分 79.7（HTML 403KB / 词数 1817 / 聚焦度 80%）。
+- **门禁**：`check-system-belonging --ci` 无跨系统（36 changed：infra 34 / shared 2）；主站 `src/**` / `astro.config.mjs` / `package.json` / `scripts/**` 一字未改；`prebuild` 三闸已实测不扫 `tools/`。
+- **临时文件**：`tools/seo-audit/{.tmp-verify-post.mjs,install*.log,server*.log,dev*.log}` 已删；子项目 `node_modules/` `dist/` `.astro/` 已 gitignore。
+- **下一门禁**：commit + push（部署/内网网关属 Ops，不在 Cline 职责内）。
+
+### 历史 Phase（BOTTOM-RFQ-SECTION-ROLLOUT）
 
 **BOTTOM-RFQ-SECTION-ROLLOUT — ✅ 已完成（2026-12-30；`npm run build` 7/7 全绿；未 commit、未部署）**
 
