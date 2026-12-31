@@ -342,6 +342,18 @@ export const PARTS_LANDING: PartsLandingData = {
       reviewFactors: ['Swiss turning + cold-rolled threads', '±0.005 mm to ±0.05 mm interface', '1 pc prototype MOQ', 'EN 10204 3.1 MTC'],
     },
     {
+      // 2026-12-31 — dedicated titanium sensor housing vertical. Grid card links
+      // to the real route /parts/titanium-sensor-housings/ (5-inbound #3).
+      name: 'Custom Titanium Sensor Housings',
+      slug: 'titanium-sensor-housings',
+      blurb:
+        'Drawing-based CNC machining of custom titanium sensor housings and precision enclosures for subsea and industrial sensing: housing bodies, threaded end caps, internal bores, O-ring grooves, sealing surfaces and connector interfaces in Grade 2 or Grade 5 titanium.',
+      image: '/images/hreo/hero-precision-cnc-titanium-components-library.webp',
+      imageAlt:
+        'Machined titanium components on a black inspection bench — cylindrical housings, flanges, rings, shafts and threaded fittings with visible bores, stepped diameters and bolt holes — with an inspector holding one part in both hands',
+      reviewFactors: ['CNC turning + multi-axis milling', 'CTQ-driven dimensional inspection', 'Bore / thread / groove metrology', 'EN 10204 3.1 MTC'],
+    },
+    {
       name: 'Titanium UAV Components',
       slug: 'titanium-uav-components',
       blurb: 'Lightweight, high-strength titanium precision parts for UAV and drone airframes.',
@@ -567,6 +579,8 @@ export const PARTS_LANDING: PartsLandingData = {
       { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/', relation: 'Industry' },
       // 2026-12-25 — dedicated titanium snowmobile parts vertical (5-inbound #3 hub cross-link)
       { name: 'Custom Titanium Snowmobile Parts', href: '/parts/custom-titanium-snowmobile-parts/', relation: 'Industry' },
+      // 2026-12-31 — dedicated titanium sensor housing vertical (5-inbound #3 hub cross-link)
+      { name: 'Custom Titanium Sensor Housings', href: '/parts/titanium-sensor-housings/', relation: 'Industry' },
       { name: 'Technical Capabilities', href: '/capabilities/', relation: 'Capability' },
       { name: 'Standards Compliance', href: '/capabilities/compliance/', relation: 'Standard' },
       { name: 'Request a Quote (RFQ)', href: '/rfq/', relation: 'Commercial' },
@@ -875,6 +889,8 @@ export const PART_PAGES: PartsCategory[] = [
         { name: 'Titanium Tube Sheets', href: '/parts/titanium-tube-sheets/', relation: 'industry-vertical' },
         // 2026-12-25 — dedicated titanium snowmobile parts vertical (5-inbound #3 parent hub cross-link)
         { name: 'Custom Titanium Snowmobile Parts', href: '/parts/custom-titanium-snowmobile-parts/', relation: 'industry-vertical' },
+        // 2026-12-31 — dedicated titanium sensor housing vertical (5-inbound #3 parent hub cross-link)
+        { name: 'Custom Titanium Sensor Housings', href: '/parts/titanium-sensor-housings/', relation: 'industry-vertical' },
       ],
     },
   },
@@ -1207,6 +1223,8 @@ export const PART_PAGES: PartsCategory[] = [
         { name: 'Titanium PEM Electrolyzer Parts', href: '/parts/titanium-pem-electrolyzer-parts/', relation: 'industry-vertical' },
         // 2026-12-25 — dedicated titanium snowmobile parts vertical (5-inbound #3 parent hub cross-link).
         { name: 'Custom Titanium Snowmobile Parts', href: '/parts/custom-titanium-snowmobile-parts/', relation: 'industry-vertical' },
+        // 2026-12-31 — dedicated titanium sensor housing vertical (5-inbound #3 parent hub cross-link).
+        { name: 'Custom Titanium Sensor Housings', href: '/parts/titanium-sensor-housings/', relation: 'industry-vertical' },
         { name: 'Grade 5 Titanium (Ti-6Al-4V)', href: '/materials/grade-5/', relation: 'material' },
         { name: 'Titanium CNC Parts', href: '/parts/titanium-cnc-parts/', relation: 'process' },
         { name: '5-Axis CNC Machining', href: '/titanium-cnc-machining-services/3-5-axis-cnc-machining/', relation: 'process' },

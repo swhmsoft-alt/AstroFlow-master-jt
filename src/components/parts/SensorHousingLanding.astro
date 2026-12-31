@@ -1,0 +1,670 @@
+---
+/**
+ * src/components/parts/SensorHousingLanding.astro
+ *
+ * Dedicated landing body for
+ *   /parts/titanium-sensor-housings/
+ *
+ * Layout mirrors src/components/parts/SnowmobileLanding.astro so every
+ * /parts/ campaign vertical shares one visual language and one component
+ * contract. Additive only — no existing component, island or global style is
+ * modified.
+ *
+ * Module map:
+ *   1  Hero + KPI stats + trust badges
+ *  1b  AIO direct answer + honest-positioning guardrails
+ *   2  Product overview (+ real BOZE library photo + Mode A structure schematic)
+ *   3  Housing types
+ *   4  Applications
+ *   5  Material selection (Grade 2 / Grade 5)
+ *   6  CNC manufacturing
+ *   7  Inspection planning (CTQ + 8-row inspection matrix + Mode A point map)
+ *   8  Quality documentation & material traceability
+ *   9  Custom manufacturing process (6 steps)
+ *  10  FAQ
+ *  11  Conversion — shared RfqFormCard (site-standard inquiry endpoint)
+ *  12  Related titanium capabilities
+ *
+ * Schema: none emitted here. The page shell passes faqItems to BaseLayout,
+ * which emits Service + BreadcrumbList + FAQPage + Organization through
+ * buildPageGraph(). No Product node, no Offer node, no price, no stock.
+ */
+import RfqFormCard from '../rfq/RfqFormCard.astro';
+import {
+  SENSOR_HOUSING_SEO,
+  SENSOR_HOUSING_HERO,
+  SENSOR_HOUSING_SCOPE_NOTES,
+  SENSOR_HOUSING_OVERVIEW,
+  SENSOR_HOUSING_TYPES,
+  SENSOR_HOUSING_APPLICATIONS,
+  SENSOR_HOUSING_MATERIALS,
+  SENSOR_HOUSING_MACHINING,
+  SENSOR_HOUSING_INSPECTION,
+  SENSOR_HOUSING_DOCUMENTATION,
+  SENSOR_HOUSING_PROCESS,
+  SENSOR_HOUSING_FAQS,
+  SENSOR_HOUSING_RELATED,
+} from '../../data/sensor-housings';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+---
+
+<!-- Breadcrumb -->
+<nav class="border-b" aria-label="Breadcrumb" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <ol class="flex items-center space-x-2 py-4 text-sm" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/" itemprop="item" class="transition-colors" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">
+          <span itemprop="name">{t('nav.home')}</span>
+        </a>
+        <meta itemprop="position" content="1" />
+        <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="color: color-mix(in srgb, var(--theme-text) 35%, transparent);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <a href="/parts/" itemprop="item" class="transition-colors" style="color: color-mix(in srgb, var(--theme-text) 45%, transparent);">
+          <span itemprop="name">{t('nav.parts')}</span>
+        </a>
+        <meta itemprop="position" content="2" />
+        <svg class="w-4 h-4 inline mx-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="color: color-mix(in srgb, var(--theme-text) 35%, transparent);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+      </li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+        <span itemprop="name" class="font-semibold" style="color: var(--theme-text);">{SENSOR_HOUSING_SEO.breadcrumbName}</span>
+        <meta itemprop="position" content="3" />
+      </li>
+    </ol>
+  </div>
+</nav>
+
+<article>
+  <!-- ══ MODULE 1 — Hero ═══════════════════════════════════════════════ -->
+  <section class="relative overflow-hidden" style="background: linear-gradient(135deg, #0A0F16 0%, #0F1A28 55%, #F4F6F9 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <div>
+          <p class="inline-flex items-center px-4 py-2 mb-6 text-xs font-bold uppercase tracking-widest rounded-full" style="background-color: rgba(0,168,232,0.14); color: #00A8E8;">
+            {SENSOR_HOUSING_HERO.badge}
+          </p>
+          <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight" style="color: #F4F6F9;">
+            {SENSOR_HOUSING_HERO.h1}
+          </h1>
+          <p class="mt-6 text-base md:text-lg leading-relaxed" style="color: #9AA7B8;">
+            {SENSOR_HOUSING_HERO.subtitle}
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-4">
+            <a href={SENSOR_HOUSING_HERO.primaryCta.href}
+              class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg transition-all"
+              style="background: #0369A1; color: #FFFFFF;">
+              {SENSOR_HOUSING_HERO.primaryCta.label}
+            </a>
+            <a href={SENSOR_HOUSING_HERO.secondaryCta.href}
+              class="inline-flex items-center justify-center px-7 py-3.5 text-sm font-bold rounded-lg border transition-all"
+              style="color: #F4F6F9; border-color: rgba(244,246,249,0.35);">
+              {SENSOR_HOUSING_HERO.secondaryCta.label}
+            </a>
+          </div>
+
+          <div class="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {SENSOR_HOUSING_HERO.stats.map((s) => (
+              <div class="p-4 rounded-xl border" style="background: rgba(244,246,249,0.04); border-color: rgba(244,246,249,0.12);">
+                <p class="font-mono text-xl font-bold" style="color: #00A8E8;">{s.value}</p>
+                <p class="mt-1 text-xs leading-snug" style="color: #9AA7B8;">{s.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <figure class="m-0">
+          <img
+            src={SENSOR_HOUSING_HERO.image}
+            alt={SENSOR_HOUSING_HERO.imageAlt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            width="1344"
+            height="756"
+            class="w-full h-auto rounded-2xl border object-cover"
+            style="border-color: rgba(0,168,232,0.25);"
+          />
+          <figcaption class="mt-3 text-xs" style="color: #9AA7B8;">
+            {SENSOR_HOUSING_HERO.imageCaption}
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {SENSOR_HOUSING_HERO.trustBadges.map((b) => (
+          <div class="flex items-start gap-3 p-4 rounded-xl" style="background: rgba(244,246,249,0.05); border: 1px solid rgba(244,246,249,0.12);">
+            <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="#00A8E8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            <div>
+              <p class="text-sm font-bold" style="color: #F4F6F9;">{b.value}</p>
+              <p class="mt-0.5 text-xs" style="color: #9AA7B8;">{b.label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 1b — Direct answer + scope guardrails -->
+  <section class="py-10 lg:py-12" style="background: var(--theme-bg); border-bottom: 1px solid color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-base lg:text-lg leading-relaxed font-medium" style="color: var(--theme-text);">{SENSOR_HOUSING_HERO.directAnswer}</p>
+      <ul class="mt-5 space-y-2">
+        {SENSOR_HOUSING_SCOPE_NOTES.map((note) => (
+          <li class="flex gap-2.5 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">
+            <svg class="w-4 h-4 shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style="color: var(--theme-primary);"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M12 3a9 9 0 100 18 9 9 0 000-18z" /></svg>
+            <span>{note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <!-- ══ MODULE 2 — Product overview ══════════════════════════════════ -->
+  <section class="py-14 lg:py-20" style="background: var(--theme-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+            {SENSOR_HOUSING_OVERVIEW.h2}
+          </h2>
+          <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+            {SENSOR_HOUSING_OVERVIEW.intro}
+          </p>
+
+          <h3 class="mt-8 text-lg font-bold" style="color: var(--theme-text);">
+            {SENSOR_HOUSING_OVERVIEW.featuresTitle}
+          </h3>
+          <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+            {SENSOR_HOUSING_OVERVIEW.features.map((f) => (
+              <li class="flex gap-2.5 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style="background: var(--theme-primary);"></span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6 p-4 rounded-lg text-sm leading-relaxed" style="background: color-mix(in srgb, var(--theme-primary) 6%, transparent); color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
+            {SENSOR_HOUSING_OVERVIEW.basisNote}
+          </p>
+        </div>
+
+        <figure class="m-0">
+          <img
+            src={SENSOR_HOUSING_OVERVIEW.image}
+            alt={SENSOR_HOUSING_OVERVIEW.imageAlt}
+            loading="lazy"
+            decoding="async"
+            width="1200"
+            height="900"
+            class="w-full h-auto rounded-2xl border object-cover"
+            style="border-color: color-mix(in srgb, var(--theme-primary) 20%, transparent); background: #ffffff;"
+          />
+          <figcaption class="mt-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+            {SENSOR_HOUSING_OVERVIEW.imageCaption}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <!-- Module 2b — Mode A structure schematic (symbolic vector, no dimensions) -->
+  <section class="pb-14 lg:pb-20" style="background: var(--theme-surface);">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <figure class="m-0">
+        <svg viewBox="0 0 760 400" role="img" aria-labelledby="sh-fig-struct-title sh-fig-struct-desc" class="w-full h-auto rounded-2xl" style="border: 1px solid color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+          <title id="sh-fig-struct-title">Typical machined features of a titanium sensor housing</title>
+          <desc id="sh-fig-struct-desc">Schematic longitudinal section of a cylindrical sensor housing showing the housing body, internal bore, O-ring groove, sealing face, threaded end cap interface, connector interface and mounting feature. Symbolic illustration only, not a part drawing and not a set of manufactured dimensions.</desc>
+          <defs>
+            <pattern id="sh-fig-struct-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#1E293B" stroke-width="0.5" opacity="0.55" />
+            </pattern>
+            <pattern id="sh-fig-struct-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="7" stroke="#64748B" stroke-width="0.75" opacity="0.75" />
+            </pattern>
+            <marker id="sh-fig-struct-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0L10 5L0 10z" fill="#38BDF8" />
+            </marker>
+          </defs>
+          <rect width="760" height="400" fill="#0F172A" />
+          <rect width="760" height="400" fill="url(#sh-fig-struct-grid)" />
+          <line x1="60" y1="200" x2="700" y2="200" stroke="#64748B" stroke-width="0.8" stroke-dasharray="8 3 1 3" />
+          <path d="M120 120H520V158H120Z" fill="url(#sh-fig-struct-hatch)" stroke="#38BDF8" stroke-width="1.8" />
+          <path d="M120 242H520V280H120Z" fill="url(#sh-fig-struct-hatch)" stroke="#38BDF8" stroke-width="1.8" />
+          <path d="M120 120H140V280H120Z" fill="#94A3B8" stroke="#38BDF8" stroke-width="1.8" />
+          <rect x="140" y="158" width="380" height="84" fill="#334155" stroke="#64748B" stroke-width="1" stroke-dasharray="4 3" />
+          <rect x="470" y="120" width="18" height="16" fill="#0F172A" stroke="#F97316" stroke-width="1.6" />
+          <line x1="500" y1="120" x2="500" y2="158" stroke="#F97316" stroke-width="2.4" />
+          <g stroke="#38BDF8" stroke-width="1.2" fill="#1E293B">
+            <path d="M520 124h12v6h-12zM538 124h12v6h-12zM556 124h12v6h-12zM574 124h12v6h-12z" />
+            <path d="M520 274h12v6h-12zM538 274h12v6h-12zM556 274h12v6h-12zM574 274h12v6h-12z" />
+          </g>
+          <path d="M596 120H660V280H596Z" fill="url(#sh-fig-struct-hatch)" stroke="#38BDF8" stroke-width="1.8" />
+          <rect x="628" y="182" width="52" height="36" fill="#1E293B" stroke="#F97316" stroke-width="1.6" />
+          <rect x="250" y="96" width="46" height="24" fill="#334155" stroke="#38BDF8" stroke-width="1.4" />
+          <g stroke="#38BDF8" stroke-width="0.9" fill="none" marker-end="url(#sh-fig-struct-arrow)">
+            <path d="M296 66V92" />
+            <path d="M336 344V284" />
+            <path d="M452 66V116" />
+            <path d="M604 66V116" />
+            <path d="M664 240H692" />
+          </g>
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#CBD5E1">
+            <text x="236" y="58">MOUNTING FEATURE</text>
+            <text x="262" y="360">HOUSING BODY (OD / ID / LENGTH)</text>
+            <text x="404" y="58">O-RING GROOVE</text>
+            <text x="540" y="58">THREADED END CAP</text>
+            <text x="150" y="176" fill="#94A3B8">INTERNAL BORE</text>
+            <text x="506" y="176" fill="#FDBA74">SEALING FACE</text>
+            <text x="612" y="262" fill="#FDBA74">CONNECTOR</text>
+            <text x="612" y="276" fill="#FDBA74">INTERFACE</text>
+          </g>
+          <text x="40" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748B">
+            FIG. 01 — SYMBOLIC SECTION · NOT A PART DRAWING · NO MANUFACTURING DIMENSION IMPLIED
+          </text>
+        </svg>
+        <figcaption class="mt-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          Where the machined features sit on a typical cylindrical titanium sensor housing. Symbolic section drawn to show
+          feature relationships only — it carries no dimension, no tolerance and no part number, and it is not a drawing of
+          any customer housing.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ══ MODULE 3 — Housing types ═════════════════════════════════════ -->
+  <section class="py-14 lg:py-20" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_TYPES.h2}
+      </h2>
+      <p class="mt-4 max-w-3xl text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        {SENSOR_HOUSING_TYPES.intro}
+      </p>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {SENSOR_HOUSING_TYPES.items.map((it) => (
+          <article class="p-6 rounded-2xl border h-full flex flex-col" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="font-mono text-2xl font-bold" style="color: color-mix(in srgb, var(--theme-primary) 35%, transparent);">{it.num}</span>
+              <h3 class="text-lg font-bold leading-snug" style="color: var(--theme-text);">{it.name}</h3>
+            </div>
+            <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{it.body}</p>
+            <p class="mt-4 pt-4 border-t text-sm leading-relaxed" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); color: color-mix(in srgb, var(--theme-text) 62%, transparent);">
+              {it.focus}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MODULE 4 — Applications ══════════════════════════════════════ -->
+  <section class="border-t py-14 lg:py-20" style="background: var(--theme-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_APPLICATIONS.h2}
+      </h2>
+      <p class="mt-4 max-w-3xl text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        {SENSOR_HOUSING_APPLICATIONS.intro}
+      </p>
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {SENSOR_HOUSING_APPLICATIONS.items.map((a) => (
+          <div class="p-5 rounded-xl border h-full" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <h3 class="text-base font-bold leading-snug" style="color: var(--theme-text);">{a.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">{a.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <!-- ══ MODULE 5 — Material selection ═════════════════════════════════ -->
+  <section class="border-t py-14 lg:py-20" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_MATERIALS.h2}
+      </h2>
+      <p class="mt-4 max-w-3xl text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        {SENSOR_HOUSING_MATERIALS.intro}
+      </p>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {SENSOR_HOUSING_MATERIALS.grades.map((g) => (
+          <article class="p-6 rounded-2xl border h-full flex flex-col" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <p class="font-mono text-sm font-bold" style="color: var(--theme-primary);">{g.code}</p>
+            <h3 class="mt-1 text-xl font-bold leading-snug" style="color: var(--theme-text);">{g.name}</h3>
+            <p class="mt-4 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">{g.consideredFor}</p>
+            <p class="mt-4 pt-4 border-t text-sm leading-relaxed" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); color: color-mix(in srgb, var(--theme-text) 62%, transparent);">
+              {g.decidedBySpec}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-6 p-4 rounded-lg text-sm leading-relaxed" style="background: color-mix(in srgb, var(--theme-primary) 6%, transparent); color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
+        {SENSOR_HOUSING_MATERIALS.note}
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ MODULE 6 — CNC manufacturing ══════════════════════════════════ -->
+  <section class="border-t py-14 lg:py-20" style="background: var(--theme-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_MACHINING.h2}
+      </h2>
+      <p class="mt-4 max-w-3xl text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        {SENSOR_HOUSING_MACHINING.intro}
+      </p>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {SENSOR_HOUSING_MACHINING.processes.map((p) => (
+          <article class="p-5 rounded-xl border h-full flex flex-col" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <h3 class="text-base font-bold" style="color: var(--theme-text);">{p.name}</h3>
+            <p class="mt-2 font-mono text-xs leading-relaxed" style="color: var(--theme-primary);">{p.features}</p>
+            <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">{p.note}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="mt-6 text-sm italic" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+        {SENSOR_HOUSING_MACHINING.note}
+      </p>
+    </div>
+  </section>
+  <!-- ══ MODULE 7 — Inspection planning (technical differentiation) ═══ -->
+  <section class="border-t py-14 lg:py-20" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: var(--theme-primary);">
+        07 · Inspection planning
+      </p>
+      <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_INSPECTION.h2}
+      </h2>
+      <p class="mt-4 max-w-3xl text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        {SENSOR_HOUSING_INSPECTION.intro}
+      </p>
+
+      <!-- CTQ -->
+      <div class="mt-8 p-5 rounded-xl border" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+        <h3 class="text-base font-bold" style="color: var(--theme-primary);">{SENSOR_HOUSING_INSPECTION.ctqTitle}</h3>
+        <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+          {SENSOR_HOUSING_INSPECTION.ctqBody}
+        </p>
+      </div>
+
+      <!-- Inspection matrix -->
+      <h3 class="mt-10 text-xl font-bold" style="color: var(--theme-text);">{SENSOR_HOUSING_INSPECTION.matrixTitle}</h3>
+      <div class="mt-4 overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+        <table class="w-full text-left text-sm">
+          <caption class="sr-only">
+            Inspection planning matrix for titanium sensor housings: characteristic, inspection focus and inspection method.
+          </caption>
+          <thead>
+            <tr style="background: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+              <th scope="col" class="px-5 py-3 font-semibold whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-primary) 70%, transparent);">Characteristic</th>
+              <th scope="col" class="px-5 py-3 font-semibold whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-primary) 70%, transparent);">Inspection focus</th>
+              <th scope="col" class="px-5 py-3 font-semibold whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-primary) 70%, transparent);">Inspection method</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SENSOR_HOUSING_INSPECTION.rows.map((row) => (
+              <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+                <th scope="row" class="px-5 py-4 font-semibold" style="color: var(--theme-text);">{row.characteristic}</th>
+                <td class="px-5 py-4" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{row.focus}</td>
+                <td class="px-5 py-4 font-mono text-xs" style="color: var(--theme-primary);">{row.method}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+        {SENSOR_HOUSING_INSPECTION.matrixNote}
+      </p>
+      <div class="mt-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div>
+          <h3 class="text-xl font-bold" style="color: var(--theme-text);">{SENSOR_HOUSING_INSPECTION.methodsTitle}</h3>
+          <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">
+            {SENSOR_HOUSING_INSPECTION.methodsBody}
+          </p>
+          <p class="mt-4 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">
+            {SENSOR_HOUSING_INSPECTION.traceabilityNote}
+          </p>
+          <p class="mt-3 text-sm" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">
+            <a href="/products/capabilities/100-dimensional-inspection-cmm/" class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">Dimensional inspection (CMM) capability</a>
+            ·
+            <a href="/equipment/cmm/" class="font-semibold underline underline-offset-2" style="color: var(--theme-primary);">CMM equipment</a>
+          </p>
+        </div>
+
+        <figure class="m-0">
+          <img
+            src={SENSOR_HOUSING_INSPECTION.image}
+            alt={SENSOR_HOUSING_INSPECTION.imageAlt}
+            loading="lazy"
+            decoding="async"
+            width="1344"
+            height="756"
+            class="w-full h-auto rounded-2xl border object-cover"
+            style="border-color: color-mix(in srgb, var(--theme-primary) 20%, transparent);"
+          />
+          <figcaption class="mt-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+            {SENSOR_HOUSING_INSPECTION.imageCaption}
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Dimensional inspection vs pressure qualification — hard boundary -->
+      <div class="mt-10 p-5 rounded-xl border" style="background: color-mix(in srgb, #F97316 8%, transparent); border-color: color-mix(in srgb, #F97316 35%, transparent);">
+        <h3 class="text-base font-bold" style="color: #EA580C;">{SENSOR_HOUSING_INSPECTION.separationTitle}</h3>
+        <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 75%, transparent);">
+          {SENSOR_HOUSING_INSPECTION.separationBody}
+        </p>
+      </div>
+      <!-- Inspection point map (Mode A schematic) -->
+      <figure class="mt-10 m-0">
+        <svg viewBox="0 0 760 320" role="img" aria-labelledby="sh-fig-insp-title sh-fig-insp-desc" class="w-full h-auto rounded-2xl" style="border: 1px solid color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+          <title id="sh-fig-insp-title">Inspection point map for a titanium sensor housing</title>
+          <desc id="sh-fig-insp-desc">Symbolic section of a cylindrical sensor housing marked with eight inspection points: one housing body outside and inside diameter and length, two internal bore, three wall thickness, four threads, five O-ring groove, six sealing surface, seven connector interface, eight mounting feature. Symbolic only, no dimensions.</desc>
+          <defs>
+            <pattern id="sh-fig-insp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="#1E293B" stroke-width="0.5" opacity="0.5" />
+            </pattern>
+          </defs>
+          <rect width="760" height="320" fill="#0F172A" />
+          <rect width="760" height="320" fill="url(#sh-fig-insp-grid)" />
+          <line x1="60" y1="160" x2="700" y2="160" stroke="#64748B" stroke-width="0.8" stroke-dasharray="8 3 1 3" />
+          <rect x="120" y="100" width="400" height="40" fill="none" stroke="#38BDF8" stroke-width="2" />
+          <rect x="120" y="180" width="400" height="40" fill="none" stroke="#38BDF8" stroke-width="2" />
+          <path d="M120 100H140V220H120Z" fill="none" stroke="#38BDF8" stroke-width="2" />
+          <rect x="140" y="140" width="380" height="40" fill="none" stroke="#64748B" stroke-width="1" stroke-dasharray="4 3" />
+          <rect x="470" y="100" width="18" height="16" fill="none" stroke="#38BDF8" stroke-width="1.4" />
+          <line x1="500" y1="100" x2="500" y2="140" stroke="#38BDF8" stroke-width="2" />
+          <path d="M520 104h12v6h-12zM538 104h12v6h-12zM556 104h12v6h-12zM574 104h12v6h-12z" fill="none" stroke="#38BDF8" stroke-width="1.2" />
+          <rect x="596" y="100" width="64" height="120" fill="none" stroke="#38BDF8" stroke-width="2" />
+          <rect x="628" y="142" width="52" height="36" fill="none" stroke="#38BDF8" stroke-width="1.6" />
+          <rect x="250" y="76" width="46" height="24" fill="none" stroke="#38BDF8" stroke-width="1.4" />
+          <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">
+            <circle cx="330" cy="120" r="11" fill="#F97316" /><text x="326" y="124" fill="#0F172A">1</text>
+            <circle cx="260" cy="160" r="11" fill="#F97316" /><text x="256" y="164" fill="#0F172A">2</text>
+            <circle cx="410" cy="160" r="11" fill="#F97316" /><text x="406" y="164" fill="#0F172A">3</text>
+            <circle cx="556" cy="132" r="11" fill="#F97316" /><text x="552" y="136" fill="#0F172A">4</text>
+            <circle cx="479" cy="150" r="11" fill="#F97316" /><text x="475" y="154" fill="#0F172A">5</text>
+            <circle cx="500" cy="88" r="11" fill="#F97316" /><text x="496" y="92" fill="#0F172A">6</text>
+            <circle cx="654" cy="214" r="11" fill="#F97316" /><text x="650" y="218" fill="#0F172A">7</text>
+            <circle cx="273" cy="64" r="11" fill="#F97316" /><text x="269" y="68" fill="#0F172A">8</text>
+          </g>
+          <text x="40" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#64748B">
+            FIG. 02 — INSPECTION POINT MAP · SYMBOLIC · POINTS DEFINED PER DRAWING CTQ
+          </text>
+        </svg>
+        <figcaption class="mt-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          The eight inspection points of the matrix, located on a symbolic housing section. Which points become
+          critical-to-quality on a real order is decided from the drawing tolerances during drawing review.
+        </figcaption>
+      </figure>
+
+      <ol class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+        {SENSOR_HOUSING_INSPECTION.rows.map((row, i) => (
+          <li class="flex gap-3 text-sm" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">
+            <span class="font-mono text-xs font-bold px-1.5 py-0.5 rounded shrink-0 self-start" style="background: color-mix(in srgb, #F97316 18%, transparent); color: #EA580C;">{i + 1}</span>
+            <span><span class="font-semibold" style="color: var(--theme-text);">{row.characteristic}</span> — {row.focus}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ MODULE 8 — Quality documentation ═════════════════════════════ -->
+  <section class="border-t py-14 lg:py-20" style="background: var(--theme-surface);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_DOCUMENTATION.h2}
+      </h2>
+      <p class="mt-4 max-w-3xl text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        {SENSOR_HOUSING_DOCUMENTATION.intro}
+      </p>
+
+      <ul class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-4">
+        {SENSOR_HOUSING_DOCUMENTATION.items.map((d) => (
+          <li class="p-5 rounded-xl border h-full" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <h3 class="text-base font-bold" style="color: var(--theme-text);">{d.name}</h3>
+            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">{d.detail}</p>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-6 p-4 rounded-lg text-sm leading-relaxed" style="background: color-mix(in srgb, var(--theme-primary) 6%, transparent); color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
+        {SENSOR_HOUSING_DOCUMENTATION.note}
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ MODULE 9 — Custom manufacturing process ══════════════════════ -->
+  <section class="border-t py-14 lg:py-20" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_PROCESS.h2}
+      </h2>
+      <p class="mt-4 max-w-3xl text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        {SENSOR_HOUSING_PROCESS.intro}
+      </p>
+
+      <ol class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SENSOR_HOUSING_PROCESS.steps.map((s) => (
+          <li class="p-6 rounded-2xl border h-full flex flex-col" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <span class="font-mono text-2xl font-bold" style="color: color-mix(in srgb, var(--theme-primary) 35%, transparent);">{s.step}</span>
+            <h3 class="mt-1 text-lg font-bold" style="color: var(--theme-text);">{s.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{s.desc}</p>
+            <p class="mt-4 pt-3 border-t text-xs leading-relaxed" style="border-color: color-mix(in srgb, var(--theme-primary) 12%, transparent); color: color-mix(in srgb, var(--theme-text) 58%, transparent);">
+              <span class="font-bold uppercase tracking-wider" style="color: var(--theme-primary);">Output</span><br />
+              {s.output}
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <p class="mt-8 p-4 rounded-lg text-sm leading-relaxed" style="background: color-mix(in srgb, var(--theme-primary) 6%, transparent); color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
+        {SENSOR_HOUSING_PROCESS.boundaryNote}
+      </p>
+    </div>
+  </section>
+  <!-- ══ MODULE 10 — FAQ ══════════════════════════════════════════════ -->
+  <section class="border-t py-14 lg:py-16" style="background: var(--theme-surface);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold mb-8" style="color: var(--theme-text);">Frequently Asked Questions</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+        {SENSOR_HOUSING_FAQS.map((f) => (
+          <details class="rounded-xl border p-5 h-full" style="background: var(--theme-bg); border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+            <summary class="font-semibold cursor-pointer" style="color: var(--theme-text);">{f.question}</summary>
+            <p class="mt-3 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MODULE 11 — Conversion (shared RfqFormCard, site-standard form) ══ -->
+  <section id="sensor-housing-rfq" class="border-t py-14 lg:py-20" style="background: #0A0F16;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-12 items-start">
+        <div>
+          <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: #00A8E8;">
+            Engineering inquiry
+          </p>
+          <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: #F4F6F9;">
+            Have a Titanium Sensor Housing Drawing?
+          </h2>
+          <p class="mt-4 text-base md:text-lg leading-relaxed" style="color: #9AA7B8;">
+            Send your drawing and technical requirements to BOZE for manufacturing review and quotation.
+          </p>
+
+          <ul class="mt-8 space-y-3 text-sm leading-relaxed" style="color: #9AA7B8;">
+            <li class="flex gap-2.5">
+              <span class="font-mono text-xs font-bold" style="color: #00A8E8;">01</span>
+              <span>3D model (STEP / STP / IGES / IGS) or a dimensioned 2D drawing (PDF / ZIP).</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-mono text-xs font-bold" style="color: #00A8E8;">02</span>
+              <span>Material grade, tolerance callouts, thread and sealing-groove requirements.</span>
+            </li>
+            <li class="flex gap-2.5">
+              <span class="font-mono text-xs font-bold" style="color: #00A8E8;">03</span>
+              <span>Quantity, inspection / documentation scope, and whether a pressure test is a separate customer-defined activity.</span>
+            </li>
+          </ul>
+
+          <p class="mt-8 pt-6 border-t text-xs leading-relaxed" style="border-color: rgba(244,246,249,0.15); color: #7A879A;">
+            BOZE machines the housing component to your drawing. Sensor design, pressure rating and system
+            qualification remain with your engineering authority. Prefer email
+            <a href="mailto:info@bozemetal.com" class="font-semibold underline underline-offset-2" style="color: #00A8E8;">info@bozemetal.com</a>
+            for archives above 25&nbsp;MB.
+          </p>
+        </div>
+
+        <RfqFormCard
+          idPrefix="sh"
+          fieldPrefix="sh"
+          titleTag="h2"
+          tone="embedded"
+          source="sensor-housing-landing"
+          sectionId="sh-rfq-form-anchor"
+          customHeading="Submit Your Drawing for Review"
+          customDescription="Send the drawing, grade and inspection requirements. Our engineers return a manufacturability review and quotation against that drawing and its approved revision."
+          projectPlaceholder="Housing body / end cap / connector interface, titanium grade, bore and thread callouts, O-ring groove details, quantity, inspection and documentation scope…"
+        />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Submission logic lives in rfq/inquiry-client.ts (shared by every form).
+    import { bindInquiryForms } from '../rfq/inquiry-client';
+
+    bindInquiryForms();
+  </script>
+
+  <!-- ══ MODULE 12 — Related titanium capabilities ════════════════════ -->
+  <section class="py-14 lg:py-16" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-bold" style="color: var(--theme-text);">Related Titanium Capabilities</h2>
+      <p class="mt-3 mb-6 text-sm" style="color: color-mix(in srgb, var(--theme-text) 60%, transparent);">
+        Click through to the related materials, processes, inspection and procurement paths.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        {SENSOR_HOUSING_RELATED.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors"
+            style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 30%, transparent); color: var(--theme-text);"
+          >
+            <span>{item.name}</span>
+            <span class="text-xs uppercase tracking-wide" style="color: var(--theme-primary);">{item.relation}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</article>

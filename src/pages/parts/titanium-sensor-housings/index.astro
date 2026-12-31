@@ -1,0 +1,53 @@
+---
+/**
+ * /parts/titanium-sensor-housings/
+ *
+ * Custom titanium sensor housing landing page — contract CNC machining of
+ * titanium sensor housings and precision-machined enclosures for subsea,
+ * marine and industrial sensing applications, manufactured to customer
+ * drawings. English-only (the whole /parts/ tree is English-only — see
+ * src/config/route-availability.mjs EN_ONLY_PREFIXES).
+ *
+ * Mirrors the other /parts/ campaign verticals:
+ *   /parts/custom-titanium-snowmobile-parts/index.astro
+ *  - BaseLayout pageType="part-detail" emits Service + BreadcrumbList inside
+ *    the single @graph produced by buildPageGraph().
+ *  - faqItems prop emits FAQPage inside the same @graph (question/answer keys).
+ *  - No supplementary JSON-LD here: the page carries no video and no
+ *    credentials beyond what the site-wide Organization graph already holds.
+ *  - NO Product node, NO Offer node, NO price, NO stock (B2B RFQ model;
+ *    buildProduct() has been removed from src/lib/schema.ts).
+ *  - BOZE is positioned as the machining supplier of the housing COMPONENT,
+ *    not as a sensor manufacturer or a pressure-vessel design authority.
+ */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SensorHousingLanding from '../../../components/parts/SensorHousingLanding.astro';
+import { SENSOR_HOUSING_SEO, SENSOR_HOUSING_FAQS, SENSOR_HOUSING_HERO } from '../../../data/sensor-housings';
+
+const SITE = 'https://cnc.bozemetal.com';
+const SLUG = 'titanium-sensor-housings';
+const canonicalUrl = `${SITE}/parts/${SLUG}/`;
+const OG_IMAGE = `${SITE}${SENSOR_HOUSING_HERO.image}`;
+---
+
+<BaseLayout
+  title={SENSOR_HOUSING_SEO.pageTitle}
+  description={SENSOR_HOUSING_SEO.metaDescription}
+  pageType="part-detail"
+  serviceName={SENSOR_HOUSING_SEO.breadcrumbName}
+  serviceDescription={SENSOR_HOUSING_SEO.metaDescription}
+  serviceCategory="Titanium Sensor Housings"
+  serviceType="Custom Titanium Sensor Housing CNC Machining"
+  ogImage={OG_IMAGE}
+  canonicalURL={canonicalUrl}
+  alternateLinks={[{ lang: 'en', href: `/parts/${SLUG}/` }]}
+  faqItems={SENSOR_HOUSING_FAQS.map((f) => ({ question: f.question, answer: f.answer }))}
+  faqName="Custom Titanium Sensor Housings — Frequently Asked Questions"
+  breadcrumbItems={[
+    { position: 1, name: 'Home', item: `${SITE}/` },
+    { position: 2, name: 'Titanium Parts', item: `${SITE}/parts/` },
+    { position: 3, name: SENSOR_HOUSING_SEO.breadcrumbName, item: canonicalUrl },
+  ]}
+>
+  <SensorHousingLanding />
+</BaseLayout>

@@ -796,6 +796,18 @@ export default defineConfig({
           "Titanium Sensor and Instrument Housings": {
             "href": "/standard-parts/machined-components/"
           },
+          "Custom Titanium Sensor Housing": {
+            "href": "/parts/titanium-sensor-housings/"
+          },
+          "Titanium Sensor Housing": {
+            "href": "/parts/titanium-sensor-housings/"
+          },
+          "CNC Machined Titanium Sensor Housing": {
+            "href": "/parts/titanium-sensor-housings/"
+          },
+          "Titanium Subsea Sensor Housing": {
+            "href": "/parts/titanium-sensor-housings/"
+          },
           "Titanium Medical Implant Machining": {
             "href": "/standard-parts/machined-components/"
           },

@@ -455,6 +455,10 @@ const BOTTOM_RFQ_EXCLUDE_PREFIXES = [
   '/parts/custom-titanium-rc-parts',
   '/parts/custom-titanium-snowmobile-parts',
   '/parts/titanium-hydrofoil-fuselage-and-hardware',
+  // 2026-12-31 — dedicated titanium sensor housing vertical renders its own
+  // RfqFormCard inside SensorHousingLanding, so the bottom band must stay off
+  // (one page = one inquiry form).
+  '/parts/titanium-sensor-housings',
   // content / tool / legal pages
   '/blog', '/resources', '/tools', '/author',
   '/image-catalog', '/dev-dashboard',

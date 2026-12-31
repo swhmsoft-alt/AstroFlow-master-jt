@@ -556,6 +556,11 @@ export function getNavigation(lang: string): NavItem[] {
             href: '/parts/custom-titanium-snowmobile-parts/',
             description: 'Powersports clutch bolts & kits',
           },
+          {
+            name: 'Custom Titanium Sensor Housings',
+            href: '/parts/titanium-sensor-housings/',
+            description: 'Subsea & industrial housings',
+          },
         ],
         hub: { name: 'All Industry Solutions', href: '/products/' },
       },
