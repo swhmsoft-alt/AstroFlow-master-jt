@@ -9,6 +9,7 @@ export * from './types';
 export * from './hero';
 export * from './overview';
 export * from './materials';
+export * from './drawing-review';
 export * from './inspection';
 export * from './process';
 export * from './faqs';

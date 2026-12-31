@@ -8,21 +8,64 @@
  * Written as "component requirements / drawing-defined" language: BOZE
  * supplies the machined component, the customer owns the design authority.
  */
-import type { SensorHousingApplication, SensorHousingType } from './types';
+import type {
+  SensorHousingApplication,
+  SensorHousingFeatureRow,
+  SensorHousingType,
+} from './types';
 
 export const SENSOR_HOUSING_OVERVIEW = {
   h2: 'Titanium Sensor Housing Manufacturing',
   intro:
     'A sensor housing provides a mechanical enclosure for sensing elements, internal components and associated connections. Its geometry depends on the sensor design, installation method and operating environment.',
   featuresTitle: 'Typical machined features',
-  features: [
-    'Cylindrical and stepped housing bodies.',
-    'Internal bores and precision mounting seats.',
-    'Threaded end caps and connection interfaces.',
-    'O-ring grooves and sealing surfaces.',
-    'Cable and connector openings.',
-    'Mounting and positioning features.',
-  ],
+  featureColumns: ['Feature', 'Functional Role', 'Machining & QC Control Focus'],
+  featureRows: [
+    {
+      feature: 'Cylindrical bodies & concentricity',
+      role: 'Defines the housing datum axis and the seating geometry for the sensing element.',
+      control:
+        'Turned between centres or with steady-rest support; OD-to-ID concentricity, datum runout and step-to-step alignment held to the drawing; in-process probing before the part leaves the machine.',
+    },
+    {
+      feature: 'Internal bores & deep-bore boring',
+      role: 'Internal cavity for the sensor stack, electronics and mounting seats.',
+      control:
+        'Tool overhang and deflection control on deep bores; runout, coaxiality, bore diameter and position to the drawing; bore-to-thread and bore-to-groove alignment checked in the same datum.',
+    },
+    {
+      feature: 'Threaded end caps & connection interfaces',
+      role: 'Assembly and service access; makes the housing closeable.',
+      control:
+        'Thread system as designated on the drawing (Metric / NPT / UN); size, pitch, class and fit verified with thread gauges; thread relief and start position to the drawing.',
+    },
+    {
+      feature: 'O-ring grooves',
+      role: 'Seal compression and the fluid path between housing and cap.',
+      control:
+        'Groove width, depth and location to the drawing; edge and corner integrity (no burr, no undercut, corner radius per the referenced standard); surface protection against scratches and handling damage.',
+    },
+    {
+      feature: 'Sealing faces',
+      role: 'Static seal seating and the pressure-boundary contact path.',
+      control:
+        'Localized roughness where specified (e.g. Ra <= 0.4 um), flatness to the drawing, and scratch prevention — protective handling, no chuck or clamping marks on the sealing land.',
+    },
+    {
+      feature: 'Wet-mate / bulkhead connector interfaces',
+      role: 'Electrical or optical feedthrough into the housing.',
+      control:
+        'Connector pattern per the connector specification (e.g. SubConn-style): pitch circle diameter, hole position and anti-rotation alignment feature; port thread and face flatness to the drawing.',
+    },
+    {
+      feature: 'Mounting & positioning features',
+      role: "Installation datum and orientation in the customer's system.",
+      control:
+        'Hole position, orientation and flatness to the drawing; verified by CMM against the drawing datums.',
+    },
+  ] as SensorHousingFeatureRow[],
+  featureNote:
+    'Control focus follows the drawing: the tolerances, standards and inspection points that apply to a given housing are the ones called out on that drawing and its approved revision.',
   basisNote:
     'BOZE manufactures these components according to customer-supplied drawings, specifications and approved revisions.',
   image: '/images/titanium-sensor-housings/cnc-machined-titanium-sensor-enclosure-flange-threads.webp',
@@ -82,4 +125,6 @@ export const SENSOR_HOUSING_APPLICATIONS = {
     { name: 'Marine environmental monitoring', detail: 'Corrosion-resistant machined enclosures for coastal and offshore monitoring.' },
     { name: 'Industrial measurement and control equipment', detail: 'Precision housings and mounting components for process sensing systems.' },
   ] as SensorHousingApplication[],
+  subseaContext:
+    'Context only: customer drawings in this space commonly span shallow coastal service through 3,000 m–6,000 m hydrostatic environments. BOZE machines the housing to that drawing; depth and pressure qualification stay with the customer.',
 };

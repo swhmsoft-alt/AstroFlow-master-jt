@@ -80,3 +80,30 @@ export interface SensorHousingRelatedLink {
   href: string;
   relation: string;
 }
+
+/** Row of the "Typical machined features" table (Module 2). */
+export interface SensorHousingFeatureRow {
+  feature: string;
+  /** What the feature does in the customer's assembly. */
+  role: string;
+  /** Machining + QC control focus — objective, drawing-referenced. */
+  control: string;
+}
+
+/** Row of the ASTM B348 reference property table (Module 5). */
+export interface SensorHousingPropertyRow {
+  property: string;
+  grade2: string;
+  grade5: string;
+  /** Where the number comes from (spec minimum vs typical reference value). */
+  basis: string;
+}
+
+/** Row of the drawing review checklist (Module 6b). */
+export interface SensorHousingReviewRow {
+  item: string;
+  /** What the review checks on the drawing. */
+  check: string;
+  /** The omission we most often have to ask about. */
+  omission: string;
+}

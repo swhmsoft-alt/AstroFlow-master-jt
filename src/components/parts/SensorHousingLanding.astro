@@ -13,11 +13,12 @@
  * Module map:
  *   1  Hero + KPI stats + trust badges
  *  1b  AIO direct answer + honest-positioning guardrails
- *   2  Product overview (+ real BOZE library photo + Mode A structure schematic)
+ *   2  Product overview (structured feature table + product photo + Mode A schematic)
  *   3  Housing types
  *   4  Applications
- *   5  Material selection (Grade 2 / Grade 5)
+ *   5  Material selection (Grade 2 / Grade 5 + ASTM B348 reference table + buckling note)
  *   6  CNC manufacturing
+ *  6b  Drawing review checklist (DFM table, placed before inspection)
  *   7  Inspection planning (CTQ + 8-row inspection matrix + Mode A point map)
  *   8  Quality documentation & material traceability
  *   9  Custom manufacturing process (6 steps)
@@ -39,6 +40,7 @@ import {
   SENSOR_HOUSING_APPLICATIONS,
   SENSOR_HOUSING_MATERIALS,
   SENSOR_HOUSING_MACHINING,
+  SENSOR_HOUSING_DRAWING_REVIEW,
   SENSOR_HOUSING_INSPECTION,
   SENSOR_HOUSING_DOCUMENTATION,
   SENSOR_HOUSING_PROCESS,
@@ -175,17 +177,6 @@ const t = useTranslations(currentLang);
             {SENSOR_HOUSING_OVERVIEW.intro}
           </p>
 
-          <h3 class="mt-8 text-lg font-bold" style="color: var(--theme-text);">
-            {SENSOR_HOUSING_OVERVIEW.featuresTitle}
-          </h3>
-          <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
-            {SENSOR_HOUSING_OVERVIEW.features.map((f) => (
-              <li class="flex gap-2.5 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
-                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full" style="background: var(--theme-primary);"></span>
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
           <p class="mt-6 p-4 rounded-lg text-sm leading-relaxed" style="background: color-mix(in srgb, var(--theme-primary) 6%, transparent); color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
             {SENSOR_HOUSING_OVERVIEW.basisNote}
           </p>
@@ -206,6 +197,39 @@ const t = useTranslations(currentLang);
             {SENSOR_HOUSING_OVERVIEW.imageCaption}
           </figcaption>
         </figure>
+      </div>
+
+      <!-- Typical machined features — structured table -->
+      <div class="mt-12">
+        <h3 class="text-xl font-bold" style="color: var(--theme-text);">
+          {SENSOR_HOUSING_OVERVIEW.featuresTitle}
+        </h3>
+        <div class="mt-4 overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+          <table class="w-full text-left text-sm">
+            <caption class="sr-only">
+              Typical machined features of a titanium sensor housing: feature, functional role and machining and QC control focus.
+            </caption>
+            <thead>
+              <tr style="background: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+                {SENSOR_HOUSING_OVERVIEW.featureColumns.map((col) => (
+                  <th scope="col" class="px-5 py-3 font-semibold whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-primary) 70%, transparent);">{col}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {SENSOR_HOUSING_OVERVIEW.featureRows.map((row) => (
+                <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+                  <th scope="row" class="px-5 py-4 align-top font-semibold" style="color: var(--theme-text);">{row.feature}</th>
+                  <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{row.role}</td>
+                  <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{row.control}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+          {SENSOR_HOUSING_OVERVIEW.featureNote}
+        </p>
       </div>
     </div>
   </section>
@@ -317,6 +341,9 @@ const t = useTranslations(currentLang);
           </div>
         ))}
       </div>
+      <p class="mt-6 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+        {SENSOR_HOUSING_APPLICATIONS.subseaContext}
+      </p>
     </div>
   </section>
   <!-- ══ MODULE 5 — Material selection ═════════════════════════════════ -->
@@ -340,6 +367,46 @@ const t = useTranslations(currentLang);
             </p>
           </article>
         ))}
+      </div>
+
+      <!-- ASTM B348 reference properties -->
+      <h3 class="mt-10 text-xl font-bold" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_MATERIALS.propertiesTable.title}
+      </h3>
+      <div class="mt-4 overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+        <table class="w-full text-left text-sm">
+          <caption class="sr-only">
+            Reference mechanical properties of Grade 2 and Grade 5 titanium per ASTM B348, annealed condition.
+          </caption>
+          <thead>
+            <tr style="background: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+              {SENSOR_HOUSING_MATERIALS.propertiesTable.columns.map((col) => (
+                <th scope="col" class="px-5 py-3 font-semibold whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-primary) 70%, transparent);">{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {SENSOR_HOUSING_MATERIALS.propertiesTable.rows.map((row) => (
+              <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+                <th scope="row" class="px-5 py-4 align-top font-semibold whitespace-nowrap" style="color: var(--theme-text);">{row.property}</th>
+                <td class="px-5 py-4 align-top font-mono text-xs" style="color: var(--theme-primary);">{row.grade2}</td>
+                <td class="px-5 py-4 align-top font-mono text-xs" style="color: var(--theme-primary);">{row.grade5}</td>
+                <td class="px-5 py-4 align-top text-xs" style="color: color-mix(in srgb, var(--theme-text) 58%, transparent);">{row.basis}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 55%, transparent);">
+        {SENSOR_HOUSING_MATERIALS.propertiesTable.note}
+      </p>
+
+      <!-- Engineering note — elastic modulus / external-pressure buckling -->
+      <div class="mt-8 p-5 rounded-xl border" style="background: color-mix(in srgb, #F97316 8%, transparent); border-color: color-mix(in srgb, #F97316 35%, transparent);">
+        <h3 class="text-base font-bold" style="color: #EA580C;">{SENSOR_HOUSING_MATERIALS.bucklingNote.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 75%, transparent);">
+          {SENSOR_HOUSING_MATERIALS.bucklingNote.body}
+        </p>
       </div>
 
       <p class="mt-6 p-4 rounded-lg text-sm leading-relaxed" style="background: color-mix(in srgb, var(--theme-primary) 6%, transparent); color: color-mix(in srgb, var(--theme-text) 72%, transparent);">
@@ -373,6 +440,58 @@ const t = useTranslations(currentLang);
       </p>
     </div>
   </section>
+  <!-- ══ MODULE 6b — Drawing review checklist (before inspection) ════ -->
+  <section class="border-t py-14 lg:py-20" style="background: var(--theme-bg);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs sm:text-sm font-bold uppercase tracking-widest" style="color: var(--theme-primary);">
+        {SENSOR_HOUSING_DRAWING_REVIEW.eyebrow}
+      </p>
+      <h2 class="mt-3 text-3xl md:text-4xl font-bold leading-tight" style="color: var(--theme-text);">
+        {SENSOR_HOUSING_DRAWING_REVIEW.h2}
+      </h2>
+      <p class="mt-4 max-w-3xl text-base md:text-lg leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 65%, transparent);">
+        {SENSOR_HOUSING_DRAWING_REVIEW.intro}
+      </p>
+
+      <div class="mt-10 overflow-x-auto rounded-xl border" style="border-color: color-mix(in srgb, var(--theme-primary) 14%, transparent);">
+        <table class="w-full text-left text-sm">
+          <caption class="sr-only">
+            Drawing review checklist for titanium sensor housings: drawing item, what is checked and the typical omission.
+          </caption>
+          <thead>
+            <tr style="background: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+              {SENSOR_HOUSING_DRAWING_REVIEW.columns.map((col) => (
+                <th scope="col" class="px-5 py-3 font-semibold whitespace-nowrap" style="color: color-mix(in srgb, var(--theme-primary) 70%, transparent);">{col}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {SENSOR_HOUSING_DRAWING_REVIEW.rows.map((row) => (
+              <tr class="border-t" style="border-color: color-mix(in srgb, var(--theme-primary) 10%, transparent);">
+                <th scope="row" class="px-5 py-4 align-top font-semibold whitespace-nowrap" style="color: var(--theme-text);">{row.item}</th>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 68%, transparent);">{row.check}</td>
+                <td class="px-5 py-4 align-top" style="color: color-mix(in srgb, var(--theme-text) 62%, transparent);">{row.omission}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 p-5 rounded-xl border" style="background: var(--theme-surface); border-color: color-mix(in srgb, var(--theme-primary) 18%, transparent);">
+        <p class="text-sm leading-relaxed" style="color: color-mix(in srgb, var(--theme-text) 70%, transparent);">
+          {SENSOR_HOUSING_DRAWING_REVIEW.closing}
+        </p>
+        <a
+          href={SENSOR_HOUSING_DRAWING_REVIEW.cta.href}
+          class="inline-flex items-center justify-center px-6 py-3 text-sm font-bold rounded-lg transition-all shrink-0"
+          style="background: #0369A1; color: #FFFFFF;"
+        >
+          {SENSOR_HOUSING_DRAWING_REVIEW.cta.label}
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ══ MODULE 7 — Inspection planning (technical differentiation) ═══ -->
   <section class="border-t py-14 lg:py-20" style="background: var(--theme-bg);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
